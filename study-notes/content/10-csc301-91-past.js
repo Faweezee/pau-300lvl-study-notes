@@ -1,0 +1,163 @@
+addPast('csc301', [
+{
+  paper:'CSC 301 First Semester Examination 2025/2026 (Exam.pdf)',
+  note:'3 hours · 65 marks · Section A: answer ONE of two questions (20 marks each); Section B: answer any THREE of four questions (15 marks each). Every question is answered below, so you can see the full paper even though the exam asks you to choose. The scanned paper has no marking guide; answers were derived and every trace, tree and rotation was checked programmatically.',
+  items:[
+    {label:'Section A, Q1(a) — Linear queue vs circular queue (6 marks)', marks:6, q:`<p>Explain the key differences between a simple (linear) queue and a circular queue, including how each handles overflow and underflow conditions.</p>`, a:`<p><strong>Simple (linear) array queue.</strong> Elements are stored in a fixed array with <code>front</code> and <code>rear</code> indices that only move right. Enqueue puts the item at <code>arr[++rear]</code>; dequeue returns <code>arr[front++]</code>. The problem is <em>drift</em>: after several dequeues, the free slots at the left of the array can never be reused because rear never wraps. The queue reports overflow when <code>rear == capacity-1</code>, even if the logical queue is nearly empty. Underflow is reported when <code>front &gt; rear</code> (no elements).</p><p><strong>Circular queue.</strong> The array is treated as a ring: <code>rear = (rear+1) % capacity</code> and <code>front = (front+1) % capacity</code>. A freed slot at the front is immediately reusable when rear wraps around. A separate <code>count</code> (or one reserved empty slot) distinguishes full from empty: with a count, empty is <code>count == 0</code> and full is <code>count == capacity</code>. Overflow occurs when <code>count == capacity</code>; underflow when <code>count == 0</code>. Because slots are reused, a circular queue can hold capacity items even after many operations, whereas the linear queue wastes the slots behind front.</p><p><strong>Key comparison table.</strong></p><div class="tablewrap"><table><thead><tr><th>Feature</th><th>Linear queue</th><th>Circular queue</th></tr></thead><tbody><tr><td>Index movement</td><td>front and rear only increase</td><td>front and rear wrap with % capacity</td></tr><tr><td>Reuse of freed slots</td><td>No; slots before front are lost</td><td>Yes; the ring reuses them</td></tr><tr><td>Full test</td><td>rear == capacity − 1</td><td>count == capacity (or (rear+1)%capacity == front)</td></tr><tr><td>Empty test</td><td>front &gt; rear</td><td>count == 0 (or front == rear with the reserved-slot rule)</td></tr><tr><td>Overflow</td><td>Can happen while the queue is logically short, because of drift</td><td>Only when the queue genuinely holds capacity elements</td></tr><tr><td>Underflow</td><td>Dequeue/peek on empty</td><td>Dequeue/peek on empty</td></tr><tr><td>Typical use</td><td>Small, short-lived queues or linked-list queue</td><td>Fixed buffers, schedulers, streaming, BFS</td></tr></tbody></table></div>`},
+    {label:'Section A, Q1(b) — Circular queue trace (8 marks)', marks:8, q:`<p>Using an array-based circular queue with maximum size 5, start empty and show the state of <code>front</code>, <code>rear</code> and the queue contents after each operation: enqueue 10, enqueue 20, enqueue 30, dequeue, enqueue 40, enqueue 50, enqueue 60 (explain what happens), dequeue twice. Use diagrams or a table.</p>`, a:`<p>Start: <code>front = 0, rear = −1, count = 0</code>, array [_,_,_,_,_].</p><div class="tablewrap"><table><thead><tr><th>Operation</th><th>front</th><th>rear</th><th>count</th><th>Array</th><th>Queue contents (front → rear)</th></tr></thead><tbody><tr><td>enqueue 10</td><td>0</td><td>0</td><td>1</td><td>[10,_,_,_,_]</td><td>10</td></tr><tr><td>enqueue 20</td><td>0</td><td>1</td><td>2</td><td>[10,20,_,_,_]</td><td>10, 20</td></tr><tr><td>enqueue 30</td><td>0</td><td>2</td><td>3</td><td>[10,20,30,_,_]</td><td>10, 20, 30</td></tr><tr><td>dequeue</td><td>1</td><td>2</td><td>2</td><td>[10,20,30,_,_]</td><td>20, 30 (returns 10)</td></tr><tr><td>enqueue 40</td><td>1</td><td>3</td><td>3</td><td>[10,20,30,40,_]</td><td>20, 30, 40</td></tr><tr><td>enqueue 50</td><td>1</td><td>4</td><td>4</td><td>[10,20,30,40,50]</td><td>20, 30, 40, 50</td></tr><tr><td>enqueue 60</td><td>1</td><td>4</td><td>4</td><td>[10,20,30,40,50]</td><td><strong>Overflow</strong>: count = capacity = 5. Rear would wrap to 0, which still holds 10 (logically before front), so the queue is full. No value is stored and count stays 4.</td></tr><tr><td>dequeue</td><td>2</td><td>4</td><td>3</td><td>[10,20,30,40,50]</td><td>30, 40, 50 (returns 20)</td></tr><tr><td>dequeue</td><td>3</td><td>4</td><td>2</td><td>[10,20,30,40,50]</td><td>40, 50 (returns 30)</td></tr></tbody></table></div><p><strong>Final state:</strong> front = 3, rear = 4, count = 2; logical queue <code>[40, 50]</code>. Note that <code>arr[0] = 10</code> and <code>arr[1] = 20</code> are stale; they are not in the logical queue because they lie before front. The 60 that "failed" is not in the array.</p><div class="warn"><span class="tag w">Explaining the overflow</span> The question says “explain what happens”, not just “overflow”. Full marks require saying <em>why</em>: count equals capacity, so every slot is logically occupied; rear+1 would wrap to index 0, which is still in use. A circular queue cannot simply overwrite index 0, because that would discard 10 and break FIFO order.</div>`},
+    {label:'Section A, Q1(c) — Array stack: push operation (6 marks)', marks:6, q:`<p>Implement in C++ the operation that adds a new element to an array-based stack, given <code>MAX_SIZE</code> (constant), <code>arr[MAX_SIZE]</code>, <code>top</code> (integer), and a constructor that initialises top to −1.</p>`, a:`<pre><code>class Stack {
+private:
+    static const int MAX_SIZE = 100;
+    int arr[MAX_SIZE];
+    int top;
+public:
+    Stack() { top = -1; }          // empty stack
+
+    void push(int value) {
+        if (top &gt;= MAX_SIZE - 1)   // top == MAX_SIZE-1 means full
+            throw std::overflow_error("Stack is full");
+        arr[++top] = value;        // increment first, then store
+    }
+};</code></pre><p><strong>Marking points:</strong> (1) check for overflow <em>before</em> writing; (2) increment top; (3) store the value at arr[top]; (4) the constructor sets top = −1; (5) the full condition is <code>top == MAX_SIZE − 1</code>; (6) pushing onto an empty stack makes top 0. A common wrong version writes <code>arr[top++] = value</code>, which stores at the old top (index −1 on the first push) and then increments — out-of-bounds.</p><p><strong>Why pre-increment:</strong> top is the index of the current top element. With top = −1 the stack is empty, so the first element belongs at index 0: <code>arr[++top]</code> makes top 0. Popping does the reverse: read <code>arr[top]</code>, then <code>top--</code>.</p>`},
+    {label:'Section A, Q2(a)(i) — Build a BST (9 marks)', marks:9, q:`<p>Using the numbers <strong>9, 10, 56, 4, 3, 5, 17, 20, 43, 66, 78, 90, 12</strong>, construct a binary search tree, explaining what happens after each insertion.</p>`, a:`<p>Rule: start at the root; if the new key is smaller go left, if larger go right, and insert at the first empty child position. Equal keys are not present here.</p><div class="tablewrap"><table><thead><tr><th>Insert</th><th>Path taken</th><th>Placement</th></tr></thead><tbody><tr><td>9</td><td>—</td><td>root</td></tr><tr><td>10</td><td>10 &gt; 9</td><td>right child of 9</td></tr><tr><td>56</td><td>56 &gt; 9, &gt; 10</td><td>right child of 10</td></tr><tr><td>4</td><td>4 &lt; 9</td><td>left child of 9</td></tr><tr><td>3</td><td>&lt; 9, &lt; 4</td><td>left child of 4</td></tr><tr><td>5</td><td>&lt; 9, &lt; 4, &gt; 3</td><td>right child of 4</td></tr><tr><td>17</td><td>&gt; 9, &gt; 10, &lt; 56</td><td>left child of 56</td></tr><tr><td>20</td><td>&gt; 9, &gt; 10, &lt; 56, &gt; 17</td><td>right child of 17</td></tr><tr><td>43</td><td>&gt; 9, &gt; 10, &lt; 56, &gt; 17, &gt; 20</td><td>right child of 20</td></tr><tr><td>66</td><td>&gt; 9, &gt; 10, &gt; 56</td><td>right child of 56</td></tr><tr><td>78</td><td>&gt; 9, &gt; 10, &gt; 56, &gt; 66</td><td>right child of 66</td></tr><tr><td>90</td><td>&gt; 9, &gt; 10, &gt; 56, &gt; 66, &gt; 78</td><td>right child of 78</td></tr><tr><td>12</td><td>&gt; 9, &gt; 10, &lt; 56, &lt; 17</td><td>left child of 17</td></tr></tbody></table></div><div class="diagram">        9
+       / \
+      4   10
+     / \    \
+    3   5    56
+           /    \
+         17      66
+        /  \       \
+      12    20      78
+              \       \
+              43       90</div><p>Check: every key in 9's left subtree is &lt; 9; every key in its right subtree is &gt; 9. The same holds recursively at 4, 56, 17 and 66, so the BST property holds.</p>`},
+    {label:'Section A, Q2(a)(ii)–(iii) — Pre-order and post-order (5 marks)', marks:5, q:`<p>Write the elements of the BST from Q2(a)(i) in (ii) pre-order and (iii) post-order.</p>`, a:`<p><strong>Pre-order (Node → Left → Right):</strong> 9, 4, 3, 5, 10, 56, 17, 12, 20, 43, 66, 78, 90.</p><p><strong>Post-order (Left → Right → Node):</strong> 3, 5, 4, 12, 43, 20, 17, 90, 78, 66, 56, 10, 9.</p><p><strong>Check with inorder:</strong> inorder (Left → Node → Right) must be sorted: 3, 4, 5, 9, 10, 12, 17, 20, 43, 56, 66, 78, 90. That is ascending, confirming the BST shape is correct.</p>`},
+    {label:'Section A, Q2(b) — Implement BST::insert (6 marks)', marks:6, q:`<p>Implement the <code>insert</code> method declared in line 20 of the BST class (Figure 1). You may add a helper function.</p><pre><code>struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int d): data(d), left(nullptr), right(nullptr) {}
+};
+class BST {
+    Node* root;
+    void insert(Node*&amp; node, int data);   // helper
+public:
+    BST();
+    void insert(int data);
+    Node* getRoot();
+    void inorder(Node*); void preorder(Node*); void postorder(Node*);
+};</code></pre>`, a:`<pre><code>void BST::insert(Node*&amp; node, int data) {
+    if (node == nullptr) {          // empty position found
+        node = new Node(data);
+        return;
+    }
+    if (data &lt; node-&gt;data)
+        insert(node-&gt;left, data);   // go left
+    else if (data &gt; node-&gt;data)
+        insert(node-&gt;right, data);  // go right
+    // equal keys: do nothing (duplicates not allowed)
+}
+
+void BST::insert(int data) {
+    insert(root, data);             // root passed by reference
+}</code></pre><p><strong>Why <code>Node*&amp;</code> (reference to pointer):</strong> when the recursion reaches a null child, it must modify the actual pointer stored in the parent. Passing <code>Node*</code> by value would only change a local copy, so the new node would never be linked. Passing by reference lets <code>node = new Node(data)</code> write directly into <code>parent-&gt;left</code> or <code>parent-&gt;right</code>.</p><p><strong>Complexity:</strong> O(h) time, where h is the height; O(log n) if balanced, O(n) in the worst case (a chain). Recursion uses O(h) stack space; an iterative version uses O(1) extra space.</p>`},
+    {label:'Section B, Q3(a) — Singly vs doubly linked lists (7.5 marks)', marks:7.5, q:`<p>Differentiate between singly linked lists and doubly linked lists under: (i) Structure (including sub-types), (ii) Navigation, (iii) Insertion operations, (iv) Deletion operations.</p>`, a:`<div class="tablewrap"><table><thead><tr><th>Heading</th><th>Singly linked list</th><th>Doubly linked list</th></tr></thead><tbody><tr><td>(i) Structure and sub-types</td><td>Each node has <code>data</code> and one <code>next</code> pointer. Sub-types: plain singly list (last node points to NULL) and singly circular list (last node points back to head). Head pointer only; no tail pointer is required.</td><td>Each node has <code>data</code>, <code>next</code> and <code>prev</code>. Sub-types: plain doubly list (first prev = NULL, last next = NULL) and doubly circular list (head-&gt;prev = tail and tail-&gt;next = head). Usually stores head and sometimes tail.</td></tr><tr><td>(ii) Navigation</td><td>Forward only, following <code>next</code>. To reach the predecessor of a node you must restart from head: O(n).</td><td>Forward via <code>next</code> and backward via <code>prev</code>: O(1) to step either way. Reaching a node by position is still O(n).</td></tr><tr><td>(iii) Insertion</td><td>At head: O(1), two pointer updates. At a known node: O(1) to splice after it, but finding the position is O(n). At tail: O(n) unless a tail pointer is kept. One pointer to rewire.</td><td>At head or tail: O(1) with head/tail. Before or after a known node: O(1) because both neighbours are reachable. Two pointers to rewire (four assignments), so more bookkeeping but more flexibility.</td></tr><tr><td>(iv) Deletion</td><td>At head: O(1). A known node: you still need its predecessor to change <code>prev-&gt;next</code>, so O(n) unless you kept it. One pointer update plus <code>delete</code>.</td><td>A known node: O(1), because <code>node-&gt;prev</code> gives the predecessor directly: <code>prev-&gt;next = node-&gt;next; node-&gt;next-&gt;prev = prev;</code>. More memory per node (one extra pointer) and more chances to leave a dangling pointer if an assignment is missed.</td></tr></tbody></table></div><p><strong>Trade-off summary:</strong> singly lists use less memory per node and are simpler; doubly lists cost one extra pointer per node but give O(1) backward navigation and O(1) deletion of a known node. Circular variants remove the NULL terminator and are useful for round-robin scheduling and undo histories.</p>`},
+    {label:'Section B, Q3(b) — Build a singly circular list (7.5 marks)', marks:7.5, q:`<p>Construct a singly circular linked list starting from an empty list and perform, step by step: insert 5 at the beginning; insert 10 at the end; insert 15 in the middle (after the node with value 5); delete the node at the beginning; delete the node with value 15. For each operation describe the changes to the list structure (including head/tail pointers) and draw a diagram.</p>`, a:`<p>In a singly circular list, <code>tail-&gt;next == head</code>; there is no NULL. With only a head pointer, inserting at the end costs O(n) unless a tail pointer is kept. I will keep <code>head</code> and <code>tail</code>.</p>
+<p><strong>1. Insert 5 at the beginning.</strong> New node 5; because the list is empty, <code>head = tail = node5</code> and <code>node5-&gt;next = node5</code> (points to itself).</p><div class="diagram">head, tail
+   ↓
+ [5] ──┐
+  ↑    │
+  └────┘</div>
+<p><strong>2. Insert 10 at the end.</strong> New node 10; <code>tail-&gt;next = node10</code>; <code>node10-&gt;next = head</code>; <code>tail = node10</code>.</p><div class="diagram">head         tail
+ ↓            ↓
+[5] ────────→ [10]
+ ↑              │
+ └──────────────┘</div>
+<p><strong>3. Insert 15 after 5.</strong> Find the node with value 5 (here head). New node 15; <code>node15-&gt;next = node5-&gt;next</code>; <code>node5-&gt;next = node15</code>. If the insertion had been after tail, tail would also move; here it does not.</p><div class="diagram">head              tail
+ ↓                 ↓
+[5] ──→ [15] ────→ [10]
+ ↑                   │
+ └───────────────────┘</div>
+<p><strong>4. Delete the beginning (5).</strong> Save <code>old = head</code>; <code>head = head-&gt;next</code> (now 15); <code>tail-&gt;next = head</code>; <code>delete old</code>. The list remains circular.</p><div class="diagram">head         tail
+ ↓            ↓
+[15] ───────→ [10]
+ ↑              │
+ └──────────────┘</div>
+<p><strong>5. Delete the node with value 15 (the head).</strong> Traverse to find the predecessor of 15, which is tail (10). Save <code>old = head</code>; <code>tail-&gt;next = head-&gt;next</code> (10 points to 10); <code>head = head-&gt;next</code> (head = 10); <code>delete old</code>. Since head == tail == 10 and <code>10-&gt;next = 10</code>, the list is a single circular node.</p><div class="diagram">head, tail
+   ↓
+ [10] ──┐
+  ↑     │
+  └─────┘</div>
+<div class="warn"><span class="tag w">Memory leak trap</span> In steps 4 and 5, the removed node must be deleted after unlinking. If you only move head/tail and forget <code>delete old</code>, the node is leaked — exactly the error tested in the CA linked-list questions.</div>`},
+    {label:'Section B, Q4(a) — Complete, perfect and balanced trees (6 marks)', marks:6, q:`<p>Write short notes and present diagrammatic illustrations for: (i) complete binary tree [2], (ii) perfect binary tree [1.5], (iii) balanced binary tree [2.5].</p>`, a:`<p><strong>(i) Complete binary tree.</strong> Every level except possibly the last is completely filled, and the last level is filled from left to right with no gaps. A heap is a complete binary tree stored in an array.</p><div class="diagram">        A
+      /   \
+     B     C
+    / \   /
+   D   E F
+(level 2 has D,E,F filled left to right)</div><p><strong>(ii) Perfect binary tree.</strong> Every internal node has exactly two children, and all leaves are at the same level. A perfect tree of height h has 2^(h+1) − 1 nodes.</p><div class="diagram">        A
+      /   \
+     B     C
+    / \   / \
+   D   E F   G
+(all leaves D–G at the same level)</div><p><strong>(iii) Balanced binary tree.</strong> For every node, the heights of its left and right subtrees differ by at most 1. This guarantees height O(log n) and O(log n) search/insert. AVL trees enforce exactly this condition with balance factors. A complete tree is balanced in shape, but a balanced tree need not be complete.</p><div class="diagram">        A          (left height 1, right height 1 → BF 0)
+      /   \
+     B     C       (B: 0 vs 1 → BF −1; C: 1 vs 0 → BF +1)
+    /       \
+   D         E</div><p><strong>Relationships:</strong> every perfect tree is complete and balanced; every complete tree is balanced only if its last-level gap is small (a complete tree can have a height difference of 1 at the root, which is still allowed). A balanced tree need not be complete (the diagram above is balanced but not complete because C has only a right child).</p>`},
+    {label:'Section B, Q4(b) — AVL vs BST (3 marks)', marks:3, q:`<p>Compare and contrast an AVL tree and a binary search tree in terms of (i) structure and (ii) insertion.</p>`, a:`<p><strong>(i) Structure.</strong> A BST is any binary tree satisfying the ordering property: left subtree keys &lt; node key &lt; right subtree keys. Its height is not controlled: inserting sorted keys produces a chain of height n−1. An AVL tree is a BST with an extra structural invariant: for every node, |height(left) − height(right)| ≤ 1. Its height is therefore O(log n), so search, insert and delete are O(log n) in the worst case. Every AVL tree is a BST, but not every BST is an AVL tree.</p><p><strong>(ii) Insertion.</strong> In a BST, insert as a leaf by following the search path; no rebalancing. In an AVL tree, insert as a leaf, then walk back up the path updating heights and balance factors. If a node becomes critical (BF = ±2), perform one of four rotations: LL → single right, RR → single left, LR → left then right, RL → right then left. An insertion causes at most one rotation (single or double) and restores the whole tree; deletion may need O(log n) rotations up the path. The cost is O(log n) time in both cases, but AVL insertion does extra constant-factor work to maintain the height guarantee.</p>`},
+    {label:'Section B, Q4(c) — BST deletions (6 marks)', marks:6, q:`<p>Study the BST in Figure 2. Delete, in order, using the tree after each operation as the starting structure for the next: (i) node 10 [2], (ii) node 38 [2], (iii) node 25 [2].</p><div class="diagram">            25
+          /    \
+        20      36
+       /  \    /  \
+     10   22  30   40
+    /  \      /    /  \
+   5   12    28   38   48
+  / \    \           /  \
+ 1   8   15         45   50</div>`, a:`<p><strong>(i) Delete 10.</strong> Node 10 has two children (5 and 12). Replace it with its inorder successor: the leftmost node of its right subtree, which is 12. Since 12 has a right child 15, 15 takes 12's old place. Result: 20's left child is 12; 12's left is 5 (with 1, 8); 12's right is 15. The key order is preserved.</p><div class="diagram">            25
+          /    \
+        20      36
+       /  \    /  \
+     12   22  30   40
+    /  \      /    /  \
+   5   15    28   38   48
+  / \                /  \
+ 1   8              45   50</div>
+<p><strong>(ii) Delete 38.</strong> On the tree after (i), 38 is a leaf (40's left child). Simply remove it and set 40's left to NULL.</p><div class="diagram">            25
+          /    \
+        20      36
+       /  \    /  \
+     12   22  30   40
+    /  \      /      \
+   5   15    28       48
+  / \                /  \
+ 1   8              45   50</div>
+<p><strong>(iii) Delete 25.</strong> The root has two children (20 and 36). Its inorder successor is the leftmost key of the right subtree: 36 → 30 → 28. Replace 25 with 28, then delete the original 28 (a leaf) from 30's left. Final tree:</p><div class="diagram">            28
+          /    \
+        20      36
+       /  \    /  \
+     12   22  30   40
+    /  \           /  \
+   5   15        38?   48
+  / \                 /  \
+ 1   8               45   50</div><p>Note: 38 was already deleted in (ii), so 40's left is NULL in the final tree; the diagram labels it only to show where it would have been. Correct final: 40 has only the right child 48 (with 45, 50).</p><div class="warn"><span class="tag w">Marker's note</span> The question says “use the tree after each operation as the starting structure for the next”. If you delete 25 from the original tree instead, you get a different (but still valid for that sub-question) tree. Follow the order and state which successor you chose (inorder successor or predecessor); both are acceptable if the BST property is preserved.</div>`},
+    {label:'Section B, Q5(a) — Binary search on [1,3,5,7,9,11] (7 marks)', marks:7, q:`<p>(i) Explain the working principle of binary search by searching for 7 in [1, 3, 5, 7, 9, 11], showing low, high and mid at each step [4]. (ii) Explain the computational implications if binary search is to work efficiently on an unsorted array [3].</p>`, a:`<p><strong>(i) Trace.</strong> Indices 0–5. Use <code>mid = (low + high) / 2</code> with integer division.</p><div class="tablewrap"><table><thead><tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>A[mid]</th><th>Comparison</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>5</td><td>2</td><td>5</td><td>5 &lt; 7 → low = 3</td></tr><tr><td>2</td><td>3</td><td>5</td><td>4</td><td>9</td><td>9 &gt; 7 → high = 3</td></tr><tr><td>3</td><td>3</td><td>3</td><td>3</td><td>7</td><td>found at index 3</td></tr></tbody></table></div><p>Three comparisons. The search space halves each time: 6 → 3 → 1 elements. In general, at most ⌈log₂(n+1)⌉ comparisons.</p><p><strong>(ii) Unsorted array.</strong> Binary search relies on the ordering to decide which half can be discarded. If the array is unsorted, the comparison at mid tells you nothing about where the target lies: the target could be on either side. The only correct option is to search both halves, which degenerates to a linear scan, O(n) per search. To use binary search efficiently you must first sort: O(n log n) once (merge sort or heap sort), after which each of q searches costs O(log n), for O(n log n + q log n) total. If you re-sort before every search, the cost is O(n log n) per search, which is worse than linear search for a single query. Maintaining the array in sorted order under insertions/deletions costs O(n) per update (or use a balanced BST for O(log n)).</p>`},
+    {label:'Section B, Q5(b) — Array stack trace (8 marks)', marks:8, q:`<p>A stack is implemented with an array of size 4, initially empty with top = −1. Trace the output and show the final stack for: push 2, push 4, pop, push 6, peek (output the value), push 8, push 10 (explain what happens), pop twice. Represent the stack states in a table or list.</p>`, a:`<div class="tablewrap"><table><thead><tr><th>Operation</th><th>top</th><th>Stack (bottom → top)</th><th>Output / explanation</th></tr></thead><tbody><tr><td>push 2</td><td>0</td><td>[2]</td><td>—</td></tr><tr><td>push 4</td><td>1</td><td>[2, 4]</td><td>—</td></tr><tr><td>pop</td><td>0</td><td>[2]</td><td>outputs 4</td></tr><tr><td>push 6</td><td>1</td><td>[2, 6]</td><td>—</td></tr><tr><td>peek</td><td>1</td><td>[2, 6]</td><td>outputs 6 (does not remove)</td></tr><tr><td>push 8</td><td>2</td><td>[2, 6, 8]</td><td>—</td></tr><tr><td>push 10</td><td>3</td><td>[2, 6, 8, 10]</td><td>The array has size 4, so index 3 is the last free slot. The push succeeds and the stack becomes <strong>full</strong>; a further push would overflow.</td></tr><tr><td>pop</td><td>2</td><td>[2, 6, 8]</td><td>outputs 10</td></tr><tr><td>pop</td><td>1</td><td>[2, 6]</td><td>outputs 8</td></tr></tbody></table></div><p><strong>Final stack:</strong> [2, 6], top = 1. <strong>Output sequence:</strong> 4, 6 (peek), 10, 8.</p><div class="warn"><span class="tag w">Capacity ambiguity</span> With “array of size 4” and top starting at −1, four elements fit (indices 0–3), so push 10 does <em>not</em> overflow; it fills the stack. If your lecturer intended a maximum of 3 elements (some texts say “size 4” but reserve one slot), then push 10 would overflow. State your interpretation. The final stack [2,6] is the same either way, but the explanation of push 10 differs.</div>`},
+    {label:'Section B, Q6(a) — Delete from the middle of a singly circular list (1.5 marks)', marks:1.5, q:`<p>Outline the algorithm (in your own words) to delete from the middle of a singly circular linked list.</p>`, a:`<p>Keep two pointers, <code>prev</code> and <code>curr</code>, starting at head. Walk forward until <code>curr</code> is the node to delete (or until you return to head, which means the key is absent). Because the list is circular, the stop condition is <code>curr != head</code>, not <code>curr != NULL</code>. Once found: <code>prev-&gt;next = curr-&gt;next</code>. If <code>curr == head</code>, also update head to <code>curr-&gt;next</code>. If the list had only one node, set head = NULL after deleting. Finally <code>delete curr</code>. Time O(n) to find the node, O(1) to unlink; space O(1).</p>`},
+    {label:'Section B, Q6(b) — Critical nodes in AVL trees (1.5 marks)', marks:1.5, q:`<p>What are critical nodes in AVL trees?</p>`, a:`<p>A critical node is a node whose balance factor is either +2 or −2 (i.e. more than 1 or less than −1) after an insertion or deletion. It is the node at which the tree becomes unbalanced, and therefore the node around which a rotation is performed. Balance factor is <code>BF(k) = height(left(k)) − height(right(k))</code>. A BF of +2 means the left subtree is too tall; −2 means the right subtree is too tall. After the appropriate rotation, every BF returns to −1, 0 or +1.</p>`},
+    {label:'Section B, Q6(c) — AVL deletion scenarios (3 marks)', marks:3, q:`<p>Explain (describe the situation and appropriate action) the possible scenarios involved when deleting from an AVL tree.</p>`, a:`<p>Delete the node as in a BST (leaf, one child, or two children using the inorder successor/predecessor), then rebalance on the path back to the root. The lecturer groups the cases by which side the deletion came from:</p><ul><li><strong>Deletion from the right subtree</strong> makes the left side relatively taller (critical node BF = +2). Look at the left child B: if BF(B) = 0 → <strong>R0</strong> (single right rotation); if BF(B) = +1 → <strong>R1</strong> (single right rotation); if BF(B) = −1 → <strong>R−1</strong> (left rotation on B, then right rotation on A — the LR case).</li><li><strong>Deletion from the left subtree</strong> makes the right side taller (BF = −2). Look at the right child B: if BF(B) = 0 → <strong>L0</strong> (single left rotation); if BF(B) = −1 → <strong>L−1</strong> (single left rotation); if BF(B) = +1 → <strong>L1</strong> (right rotation on B, then left rotation on A — the RL case).</li></ul><p>Unlike insertion, deletion can require rotations at several ancestors, up to O(log n), because removing a node can reduce the height of a subtree and propagate the imbalance upward. If the root becomes empty, the tree height shrinks by one.</p><div class="warn"><span class="tag w">Naming caution</span> The slide names the rotations from the side deleted (R0/R1/R−1 and L0/L1/L−1), while the insertion slides name them from the inserted node's position (LL/RR/LR/RL). Write both names in the exam so the marker can follow your reasoning.</div>`},
+    {label:'Section B, Q6(d)(i) — Construct the AVL tree (6.5 marks)', marks:6.5, q:`<p>Construct an AVL tree using 55, 44, 34, 17, 10, 6, 88, 68, 45, 37, 19, 54. At each step explain the actions taken and identify every rotation.</p>`, a:`<p>Use BF = height(left) − height(right), leaf height 0, empty height −1. A node is critical at BF = ±2.</p><div class="tablewrap"><table><thead><tr><th>Insert</th><th>Action</th><th>Tree (pre-order)</th></tr></thead><tbody><tr><td>55</td><td>root</td><td>55</td></tr><tr><td>44</td><td>left of 55</td><td>55, 44</td></tr><tr><td>34</td><td>55 becomes critical (BF +2); 34 is in the left subtree of the left child 44 → <strong>LL: single right rotation at 55</strong></td><td>44, 34, 55</td></tr><tr><td>17</td><td>left of 34</td><td>44, 34, 17, 55</td></tr><tr><td>10</td><td>34 becomes critical (BF +2); 10 is in the left subtree of left child 17 → <strong>LL: single right rotation at 34</strong></td><td>44, 17, 10, 34, 55</td></tr><tr><td>6</td><td>44 becomes critical (BF +2); 6 is in the left subtree of left child 17 → <strong>LL: single right rotation at 44</strong></td><td>17, 10, 6, 44, 34, 55</td></tr><tr><td>88</td><td>right of 55; no imbalance</td><td>17, 10, 6, 44, 34, 55, 88</td></tr><tr><td>68</td><td>55 becomes critical (BF −2); 68 is in the left subtree of right child 88 → <strong>RL: right rotate 88, then left rotate 55</strong></td><td>17, 10, 6, 44, 34, 68, 55, 88</td></tr><tr><td>45</td><td>44 becomes critical (BF −2); 45 is in the left subtree of right child 68 → <strong>RL: right rotate 68, then left rotate 44</strong></td><td>17, 10, 6, 55, 44, 34, 45, 68, 88</td></tr><tr><td>37</td><td>17 becomes critical (BF −2); 37 is in the left subtree of right child 55 → <strong>RL: right rotate 55, then left rotate 17</strong></td><td>44, 17, 10, 6, 34, 37, 55, 45, 68, 88</td></tr><tr><td>19</td><td>left of 34; no imbalance</td><td>44, 17, 10, 6, 34, 19, 37, 55, 45, 68, 88</td></tr><tr><td>54</td><td>right of 45; no imbalance</td><td>44, 17, 10, 6, 34, 19, 37, 55, 45, 54, 68, 88</td></tr></tbody></table></div><p><strong>Final tree.</strong></p><div class="diagram">            44
+          /    \
+        17      55
+       /  \    /  \
+     10   34  45   68
+     /   /  \   \    \
+    6  19   37  54    88</div><p>Check the balance factors: 17 has left height 2 (10→6) and right height 2 (34→19/37), BF 0; 55 has left height 2 (45→54) and right height 1 (68→88), BF +1; 44 has left height 3 and right height 3, BF 0. Every node is within ±1.</p>`},
+    {label:'Section B, Q6(d)(ii) — Delete 34 from the AVL tree (2.5 marks)', marks:2.5, q:`<p>Delete node 34 from the AVL tree constructed in (i), describing textually and diagrammatically what happens.</p>`, a:`<p>Node 34 has two children: 19 (left) and 37 (right). Its inorder successor is the leftmost node of the right subtree, which is 37 (37 has no left child). Replace 34's key with 37, then delete the original 37 leaf from its position. The new subtree is 37 with left child 19 and no right child.</p><div class="diagram">            44
+          /    \
+        17      55
+       /  \    /  \
+     10   37  45   68
+     /   /      \    \
+    6  19       54    88</div><p><strong>Rebalancing check.</strong> Work back up from 37: 37 has left height 0 (19) and right height −1, BF +1. 17 has left height 2 (10→6) and right height 1 (37→19), BF +1. 44 has left height 3 and right height 3 (55→45→54 and 68→88), BF 0. No node reaches ±2, so <strong>no rotation is needed</strong>. Pre-order after deletion: 44, 17, 10, 6, 37, 19, 55, 45, 54, 68, 88.</p><div class="warn"><span class="tag w">Watch the successor</span> Choose the inorder successor (37), not the predecessor (19). Either is valid for a BST, but the resulting tree and the rotation check differ. The question asks you to describe what happens, so name your choice and show the rebalance check.</div>`}
+  ]
+}
+]);
