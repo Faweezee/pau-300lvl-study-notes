@@ -1,0 +1,148 @@
+/* 00-home.js */
+setHome({
+  intro: `One place to revise all seven Semester 1 courses: every topic is taught step by step (the big idea, why it exists, an analogy, the lecturer's definition, worked examples with every step, common mistakes, how it connects, what the exam asks) and ends with questions you can check yourself on. Every course also has a Definitions tab, a Past questions tab with model answers, and an Exam guide. Built from your slides, notes, past papers, marking guides and tutoring sessions.`,
+  html: `
+<h3>How to use these notes</h3>
+<ol class="steps">
+  <li><strong>Pick the course whose exam is next</strong> (the table above counts the days). Open its tab and work down the topic tabs in order: later topics lean on earlier ones.</li>
+  <li><strong>Read a topic, then close it and try the "Check yourself" questions on paper</strong> before pressing <em>Show answer</em>. Reading feels like learning; answering is what makes it stick.</li>
+  <li><strong>Set your status</strong> at the bottom of each topic (the coloured dots in the topic bar follow it). Only choose <em>Mastered</em> after you answered the questions correctly without peeking.</li>
+  <li><strong>Learn the Definitions tab last</strong>, almost word for word. Markers give marks for the exact terms.</li>
+  <li><strong>Finish with Past questions</strong>: set a timer using the marks (about 1 minute per mark), write the answer, then compare with the model answer.</li>
+  <li>Use the search box (top right) to find any term across all courses. Your status is saved in this browser only.</li>
+</ol>
+<div class="grid2">
+  <div class="warn"><span class="tag w">Slide issue</span> A yellow box like this marks an error or ambiguity found in a slide, paper or marking guide. Don't learn it as fact; ask your lecturer if it matters.</div>
+  <div class="ext"><span class="tag">Outside slides</span> A blue box like this is knowledge from textbooks or general computing knowledge that is NOT in your lecturer's slides. Use it for understanding; in the exam prefer your lecturer's wording.</div>
+</div>
+
+<h3>A realistic plan from today (Sat 5 Dec)</h3>
+<div class="tablewrap"><table><thead><tr><th>Day</th><th>Main focus</th><th>Also</th></tr></thead><tbody>
+<tr><td>Sat 5 Dec</td><td>CSC 301: all topics once, trace-based CA drills (binary search, linked-list pointers, postfix, circular queue)</td><td>Keep CSC 308 Concept 2 (processes) fresh</td></tr>
+<tr><td>Sun 6 Dec</td><td>CSC 301: trees, BST deletion, AVL rotations, graphs; then a timed mock from the CA test types and Past questions</td><td>CSC 308 threads (O3)</td></tr>
+<tr><td>Mon 7 Dec</td><td>Morning: CSC 301 definitions + weak spots. 12:00 EXAM. Afternoon: rest, then CSC 308 synchronization</td><td></td></tr>
+<tr><td>Tue 8 Dec</td><td>CSC 308: scheduling (Gantt charts), deadlocks (Banker's), memory (paging, page replacement)</td><td>SEN 301 first read</td></tr>
+<tr><td>Wed 9 Dec</td><td>CSC 308: file systems (inode maths), I/O (disk scheduling), Past questions + Test 1 marking guide</td><td>SEN 301 UML skim</td></tr>
+<tr><td>Thu 10 Dec</td><td>11:30 CSC 308 EXAM. Evening: SEN 301 all topics</td><td></td></tr>
+<tr><td>Fri 11 Dec</td><td>9:00 SEN 301 EXAM. Rest of day: Compilers (parsing weak spots: LL(1), LR/SLR, ambiguity)</td><td></td></tr>
+<tr><td>Sat 12 Dec</td><td>Morning: Compilers tables and traces. 11:30 EXAM. Evening: SEN 322 frameworks</td><td></td></tr>
+<tr><td>Sun 13 Dec</td><td>SEN 322 (compulsory Q1 frameworks, NABC, marketing 4Cs) and start GST 312</td><td></td></tr>
+<tr><td>Mon 14 Dec</td><td>9:00 SEN 322 EXAM. Then GST 312 theories + principles</td><td></td></tr>
+<tr><td>Tue 15 Dec</td><td>GST 312: Just War, Nigerian conflicts, outline-first essays</td><td>SEN 317 formulas</td></tr>
+<tr><td>Wed 16 Dec</td><td>9:00 GST 312 EXAM. Rest of day: SEN 317 full calculation practice (5 s.f. symmetric rounding)</td><td></td></tr>
+<tr><td>Thu 17 Dec</td><td>Light SEN 317 revision. 12:00 EXAM</td><td></td></tr>
+</tbody></table></div>
+<p>The plan is a suggestion: if one course feels weak, give it the next free slot. The order follows the official timetable.</p>`
+});
+
+/* 10-csc301-00-meta.js */
+registerCourse({
+  "id": "csc301",
+  "code": "CSC 301",
+  "title": "Data Structures",
+  "tab": "CSC 301 Data Structures",
+  "exam": {
+    "date": "Mon 7 Dec 2026",
+    "time": "12:00 - 2:00 pm",
+    "iso": "2026-12-07",
+    "format": "3 units · CA tests were 45-min, 25-gap fill-ins"
+  },
+  "lecturers": "Stephen A. Adubi",
+  "intro": "Every topic is taught step by step (with traces), with analogies, worked examples, common mistakes, how it connects, what the exam asks, and questions to check yourself. Built from Lectures 1-8 and 10, the course outline, CA Test Types A-D and the set textbooks. The outline also lists B-Trees, Heaps, Hash Tables and Sorting but no slides for them were uploaded, so those topics come from the textbooks and are tagged 'Outside slides'."
+});
+
+/* 20-csc308-00-meta.js */
+registerCourse({
+  "id": "csc308",
+  "code": "CSC 308",
+  "title": "Operating Systems",
+  "tab": "CSC 308 OS",
+  "exam": {
+    "date": "Thu 10 Dec 2026",
+    "time": "11:30 am - 2:30 pm",
+    "iso": "2026-12-10",
+    "format": "3 units · 3 hrs · Q1 compulsory (20) + any 3 of Q2–Q6 (15 each)"
+  },
+  "lecturers": "Francis Enemuo (theory) · George Uwagbale (systems & Linux)",
+  "intro": "Every topic is taught step by step: the big idea, why it exists, an everyday analogy, exact definitions, how it works with traces and verified numbers, worked examples, common mistakes, how it connects, what the exam asks, and questions to check yourself. Built from the Week 1–12 slides and student guides, the Linux CLI deck, Test 1 marking guide, CA 2 (June 2025), 2025/2026 Past Exam, and Weeks 6–8 revision quiz."
+});
+
+/* 30-sen301-00-meta.js */
+registerCourse({
+  "id": "sen301",
+  "code": "SEN 301",
+  "title": "Object Oriented Analysis and Design",
+  "tab": "SEN 301 OOAD",
+  "exam": {
+    "date": "Fri 11 Dec 2026",
+    "time": "9:00 - 11:00 am",
+    "iso": "2026-12-11",
+    "format": "2 units · 2 hrs · Section A: Q1 + one; Section B: any two"
+  },
+  "lecturers": "SEN 301 course team (PAU)",
+  "intro": "Every topic is taught step by step with worked UML examples, analogies, common mistakes, what the exam asks and questions to check yourself. Built from Lectures 1-6, the nine UML lab decks, the class exercises, the FoodExpress group project and the 2025/26 exam paper. Two exam topics (top-down vs bottom-up interviewing, and the 'depends on' use-case relationship) are not in the slides, so they are written from the set textbooks and tagged."
+});
+
+/* 40-sen313-00-meta.js */
+registerCourse({
+  "id": "sen313",
+  "code": "PAU-SEN 313",
+  "title": "Compiler Construction",
+  "tab": "SEN 313 Compilers",
+  "exam": {
+    "date": "Sat 12 Dec 2026",
+    "time": "11:30 am - 2:30 pm",
+    "iso": "2026-12-12",
+    "format": "2025/26 paper: 3 hrs · Q1 compulsory + any three"
+  },
+  "lecturers": "Taiwo Amoo · Francis Okocha-Ojeah",
+  "intro": "Every topic is taught step by step with traces, tables built line by line, analogies, common mistakes, how it connects, what the exam asks and questions to check yourself. Built from Lessons 01-10 and the Kobo language specification (slides re-downloaded 3 Dec, including the new CA1/CA2/CA3 code decks), your LMS tests and the two past exams. Francis has said the exam will not ask you to write code, but will ask questions about the code (Kobo) you wrote. Weeks 12-13 have no uploaded slides."
+});
+
+/* 50-sen322-00-meta.js */
+registerCourse({
+  "id": "sen322",
+  "code": "SEN/CSC 322",
+  "title": "Innovation and New Technologies",
+  "tab": "SEN 322 Innovation",
+  "exam": {
+    "date": "Mon 14 Dec 2026",
+    "time": "9:00 - 11:00 am",
+    "iso": "2026-12-14",
+    "format": "2 hrs · 65 marks: Q1 compulsory (25) + any two of Q2-Q5 (20 each)"
+  },
+  "lecturers": "Pius Onobhayedo · Ms Anjolaoluwa Olowokere",
+  "intro": "Every framework is taught with its author, its parts, an example in a Nigerian setting and how marks are awarded (the CA 1 marking guide gives 0.5 mark for the exact named concept and 0.5 for the linked, scenario-specific explanation). Built from the six slide decks, the From Idea to Exit guest lecture, the syllabus readings and the 2025/26 exam. The marketing topics (4Cs, converged media, attention economy, OVP) are in the exam but not in the slide decks, so they are written from the syllabus readings and tagged."
+});
+
+/* 60-gst312-00-meta.js */
+registerCourse({
+  "id": "gst312",
+  "code": "GST 312",
+  "title": "Peace Studies and Conflict Resolution",
+  "tab": "GST 312 Peace Studies",
+  "exam": {
+    "date": "Wed 16 Dec 2026",
+    "time": "9:00 - 11:00 am",
+    "iso": "2026-12-16",
+    "format": "Exam 65% · 70% knowledge of materials + 30% independent thought"
+  },
+  "lecturers": "Dr Celestine Kezie Jr.",
+  "intro": "Essay-style course: each topic gives the theory, the exact terms (including the Latin), Elegido's wording, a Nigerian example and an outline-first answer pattern. Built from Lectures 1-6, the group presentations, the course outline and your earlier exam-prep files. Several slide gaps (human acts vs acts of man, Plato's chariot, Life plan, types of conflict, peacebuilding bodies) are filled from standard sources and tagged."
+});
+
+/* 70-sen317-00-meta.js */
+registerCourse({
+  "id": "sen317",
+  "code": "PAU-SEN 317",
+  "title": "Introduction to Numerical Analysis",
+  "tab": "SEN 317 Numerical",
+  "exam": {
+    "date": "Thu 17 Dec 2026",
+    "time": "12:00 - 2:00 pm",
+    "iso": "2026-12-17",
+    "format": "2 hrs · Q1 compulsory (25) + any two of Q2-Q5 · all answers to 5 s.f., symmetric rounding"
+  },
+  "lecturers": "Prof. Kingsley O. Muka",
+  "intro": "Every method is taught step by step: why it exists, the formula and where it comes from, a full worked example with every iteration shown and verified by computer, common mistakes, and questions to check yourself. Built from the CSC317 2026 lecture note, the Numerical Error and Nonlinear Systems handouts, the tutorial sheet, CA 1/CA 2 and past exams. Only the topics your lecturer actually taught are covered in full; untaught sections of the note are listed in the exam guide."
+});

@@ -182,62 +182,7 @@ function setGuide(id, html){ byId(id).guide += html; }
 function setHome(h){ Object.assign(STUDY.home, h); }
 </script>
 
-<script src="/study-notes/content/00-home.js"></script>
-<script src="/study-notes/content/10-csc301-00-meta.js"></script>
-<script src="/study-notes/content/10-csc301-10-topics-a.js"></script>
-<script src="/study-notes/content/10-csc301-11-topics-b.js"></script>
-<script src="/study-notes/content/10-csc301-12-topics-c.js"></script>
-<script src="/study-notes/content/10-csc301-13-topics-d.js"></script>
-<script src="/study-notes/content/10-csc301-14-topics-e.js"></script>
-<script src="/study-notes/content/10-csc301-80-defs.js"></script>
-<script src="/study-notes/content/10-csc301-90-past.js"></script>
-<script src="/study-notes/content/10-csc301-91-past.js"></script>
-<script src="/study-notes/content/10-csc301-92-past.js"></script>
-<script src="/study-notes/content/10-csc301-95-guide.js"></script>
-<script src="/study-notes/content/20-csc308-00-meta.js"></script>
-<script src="/study-notes/content/20-csc308-10-topics-a.js"></script>
-<script src="/study-notes/content/20-csc308-11-topics-b.js"></script>
-<script src="/study-notes/content/20-csc308-12-topics-c.js"></script>
-<script src="/study-notes/content/20-csc308-13-topics-d.js"></script>
-<script src="/study-notes/content/20-csc308-14-topics-e.js"></script>
-<script src="/study-notes/content/20-csc308-80-defs.js"></script>
-<script src="/study-notes/content/20-csc308-90-past.js"></script>
-<script src="/study-notes/content/20-csc308-95-guide.js"></script>
-<script src="/study-notes/content/30-sen301-00-meta.js"></script>
-<script src="/study-notes/content/30-sen301-10-topics-a.js"></script>
-<script src="/study-notes/content/30-sen301-11-topics-b.js"></script>
-<script src="/study-notes/content/30-sen301-12-topics-c.js"></script>
-<script src="/study-notes/content/30-sen301-80-defs.js"></script>
-<script src="/study-notes/content/30-sen301-90-past.js"></script>
-<script src="/study-notes/content/30-sen301-95-guide.js"></script>
-<script src="/study-notes/content/40-sen313-00-meta.js"></script>
-<script src="/study-notes/content/40-sen313-10-topics-a.js"></script>
-<script src="/study-notes/content/40-sen313-11-topics-b.js"></script>
-<script src="/study-notes/content/40-sen313-12-topics-c.js"></script>
-<script src="/study-notes/content/40-sen313-80-defs.js"></script>
-<script src="/study-notes/content/40-sen313-90-past.js"></script>
-<script src="/study-notes/content/40-sen313-95-guide.js"></script>
-<script src="/study-notes/content/50-sen322-00-meta.js"></script>
-<script src="/study-notes/content/50-sen322-10-topics-a.js"></script>
-<script src="/study-notes/content/50-sen322-11-topics-b.js"></script>
-<script src="/study-notes/content/50-sen322-12-topics-c.js"></script>
-<script src="/study-notes/content/50-sen322-80-defs.js"></script>
-<script src="/study-notes/content/50-sen322-90-past.js"></script>
-<script src="/study-notes/content/50-sen322-95-guide.js"></script>
-<script src="/study-notes/content/60-gst312-00-meta.js"></script>
-<script src="/study-notes/content/60-gst312-10-topics-a.js"></script>
-<script src="/study-notes/content/60-gst312-11-topics-b.js"></script>
-<script src="/study-notes/content/60-gst312-12-topics-c.js"></script>
-<script src="/study-notes/content/60-gst312-80-defs.js"></script>
-<script src="/study-notes/content/60-gst312-90-past.js"></script>
-<script src="/study-notes/content/60-gst312-95-guide.js"></script>
-<script src="/study-notes/content/70-sen317-00-meta.js"></script>
-<script src="/study-notes/content/70-sen317-10-topics-a.js"></script>
-<script src="/study-notes/content/70-sen317-11-topics-b.js"></script>
-<script src="/study-notes/content/70-sen317-12-topics-c.js"></script>
-<script src="/study-notes/content/70-sen317-80-defs.js"></script>
-<script src="/study-notes/content/70-sen317-90-past.js"></script>
-<script src="/study-notes/content/70-sen317-95-guide.js"></script>
+<script src="/study-notes/dist/core.js"></script>
 
 <script>
 /* ============================================================
@@ -310,7 +255,7 @@ function homeHTML() {
   const prows = rows.map(c => `<tr><td><b>${esc(c.code)}</b> ${esc(c.title)}</td><td>${esc(c.exam.date)}</td><td>${esc(c.exam.time || '')}</td><td class="n"><span class="days">${Math.max(daysTo(c.exam.iso), 0)}</span></td></tr>`).join('');
   const cards = STUDY.courses.map(c => {
     const n = c.topics.length, done = c.topics.filter(t => ['understood', 'mastered'].includes(stat(c.id, t.id))).length;
-    return `<button class="card" data-go="${c.id}"><b>${esc(c.code)} ${esc(c.title)}</b><small>${n} topics · ${c.defs.length} definitions · ${c.past.reduce((a, p) => a + (p.items || []).length, 0)} past questions</small><div class="bar"><i style="width:${n ? Math.round(100 * done / n) : 0}%"></i></div><small>${done} of ${n} understood or mastered</small></button>`;
+    return `<button class="card" data-go="${c.id}"><b>${esc(c.code)} ${esc(c.title)}</b><small>${c._loaded ? `${n} topics · ${c.defs.length} definitions · ${c.past.reduce((a, p) => a + (p.items || []).length, 0)} past questions` : `Click to open ${esc(c.code)} notes, definitions & past questions`}</small></button>`;
   }).join('');
   return `<div class="hero"><div class="hero-in"><h1>300 Level Study Notes</h1><p>${H.intro || ''}</p><div class="chips"><span class="chip">Semester 1 · 2026/27</span><span class="chip">${STUDY.courses.length} courses</span><span class="chip">Works offline: just open this file</span></div></div></div>
   <main class="wide"><h3 class="nb" style="margin-top:2rem">Exam timetable</h3><div class="tablewrap"><table><caption>From the official first-semester timetable. Days are counted from today's date on your computer.</caption><thead><tr><th>Course</th><th>Date</th><th>Time</th><th class="n">Days left</th></tr></thead><tbody>${prows}</tbody></table></div>
@@ -334,9 +279,26 @@ function buildSubNav(c) {
   subnav.innerHTML = links.join('');
 }
 let spy;
+const _loading = {};
+function loadCourse(cid, cb) {
+  if (_loading[cid]) return;
+  _loading[cid] = true;
+  const s = document.createElement('script');
+  s.src = '/study-notes/dist/' + cid + '.js';
+  s.onload = () => { const c = byId(cid); if (c) c._loaded = true; cb(); };
+  s.onerror = () => { _loading[cid] = false; app.innerHTML = '<main><p>Failed to load course notes. Please refresh.</p></main>'; };
+  document.head.appendChild(s);
+}
 function route() {
   const [cid = 'home', tid] = location.hash.replace(/^#/, '').split('/');
   const c = byId(cid);
+  if (c && !c._loaded) {
+    buildCourseNav(c.id);
+    app.dataset.cur = '';
+    app.innerHTML = `<div class="hero"><div class="hero-in"><h1>${esc(c.code)} ${esc(c.title)}: study notes</h1><p>Loading course notes…</p></div></div>`;
+    loadCourse(c.id, route);
+    return;
+  }
   buildCourseNav(c ? c.id : 'home');
   const same = app.dataset.cur === (c ? c.id : 'home');
   if (!same) {
