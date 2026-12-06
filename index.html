@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>300 Level Study Notes · Semester 1 Exam Prep</title>
+<style>
+:root{
+  color-scheme: dark light;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --bg: #0f1110; --bg2:#171a18; --fg:#ececea; --muted:#a3a8a4; --line:#2d322f;
+  --bar:#f1efe8; --barfg:#161816; --barline:#d7d4c9;
+  --hero:#173b29; --herofg:#f4f7f3; --accent:#7fd6a0; --accent2:#e9b949;
+  --warn:#3a2a10; --warnline:#e9b949; --ext:#14283a; --extline:#6aa9e0;
+  --ok:#143324; --okline:#5fcf8d; --bad:#3a1717; --badline:#e57373;
+  --callout:#ffffff; --codebg:#1c201e;
+}
+html[data-theme="light"]{
+  --bg:#fbfaf6; --bg2:#f1efe8; --fg:#1b1d1b; --muted:#5d625e; --line:#d8d5ca;
+  --bar:#173b29; --barfg:#f4f7f3; --barline:#0f2a1c;
+  --hero:#e5efe6; --herofg:#12301f; --accent:#17663f; --accent2:#9a6b00;
+  --warn:#fff4d6; --warnline:#b9831a; --ext:#e4f0fb; --extline:#2b6aa6;
+  --ok:#e3f4ea; --okline:#2f8f5b; --bad:#fbe5e5; --badline:#b94545;
+  --callout:#1b1d1b; --codebg:#ece9de;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:7.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--font);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+code,pre,kbd{font-family:var(--mono);font-size:.88em}
+code{background:var(--codebg);padding:.1em .35em;border-radius:4px}
+pre{background:var(--codebg);padding:.9rem 1rem;border-radius:8px;overflow-x:auto;line-height:1.45;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:.5rem;z-index:99}
+
+/* ---- top chrome ---- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bar);color:var(--barfg);border-bottom:1px solid var(--barline)}
+.topbar-row{display:flex;align-items:center;gap:.75rem;padding:.35rem .9rem}
+.brand{font-weight:700;font-size:.95rem;white-space:nowrap}
+.brand small{font-weight:400;opacity:.7;margin-left:.4rem}
+.search{margin-left:auto;position:relative}
+.search input{font:inherit;font-size:.85rem;padding:.3rem .6rem;border-radius:999px;border:1px solid var(--barline);background:rgba(255,255,255,.15);color:inherit;width:15rem;max-width:40vw}
+.search input::placeholder{color:inherit;opacity:.65}
+.icon-btn{font:inherit;font-size:.8rem;background:none;color:inherit;border:1px solid var(--barline);border-radius:999px;padding:.28rem .7rem;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.14)}
+.scroller{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:inline proximity}
+.scroller::-webkit-scrollbar{display:none}
+.scroller>*{flex:none;scroll-snap-align:start}
+.coursenav button,.subnav a{position:relative;font:inherit;font-size:.85rem;background:none;border:0;color:inherit;padding:.5rem .8rem;cursor:pointer;text-decoration:none;white-space:nowrap;opacity:.85}
+.coursenav button[aria-current="page"]{background:#0b0d0c;color:#fff;opacity:1;border-radius:6px 6px 0 0}
+html[data-theme="light"] .coursenav button[aria-current="page"]{background:#fbfaf6;color:#173b29}
+.coursenav button:hover,.subnav a:hover{opacity:1}
+.subnav{background:#0b0d0c;color:#eee;border-bottom:1px solid var(--line)}
+html[data-theme="light"] .subnav{background:#e5efe6;color:#12301f}
+.subnav a[aria-current="true"]{opacity:1;font-weight:700}
+.subnav a[aria-current="true"]::after{content:"";position:absolute;inset:auto .6rem 0;border-block-end:3px solid var(--accent)}
+.subnav a.diff1,.subnav a.diff2{ }
+.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.35rem;background:#555;vertical-align:baseline}
+.dot[data-s="learning"]{background:#e9b949}.dot[data-s="revise"]{background:#e57373}
+.dot[data-s="understood"]{background:#6aa9e0}.dot[data-s="mastered"]{background:#5fcf8d}
+
+/* ---- hero ---- */
+.hero{background:var(--hero);color:var(--herofg);padding:2.6rem 1rem 2.2rem}
+.hero-in{max-width:62rem;margin:0 auto}
+.hero h1{margin:0 0 .6rem;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.15}
+.hero p{max-width:46rem;margin:.4rem 0;opacity:.92}
+.hero .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{font-size:.8rem;border:1px solid currentColor;border-radius:999px;padding:.15rem .7rem;opacity:.9}
+
+main{max-width:50rem;margin:0 auto;padding:0 1rem 6rem}
+.wide{max-width:62rem}
+.topic{padding-top:2.6rem;border-top:1px solid var(--line);margin-top:2.4rem;content-visibility:auto;contain-intrinsic-size:auto 4000px}
+.topic:first-of-type{border-top:0;margin-top:0}
+.meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
+.diff{letter-spacing:.1em}
+h2.t{font-size:clamp(1.55rem,3.6vw,2.1rem);line-height:1.2;margin:.3rem 0 1rem}
+h3{font-size:1.2rem;margin:2rem 0 .5rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3.nb{border:0;padding-top:0}
+h4{font-size:1rem;margin:1.2rem 0 .3rem}
+.callout{border:1.5px solid var(--callout);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:transparent}
+.callout>:first-child{margin-top:0}.callout>:last-child{margin-bottom:0}
+.callout.idea{border-width:2px}
+.callout.def{border-color:var(--accent)}
+.callout.def>.lab{color:var(--accent);font-weight:700}
+.warn,.ext,.ok,.bad{border-left:4px solid;border-radius:6px;padding:.6rem .9rem;margin:1rem 0}
+.warn{background:var(--warn);border-color:var(--warnline)}
+.ext{background:var(--ext);border-color:var(--extline)}
+.ok{background:var(--ok);border-color:var(--okline)}
+.bad{background:var(--bad);border-color:var(--badline)}
+.warn>:first-child,.ext>:first-child,.ok>:first-child,.bad>:first-child{margin-top:0}
+.warn>:last-child,.ext>:last-child,.ok>:last-child,.bad>:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:.05rem .4rem;margin-right:.35rem;background:var(--extline);color:#fff}
+.tag.w{background:var(--warnline);color:#1b1100}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
+.tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+caption{text-align:left;padding:.5rem .8rem;color:var(--muted);font-size:.8rem}
+th,td{border:1px solid var(--line);padding:.45rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+ul,ol{padding-left:1.4rem}li{margin:.2rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.2rem;margin:.6rem 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#06150d;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.diagram{white-space:pre;font-family:var(--mono);font-size:.82rem;line-height:1.3;background:var(--codebg);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow-x:auto}
+
+/* ---- Q&A ---- */
+.qa{margin-top:1.2rem}
+details.q{border:1px solid var(--line);border-radius:10px;margin:.7rem 0;background:var(--bg2)}
+details.q>summary{list-style:none;cursor:pointer;padding:.8rem 1rem;display:block}
+details.q>summary::-webkit-details-marker{display:none}
+.qk{display:block;font-size:.72rem;color:var(--muted);margin-bottom:.15rem}
+.qtext{display:block}
+.showa{display:inline-flex;gap:.4rem;align-items:center;margin-top:.55rem;font-size:.82rem;font-weight:700;color:var(--accent)}
+.showa::before{content:"+";display:inline-grid;place-items:center;width:1.1rem;height:1.1rem;border:1.5px solid currentColor;border-radius:50%;line-height:1}
+details.q[open] .showa::before{content:"\2212"}
+.ans{padding:.2rem 1rem 1rem;border-top:1px dashed var(--line)}
+.ans>:first-child{margin-top:.8rem}
+.marks{font-size:.72rem;background:var(--accent);color:#06150d;border-radius:999px;padding:.05rem .5rem;margin-left:.4rem;font-weight:700}
+
+/* ---- progress ---- */
+.status{display:flex;gap:.6rem;align-items:center;margin:1.6rem 0 0;font-size:.85rem;color:var(--muted)}
+.status select{font:inherit;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.25rem .5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin:1.2rem 0}
+.card{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:1rem;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:1.02rem}
+.bar{height:.5rem;border-radius:99px;background:var(--line);overflow:hidden;margin-top:.6rem}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.days{font-weight:700;color:var(--accent2)}
+
+.defs input,.filter{font:inherit;width:100%;padding:.55rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);margin:.6rem 0 1rem}
+.defrow{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.defrow dt{font-weight:700;color:var(--accent)}
+.defrow dd{margin:.2rem 0 0}
+.paper h3{margin-top:2.4rem}
+.results{position:absolute;right:0;top:2.2rem;width:min(30rem,92vw);max-height:70vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px #0008;display:none}
+.results.on{display:block}
+.results a{display:block;padding:.55rem .8rem;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:.85rem}
+.results a:hover,.results a:focus{background:var(--bg2)}
+.results small{color:var(--muted);display:block}
+mark{background:#e9b94966;color:inherit}
+footer{max-width:50rem;margin:0 auto;padding:2rem 1rem 4rem;color:var(--muted);font-size:.8rem}
+@media (max-width:640px){.brand small{display:none}.search input{width:9rem}}
+@media print{
+  .topbar,.status,.search{display:none}
+  details.q:not([open])>.ans{display:block}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">300 Level Study Notes<small>Semester 1 · 2026/27 · offline</small></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search all notes…" aria-label="Search all notes" autocomplete="off">
+      <div id="results" class="results" role="listbox" aria-label="Search results"></div>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+  </div>
+  <nav class="coursenav scroller" id="coursenav" aria-label="Courses"></nav>
+  <nav class="subnav scroller" id="subnav" aria-label="Topics in this course" hidden></nav>
+</header>
+<div id="app"></div>
+<footer>Built from your lecture slides, past papers, marking guides and tutoring sessions. Items tagged <span class="tag">Outside slides</span> come from standard textbooks, not your lecturer's slides — check them against your notes. Items tagged <span class="tag w">Slide issue</span> are errors or ambiguities found in the slides or papers.</footer>
+
+<script>
+/* ============================================================
+   Registry API used by the content files
+   ============================================================ */
+window.STUDY = { courses: [], home: {} };
+const byId = id => STUDY.courses.find(c => c.id === id);
+function registerCourse(c){ STUDY.courses.push(Object.assign({topics:[],defs:[],past:[],guide:'',extra:[]}, c)); }
+function addTopics(id, arr){ byId(id).topics.push(...arr); }
+function addDefs(id, arr){ byId(id).defs.push(...arr); }
+function addPast(id, arr){ byId(id).past.push(...arr); }
+function setGuide(id, html){ byId(id).guide += html; }
+function setHome(h){ Object.assign(STUDY.home, h); }
+</script>
+
+<script src="/study-notes/content/00-home.js"></script>
+<script src="/study-notes/content/10-csc301-00-meta.js"></script>
+<script src="/study-notes/content/10-csc301-10-topics-a.js"></script>
+<script src="/study-notes/content/10-csc301-11-topics-b.js"></script>
+<script src="/study-notes/content/10-csc301-12-topics-c.js"></script>
+<script src="/study-notes/content/10-csc301-13-topics-d.js"></script>
+<script src="/study-notes/content/10-csc301-14-topics-e.js"></script>
+<script src="/study-notes/content/10-csc301-80-defs.js"></script>
+<script src="/study-notes/content/10-csc301-90-past.js"></script>
+<script src="/study-notes/content/10-csc301-91-past.js"></script>
+<script src="/study-notes/content/10-csc301-92-past.js"></script>
+<script src="/study-notes/content/10-csc301-95-guide.js"></script>
+<script src="/study-notes/content/20-csc308-00-meta.js"></script>
+<script src="/study-notes/content/20-csc308-10-topics-a.js"></script>
+<script src="/study-notes/content/20-csc308-11-topics-b.js"></script>
+<script src="/study-notes/content/20-csc308-12-topics-c.js"></script>
+<script src="/study-notes/content/20-csc308-13-topics-d.js"></script>
+<script src="/study-notes/content/20-csc308-14-topics-e.js"></script>
+<script src="/study-notes/content/20-csc308-80-defs.js"></script>
+<script src="/study-notes/content/20-csc308-90-past.js"></script>
+<script src="/study-notes/content/20-csc308-95-guide.js"></script>
+<script src="/study-notes/content/30-sen301-00-meta.js"></script>
+<script src="/study-notes/content/30-sen301-10-topics-a.js"></script>
+<script src="/study-notes/content/30-sen301-11-topics-b.js"></script>
+<script src="/study-notes/content/30-sen301-12-topics-c.js"></script>
+<script src="/study-notes/content/30-sen301-80-defs.js"></script>
+<script src="/study-notes/content/30-sen301-90-past.js"></script>
+<script src="/study-notes/content/30-sen301-95-guide.js"></script>
+<script src="/study-notes/content/40-sen313-00-meta.js"></script>
+<script src="/study-notes/content/40-sen313-10-topics-a.js"></script>
+<script src="/study-notes/content/40-sen313-11-topics-b.js"></script>
+<script src="/study-notes/content/40-sen313-12-topics-c.js"></script>
+<script src="/study-notes/content/40-sen313-80-defs.js"></script>
+<script src="/study-notes/content/40-sen313-90-past.js"></script>
+<script src="/study-notes/content/40-sen313-95-guide.js"></script>
+<script src="/study-notes/content/50-sen322-00-meta.js"></script>
+<script src="/study-notes/content/50-sen322-10-topics-a.js"></script>
+<script src="/study-notes/content/50-sen322-11-topics-b.js"></script>
+<script src="/study-notes/content/50-sen322-12-topics-c.js"></script>
+<script src="/study-notes/content/50-sen322-80-defs.js"></script>
+<script src="/study-notes/content/50-sen322-90-past.js"></script>
+<script src="/study-notes/content/50-sen322-95-guide.js"></script>
+<script src="/study-notes/content/60-gst312-00-meta.js"></script>
+<script src="/study-notes/content/60-gst312-10-topics-a.js"></script>
+<script src="/study-notes/content/60-gst312-11-topics-b.js"></script>
+<script src="/study-notes/content/60-gst312-12-topics-c.js"></script>
+<script src="/study-notes/content/60-gst312-80-defs.js"></script>
+<script src="/study-notes/content/60-gst312-90-past.js"></script>
+<script src="/study-notes/content/60-gst312-95-guide.js"></script>
+<script src="/study-notes/content/70-sen317-00-meta.js"></script>
+<script src="/study-notes/content/70-sen317-10-topics-a.js"></script>
+<script src="/study-notes/content/70-sen317-11-topics-b.js"></script>
+<script src="/study-notes/content/70-sen317-12-topics-c.js"></script>
+<script src="/study-notes/content/70-sen317-80-defs.js"></script>
+<script src="/study-notes/content/70-sen317-90-past.js"></script>
+<script src="/study-notes/content/70-sen317-95-guide.js"></script>
+
+<script>
+/* ============================================================
+   Renderer
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATUS = {none:'Not started', learning:'Currently learning', revise:'Needs revision', understood:'Understood', mastered:'Mastered'};
+const LS = 'study300:status:v1';
+let prog = {}; try { prog = JSON.parse(localStorage.getItem(LS) || '{}'); } catch {}
+const saveProg = () => { try { localStorage.setItem(LS, JSON.stringify(prog)); } catch {} };
+const stat = (cid, tid) => prog[cid + '/' + tid] || 'none';
+const diffDots = n => '●'.repeat(n) + '○'.repeat(Math.max(0, 4 - n));
+const daysTo = d => Math.ceil((new Date(d + 'T09:00:00') - new Date()) / 864e5);
+const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
+
+const secHTML = s => {
+  const k = s.kind || 'text', h = s.h ? esc(s.h) : '';
+  if (k === 'idea') return `<div class="callout idea"><b>The big idea:</b> ${s.html}</div>`;
+  if (k === 'def') return `<div class="callout def"><div class="lab">${h}</div>${s.html}</div>`;
+  const cls = k === 'exam' ? ' id-exam' : '';
+  return `<h3${cls}>${h}</h3>${s.html}`;
+};
+const qaHTML = (qa, cid, tid) => !qa || !qa.length ? '' :
+  `<section class="qa" aria-label="Check yourself"><h3>Check yourself</h3>` +
+  qa.map((x, i) => `<details class="q"><summary><span class="qk">${i + 1} · ${esc(x.kind || 'Question')}${x.marks ? `<span class="marks">${x.marks} marks</span>` : ''}</span><span class="qtext">${x.q}</span><span class="showa">Show answer</span></summary><div class="ans">${x.a}</div></details>`).join('') +
+  `</section>`;
+
+function topicHTML(c, t) {
+  const s = stat(c.id, t.id);
+  return `<section class="topic" id="${c.id}-${t.id}" data-tid="${t.id}">
+    <div class="meta"><span>${esc(t.id)}${t.meta ? ' · ' + esc(t.meta) : ''}</span><span>Difficulty <span class="diff" title="${t.difficulty || 1} of 4">${diffDots(t.difficulty || 1)}</span></span>${t.exam ? `<span>${esc(t.exam)}</span>` : ''}</div>
+    <h2 class="t">${esc(t.title)}</h2>
+    ${(t.sections || []).map(secHTML).join('')}
+    ${qaHTML(t.qa, c.id, t.id)}
+    <div class="status"><label>Your status for this topic: <select data-c="${c.id}" data-t="${t.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${k === s ? ' selected' : ''}>${v}</option>`).join('')}</select></label></div>
+  </section>`;
+}
+
+function defsHTML(c) {
+  if (!c.defs.length) return '';
+  return `<section class="topic defs" id="${c.id}-defs"><div class="meta"><span>Standard definitions</span><span>${c.defs.length} terms</span></div><h2 class="t">Definitions to reproduce</h2>
+  <p>Exact-wording definitions and key facts. Examiners award marks for the precise terms, so learn these almost word for word, then explain them in your own words.</p>
+  <input class="filter" type="search" placeholder="Filter definitions…" aria-label="Filter definitions" data-filter="${c.id}">
+  <dl id="dl-${c.id}">${c.defs.map(d => `<div class="defrow" data-t="${esc((d.term + ' ' + plain(d.def)).toLowerCase())}"><dt>${esc(d.term)}${d.src ? ` <small style="color:var(--muted);font-weight:400">· ${esc(d.src)}</small>` : ''}</dt><dd>${d.def}</dd></div>`).join('')}</dl></section>`;
+}
+
+function pastHTML(c) {
+  if (!c.past.length) return '';
+  return `<section class="topic" id="${c.id}-past"><div class="meta"><span>Past questions</span></div><h2 class="t">Past questions with model answers</h2>
+  <p>Attempt each question on paper first (set a timer using the marks), then open the answer. Model answers are written the way the marking scheme rewards: named concept first, then the linked explanation or worked step.</p>
+  ${c.past.map(p => `<div class="paper"><h3>${esc(p.paper)}</h3>${p.note ? `<p>${p.note}</p>` : ''}${(p.items || []).map(x => `<details class="q"><summary><span class="qk">${esc(x.label || '')}${x.marks ? `<span class="marks">${x.marks} marks</span>` : ''}</span><span class="qtext">${x.q}</span><span class="showa">Show model answer</span></summary><div class="ans">${x.a}</div></details>`).join('')}</div>`).join('')}</section>`;
+}
+
+function guideHTML(c) {
+  if (!c.guide) return '';
+  return `<section class="topic" id="${c.id}-guide"><div class="meta"><span>Exam guide</span></div><h2 class="t">Exam guide: format, marking and strategy</h2>${c.guide}</section>`;
+}
+
+function courseHTML(c) {
+  const ex = c.exam || {};
+  return `<div class="hero"><div class="hero-in"><h1>${esc(c.code)} ${esc(c.title)}: study notes</h1><p>${c.intro || ''}</p>
+    <div class="chips">${ex.date ? `<span class="chip">Exam: ${esc(ex.date)}${ex.time ? ' · ' + esc(ex.time) : ''}</span>` : ''}${ex.iso ? `<span class="chip days">${daysTo(ex.iso)} days to go</span>` : ''}${ex.format ? `<span class="chip">${esc(ex.format)}</span>` : ''}${c.lecturers ? `<span class="chip">${esc(c.lecturers)}</span>` : ''}</div></div></div>
+    <main>${c.topics.map(t => topicHTML(c, t)).join('')}${defsHTML(c)}${pastHTML(c)}${guideHTML(c)}</main>`;
+}
+
+function homeHTML() {
+  const H = STUDY.home;
+  const rows = STUDY.courses.filter(c => c.exam && c.exam.iso).sort((a, b) => a.exam.iso.localeCompare(b.exam.iso));
+  const prows = rows.map(c => `<tr><td><b>${esc(c.code)}</b> ${esc(c.title)}</td><td>${esc(c.exam.date)}</td><td>${esc(c.exam.time || '')}</td><td class="n"><span class="days">${Math.max(daysTo(c.exam.iso), 0)}</span></td></tr>`).join('');
+  const cards = STUDY.courses.map(c => {
+    const n = c.topics.length, done = c.topics.filter(t => ['understood', 'mastered'].includes(stat(c.id, t.id))).length;
+    return `<button class="card" data-go="${c.id}"><b>${esc(c.code)} ${esc(c.title)}</b><small>${n} topics · ${c.defs.length} definitions · ${c.past.reduce((a, p) => a + (p.items || []).length, 0)} past questions</small><div class="bar"><i style="width:${n ? Math.round(100 * done / n) : 0}%"></i></div><small>${done} of ${n} understood or mastered</small></button>`;
+  }).join('');
+  return `<div class="hero"><div class="hero-in"><h1>300 Level Study Notes</h1><p>${H.intro || ''}</p><div class="chips"><span class="chip">Semester 1 · 2026/27</span><span class="chip">${STUDY.courses.length} courses</span><span class="chip">Works offline: just open this file</span></div></div></div>
+  <main class="wide"><h3 class="nb" style="margin-top:2rem">Exam timetable</h3><div class="tablewrap"><table><caption>From the official first-semester timetable. Days are counted from today's date on your computer.</caption><thead><tr><th>Course</th><th>Date</th><th>Time</th><th class="n">Days left</th></tr></thead><tbody>${prows}</tbody></table></div>
+  <h3>Courses</h3><div class="cards">${cards}</div>
+  ${H.html || ''}</main>`;
+}
+
+/* ---------- routing ---------- */
+const app = $('#app'), coursenav = $('#coursenav'), subnav = $('#subnav');
+function buildCourseNav(active) {
+  coursenav.innerHTML = [`<button data-go="home"${active === 'home' ? ' aria-current="page"' : ''}>300 level notes</button>`]
+    .concat(STUDY.courses.map(c => `<button data-go="${c.id}"${active === c.id ? ' aria-current="page"' : ''}>${esc(c.tab || c.code)}</button>`)).join('');
+}
+function buildSubNav(c) {
+  if (!c) { subnav.hidden = true; subnav.innerHTML = ''; return; }
+  subnav.hidden = false;
+  const links = c.topics.map(t => `<a href="#${c.id}/${t.id}" data-t="${t.id}"><span class="dot" data-s="${stat(c.id, t.id)}"></span>${esc(t.id)} ${esc(t.short || t.title)}</a>`);
+  if (c.defs.length) links.push(`<a href="#${c.id}/defs" data-t="defs">Definitions</a>`);
+  if (c.past.length) links.push(`<a href="#${c.id}/past" data-t="past">Past questions</a>`);
+  if (c.guide) links.push(`<a href="#${c.id}/guide" data-t="guide">Exam guide</a>`);
+  subnav.innerHTML = links.join('');
+}
+let spy;
+function route() {
+  const [cid = 'home', tid] = location.hash.replace(/^#/, '').split('/');
+  const c = byId(cid);
+  buildCourseNav(c ? c.id : 'home');
+  const same = app.dataset.cur === (c ? c.id : 'home');
+  if (!same) {
+    app.innerHTML = c ? courseHTML(c) : homeHTML();
+    app.dataset.cur = c ? c.id : 'home';
+    buildSubNav(c);
+    if (spy) spy.disconnect();
+    if (c) {
+      spy = new IntersectionObserver(es => {
+        for (const e of es) if (e.isIntersecting) {
+          const key = e.target.dataset.tid || e.target.id.split('-').pop();
+          subnav.querySelectorAll('a').forEach(a => { if (a.dataset.t === key) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({behavior:'instant', block:'nearest', inline:'nearest'}); } else a.removeAttribute('aria-current'); });
+        }
+      }, { rootMargin: '-120px 0px -70% 0px' });
+      app.querySelectorAll('section.topic').forEach(s => spy.observe(s));
+    }
+  }
+  if (c && tid) { const el = document.getElementById(`${c.id}-${tid}`); if (el) el.scrollIntoView({behavior:'instant', block:'start'}); }
+  else window.scrollTo({top: 0, behavior:'instant'});
+  document.title = (c ? c.code + ' ' + c.title : '300 Level Study Notes') + ' · Study Notes';
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { location.hash = g.dataset.go === 'home' ? '#home' : '#' + g.dataset.go; }
+  if (!e.target.closest('.search')) $('#results').classList.remove('on');
+});
+document.addEventListener('change', e => {
+  const s = e.target.closest('select[data-c]');
+  if (s) {
+    prog[s.dataset.c + '/' + s.dataset.t] = s.value; saveProg();
+    const c = byId(s.dataset.c); const dot = subnav.querySelector(`a[data-t="${s.dataset.t}"] .dot`); if (dot) dot.dataset.s = s.value;
+  }
+});
+document.addEventListener('input', e => {
+  const f = e.target.closest('[data-filter]');
+  if (f) { const v = f.value.toLowerCase(); $('#dl-' + f.dataset.filter).querySelectorAll('.defrow').forEach(r => r.hidden = !r.dataset.t.includes(v)); }
+});
+
+/* ---------- search ---------- */
+let index = null;
+function buildIndex() {
+  index = [];
+  for (const c of STUDY.courses) {
+    for (const t of c.topics) {
+      const txt = plain((t.sections || []).map(s => s.html).join(' ') + ' ' + (t.qa || []).map(x => x.q + ' ' + x.a).join(' '));
+      index.push({ c, label: `${c.code} · ${t.id} ${t.title}`, hash: `#${c.id}/${t.id}`, txt: (t.title + ' ' + txt) });
+    }
+    for (const d of c.defs) index.push({ c, label: `${c.code} · Definition: ${d.term}`, hash: `#${c.id}/defs`, txt: d.term + ' ' + plain(d.def) });
+    for (const p of c.past) for (const x of p.items || []) index.push({ c, label: `${c.code} · Past: ${p.paper} ${x.label || ''}`, hash: `#${c.id}/past`, txt: plain(x.q + ' ' + x.a) });
+  }
+}
+$('#q').addEventListener('input', e => {
+  const v = e.target.value.trim().toLowerCase(), box = $('#results');
+  if (v.length < 2) { box.classList.remove('on'); return; }
+  if (!index) buildIndex();
+  const hits = [];
+  for (const it of index) { const i = it.txt.toLowerCase().indexOf(v); if (i >= 0) { hits.push({ it, i }); if (hits.length >= 40) break; } }
+  box.innerHTML = hits.length ? hits.map(({ it, i }) => `<a href="${it.hash}"><b>${esc(it.label)}</b><small>…${esc(it.txt.slice(Math.max(0, i - 40), i + 90))}…</small></a>`).join('') : '<a href="#">No matches</a>';
+  box.classList.add('on');
+});
+$('#results').addEventListener('click', () => { $('#results').classList.remove('on'); });
+
+/* ---------- theme ---------- */
+const TK = 'study300:theme';
+const setTheme = t => { document.documentElement.dataset.theme = t; try { localStorage.setItem(TK, t); } catch {} };
+try { const t = localStorage.getItem(TK); if (t) setTheme(t); else if (matchMedia('(prefers-color-scheme: light)').matches) setTheme('light'); } catch {}
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+route();
+</script>
+</body>
+</html>
