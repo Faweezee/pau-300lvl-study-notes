@@ -2386,8 +2386,8 @@ addTopics('csc308', [
     {kind:'idea', html:`<p>A process is a program in execution — a running instance of a program with its own memory, registers, open files, and resources.</p>`},
     {h:'Why it exists', html:`<p>Programs are static; processes carry execution state. When you double-click a program you create one process; the OS is what keeps it safe, scheduled, and isolated from every other process.</p>`},
     {h:'An everyday analogy', html:`<p>A recipe in a book is the program; the pot on the stove with ingredients mixed is the process — the same recipe can be cooked twice (two processes), but each cooking has its own state.</p>`},
-    {kind:'def', h:'Definition (Lecture 2)', html:`<p>A <strong>process</strong> is a program that is currently executing, together with its own memory space, stack, heap, registers, open file descriptors, and accounting information. A <strong>process control block</strong> (PCB) holds all of that for the OS.</p>`},
-    {h:'How it works', html:`<p>States: new → ready → running → waiting (blocked); exit. Creation: fork (copy parent) or exec (replace image). Termination: voluntary (exit) or involuntary (signal). Context switch saves/restores registers and memory mappings.</p>`},
+    {kind:'def', h:'Definition & Components (Week 2 — VERY IMPORTANT)', html:`<p>A <strong>process</strong> is a program in execution. Its in-memory layout has four sections plus OS resources: <strong>Text (code)</strong>, <strong>Data</strong> (global/static variables), <strong>Heap</strong> (dynamically allocated memory), <strong>Stack</strong> (local variables, parameters, return addresses), plus <strong>State</strong> and <strong>Resources</strong> (open files, I/O devices).</p><p>A <strong>Process Control Block (PCB)</strong> is the kernel's per-process record storing: <em>Process ID (PID)</em>, <em>Process State</em>, <em>Program Counter (PC)</em>, <em>CPU Registers</em>, <em>CPU Scheduling info</em> (priority, queue pointers), <em>Memory-management info</em> (page tables, base/limit), <em>Accounting info</em>, and <em>I/O Status / Open File Descriptors</em>.</p>`},
+    {h:'How it works', html:`<p><strong>Five-state process lifecycle:</strong> <strong>New</strong> (being created) → <strong>Ready</strong> (in ready queue waiting for CPU) → <strong>Running</strong> (executing on CPU) → <strong>Waiting / Blocked</strong> (waiting for I/O or an event; returns to Ready when done) → <strong>Terminated</strong> (finished; OS reclaims PCB/memory). A running process can also be preempted straight back to Ready (timer interrupt).</p><p><strong>Creation &amp; Context Switch:</strong> <code>fork()</code> creates a child process (copy-on-write on Linux); <code>exec()</code> replaces the memory image with a new program. A <strong>context switch</strong> saves the outgoing process's CPU state into its PCB and loads the incoming process's PCB — pure overhead where no user work runs.</p>`},
     {h:'Worked example 1 (simple)', html:`<p><strong>Fork.</strong> A process creates a child: the child gets a copy of the parent's memory (copy-on-write in Linux) and starts at the same instruction. The child continues running independently afterwards.</p>`},
     {h:'Worked example 2 (exam-level)', html:`<p><strong>Context switch.</strong> When the scheduler preempts a running process it saves the PCB state (registers, program counter, memory page table) onto the PCB/stack and loads the next ready process's PCB. A context switch costs CPU time; the classic cost model includes context-switch overhead in the scheduling calculations.</p>`},
     {h:'Common mistakes', html:`<ul><li>Confusing a program (static) with a process (dynamic).</li><li>Forgetting that a PCB is needed for scheduling/termination.</li><li>Not listing the waiting state as "blocked on I/O".</li></ul>`},
@@ -2410,49 +2410,72 @@ addTopics('csc308', [
 /* 20-csc308-11-topics-b.js */
 addTopics('csc308', [
 {
-  id:'O3', title:'Threads and concurrency', short:'Threads', meta:'Week 3 · Lecture 3', difficulty:2, exam:'Likely in Q1',
+  id:'O3', title:'Threads, TCB vs PCB & Concurrency', short:'Threads & TCB', meta:'Week 3 · Lecture 3 · Revision Hints #5, #7, #40', difficulty:2, exam:'Very High — TCB vs PCB',
   sections:[
-    {kind:'idea', html:`<p>A thread is a lightweight unit of execution inside a process. Threads share the process's memory, so they can communicate by reading and writing that shared memory — but that sharing is what creates race conditions.</p>`},
-    {h:'Why it exists', html:`<p>Processes are expensive to create and context-switch (memory copy, address-space setup). Threads let one process do several things at once with one address space and cheap context switches. It exists because parallelism and responsiveness need it.</p>`},
-    {h:'An everyday analogy', html:`<p>One restaurant kitchen where the head chef runs several dishes at once, passing utensils between stoves; each "stove task" is a thread. One process doing threads is one kitchen with multiple stoves.</p>`},
-    {kind:'def', h:'Definition (Lecture 3)', html:`<p>A <strong>thread</strong> is the smallest unit of scheduling; a <strong>process</strong> may contain multiple threads. Threads within a process share memory; each thread has its own stack, registers and program counter. A <strong>thread-safe</strong> design handles simultaneous access to shared data.</p>`},
-    {h:'How it works', html:`<p>Thread creation: new thread gets a copy of the thread state and runs a closure. Rust primitives: <code>thread::spawn</code> creates a thread; <code>Mutex</code> gives mutual exclusion (blocking lock); <code>Arc&lt;T&gt;</code> is atomically reference-counted shared ownership. <code>Send</code> means the value can be moved to another thread; <code>Sync</code> means multiple threads can safely access shared state.</p>`},
-    {h:'Worked example 1 (simple)', html:`<p><strong>Two threads incrementing a counter.</strong> Without a mutex, lost updates occur; with <code>Mutex</code>, the critical section serialises increments. Rust enforces this at compile time.</p>`},
-    {h:'Worked example 2 (exam-level)', html:`<p><strong>Mutex vs semaphore for mutual exclusion.</strong> A mutex is an exclusive lock on one critical section (often a binary semaphore). A semaphore allows arbitrary count N — useful for N producers/consumers. Monitors wrap condition variables in a language/runtime construct; a monitor automatically gives mutual exclusion to its methods.</p>`},
-    {h:'Common mistakes', html:`<ul><li>Calling a thread a process.</li><li>Assuming threads have separate address spaces.</li><li>Ignoring starvation when using priority scheduling.</li></ul>`},
-    {h:'How it connects', html:`<p>Synchronization (O4) is what makes shared memory between threads correct; without it, threads race.</p>`},
-    {kind:'exam', h:'In the exam', html:`<p>Full-mark answer: thread vs process, what is shared, thread state, creation, and the concurrency hazards plus the mitigations (mutex, Arc, locks, monitors).</p>`}
+    {kind:'idea', html:`<p>A <strong>thread</strong> is the smallest lightweight unit of CPU execution inside a process. Threads within the same process share code, data, heap, and open files, while each thread keeps its own private stack, registers, and program counter tracked in a <strong>Thread Control Block (TCB)</strong>.</p>`},
+    {h:'Why it exists', html:`<p>Creating and context-switching full processes is heavy because each process requires its own address space and page tables. Threads let one application handle concurrent tasks (e.g., UI rendering, network downloads, and autosave in a browser) with fast context switches and shared memory.</p>`},
+    {h:'An everyday analogy', html:`<p>One restaurant kitchen (a <strong>process</strong>) shared by three chefs (<strong>threads</strong>). They share the pantry, fridge, and recipes (heap, globals, code, open files), but each chef has their own cutting board and mental place in the recipe (private stack, registers, program counter).</p>`},
+    {kind:'def', h:'PCB vs TCB Components (Revision Hint #5)', html:`<div class="tablewrap"><table><thead><tr><th>Control Block</th><th>What it stores</th><th>Shared across threads in same process?</th></tr></thead><tbody>
+      <tr><td><strong>PCB</strong> (Process Control Block)</td><td>PID, process state, memory mappings / page tables, heap &amp; global data pointers, open file descriptor table, UID/security credentials, accounting info, list of threads</td><td><strong>Yes</strong> — owned by the process and shared by all its threads</td></tr>
+      <tr><td><strong>TCB</strong> (Thread Control Block)</td><td>Thread ID (TID), thread state (ready/running/blocked), <strong>Program Counter (PC)</strong>, <strong>CPU Registers</strong>, <strong>Stack Pointer (SP)</strong> &amp; private thread stack, thread scheduling priority, pointer to parent PCB</td><td><strong>No</strong> — private per thread!</td></tr>
+    </tbody></table></div>`},
+    {h:'How it works', html:`<p>Because threads share heap and global memory, a thread context switch does <em>not</em> swap page tables or flush the TLB, making it much cheaper than a process context switch. However, shared mutable memory creates <strong>race conditions</strong> unless guarded by synchronization (O4).</p><p>In Rust (reading/interpreting code): <code>thread::spawn</code> starts a thread; <code>Arc&lt;T&gt;</code> provides atomic reference-counted shared ownership across threads; <code>Mutex&lt;T&gt;</code> enforces exclusive access; <code>Send</code> allows moving across threads; <code>Sync</code> allows shared references across threads.</p>`},
+    {h:'Worked example 1 (simple): What is shared vs private?', html:`<p>Suppose Process P spawns Threads T1 and T2. T1 declares a local variable <code>int x = 5;</code> and allocates a heap array <code>buf</code>. <strong>Can T2 see <code>buf</code>?</strong> Yes — heap is shared across threads (recorded via the PCB). <strong>Can T2 directly see T1's local <code>x</code>?</strong> No — <code>x</code> lives on T1's private stack tracked by T1's TCB.</p>`},
+    {h:'Worked example 2 (exam-level): Interpreting multi-threaded counter code', html:`<pre><code>let counter = Arc::new(Mutex::new(0));
+// Inside each of 4 spawned threads:
+let mut num = counter.lock().unwrap();
+*num += 1; // lock automatically released when num goes out of scope</code></pre>
+<p><strong>Interpretation:</strong> Without <code>Mutex</code>, four threads reading-modifying-writing a shared counter interleave and lose updates (race condition). <code>Arc</code> lets all four threads safely own a handle to the same mutex; <code>lock()</code> blocks any other thread until the current guard <code>num</code> is dropped at the end of the scope, guaranteeing the final value is exactly <code>4</code>.</p>`},
+    {h:'Common mistakes', html:`<ul><li>Listing page tables or open files as private to the TCB (those belong to the PCB and are shared!).</li><li>Forgetting the three private TCB execution items: <strong>Program Counter, Registers, and Stack Pointer</strong>.</li><li>Panicking about writing Rust from scratch — Mr. Francis confirmed you will <strong>NOT</strong> write Rust code, only <em>read and interpret</em> short snippets!</li></ul>`},
+    {h:'How it connects', html:`<p>Shared memory among threads is why Synchronization (O4 — mutex, monitor, condvar) is mandatory, and why TCBs sit inside the scheduler's ready queues (O5).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Be ready to list the exact components of both the <strong>PCB</strong> and <strong>TCB</strong> (Revision Hint #5), explain what threads share vs keep private, and explain why thread context switching is faster than process context switching.</p>`}
   ],
   qa:[
-    {kind:'Understanding', q:'What is the difference between a thread and a process?', a:`<p>A process is an isolated program with its own address space; a thread is a unit of execution inside a process and shares that process's memory.</p>`},
-    {kind:'Application', q:'Why does a mutex help two threads increment a shared counter?', a:`<p>It makes the read-modify-write atomic: the second thread waits until the critical section is released, so no increment is lost.</p>`},
-    {kind:'Exam style', marks:3, q:'Explain why threads need synchronization.', a:`<p>Threads share memory, so concurrent access to shared data needs mutual exclusion, condition variables, semaphores or monitors to prevent race conditions.</p>`},
-    {kind:'Tricky', q:'Is a semaphore a mutex?', a:`<p>A mutex is essentially a binary semaphore; a semaphore is more general (counts permits, useful for producer/consumer). A monitor adds condition variables.</p>`},
-    {kind:'Understanding', q:'How do threads differ from processes in what they share?', a:`<p>Threads share the process's memory and resources; processes have isolated address spaces. Threads differ in stack, registers and program counter.</p>`},
-    {kind:'Exam style', marks:3, q:'Explain how a race condition happens and how the mutex fixes it.', a:`<p>Concurrent threads read/write shared memory without exclusion; a race condition corrupts state. A mutex makes the critical section atomic.</p>`}
+    {kind:'Exam style', marks:5, q:'List the main components of a Thread Control Block (TCB) and explain how it differs from a PCB.', a:`<p>A <strong>TCB</strong> stores per-thread execution state: Thread ID (TID), thread state, Program Counter (PC), CPU registers, Stack Pointer (SP) &amp; private stack, priority, and a pointer to its parent PCB. A <strong>PCB</strong> stores process-wide shared resources: PID, page tables/memory map, open files, UID/permissions, and accounting info.</p>`},
+    {kind:'Understanding', q:'What is the difference between a thread and a process?', a:`<p>A process is an isolated program in execution with its own address space; a thread is a lightweight execution path inside a process that shares the process's code, data, heap, and open files while keeping its own stack, registers, and PC.</p>`},
+    {kind:'Application', q:'Why is switching between two threads in the same process faster than switching between two different processes?', a:`<p>Because both threads share the same virtual address space, the kernel only swaps CPU registers, PC, and SP (TCB state) without changing page tables or invalidating the TLB.</p>`},
+    {kind:'Understanding', q:'In Rust concurrency snippets, what are the roles of <code>Arc&lt;T&gt;</code> and <code>Mutex&lt;T&gt;</code>?', a:`<p><code>Arc&lt;T&gt;</code> (Atomic Reference Counted) allows multiple threads to share ownership of a value safely; <code>Mutex&lt;T&gt;</code> guarantees only one thread can mutate the inner data at a time.</p>`},
+    {kind:'Exam style', marks:3, q:'Explain how a race condition happens between two threads and how a mutex fixes it.', a:`<p>When two threads perform a non-atomic read-modify-write (e.g. <code>count = count + 1</code>) concurrently, both can read the same old value and overwrite each other's update. A mutex serializes entry into the critical section so only one thread updates at a time.</p>`},
+    {kind:'Tricky', q:'If one thread in a process crashes with a segmentation fault, what happens to the other threads in that process?', a:`<p>Because all threads share one address space and process protection boundary, an unhandled fault terminates the entire process (killing all sibling threads).</p>`}
   ]
 },
 {
-  id:'O4', title:'Synchronization: locks, semaphores and monitors', short:'Synchronization', meta:'Week 4 · Lecture 4', difficulty:3, exam:'Likely in Q1',
+  id:'O4', title:'Synchronization: Mutex, Semaphore, Monitor & Condvar', short:'Synchronization', meta:'Week 4 · Lecture 4 · Revision Hints #7, #8, #40', difficulty:3, exam:'Very High — Code interpretation!',
   sections:[
-    {kind:'idea', html:`<p>When threads or processes share data, one must guard critical sections so only one enters at a time.</p>`},
-    {h:'Why it exists', html:`<p>Concurrent access produces race conditions (lost updates, inconsistent state). Without synchronization, the order in which threads run is arbitrary.</p>`},
-    {h:'An everyday analogy', html:`<p>Two people writing a will on the same paper: only one may write at a time, and who goes first must be decided fairly.</p>`},
-    {kind:'def', h:'Definition (Lecture 4)', html:`<p>A <strong>critical section</strong> is a section of code where a thread accesses shared data; it must be protected. A <strong>mutex</strong> (mutual exclusion lock) allows a thread to enter the critical section only while holding the lock and blocks others until released. A <strong>semaphore</strong> is an integer counter with <code>wait</code>/<code>signal</code>. A <strong>monitor</strong> encapsulates shared variables with procedures that automatically provide mutual exclusion.</p>`},
-    {h:'How it works', html:`<p>Peterson's algorithm: two numbered flags <code>p(i)</code> and <code>p(j)</code>; the OS/CPU enforces the choice so it does not busy-wait forever. Monitors: compiler/runtime adds implicit lock on procedure entry and unlock on exit; conditions via wait/signal on condition variables.</p>`},
-    {h:'Worked example 1 (simple)', html:`<p><strong>Mutex-protected increment.</strong> Acquire before critical section, release after; correct without race conditions.</p>`},
-    {h:'Worked example 2 (exam-level)', html:`<p><strong>Producer–consumer with semaphores.</strong> Two semaphores: empty=0, full=0; producers wait empty/signal full; consumers wait full/signal empty; plus a binary semaphore for the buffer. Classic numbers: 5 marks.</p>`},
-    {h:'Common mistakes', html:`<ul><li>Forgetting to release the lock (deadlock on the way to a real deadlock).</li><li>Busy-waiting instead of blocking.</li><li>Using a mutex when a semaphore count is needed.</li></ul>`},
-    {h:'How it connects', html:`<p>Deadlocks (O6) arise when locks are held and needed in a cycle.</p>`},
-    {kind:'exam', h:'In the exam', html:`<p>Full-mark answer covers critical section, mutex, semaphore, monitor, Peterson, and why each exists, plus the producer–consumer trace.</p>`}
+    {kind:'idea', html:`<p>When concurrent threads share mutable data, the <strong>critical section</strong> must be protected so at most one thread executes it at a time. The three core exam constructs are the <strong>Mutex</strong> (exclusive lock), <strong>Monitor</strong> (high-level object bundling shared data + automatic mutual exclusion), and <strong>Condition Variable (Condvar)</strong> (lets a thread sleep until a condition becomes true without busy-waiting).</p>`},
+    {h:'Why it exists', html:`<p>Unprotected concurrent writes cause race conditions, while polling in a tight loop (<code>while (!ready) {}</code>) burns 100% CPU (busy-waiting). Synchronization primitives guarantee correctness (mutual exclusion, progress, bounded waiting) while letting waiting threads sleep efficiently.</p>`},
+    {h:'An everyday analogy', html:`<p>A <strong>mutex</strong> is a single restroom key (only the key holder enters). A <strong>counting semaphore</strong> is a parking lot counter starting at <code>N</code> free spaces. A <strong>monitor + condvar</strong> is a restaurant waiting room: if the kitchen buffer is empty, the waiter puts down the kitchen key (<code>wait()</code>), sleeps in the lobby, and wakes up only when the chef rings the bell (<code>signal() / notify_one()</code>).</p>`},
+    {kind:'def', h:'Core Constructs & 3 Critical-Section Requirements (Revision Hint #8)', html:`<p><strong>Three Critical-Section Requirements:</strong> (1) <strong>Mutual Exclusion</strong> (at most one thread in CS), (2) <strong>Progress</strong> (selection among waiting threads cannot be postponed indefinitely), (3) <strong>Bounded Waiting</strong> (limit on how many times others can enter before a waiting thread gets its turn).</p>
+    <div class="tablewrap"><table><thead><tr><th>Construct</th><th>How it works</th><th>Best use case</th></tr></thead><tbody>
+      <tr><td><strong>Mutex</strong></td><td>Exclusive lock with ownership (only the thread that locks may unlock)</td><td>Guarding a single shared variable or critical section</td></tr>
+      <tr><td><strong>Semaphore</strong></td><td>Integer counter <code>S</code> with atomic <code>wait(S)</code> (decrement; block if <code>&lt; 0</code>) and <code>signal(S)</code> (increment; wake one)</td><td>Resource pools of size <code>N</code> (counting) or signaling between threads</td></tr>
+      <tr><td><strong>Monitor</strong></td><td>High-level language/class construct encapsulating shared data + procedures; runtime enforces <strong>automatic mutual exclusion</strong> (only 1 thread active inside monitor at once)</td><td>Structured, less error-prone concurrent objects</td></tr>
+      <tr><td><strong>Condition Variable (Condvar)</strong></td><td>Always paired with a mutex/monitor; <code>wait(lock)</code> <strong>atomically releases the lock and sleeps</strong> until another thread calls <code>notify_one() / signal()</code>, then re-acquires the lock and re-checks the condition in a <code>while</code> loop</td><td>Waiting for a state predicate (e.g., buffer not empty / data ready)</td></tr>
+    </tbody></table></div>`},
+    {h:'How it works: Peterson\'s & Classic Producer–Consumer', html:`<p><strong>Peterson's Algorithm (2 processes):</strong> Uses shared <code>flag[2]</code> and <code>turn</code>: process <code>i</code> sets <code>flag[i] = true; turn = j; while (flag[j] &amp;&amp; turn == j);</code>. Satisfies all three CS requirements in software, <em>but uses busy-waiting (spin-waiting)</em>.</p>
+    <p><strong>Producer–Consumer (Bounded Buffer of size <code>N</code>):</strong> Uses three semaphores initialized to <strong><code>mutex = 1</code></strong>, <strong><code>empty = N</code></strong> (all slots start empty!), and <strong><code>full = 0</code></strong>. Producer runs <code>wait(empty); wait(mutex); [insert]; signal(mutex); signal(full);</code>. Consumer runs <code>wait(full); wait(mutex); [remove]; signal(mutex); signal(empty);</code>.</p>`},
+    {h:'Worked example (exam-level): Interpreting Mutex + Condvar / Monitor Code (Hints #7 & #8)', html:`<pre><code>// Consumer waiting on a Condition Variable (paired with Mutex)
+let mut guard = mutex.lock().unwrap();
+while !guard.data_ready {
+    guard = condvar.wait(guard).unwrap(); // atomically unlocks & sleeps!
+}
+process(&amp;guard.data); // lock is re-acquired before continuing</code></pre>
+<p><strong>How to interpret this in an exam case study:</strong></p>
+<ol>
+  <li><strong>Why does <code>condvar.wait(guard)</code> release the mutex?</strong> Because the producer needs that exact mutex to set <code>data_ready = true</code> and call <code>condvar.notify_one()</code>. If the consumer slept while still holding the mutex, neither thread could ever proceed — instant <strong>deadlock</strong>!</li>
+  <li><strong>Why use <code>while (!data_ready)</code> instead of <code>if (!data_ready)</code>?</strong> To guard against <em>spurious wakeups</em> and another consumer stealing the item between notification and lock re-acquisition (Mesa semantics).</li>
+</ol>`},
+    {h:'Common mistakes', html:`<ul><li>Initializing <code>empty = 0</code> in Producer–Consumer (it MUST start at buffer size <strong><code>N</code></strong>; <code>full</code> starts at <code>0</code>!).</li><li>Putting <code>wait(mutex)</code> <em>before</em> <code>wait(empty)</code> in Producer — if the buffer is full, the producer sleeps while holding <code>mutex</code>, deadlocking the consumer!</li><li>Using <code>if</code> instead of <code>while</code> around <code>condvar.wait()</code>.</li></ul>`},
+    {h:'How it connects', html:`<p>Locking two mutexes in opposite orders across two threads directly creates the circular-wait Deadlock studied in O6.</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Mr. Francis explicitly highlighted <strong>code interpretation involving mutex, monitor, and condvar</strong> (Hints #7, #8, #40 &amp; LMS). You will NOT be asked to write Rust syntax from scratch — focus on explaining <em>what the snippet does</em>, <em>what bug/race/deadlock would happen if a line were removed or reordered</em>, and <em>which primitive fits a case study</em>.</p>`}
   ],
   qa:[
-    {kind:'Understanding', q:'What is a critical section?', a:`<p>A region of code that accesses shared variables; it must be protected so concurrent threads cannot enter it simultaneously.</p>`},
-    {kind:'Application', q:'Why use a semaphore of value N instead of two mutexes?', a:`<p>A semaphore count N allows N threads in the CS region; for mutual exclusion only binary semaphores/mutexes are used, but for producer–consumer you need the count.</p>`},
-    {kind:'Exam style', marks:4, q:'Explain the producer–consumer problem with semaphores, giving the semaphore setup.', a:`<p>empty=0, full=0, mutex/binary semaphore; producers wait(empty), signal(full); consumers wait(full), signal(empty).</p>`},
-    {kind:'Tricky', q:'What is the difference between a condition variable and a semaphore?', a:`<p>A condition variable combines a semaphore with a predicate check: wait releases and re-checks the condition; a semaphore just counts.</p>`},
-    {kind:'Understanding', q:'What is the difference between a mutex and a semaphore?', a:`<p>A mutex is a binary lock giving mutual exclusion; a semaphore is a counter that allows N holders of a resource (used for producer–consumer). A monitor adds condition variables.</p>`},
-    {kind:'Application', q:'Why does a monitor make multithreading safer without explicit locking?', a:`<p>The runtime acquires the monitor lock on entry to its methods and releases on exit, so code inside the monitor methods is automatically excluded.</p>`}
+    {kind:'Exam style', marks:4, q:'Why must a condition variable\'s <code>wait()</code> atomically release the mutex when putting a thread to sleep?', a:`<p>Because another thread must acquire that same mutex to modify the shared state and make the condition true. If the waiting thread kept holding the mutex while asleep, no other thread could ever signal it — causing a <strong>deadlock</strong>.</p>`},
+    {kind:'Understanding', q:'Why should <code>condvar.wait()</code> always be placed inside a <code>while</code> loop rather than an <code>if</code> statement?', a:`<p>Because of spurious wakeups and race conditions where another woken thread consumes the condition first; re-checking the predicate in a <code>while</code> loop guarantees the condition is genuinely true when proceeding.</p>`},
+    {kind:'Exam style', marks:5, q:'Give the initial semaphore values and producer/consumer wait-signal order for a bounded buffer of size N.', a:`<p>Initialize <code>mutex = 1</code>, <code>empty = N</code>, <code>full = 0</code>. Producer: <code>wait(empty) → wait(mutex) → produce → signal(mutex) → signal(full)</code>. Consumer: <code>wait(full) → wait(mutex) → consume → signal(mutex) → signal(empty)</code>. Always wait on <code>empty/full</code> BEFORE <code>mutex</code> to avoid deadlock.</p>`},
+    {kind:'Definition', q:'How does a Monitor differ from a plain Mutex?', a:`<p>A <strong>mutex</strong> is a low-level lock that programmers must manually lock/unlock (easy to forget). A <strong>monitor</strong> is a high-level construct bundling shared data, procedures, and condition variables where the compiler/runtime automatically enforces mutual exclusion on entry and exit.</p>`},
+    {kind:'Understanding', q:'State the three requirements any valid solution to the critical-section problem must satisfy.', a:`<p>1. <strong>Mutual exclusion</strong> (only one process/thread in CS at once); 2. <strong>Progress</strong> (waiting threads cannot be blocked indefinitely from deciding who enters next); 3. <strong>Bounded waiting</strong> (upper bound on how many times other threads enter after a thread requests entry).</p>`},
+    {kind:'Tricky', q:'Does Peterson\'s algorithm eliminate busy-waiting?', a:`<p><strong>No!</strong> Peterson's algorithm guarantees mutual exclusion, progress, and bounded waiting for two processes, but the waiting process spins in a <code>while</code> loop (busy-waiting), wasting CPU cycles.</p>`}
   ]
 }
 ]);
@@ -2462,49 +2485,108 @@ addTopics('csc308', [
 /* 20-csc308-12-topics-c.js */
 addTopics('csc308', [
 {
-  id:'O5', title:'CPU scheduling', short:'CPU scheduling', meta:'Week 5 · Lecture 5', difficulty:3, exam:'Likely in Q1',
+  id:'O5', title:'CPU Scheduling (Gantt Charts, Metrics & Trade-offs)', short:'CPU Scheduling', meta:'Week 5 · Lecture 5 · Revision Hints #9–13 (CONFIRMED!)', difficulty:3, exam:'GUARANTEED EXAM QUESTION!',
   sections:[
-    {kind:'idea', html:`<p>The OS decides which of the ready processes gets the CPU and for how long. Scheduling turns a single CPU into a multiprogramming machine and gives each process a fair share of time.</p>`},
-    {h:'Why it exists', html:`<p>One CPU can execute only one process at a time; the scheduler decides the order. It exists so that long programs run alongside short interactive ones, and so that response time and throughput are predictable.</p>`},
-    {h:'An everyday analogy', html:`<p>A barbershop: one barber, several waiting customers; the barber takes the next customer from the queue (ready queue) each time. The order of service is the schedule.</p>`},
-    {kind:'def', h:'Definition (Lecture 5)', html:`<p><strong>Scheduling</strong> is the selection of an order of execution of processes from the ready queue. A <strong>schedule</strong> is the complete sequence of process execution. <strong>Preemptive</strong> means the running process can be interrupted; <strong>non-preemptive</strong> means once started it runs to completion/blocking.</p>`},
-    {h:'How it works', html:`<p>Four families: first-come-first-served (FCFS, non-preemptive, simple but bad response); shortest-job-first (SJF, preemptive vs non); shortest-remaining-time-first (SRTF, preemptive); priority scheduling (with or without aging); round robin (preemptive, quantum). Also multilevel feedback queues in some decks.</p>`},
-    {h:'Worked example 1 (simple)', html:`<p><strong>FCFS trace.</strong> P1, P2, P3 arrive at 0 with bursts 6, 8, 7. Gantt: P1 0-6, P2 6-14, P3 14-21. Average waiting time = (0+6+14)/3 = 6.67; average turnaround = (6+14+21)/3 = 13.67.</p>`},
-    {h:'Worked example 2 (exam-level)', html:`<p><strong>Round robin.</strong> P1,P2,P3,P4 arrive at 0 with bursts 8,4,9,5 and quantum 3. Gantt: P1 0-3, P2 3-6, P3 6-9, P4 9-12, P2 12-14, P1 14-17, P4 17-19, P1 19-22, P3 22-26, P3 26-28. Completion: P2@14, P4@19, P1@22, P3@28. Average turnaround = (22+14+28+19)/4 = 20.75; average total waiting = 14.25. State the numbers to the lecture's notation (use whichever unit the course uses: time units or seconds).</p>`},
-    {h:'Common mistakes', html:`<ul><li>Calling SJF non-preemptive even when the course teaches SRTF.</li><li>Forgetting that RR uses the quantum, not 1 time unit.</li><li>Reporting averages as integers without dividing by the number of processes.</li></ul>`},
-    {h:'How it connects', html:`<p>Scheduling interacts with deadlocks (O6) and with memory/fork behaviour; the waiting processes are blocked on a resource.</p>`},
-    {kind:'exam', h:'In the exam', html:`<p>Full-mark answer names the algorithm, the formula for waiting/turnaround/response, the Gantt chart, and the averages.</p>`}
+    {kind:'idea', html:`<p><strong>A CPU scheduling question is confirmed to appear on the exam (Hint #13).</strong> The scheduler picks which ready process gets the CPU next. You must know which algorithms are <strong>preemptive vs non-preemptive</strong>, which fits <strong>interactive vs batch</strong> workloads, and accurately draw <strong>Gantt charts</strong> to compute <strong>Waiting Time, Turnaround Time, Response Time, and Throughput</strong>.</p>`},
+    {h:'Why it exists', html:`<p>Ready processes outnumber CPU cores, so scheduling directly governs responsiveness (interactive apps), throughput (batch servers), CPU utilization, and fairness (preventing starvation). No single algorithm maximizes every metric at once — every choice is a trade-off.</p>`},
+    {h:'An everyday analogy', html:`<p>A bank teller line: <strong>FCFS</strong> serves in arrival order (fair, but one customer with 50 cheques delays everyone — convoy effect); <strong>SJF</strong> pulls quick 1-minute withdrawals ahead; <strong>Round Robin</strong> gives every customer 2 minutes in rotation so everyone sees quick progress.</p>`},
+    {kind:'def', h:'Metrics, Preemption & Workload Fit (Revision Hints #9–11 & LMS)', html:`<p><strong>Core Formulas:</strong></p>
+    <ul>
+      <li><strong>Turnaround Time (TAT)</strong> = <code>Completion Time − Arrival Time</code> = <code>Waiting Time + Burst Time</code></li>
+      <li><strong>Waiting Time (WT)</strong> = <code>Turnaround Time − Burst Time</code> (total time spent in ready queue)</li>
+      <li><strong>Response Time (RT)</strong> = <code>First CPU Start Time − Arrival Time</code></li>
+      <li><strong>Throughput</strong> = <code>Number of Completed Processes / Total Time Elapsed</code></li>
+    </ul>
+    <div class="tablewrap"><table><thead><tr><th>Algorithm</th><th>Preemptive?</th><th>Best Workload</th><th>Trade-offs &amp; Risks</th></tr></thead><tbody>
+      <tr><td><strong>FCFS</strong> (First-Come First-Served)</td><td><strong>Non-preemptive</strong></td><td>Simple batch queues</td><td>Simple, no starvation, but suffers from <strong>convoy effect</strong> (short jobs stuck behind long CPU hog)</td></tr>
+      <tr><td><strong>SJF</strong> (Shortest Job First)</td><td><strong>Non-preemptive</strong></td><td>Batch jobs (minimizes avg WT!)</td><td>Provably optimal average waiting time, but cannot know future bursts &amp; causes <strong>starvation</strong> of long jobs</td></tr>
+      <tr><td><strong>SRTF</strong> (Shortest Remaining Time First)</td><td><strong>Preemptive</strong> (preemptive SJF)</td><td>Batch / mixed with varying arrivals</td><td>Even better avg WT than non-preemptive SJF; higher context-switch overhead + starvation of long jobs</td></tr>
+      <tr><td><strong>Round Robin (RR)</strong></td><td><strong>Preemptive</strong> (fixed quantum <code>q</code>)</td><td><strong>Interactive / time-sharing systems</strong></td><td>Excellent response time, zero starvation; if <code>q</code> too small → context-switch overhead dominates; if <code>q</code> too large → degenerates to FCFS</td></tr>
+      <tr><td><strong>Priority Scheduling</strong></td><td><strong>Either</strong> (preemptive or non-preemptive)</td><td>Real-time / critical tasks</td><td>Important jobs run first, but low-priority jobs suffer <strong>starvation</strong> — fixed using <strong>Aging</strong> (gradually boosting priority over time)</td></tr>
+    </tbody></table></div>`},
+    {h:'Worked example 1 (simple): FCFS Trace (Python-verified)', html:`<p><strong>Setup:</strong> P1, P2, P3 all arrive at <code>t = 0</code> with bursts <code>6, 8, 7</code> ms.</p>
+    <p><strong>Gantt Chart:</strong> <code>| P1 (0–6) | P2 (6–14) | P3 (14–21) |</code></p>
+    <ul>
+      <li>Completion (= TAT since arrival = 0): P1 = 6, P2 = 14, P3 = 21 → <strong>Avg TAT = (6 + 14 + 21)/3 = 13.67 ms</strong>.</li>
+      <li>Waiting Time (<code>TAT − Burst</code>): P1 = 0, P2 = 6, P3 = 14 → <strong>Avg WT = (0 + 6 + 14)/3 = 6.67 ms</strong>.</li>
+      <li><strong>Throughput</strong> = <code>3 / 21 = 0.143 processes/ms</code>.</li>
+    </ul>`},
+    {h:'Worked example 2 (exam-level): Round Robin with Quantum q = 3 (Python-verified)', html:`<p><strong>Setup:</strong> P1 = 8, P2 = 4, P3 = 9, P4 = 5 ms, all arrive at <code>t = 0</code>, quantum <code>q = 3</code>.</p>
+    <p><strong>Gantt Chart:</strong> <code>| P1 (0–3) | P2 (3–6) | P3 (6–9) | P4 (9–12) | P1 (12–15) | P2 (15–16) | P3 (16–19) | P4 (19–21) | P1 (21–23) | P3 (23–26) |</code></p>
+    <div class="tablewrap"><table><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>TAT (C − A)</th><th>WT (TAT − B)</th></tr></thead><tbody>
+      <tr><td>P1</td><td>0</td><td>8</td><td>23</td><td>23</td><td>15</td></tr>
+      <tr><td>P2</td><td>0</td><td>4</td><td>16</td><td>16</td><td>12</td></tr>
+      <tr><td>P3</td><td>0</td><td>9</td><td>26</td><td>26</td><td>17</td></tr>
+      <tr><td>P4</td><td>0</td><td>5</td><td>21</td><td>21</td><td>16</td></tr>
+    </tbody></table></div>
+    <p><strong>Averages &amp; Throughput:</strong> <strong>Avg TAT = (23 + 16 + 26 + 21) / 4 = 21.50 ms</strong>; <strong>Avg WT = (15 + 12 + 17 + 16) / 4 = 15.00 ms</strong>; <strong>Throughput = 4 / 26 = 0.154 processes/ms</strong>.</p>`},
+    {h:'Common mistakes', html:`<ul><li>Using <code>Start − Arrival</code> for Waiting Time in Round Robin/SRTF! That only works for non-preemptive algorithms; in preemptive algorithms ALWAYS use <strong><code>WT = TAT − Burst</code></strong>.</li><li>Forgetting to check arrival times before running a process (don't run a job at <code>t = 2</code> if it arrives at <code>t = 4</code>!).</li><li>Forgetting to divide totals by the number of processes <code>n</code>, or forgetting to bring a calculator!</li></ul>`},
+    {h:'How it connects', html:`<p>CPU scheduling works on processes/threads in the Ready queue (O2/O3); when a process blocks on a lock or I/O (O4/O8), the dispatcher immediately invokes the scheduler.</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Hints #9–13 + LMS: <strong>Guaranteed exam question!</strong> Practice drawing Gantt charts by hand on paper first (then check with a simulator). Always show: (1) Gantt chart with exact start/end timestamps, (2) per-process Completion, TAT, WT table, (3) averages and throughput, and (4) clear justification of which scheduler fits interactive vs batch systems.</p>`}
   ],
   qa:[
-    {kind:'Understanding', q:'What is the difference between preemptive and non-preemptive scheduling?', a:`<p>Preemptive: the kernel can interrupt a running process (e.g. RR, SRTF, priority with aging). Non-preemptive: a process runs until it blocks or finishes.</p>`},
-    {kind:'Application', q:'A short interactive job and a long batch job compete for the CPU. Which scheduler helps whom?', a:`<p>Round robin for fairness/interactivity; SJF/SRTF for throughput but poor interactive response; priority with aging to stop starvation.</p>`},
-    {kind:'Exam style', marks:4, q:'Compute average waiting time for FCFS with bursts 6, 8, 7.', a:`<p>Gantt P1(0-6), P2(6-14), P3(14-21); WT = (0+6+14)/3 = 6.67, TAT = 13.67.</p>`},
-    {kind:'Tricky', q:'Why is RR with a quantum of 1 worse than a larger quantum?', a:`<p>RR with q=1 degenerates to round robin over many tiny slices; larger quantum gives RR the benefits of SJF with still some responsiveness. Also RR with q=1 means context switch overhead dominates.</p>`},
-    {kind:'Understanding', q:'What is a schedule in CPU scheduling?', a:`<p>A schedule is the complete sequence in which processes execute on the CPU; scheduling is the selection of that order from the ready queue.</p>`},
-    {kind:'Application', q:'When would priority scheduling use aging?', a:`<p>Aging boosts the priority of waiting processes over long periods, preventing starvation while keeping priority-based order mostly intact.</p>`}
+    {kind:'Exam style', marks:4, q:'Classify FCFS, SJF, SRTF, Round Robin, and Priority scheduling as preemptive or non-preemptive.', a:`<p><strong>Non-preemptive:</strong> FCFS, SJF. <strong>Preemptive:</strong> SRTF, Round Robin. <strong>Either:</strong> Priority scheduling (can be implemented as preemptive or non-preemptive).</p>`},
+    {kind:'Exam style', marks:4, q:'Which scheduling algorithm is best for (a) an interactive time-sharing system, and (b) minimizing average waiting time in a batch system?', a:`<p>(a) <strong>Round Robin</strong> (or MLFQ) — guarantees bounded, snappy response time for every user. (b) <strong>SJF / SRTF</strong> — provably minimizes average waiting time for batch jobs.</p>`},
+    {kind:'Application', q:'How do you compute Waiting Time and Throughput in a preemptive schedule like Round Robin?', a:`<p>Always use <code>TAT = Completion − Arrival</code> and <code>WT = TAT − Burst</code> (never <code>First Start − Arrival</code>, which is Response Time!). <code>Throughput = Completed Processes / Total Elapsed Time</code>.</p>`},
+    {kind:'Understanding', q:'What happens to Round Robin if the time quantum q is (a) extremely small, or (b) extremely large?', a:`<p>(a) If <code>q</code> is too small, CPU time is wasted on frequent <strong>context switches</strong>. (b) If <code>q</code> is larger than the longest burst, Round Robin degenerates into <strong>FCFS</strong>.</p>`},
+    {kind:'Understanding', q:'What is the convoy effect, and which scheduler suffers from it?', a:`<p>In <strong>FCFS</strong>, several short I/O-bound processes get stuck waiting behind one long CPU-bound process, lowering CPU and I/O device utilization.</p>`},
+    {kind:'Application', q:'How does Aging fix starvation in Priority Scheduling?', a:`<p>Aging periodically increases the priority of processes that have waited a long time in the ready queue, guaranteeing even low-priority jobs eventually reach the front and run.</p>`}
   ]
 },
 {
-  id:'O6', title:'Deadlock', short:'Deadlock', meta:'Week 6 · Lecture 6', difficulty:3, exam:'Likely in Q1',
+  id:'O6', title:'Deadlocks (RAG Arrows, 4 Conditions, Prevention & Banker\'s Algorithm)', short:'Deadlocks', meta:'Week 6 · Lecture 6 · Revision Hints #14–19 (READ VERY WELL!)', difficulty:3, exam:'VERY HIGH — Hints #14–19',
   sections:[
-    {kind:'idea', html:`<p>Deadlock is when processes are blocked forever, each waiting for a resource held by another, forming a cycle.</p>`},
-    {h:'Why it exists', html:`<p>Resources are finite; without prevention/avoidance, a program can hold a resource and wait for another that is held by a process that is itself waiting.</p>`},
-    {h:'An everyday analogy', html:`<p>Two people with one umbrella between them, both refusing to lend it; both standing outside in the rain.</p>`},
-    {kind:'def', h:'Definition (Lecture 6)', html:`<p>A <strong>deadlock</strong> is a state in which each process in a set is waiting for an event that another in the set must still perform. The <strong>Coffman conditions</strong> for deadlock are: mutual exclusion, hold-and-wait, no preemption, and circular waiting.</p>`},
-    {h:'How it works', html:`<p>Prevention removes at least one condition; avoidance uses the Banker's algorithm (try allocation, check if a safe sequence exists, refuse unsafe). Detection uses resource allocation graph backtracking or deadlock-detection algorithms; recovery = preempt/rollback/reclaim.</p>`},
-    {h:'Worked example 1 (simple)', html:`<p><strong>Two-process hold-and-wait deadlock.</strong> P1 holds R1 wants R2; P2 holds R2 wants R1. Circular waiting → deadlock.</p>`},
-    {h:'Worked example 2 (exam-level)', html:`<p><strong>Banker's algorithm.</strong> Given available resources and allocation/claim vectors, run the safety check: find a process whose need ≤ available, allocate, release, repeat; if none → unsafe → refuse the request. 5 marks.</p>`},
-    {h:'Common mistakes', html:`<ul><li>Listing only "circular waiting" and forgetting the other three conditions.</li><li>Calling Banker's "deadlock prevention" (it is avoidance).</li></ul>`},
-    {h:'How it connects', html:`<p>Semaphores/locks (O4) can deadlock when held across waits; scheduling (O5) determines whether waiting happens quickly.</p>`},
-    {kind:'exam', h:'In the exam', html:`<p>Full-mark answer: the four Coffman conditions, a deadlock diagram reading, Banker's safety check, and prevention vs avoidance.</p>`}
+    {kind:'idea', html:`<p><strong>Mr. Francis stressed: "READ DEADLOCKS very well" (Hint #19).</strong> A deadlock occurs when a set of processes are permanently blocked because each holds a resource while waiting for another resource held within the same cycle. Master all four pillars: <strong>RAG arrow directions</strong>, the <strong>4 Coffman conditions</strong>, <strong>prevention strategies</strong>, and <strong>Banker's safe/unsafe state check</strong>.</p>`},
+    {h:'Why it exists', html:`<p>Finite non-shareable resources (printers, mutexes, database locks, tape drives) can stall an entire system indefinitely if processes acquire them in conflicting orders without OS intervention.</p>`},
+    {h:'An everyday analogy', html:`<p>Four-way gridlock at a Lagos intersection: Car A occupies the north lane waiting for east, Car B occupies east waiting for south, Car C occupies south waiting for west, and Car D occupies west waiting for north — nobody can move unless someone backs out.</p>`},
+    {kind:'def', h:'The 4 Necessary Conditions & RAG Arrow Rules (Hints #14–16)', html:`<p><strong>ALL FOUR Coffman conditions must hold simultaneously for deadlock to occur:</strong></p>
+    <ol class="steps">
+      <li><strong>Mutual Exclusion:</strong> At least one resource is non-shareable (only one process can hold it at a time).</li>
+      <li><strong>Hold and Wait:</strong> A process currently holds at least one resource while waiting to acquire additional resources held by other processes.</li>
+      <li><strong>No Preemption:</strong> Resources cannot be forcibly taken away from a process; they can only be released voluntarily after it finishes.</li>
+      <li><strong>Circular Wait:</strong> A closed chain of processes <code>P₀, P₁, …, Pₙ</code> exists where <code>P₀</code> waits for a resource held by <code>P₁</code>, …, and <code>Pₙ</code> waits for a resource held by <code>P₀</code>.</li>
+    </ol>
+    <div class="callout def"><div class="lab">RAG Arrow Direction Rule — VERY IMPORTANT (Hint #15)</div>
+    <ul>
+      <li><strong>Request Edge (<code>P<sub>i</sub> → R<sub>j</sub></code>):</strong> Arrow from <em>Process (circle)</em> to <em>Resource (rectangle)</em> means <code>P<sub>i</sub></code> is currently waiting for an instance of <code>R<sub>j</sub></code>.</li>
+      <li><strong>Assignment Edge (<code>R<sub>j</sub> → P<sub>i</sub></code>):</strong> Arrow from <em>Resource (dot inside rectangle)</em> to <em>Process</em> means an instance of <code>R<sub>j</sub></code> is currently allocated to <code>P<sub>i</sub></code>.</li>
+      <li><strong>Cycle Rule:</strong> No cycle ⇒ <strong>No deadlock</strong>. Cycle + <em>single instance per resource</em> ⇒ <strong>Guaranteed deadlock</strong>. Cycle + <em>multiple instances per resource</em> ⇒ <strong>Possible deadlock</strong> (must check if a process outside the cycle can finish and free an instance!).</li>
+    </ul></div>`},
+    {h:'Deadlock Prevention Strategies (Hint #17)', html:`<p>Prevention guarantees deadlock can NEVER happen by structurally breaking at least one of the four Coffman conditions:</p>
+    <div class="tablewrap"><table><thead><tr><th>Condition Broken</th><th>Prevention Strategy</th><th>Practical Downside</th></tr></thead><tbody>
+      <tr><td><strong>Mutual Exclusion</strong></td><td>Make resources shareable (e.g. read-only files, spooling printers)</td><td>Impossible for inherently exclusive hardware/locks</td></tr>
+      <tr><td><strong>Hold and Wait</strong></td><td>Require processes to request <em>all</em> needed resources upfront before running, OR release all held resources before requesting new ones</td><td>Low resource utilization &amp; possible starvation</td></tr>
+      <tr><td><strong>No Preemption</strong></td><td>If a process holding resources requests an unavailable one, preempt (release) all its held resources until all can be acquired together</td><td>Only practical for resources whose state is easily saved/restored (CPU registers, memory — not printers!)</td></tr>
+      <tr><td><strong>Circular Wait</strong></td><td>Impose a strict global numeric ordering on all resource types (<code>R₁ &lt; R₂ &lt; … &lt; Rₙ</code>) and require processes to request them strictly in increasing order</td><td>Most practical in real systems (e.g. lock hierarchy), though adds programmer discipline</td></tr>
+    </tbody></table></div>`},
+    {h:'Worked example (exam-level): Banker\'s Algorithm — Safe vs Unsafe State (Hint #18)', html:`<p><strong>Setup:</strong> Total resources <code>A = 10, B = 5, C = 7</code>. Compute <code>Need = Max − Allocation</code> and <code>Available = Total − ∑Allocation</code>:</p>
+    <div class="tablewrap"><table><thead><tr><th>Process</th><th>Allocation (A B C)</th><th>Max (A B C)</th><th>Need = Max − Alloc</th></tr></thead><tbody>
+      <tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr>
+      <tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr>
+      <tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr>
+      <tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td></tr>
+      <tr><td>P4</td><td>0 0 2</td><td>4 3 3</td><td>4 3 1</td></tr>
+    </tbody></table></div>
+    <p>Sum of Allocation = <code>(7, 2, 5)</code> → <strong>Work = Available = (3, 3, 2)</strong>.</p>
+    <ol>
+      <li><code>P1</code>: Need <code>(1,2,2) ≤ (3,3,2)</code> ✓ → runs &amp; releases → <code>Work = (3,3,2) + (2,0,0) = (5,3,2)</code>.</li>
+      <li><code>P3</code>: Need <code>(0,1,1) ≤ (5,3,2)</code> ✓ → runs &amp; releases → <code>Work = (5,3,2) + (2,1,1) = (7,4,3)</code>.</li>
+      <li><code>P4</code>: Need <code>(4,3,1) ≤ (7,4,3)</code> ✓ → runs &amp; releases → <code>Work = (7,4,3) + (0,0,2) = (7,4,5)</code>.</li>
+      <li><code>P0</code>: Need <code>(7,4,3) ≤ (7,4,5)</code> ✓ → runs &amp; releases → <code>Work = (7,4,5) + (0,1,0) = (7,5,5)</code>.</li>
+      <li><code>P2</code>: Need <code>(6,0,0) ≤ (7,5,5)</code> ✓ → runs &amp; releases → <code>Work = (10,5,7)</code>.</li>
+    </ol>
+    <p><strong>Safe Sequence: <code>&lt;P1, P3, P4, P0, P2&gt;</code> ⇒ System is in a SAFE state!</strong> (If at any step NO unfinished process has <code>Need ≤ Work</code>, the state is <strong>UNSAFE</strong> — note that unsafe does NOT immediately equal deadlocked, it means deadlock <em>could</em> occur, so Banker refuses any request that leads to an unsafe state.)</p>`},
+    {h:'Common mistakes', html:`<ul><li><strong>Reversing RAG arrows!</strong> Remember: Process <strong>wants</strong> Resource = <code>P → R</code>; Resource <strong>belongs to</strong> Process = <code>R → P</code>.</li><li><strong>Adding <code>Max</code> instead of <code>Allocation</code> back to <code>Work</code> in Banker's!</strong> When a process finishes, it releases what it was <em>holding</em> (<code>Allocation</code>), NOT <code>Max</code>.</li><li><strong>Saying "Unsafe = Deadlock":</strong> Every deadlocked state is unsafe, but an unsafe state is only a <em>risk</em> of deadlock (processes might still release early).</li></ul>`},
+    {h:'How it connects', html:`<p>Locking order bugs in Synchronization (O4) directly cause circular wait; Banker's algorithm avoids unsafe allocations online.</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Hints #14–19: Draw RAGs with unmistakable arrow directions, define circular wait &amp; hold-and-wait, list all 4 Coffman conditions + how prevention breaks each one, and run Banker's Safety Algorithm step-by-step showing the <code>Need</code> matrix, evolving <code>Work</code> vector, and final safe sequence.</p>`}
   ],
   qa:[
-    {kind:'Understanding', q:'Name the four necessary conditions for deadlock.', a:`<p>Mutual exclusion, hold-and-wait, no preemption, circular waiting.</p>`},
-    {kind:'Application', q:'What does the Banker do before granting a request?', a:`<p>It temporarily allocates the resources; then it runs the safety algorithm; only if a safe sequence exists does it commit (otherwise it denies).</p>`},
-    {kind:'Exam style', marks:5, q:'Explain how to prevent deadlock using the resource allocation graph.', a:`<p>Preemption or breaking any of the four conditions (e.g. allow preemption of resources, or require no hold-and-wait).</p>`},
-    {kind:'Tricky', q:'Is Banker prevention or avoidance?', a:`<p>Avoidance — prevention is done by design (removing a condition); avoidance decides online based on safety.</p>`},
-    {kind:'Understanding', q:'What does hold-and-wait mean?', a:`<p>A process holding one resource waits to acquire another; without prevention this can create circular waiting.</p>`},
-    {kind:'Exam style', marks:5, q:'How does deadlock detection differ from prevention?', a:`<p>Prevention removes a Coffman condition before deadlock occurs; detection lets deadlock happen and then recovers (preempt/rollback/reclaim).</p>`}
+    {kind:'Exam style', marks:4, q:'In a Resource Allocation Graph (RAG), what do the two arrow directions signify, and when does a cycle guarantee deadlock?', a:`<p><strong>Request edge (<code>P → R</code>):</strong> process P is waiting for resource R. <strong>Assignment edge (<code>R → P</code>):</strong> an instance of R is allocated to P. A cycle <em>guarantees</em> deadlock when every resource type in the cycle has only a <strong>single instance</strong>; with multiple instances, a cycle is necessary but not sufficient.</p>`},
+    {kind:'Definition', q:'Define Hold-and-Wait and Circular Wait (Hint #14).', a:`<p><strong>Hold and Wait:</strong> a process holds at least one resource while waiting to acquire another resource held by someone else. <strong>Circular Wait:</strong> a closed cycle of processes where each process waits for a resource held by the next process in the chain.</p>`},
+    {kind:'Exam style', marks:5, q:'How does Deadlock Prevention break Circular Wait, and why is it the most practical prevention strategy?', a:`<p>Assign a unique global number to every resource type and require every process to request resources strictly in increasing numerical order. A cycle becomes mathematically impossible, and unlike breaking Hold-and-Wait it does not force hoarding all resources at startup.</p>`},
+    {kind:'Understanding', q:'What is the difference between a Safe state, an Unsafe state, and a Deadlocked state?', a:`<p>A <strong>safe state</strong> has at least one safe sequence allowing all processes to finish without deadlock. An <strong>unsafe state</strong> has no guaranteed safe sequence (deadlock <em>may</em> occur depending on future requests). A <strong>deadlocked state</strong> is a subset of unsafe states where processes are already permanently stuck.</p>`},
+    {kind:'Application', q:'In Banker\'s algorithm, what three checks occur when process Pᵢ makes a request Reqᵢ?', a:`<p>1. Check <code>Reqᵢ ≤ Needᵢ</code> (else error: exceeded max claim). 2. Check <code>Reqᵢ ≤ Available</code> (else wait). 3. Pretend to allocate (<code>Avail -= Req</code>, <code>Alloc += Req</code>, <code>Need -= Req</code>) and run the Safety Algorithm — commit ONLY if safe, otherwise roll back and make Pᵢ wait.</p>`},
+    {kind:'Tricky', q:'Is Banker\'s algorithm Deadlock Prevention, Avoidance, or Detection?', a:`<p><strong>Deadlock Avoidance</strong> — it uses advance knowledge of each process's maximum demand to avoid entering unsafe states dynamically.</p>`}
   ]
 }
 ]);
@@ -2514,49 +2596,112 @@ addTopics('csc308', [
 /* 20-csc308-13-topics-d.js */
 addTopics('csc308', [
 {
-  id:'O7', title:'Memory management and virtual memory', short:'Memory management', meta:'Week 7 · Lecture 7', difficulty:3, exam:'Likely in Q1',
+  id:'O7', title:'Memory Management, 4 KB Paging Math, TLB EAT & Page Replacement', short:'Memory & Paging', meta:'Week 7 · Lecture 7 · Revision Hints #20–26 (BRING CALCULATOR!)', difficulty:3, exam:'VERY HIGH — Calculations & Diagrams',
   sections:[
-    {kind:'idea', html:`<p>The OS manages the process's virtual memory: it presents each process with a large private address space and maps it onto physical RAM behind the scenes.</p>`},
-    {h:'Why it exists', html:`<p>Physical memory is shared and finite; programs need to see a much larger, private, contiguous space. Virtual memory allows isolation and overcommitment via demand paging.</p>`},
-    {h:'An everyday analogy', html:`<p>An apartment building: the address you use (virtual) is not the physical room; the landlord maps your unit to a physical room, and can move you when needed.</p>`},
-    {kind:'def', h:'Definition (Lecture 7)', html:`<p><strong>Paging</strong> divides physical memory and a process's address space into fixed-size frames and pages. A <strong>page table</strong> maps page numbers to frame numbers. <strong>Virtually addressed</strong> means addresses are translated by the page table. <strong>Demand paging</strong loads a page only when it is referenced.</p>`},
-    {h:'How it works', html:`<p>Page size usually 4KB. TLB caches recent translations. Replacement algorithms: FIFO, LRU, Optimal (Belady). Thrashing occurs when too many processes' working sets exceed RAM; the OS should detect and reduce multiprogramming level.</p>`},
-    {h:'Worked example 1 (simple)', html:`<p><strong>Map two pages.</strong> Page 0 → frame 3, page 1 → frame 7; the CPU issues virtual address, MMU translates via page table to physical frame.</p>`},
-    {h:'Worked example 2 (exam-level)', html:`<p><strong>Belady's anomaly.</strong> With FIFO replacement, increasing the process count from 3 to 4 frames can increase the fault rate. Trace faults to show it; the rule of thumb: demand paging with optimal replacement gives ≤ FIFO/LRU faults.</p>`},
-    {h:'Common mistakes', html:`<ul><li>Calling a page a byte.</li><li>Forgetting the page offset is the low bits of the address.</li><li>Saying LRU is exact (approximation needed; use reference bits).</li></ul>`},
-    {h:'How it connects', html:`<p>Thrashing connects to memory management and to scheduling (which processes get CPU).</p>`},
-    {kind:'exam', h:'In the exam', html:`<p>Full-mark answer: page/frame definitions, page table, TLB, page size, replacement algorithms, optimal, Belady anomaly, thrashing fix.</p>`}
+    {kind:'idea', html:`<p>Virtual memory gives each process a private logical address space mapped onto physical RAM frames via a <strong>page table</strong> and accelerated by a hardware <strong>TLB</strong>. For the exam (Hints #20–26), master four concrete skills: <strong>Contiguous Allocation</strong>, <strong>4 KB Paging &amp; Offset Arithmetic</strong>, <strong>TLB Effective Access Time (EAT)</strong>, and drawing <strong>FIFO, LRU, and Optimal Page Replacement diagrams</strong>.</p>`},
+    {h:'Why it exists', html:`<p>Physical RAM is shared and smaller than the sum of all running programs. Paging eliminates external fragmentation by slicing memory into equal fixed-size blocks (commonly <strong>4 KB = 4096 B</strong>), while demand paging lets programs larger than RAM run by loading pages from disk only when referenced.</p>`},
+    {h:'An everyday analogy', html:`<p>Reading a 500-page book on a small desk that only holds 3 pages at a time (frames): the <strong>page table</strong> is your index telling you which desk slot holds Page 12; the <strong>TLB</strong> is your short-term memory of the last few pages you looked up; a <strong>page fault</strong> is walking back to the bookshelf (disk) to fetch a page not on the desk.</p>`},
+    {kind:'def', h:'Contiguous Allocation, KB→B Conversions & Paging Formulas (Hints #21–24)', html:`<ul>
+      <li><strong>Contiguous Allocation Strategies:</strong> <em>First Fit</em> (first free hole big enough — fastest), <em>Best Fit</em> (smallest hole big enough — leaves tiny unusable slivers), <em>Worst Fit</em> (largest hole). All three suffer from <strong>external fragmentation</strong> (total free RAM exists, but split into non-contiguous holes; fixed via compaction or paging). Fixed-size paging only has minor <strong>internal fragmentation</strong> (unused bytes in the last page).</li>
+      <li><strong>Essential Byte Conversions (Hint #22):</strong> <code>1 KB = 1024 B = 2<sup>10</sup> B</code>; <strong><code>4 KB = 4 × 1024 = 4096 B = 2<sup>12</sup> B</code></strong> (so offset needs <code>12</code> bits!); <code>1 MB = 1024 KB = 2<sup>20</sup> B</code>; <code>1 GB = 1024 MB = 2<sup>30</sup> B</code>.</li>
+      <li><strong>Number of Pages / Frames:</strong> <code>Pages = Logical Memory Size / Page Size</code>; <code>Frames = Physical Memory Size / Frame Size</code>.</li>
+      <li><strong>Logical → Physical Address Translation (Hint #21b, #23):</strong>
+        <div class="formula">Page Number p = ⌊ Logical Address / Page Size ⌋<br>Offset d = Logical Address mod Page Size<br>Physical Address = (Frame Number f × Page Size) + d</div>
+      </li>
+      <li><strong>TLB &amp; Effective Access Time — EAT (Hint #24):</strong> With TLB hit ratio <code>α</code> (e.g. <code>0.80</code> for 80%), TLB lookup time <code>t<sub>TLB</sub></code>, and RAM access time <code>t<sub>mem</sub></code>:
+        <div class="formula">EAT = α × (t<sub>TLB</sub> + t<sub>mem</sub>) + (1 − α) × (t<sub>TLB</sub> + 2 · t<sub>mem</sub>)</div>
+        <em>(On a TLB hit: 1 TLB + 1 RAM read. On a TLB miss: 1 TLB + 1 RAM read for page table + 1 RAM read for actual data = <code>2 · t<sub>mem</sub></code>!)</em>
+      </li>
+    </ul>`},
+    {h:'Worked example 1 (exam-level): 4 KB Paging & TLB EAT Calculations (Python-verified)', html:`<p><strong>Part A — Logical to Physical Address (Page Size = 4 KB = 4096 B):</strong></p>
+    <p>Given Page Table: <code>Page 0 → Frame 3</code>, <code>Page 1 → Frame 7</code>, <code>Page 2 → Frame 5</code>, <code>Page 3 → Frame 1</code>. Translate Logical Address <strong><code>10500</code></strong>:</p>
+    <ol>
+      <li><code>p = ⌊10500 / 4096⌋ = <strong>2</strong></code> (since <code>2 × 4096 = 8192</code>).</li>
+      <li><code>d = 10500 − 8192 = <strong>2308</strong></code> (the byte offset within Page 2 — notice offset never changes!).</li>
+      <li>Look up Page 2 in Page Table → <code>Frame f = 5</code>.</li>
+      <li><strong>Physical Address</strong> = <code>(5 × 4096) + 2308 = 20480 + 2308 = <strong>22,788</strong></code>.</li>
+    </ol>
+    <p><strong>Part B — TLB Effective Access Time (EAT):</strong> Suppose TLB lookup = <code>20 ns</code>, RAM access = <code>100 ns</code>, and TLB hit ratio <code>α = 80% = 0.80</code>:</p>
+    <ul>
+      <li>Hit time = <code>20 + 100 = 120 ns</code>; Miss time = <code>20 + 2(100) = 220 ns</code>.</li>
+      <li><strong><code>EAT = 0.80(120) + 0.20(220) = 96 + 44 = 140 ns</code></strong> (much faster than <code>200 ns</code> without a TLB!).</li>
+    </ul>`},
+    {h:'Worked example 2 (exam-level): Drawing Page Replacement Diagrams — FIFO, LRU, Optimal (Hint #26)', html:`<p><strong>Reference String (length 13):</strong> <code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2</code> with <strong>3 Frames</strong> (Python-verified):</p>
+    <ul>
+      <li><strong>FIFO (First-In First-Out — evicts oldest loaded page):</strong> Faults on <code>7, 0, 1, 2(evict 7), 3(evict 0), 0(evict 1), 4(evict 2), 2(evict 3), 3(evict 0), 0(evict 4)</code> → <strong>10 page faults</strong>. <em>Warning:</em> FIFO suffers from <strong>Belady's Anomaly</strong> (adding more frames can paradoxically increase faults!).</li>
+      <li><strong>LRU (Least Recently Used — evicts page unused longest in the past):</strong> Faults on <code>7, 0, 1, 2(evict 7), 3(evict 1), 4(evict 2), 2(evict 3), 3(evict 0), 0(evict 4)</code> → <strong>9 page faults</strong>. (Never suffers Belady's anomaly.)</li>
+      <li><strong>Optimal / Belady's (evicts page NOT used for the longest time in the future):</strong> Faults on <code>7, 0, 1, 2(evict 7), 3(evict 1), 4(evict 0), 0(evict 4)</code> → <strong>7 page faults</strong> (theoretical benchmark; impossible to implement in real time because the OS cannot see future references).</li>
+    </ul>
+    <p><em>Exam drawing tip:</em> Draw a grid with the reference string across the top row, <code>Frame 1 / Frame 2 / Frame 3</code> down the left, fill each column, and mark every fault with <strong><code>F</code></strong> (or circle it) and every hit with <strong><code>H</code></strong>!</p>`},
+    {h:'Common mistakes', html:`<ul><li>Using <code>1 KB = 1000 B</code> instead of <strong><code>1024 B</code></strong> (<code>4 KB = 4096 B</code>!).</li><li>Forgetting that a TLB miss requires <strong>TWO</strong> memory accesses (<code>2·t<sub>mem</sub></code>: one for the page table, one for the data).</li><li>Counting a page already sitting in RAM as a fault during FIFO/LRU/Optimal diagrams.</li><li>Thinking LRU looks forward in time (LRU looks <em>backward</em>; Optimal looks <em>forward</em>).</li></ul>`},
+    {h:'How it connects', html:`<p>Demand paging triggers disk I/O (O8) on page faults; excessive page faulting across too many processes causes <strong>thrashing</strong> (fix: reduce degree of multiprogramming).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Hints #20–26 + LMS: <strong>Bring a calculator!</strong> Expect 4 KB logical/physical address &amp; offset arithmetic, TLB EAT calculation, contiguous allocation comparison, and a full drawn page-replacement table comparing FIFO, LRU, and Optimal fault counts.</p>`}
   ],
   qa:[
-    {kind:'Understanding', q:'What is a page table?', a:`<p>A data structure mapping a process's virtual page numbers to physical frame numbers in RAM.</p>`},
-    {kind:'Application', q:'Why does demand paging help when memory is short?', a:`<p>It loads only needed pages on demand, keeping most of the address space on disk until used.</p>`},
-    {kind:'Exam style', marks:4, q:'Explain why the TLB exists.', a:`<p>Every memory access would require a page-table lookup; the TLB caches recent translations for speed.</p>`},
-    {kind:'Tricky', q:'What is thrashing?', a:`<p>Heavy page faulting caused by too many processes; OS should reduce degree of multiprogramming.</p>`},
-    {kind:'Understanding', q:'What is a page frame?', a:`<p>A fixed-size block of physical memory that holds one page of a process's address space.</p>`},
-    {kind:'Application', q:'What happens when a process accesses a page that is not loaded?', a:`<p>A page fault occurs; the OS loads the required page from disk into a free frame, or replaces via the replacement algorithm.</p>`}
+    {kind:'Exam style', marks:4, q:'With a 4 KB page size, translate logical address 10500 if Page 2 is mapped to Frame 5.', a:`<p><code>4 KB = 4096 B</code>. Page number <code>p = ⌊10500 / 4096⌋ = 2</code>; offset <code>d = 10500 mod 4096 = 2308</code>. Physical address = <code>5 × 4096 + 2308 = <strong>22,788</strong></code>.</p>`},
+    {kind:'Exam style', marks:4, q:'Calculate TLB Effective Access Time (EAT) when TLB time is 20 ns, RAM time is 100 ns, and TLB hit ratio is 80%.', a:`<p><code>EAT = 0.80 × (20 + 100) + 0.20 × (20 + 2×100) = 0.80(120) + 0.20(220) = 96 + 44 = <strong>140 ns</strong></code>.</p>`},
+    {kind:'Understanding', q:'Distinguish external fragmentation from internal fragmentation, and explain which allocation method suffers from each.', a:`<p><strong>External fragmentation</strong> (contiguous allocation) occurs when total free memory is enough for a process, but split into scattered non-contiguous holes. <strong>Internal fragmentation</strong> (paging) occurs when the last fixed-size page of a process is only partially filled, wasting the leftover bytes inside that frame.</p>`},
+    {kind:'Understanding', q:'Why is Optimal page replacement impossible in real operating systems, and what is it used for?', a:`<p>It requires knowing future memory references ahead of time. It is used purely as a theoretical lower-bound benchmark to measure how close real algorithms like LRU come to perfection.</p>`},
+    {kind:'Definition', q:'What is Belady\'s Anomaly and which replacement algorithm exhibits it?', a:`<p><strong>Belady's Anomaly</strong> is the counterintuitive phenomenon where allocating <em>more</em> physical frames causes <em>more</em> page faults for certain reference strings. <strong>FIFO</strong> exhibits it; LRU and Optimal (stack algorithms) never do.</p>`},
+    {kind:'Tricky', q:'What is thrashing and how does the OS fix it?', a:`<p><strong>Thrashing</strong> occurs when processes spend more time swapping pages in/out of disk than executing useful instructions because their combined working sets exceed RAM. Fix: <strong>reduce the degree of multiprogramming</strong> (suspend/swap out some processes).</p>`}
   ]
 },
 {
-  id:'O8', title:'File systems and disk I/O', short:'File systems', meta:'Week 8 · Lecture 8', difficulty:2, exam:'Likely in Q1',
+  id:'O8', title:'File Systems, I/O Communication (Polling/Interrupts/DMA), Hit Ratio & Disk Scheduling', short:'Files, I/O & Disk', meta:'Weeks 8–9 · Lectures 8–9 · Revision Hints #30–35 & LMS', difficulty:3, exam:'VERY HIGH — Hints #30–35',
   sections:[
-    {kind:'idea', html:`<p>An OS file system gives programs a hierarchical, persistent view of storage: files, directories, metadata, and access methods.</p>`},
-    {h:'Why it exists', html:`<p>Storage is byte-addressable but programs need names and hierarchies; the OS abstracts the device and manages allocation, metadata, caching and protection.</p>`},
-    {h:'An everyday analogy', html:`<p>A library: books have titles (files), shelves/sections (directories), a catalog (inode/metadata), and the librarian (kernel) decides where things go and when to fetch.</p>`},
-    {kind:'def', h:'Definition (Lecture 8)', html:`<p>A <strong>file</strong> is a named collection of bytes; a <strong>directory</strong> is a file that contains references to other files. The OS uses <strong>inodes</strong> (or FAT) to store metadata and locations; <strong>access methods</strong> include sequential, direct, indexed, and random access.</p>`},
-    {h:'How it works', html:`<p>Allocation: contiguous, linked list, indexed/slotted. Disk scheduling: FCFS, SSTF, SCAN (elevator), C-SCAN, LOOK. I/O: buffering, spooling, interrupts; disk scheduling to minimise seek time.</p>`},
-    {h:'Worked example 1 (simple)', html:`<p><strong>Access methods.</strong> Write a file: open → seek/write → close; or append. Read: open → read → close.</p>`},
-    {h:'Worked example 2 (exam-level)', html:`<p><strong>Disk scheduling.</strong> Given head position and requests, run SCAN and state resulting order. Or show FIFO fault count for page replacement.</p>`},
-    {h:'Common mistakes', html:`<ul><li>Using "file = folder" loosely.</li><li>Forgetting inode metadata (size, permissions, pointers).</li><li>Confusing FIFO page replacement with LRU.</li></ul>`},
-    {h:'How it connects', html:`<p>File systems use memory management (buffers), disk scheduling, and protection (access control lists).</p>`},
-    {kind:'exam', h:'In the exam', html:`<p>Full-mark answer: definitions, allocation methods, access methods, disk scheduling algorithms and their order.</p>`}
+    {kind:'idea', html:`<p>This unit combines two heavily hinted exam areas: (1) <strong>File Systems</strong> (directory trees, absolute vs relative paths, hard vs symbolic links, inodes), and (2) <strong>I/O &amp; Disk Management</strong> — choosing/justifying <strong>Polling vs Interrupts vs DMA</strong> per device, <strong>Buffering/Caching/Spooling</strong>, <strong>Effective Read Time &amp; Hit Ratio</strong> calculations, and comparing <strong>FCFS, SSTF, SCAN, and LOOK</strong> disk scheduling.</p>`},
+    {h:'Why it exists', html:`<p>Storage and I/O devices are thousands to millions of times slower than the CPU. File systems organize raw disk sectors into safe named trees, while interrupts, DMA, caching, buffering, spooling, and disk scheduling prevent the CPU from stalling while waiting on mechanical heads and peripherals.</p>`},
+    {h:'An everyday analogy', html:`<p><strong>Polling</strong> = checking your front door every 5 seconds to see if your delivery arrived (wastes your whole day). <strong>Interrupt</strong> = working on your desk until the doorbell rings. <strong>DMA</strong> = hiring a butler who signs for 50 boxes, carries them straight into your store room, and only rings your bell once when ALL 50 boxes are inside!</p>`},
+    {kind:'def', h:'File Systems: Directories, Paths & Hard vs Symbolic Links (LMS)', html:`<ul>
+      <li><strong>Directory Structures:</strong> Single-level → Two-level → <strong>Tree-structured</strong> (hierarchical folders) → <strong>Acyclic-graph</strong> (supports shared files via links without cycles).</li>
+      <li><strong>Absolute vs Relative Path Referencing:</strong> An <strong>absolute path</strong> starts from root <code>/</code> (e.g. <code>/home/fawaz/notes.txt</code>) and means the same thing from anywhere. A <strong>relative path</strong> starts from the current working directory (e.g. <code>./notes.txt</code> or <code>../docs/a.txt</code>).</li>
+      <li><strong>Hard Link vs Symbolic (Soft) Link:</strong>
+        <ul>
+          <li><strong>Hard link (<code>ln target link</code>):</strong> Another directory entry pointing directly to the <strong>same inode</strong> (increments link count). Deleting the original filename does <em>not</em> delete the data until link count hits 0; cannot cross filesystems or link directories.</li>
+          <li><strong>Symbolic / Soft link (<code>ln -s target link</code>):</strong> A small separate file with its <em>own</em> inode storing the <strong>pathname string</strong> of the target. Can span filesystems and link directories, but becomes a <strong>dangling/broken link</strong> if the target is deleted or moved!</li>
+        </ul>
+      </li>
+      <li><strong>File Allocation:</strong> <em>Contiguous</em> (fast sequential, external fragmentation, hard to grow), <em>Linked</em> (no external frag, slow random access), <em>Indexed / Inode</em> (pointer block/table — fast direct access, no external frag).</li>
+    </ul>`},
+    {h:'I/O Communication (Polling, Interrupts, DMA) & Buffering/Caching/Spooling (Hints #30–31)', html:`<div class="tablewrap"><table><thead><tr><th>I/O Method</th><th>How it works</th><th>Best Devices &amp; Justification (Hint #30)</th></tr></thead><tbody>
+      <tr><td><strong>Polling (Programmed I/O)</strong></td><td>CPU repeatedly checks device status register in a busy-wait loop</td><td>Ultra-fast, predictable tiny sensors or high-speed devices where wait time is shorter than interrupt overhead (bad for slow keyboards — wastes CPU!)</td></tr>
+      <tr><td><strong>Interrupt-Driven I/O</strong></td><td>CPU runs other processes; device raises a hardware interrupt (IRQ) when ready, invoking an ISR</td><td><strong>Keyboard, Mouse, Serial Ports</strong> — irregular, human-speed, small bursts of bytes; CPU does useful work between keystrokes</td></tr>
+      <tr><td><strong>DMA (Direct Memory Access)</strong></td><td>Dedicated DMA controller transfers entire blocks directly between device and RAM, raising <strong>only 1 interrupt per block</strong></td><td><strong>Hard Disks / SSDs, Network Cards (NIC), GPUs, Audio/Video streams</strong> — huge continuous data volumes where interrupting the CPU per byte would choke the system</td></tr>
+    </tbody></table></div>
+    <ul>
+      <li><strong>Buffering:</strong> Temporary RAM holding area smoothing speed mismatches or transfer-size differences between producer and consumer (e.g. video streaming buffer, disk controller buffer).</li>
+      <li><strong>Caching:</strong> Keeping a <em>copy</em> of frequently/recently accessed data in faster storage (RAM/L1 cache) so repeated reads avoid slow disk/RAM trips.</li>
+      <li><strong>Spooling (Simultaneous Peripheral Operations On-Line):</strong> Queuing output jobs on disk for an exclusive non-shareable slow device — classic example: <strong>Printer spooler</strong> lets 10 users "print" simultaneously without interleaving their pages!</li>
+    </ul>`},
+    {h:'Worked example 1 (exam-level): Effective Read Time & Hit Ratio (Hints #32–33)', html:`<div class="callout def"><div class="lab">What does "Hit Ratio is 85%" mean? (Hint #33!)</div>
+    <p>A <strong>hit ratio of 85%</strong> (<code>h = 0.85</code>) means that <strong>85 out of every 100 read requests</strong> find the requested data already in the fast cache (a <em>cache hit</em>) and are served quickly without accessing the slower storage tier, while the remaining <strong>15% (miss ratio = <code>1 − h = 0.15</code>)</strong> miss the cache and must fetch from the slower tier (RAM or disk).</p></div>
+    <p><strong>Effective Read Time (ERT) Formula (Hint #32):</strong></p>
+    <div class="formula">ERT = h × t<sub>cache</sub> + (1 − h) × t<sub>miss_total</sub></div>
+    <p><em>Calculation example (Python-verified):</em> Suppose cache access time = <code>10 ns</code>, main memory/disk access = <code>100 ns</code>, and hit ratio <code>h = 85% = 0.85</code>:</p>
+    <ul>
+      <li>If miss time is just the slower tier (<code>100 ns</code>, parallel/direct): <code>ERT = 0.85(10) + 0.15(100) = 8.5 + 15 = <strong>23.5 ns</strong></code>.</li>
+      <li>If the system checks cache <em>first</em> then fetches from slower tier on miss (<code>10 + 100 = 110 ns</code>): <code>ERT = 0.85(10) + 0.15(110) = 8.5 + 16.5 = <strong>25.0 ns</strong></code>.</li>
+      <li><em>Exam tip:</em> State clearly whether miss penalty includes the initial cache check time, show the formula, and substitute carefully with your calculator!</li>
+    </ul>`},
+    {h:'Worked example 2 (exam-level): Disk Scheduling — FCFS, SSTF, SCAN & LOOK (Hints #34–35)', html:`<p><strong>Queue:</strong> <code>98, 183, 37, 122, 14, 124, 65, 67</code>; <strong>Initial Head = <code>53</code></strong>; Disk cylinders <code>0–199</code> (moving initially toward <code>0</code> for SCAN/LOOK — Python-verified):</p>
+    <div class="tablewrap"><table><thead><tr><th>Algorithm</th><th>Service Order</th><th>Total Cylinders Moved</th><th>Starvation / Stagnation?</th></tr></thead><tbody>
+      <tr><td><strong>FCFS</strong></td><td><code>53 → 98 → 183 → 37 → 122 → 14 → 124 → 65 → 67</code></td><td><strong>640 cylinders (MOST!)</strong></td><td>No starvation (strict arrival order), but terrible wild head swings</td></tr>
+      <tr><td><strong>SSTF</strong> (Shortest Seek Time First)</td><td><code>53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183</code></td><td><strong>236 cylinders</strong></td><td><strong>YES — causes starvation / stagnation!</strong> Distant outer tracks starve if nearby requests keep arriving</td></tr>
+      <tr><td><strong>SCAN</strong> (Elevator)</td><td><code>53 → 37 → 14 → <strong>0</strong> → 65 → 67 → 98 → 122 → 124 → 183</code></td><td><strong>236 cylinders</strong> (or 331 if toward 199)</td><td>No starvation — sweeps all the way to physical end (<code>0</code> or <code>199</code>) then reverses</td></tr>
+      <tr><td><strong>LOOK</strong></td><td><code>53 → 37 → 14 → 65 → 67 → 98 → 122 → 124 → 183</code></td><td><strong>208 cylinders (BEST!)</strong> (or 299 if toward 199)</td><td>No starvation — like SCAN, but reverses at the <strong>last actual request</strong> (<code>14</code>) without wasting a trip to cylinder <code>0</code>!</td></tr>
+    </tbody></table></div>
+    <p><strong>Direct Answer to Hint #35:</strong> <strong>FCFS</strong> generally requires the <strong>most cylinders (largest total head movement)</strong> because it ignores disk geometry and swings back and forth randomly; <strong>SSTF</strong> causes <strong>starvation / stagnation</strong> because requests far from the current head position can be delayed indefinitely while closer requests keep arriving.</p>`},
+    {h:'Common mistakes', html:`<ul><li>Forgetting that <strong>SCAN</strong> touches the physical boundary (<code>0</code> or <code>199</code>) before reversing, whereas <strong>LOOK</strong> stops at the outermost pending request!</li><li>Confusing <strong>buffering</strong> (temporary speed-matching staging area) with <strong>caching</strong> (keeping a fast copy of data that also exists on slow storage) and <strong>spooling</strong> (disk queue for exclusive devices like printers).</li><li>Picking Polling for a keyboard or Interrupts for a high-throughput SSD/NIC (use <strong>Interrupts</strong> for keyboard/mouse and <strong>DMA</strong> for disk/NIC/GPU!).</li></ul>`},
+    {h:'How it connects', html:`<p>File permissions (<code>rwx</code>, <code>chmod</code>, <code>umask</code>) in O10 &amp; O12 are stored directly inside every file's inode!</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Hints #30–35 + LMS: Expect (1) a case study justifying Polling vs Interrupts vs DMA for specific devices, (2) Buffering vs Caching vs Spooling, (3) Effective Read Time &amp; "what does an X% hit ratio mean?", (4) FCFS/SSTF/SCAN/LOOK cylinder calculation + which moves the most cylinders (FCFS) and causes starvation/stagnation (SSTF), and (5) absolute paths + hard vs symbolic links.</p>`}
   ],
   qa:[
-    {kind:'Understanding', q:'What is an inode?', a:`<p>A data structure describing a file: ownership, permissions, size and the location of its data blocks.</p>`},
-    {kind:'Application', q:'Why use a TLB or why page tables matter?', a:`<p>Already asked.</p>`},
-    {kind:'Exam style', marks:4, q:'Compare contiguous, linked and indexed allocation.', a:`<p>Contiguous: one block run, fast sequential, bad for partial/full allocation. Linked: pointer per block, external fragmentation. Indexed: table of pointers, no fragmentation of the file, but indirect block overhead.</p>`},
-    {kind:'Tricky', q:'Why is C-SCAN better than SCAN for some workloads?', a:`<p>C-SCAN moves only in one direction (toward higher numbers) and wraps, giving more uniform wait times; SCAN has asymmetric head movement if requests span the wrap.</p>`},
-    {kind:'Understanding', q:'What are the file access methods?', a:`<p>Sequential, direct, indexed and random access methods for reading and writing files.</p>`},
-    {kind:'Application', q:'Why does disk scheduling matter?', a:`<p>It chooses the next track/head movement to minimise seek time on reads and writes.</p>`}
+    {kind:'Exam style', marks:4, q:'What does a cache hit ratio of 80% mean, and how do you calculate Effective Read Time (ERT) if cache time is 10 ns and disk/RAM time is 100 ns?', a:`<p>An <strong>80% hit ratio</strong> means 80% of read requests find their data directly in the fast cache while 20% miss and must fetch from slower storage. <code>ERT = 0.80(10) + 0.20(100) = <strong>28 ns</strong></code> (or <code>0.80(10) + 0.20(10 + 100) = <strong>30 ns</strong></code> if cache is checked serially before fetching on a miss).</p>`},
+    {kind:'Exam style', marks:5, q:'For each device — (a) Keyboard, (b) Hard Disk / SSD, (c) Network Card — state whether Polling, Interrupts, or DMA is best and justify your answer (Hint #30).', a:`<p>(a) <strong>Keyboard → Interrupts:</strong> slow, sporadic human input; polling wastes CPU cycles, while interrupts let the CPU run other tasks until a key is pressed. (b) <strong>Disk/SSD → DMA</strong> and (c) <strong>Network Card → DMA:</strong> transfer huge continuous blocks at high speed; DMA moves entire blocks straight into RAM and interrupts the CPU only once per block.</p>`},
+    {kind:'Exam style', marks:4, q:'Among FCFS, SSTF, SCAN, and LOOK disk scheduling, which typically moves the most cylinders and which causes starvation (stagnation)? (Hint #35)', a:`<p><strong>FCFS</strong> typically moves the <strong>most cylinders</strong> because it serves requests in arrival order regardless of track location. <strong>SSTF</strong> causes <strong>starvation (stagnation)</strong> because distant tracks wait indefinitely whenever closer requests keep arriving.</p>`},
+    {kind:'Understanding', q:'What is the exact difference between SCAN and LOOK disk scheduling?', a:`<p>Both sweep across the disk like an elevator, but <strong>SCAN</strong> always travels all the way to the physical disk ends (<code>0</code> or <code>max</code>) before reversing, whereas <strong>LOOK</strong> reverses immediately after serving the last pending request in that direction — saving wasted head movement.</p>`},
+    {kind:'Definition', q:'Differentiate Buffering, Caching, and Spooling with one example each (Hint #31).', a:`<p><strong>Buffering:</strong> temporary staging area smoothing speed/size mismatch (e.g. network/video stream buffer). <strong>Caching:</strong> fast copy of frequently accessed data for speed (e.g. disk blocks cached in RAM). <strong>Spooling:</strong> queuing jobs on disk for an exclusive non-shareable device (e.g. print spooler).</p>`},
+    {kind:'Understanding', q:'Compare a hard link and a symbolic (soft) link in Unix/Linux.', a:`<p>A <strong>hard link</strong> points directly to the same <em>inode</em> (data survives deleting the original name until link count hits 0; same filesystem only). A <strong>symbolic link</strong> has its own inode storing a <em>pathname</em> (can cross filesystems/link directories, but breaks into a dangling link if the target is deleted).</p>`}
   ]
 }
 ]);
@@ -2949,63 +3094,47 @@ addPast('csc308', [
 <script>
 /* 20-csc308-95-guide.js */
 setGuide('csc308', `
-<h3 class="nb">Format and marks</h3>
-<p><strong>CSC 308 — Operating Systems, first semester.</strong> Exam date <strong>Thu 10 Dec 2026, 11:30 am – 2:30 pm</strong>; meta format says <strong>3 units</strong>. The papers in the folder put the theory paper around this slot, so treat the duration as 2 hours and prepare for a theory + systems-heavy paper.</p>
-
-<h3 class="nb">What the markers reward</h3>
-<ul><li>Exact lecturer terminology: <em>process states</em>, <em>PCB</em>, <em>context switch</em>, <em>mutex/semaphore/monitor</em>, <em>critical section</em>, <em>FCFS/SJF/SRTF/priority/RR</em>, <em>Gantt chart</em>, <em>deadlock conditions</em>, <em>Banker\'s algorithm</em>, <em>paging/lru/belady/thrash</em>, <em>inode/allocation/access methods</em>, <em>disk scheduling</em>.</li>
-<li>Full working: for algorithms give the setup and the formula; for traces give the Gantt table; for deadlock give the condition walk.</li>
-<li>Why, not only what: why isolation, why mutex, why preemptive, why demand paging, why thrashing matters.</li>
-<li>Complexity where relevant (context switch cost, page fault cost, scheduler behaviour).</li>
-
-<h3 class="nb">Topic-by-topic likelihood</h3>
-<div class="tablewrap"><table><thead><tr><th>Topic</th><th>Likelihood</th><th>Why</th></tr></thead><tbody>
-<tr><td>OS foundations</td><td>High</td><td>Always an early short question.</td></tr>
-<tr><td>Processes</td><td>High</td><td>Core of theory paper; context switch.</td></tr>
-<tr><td>Scheduling</td><td>High</td><td>Gantt charts, average times, FCFS/RR.</td></tr>
-<tr><td>Synchronization</td><td>High</td><td>Mutex/semaphores/monitor; classic problems.</td></tr>
-<tr><td>Deadlock</td><td>High</td><td>Coffman conditions, Banker, prevention.</td></tr>
-<tr><td>Memory/paging</td><td>High</td><td>Virtual memory, page table, replacement, Belady.</td></tr>
-<tr><td>Files/IO</td><td>Medium</td><td>Inode, allocation, access methods, disk scheduling.</td></tr>
-<tr><td>Threads/concurrency</td><td>High</td><td>Threads vs processes; mutex; race conditions.</td></tr>
-<tr><td>IPC</td><td>High</td><td>Pipes, message passing, shared memory, RPC, Rust channels.</td></tr>
-<tr><td>Security</td><td>High</td><td>Protection goals, ACLs, authentication vs authorisation.</td></tr>
-<tr><td>Distributed/cloud</td><td>High</td><td>Replication, consistency, CAP, fault tolerance.</td></tr>
-<tr><td>Linux CLI</td><td>Medium</td><td>Shell, file ops, processes, permissions.</td></tr>
-</tbody></table></div>
-
-<h3 class="nb">Time plan (2-hour exam)</h3>
-<div class="tablewrap"><table><thead><tr><th>Minutes</th><th>Work</th></tr></thead><tbody>
-<tr><td>0-10</td><td>Scan paper, choose long question.</td></tr>
-<tr><td>10-40</td><td>Long question.</td></tr>
-<tr><td>40-70</td><td>Second question.</td></tr>
-<tr><td>70-100</td><td>Third question.</td></tr>
-<tr><td>100-120</td><td>Finish/loose marks; check traces.</td></tr>
-</tbody></table></div>
-
-<h3 class="nb">Cheat sheet</h3>
+<h3 class="nb">CONFIRMED Exam Format &amp; Rules (Tuesday Revision Class + LMS)</h3>
+<p><strong>CSC 308 — Operating Systems (Mr. Chiname Francis Enemuo).</strong> Exam date: <strong>Thu 10 Dec 2026, 11:30 am – 2:30 pm</strong>.</p>
 <ul>
-<li>OS functions: process, memory, file, device management; hardware→kernel→library→programs.</li>
-<li>PCB: PC, registers, memory limits, accounting, open files.</li>
-<li>Mutex = binary semaphore; semaphore counts permits; monitor adds condition variables.</li>
-<li>Deadlock conditions: mutual exclusion, hold-and-wait, no preemption, circular waiting.</li>
-<li>Banker: safety check before grant; refuse if unsafe.</li>
-<li>FCFS: non-preemptive, simple. SJF/SRTF: shortest first. RR: preemptive, quantum. Priority: aging.</li>
-<li>Waiting = start − arrival; TAT = completion − arrival; TAT = waiting + burst.</li>
-<li>Paging: pages/frames, page table, TLB, demand paging. Replacement: FIFO/LRU/Optimal. Belady anomaly.</li>
-<li>Thrashing: reduce multiprogramming.</li>
-<li>Inode: metadata + data block pointers; allocation: contiguous/linked/indexed.</li>
-<li>Disk scheduling: FCFS/SSTF/SCAN/C-SCAN/LOOK.</li>
+  <li><strong>Structure (Hint #29 &amp; LMS):</strong> <strong>6 questions total — Answer 4</strong>. <strong>Question 1 is COMPULSORY (20 marks)</strong>, plus any 3 of Questions 2–6.</li>
+  <li><strong>Style (Hint #2):</strong> Most questions are framed as <strong>CASE STUDIES</strong> — always tie your OS concepts directly to the scenario!</li>
+  <li><strong>Calculator Mandatory (Hint #23 &amp; LMS):</strong> Bring a functional scientific calculator for CPU scheduling, 4 KB paging/offset, TLB EAT, Effective Read Time, and disk scheduling math.</li>
+  <li><strong>Code Rule (Hints #7, #40 &amp; LMS):</strong> You will <strong>NOT be made to write Rust code</strong> from scratch — you <em>will</em> be given short code snippets (mutex, monitor, condvar) and asked to <strong>read and interpret</strong> them.</li>
 </ul>
 
-<h3 class="nb">Common traps</h3>
+<h3 class="nb">Complete 40-Point Tuesday Revision Map (What You MUST Know)</h3>
+<div class="tablewrap"><table><thead><tr><th>Hints #</th><th>Topic Area</th><th>Exact Exam Targets</th><th>Study Tab</th></tr></thead><tbody>
+  <tr><td><strong>#1–#2</strong></td><td>OS Foundations &amp; Case Studies</td><td>What an OS is &amp; its core functions; answering in case-study format</td><td><code>O1</code></td></tr>
+  <tr><td><strong>#3–#6</strong></td><td>Processes &amp; Threads (<strong>Week 2 VERY IMPORTANT</strong>)</td><td>Program execution stages/components (code, data, heap, stack, state, resources); 5-state lifecycle; <strong>PCB &amp; TCB components</strong></td><td><code>O2, O3</code></td></tr>
+  <tr><td><strong>#7–#8, #40</strong></td><td>Synchronization &amp; Code Reading</td><td>Interpret code snippets (NO writing Rust!); <strong>mutex, monitor, condvar</strong></td><td><code>O3, O4</code></td></tr>
+  <tr><td><strong>#9–#13</strong></td><td>CPU Scheduling (<strong>CONFIRMED COMING OUT!</strong>)</td><td>Preemptive vs non-preemptive; interactive vs batch fit; Gantt charts on paper; WT, TAT, Throughput</td><td><code>O5</code></td></tr>
+  <tr><td><strong>#14–#19</strong></td><td>Deadlocks (<strong>READ VERY WELL!</strong>)</td><td>Circular wait &amp; Hold-and-Wait; <strong>RAG arrow directions</strong> (<code>P→R</code> request, <code>R→P</code> assignment); 4 Coffman conditions; Prevention strategies; Banker's safe vs unsafe state</td><td><code>O6</code></td></tr>
+  <tr><td><strong>#20–#26</strong></td><td>Memory &amp; Virtual Memory (<strong>Week 7 Math!</strong>)</td><td>Contiguous allocation; <strong>4 KB = 4096 B</strong> paging &amp; offset calculations; <code>KB→B</code>; <strong>TLB &amp; EAT</strong>; draw <strong>FIFO, LRU, Optimal</strong> page replacement diagrams</td><td><code>O7</code></td></tr>
+  <tr><td><strong>#27–#28</strong></td><td>Linux CLI &amp; Permissions</td><td>Unix/Linux commands; calculating <code>rwx</code> octal permissions (<code>r=4, w=2, x=1</code>)</td><td><code>O12</code></td></tr>
+  <tr><td><strong>#30–#35</strong></td><td>I/O, Hit Ratio &amp; Disk Scheduling</td><td>Justify <strong>Polling vs Interrupts vs DMA</strong> per device; <strong>Buffering, Caching, Spooling</strong>; <strong>Effective Read Time &amp; Hit Ratio</strong> ("what does X% hit ratio mean?"); <strong>FCFS, SSTF, SCAN, LOOK</strong> (most cylinders = FCFS, starvation/stagnation = SSTF); absolute paths &amp; hard vs symbolic links</td><td><code>O8</code></td></tr>
+  <tr><td><strong>#37–#39</strong></td><td>Security, Access Control &amp; <code>umask</code></td><td>AuthN, AuthZ, Accountability; Access Control &amp; <strong>Buffer Overflow</strong>; <code>chmod</code>; <strong><code>umask</code></strong> (<code>default &amp; (~umask)</code> on <code>666</code> files / <code>777</code> dirs; change via <code>umask 027</code> for session or add to <code>~/.bashrc</code> / <code>/etc/profile</code> permanently)</td><td><code>O10, O12</code></td></tr>
+</tbody></table></div>
+
+<p><em>Priority note:</em> Weeks 10 (IPC — <code>O9</code>) and 12 (Distributed/Cloud — <code>O11</code>) were NOT on Mr. Francis's 40-point revision list or LMS notice — revise <code>O1–O8</code>, <code>O10</code>, and <code>O12</code> first with 90% of your energy!</p>
+
+<h3 class="nb">Must-Memorize Exam Formulas (Bring Calculator!)</h3>
 <ul>
-<li>Confusing process and thread (thread shares address space).</li>
-<li>Writing a long answer without the "why".</li>
-<li>Forgetting to release a mutex / sem; forgetting hold-and-wait.</li>
-<li>Using FIFO when LRU is required; forgetting Belady anomaly.</li>
+  <li><strong>CPU Scheduling:</strong> <code>TAT = Completion − Arrival</code>; <code>WT = TAT − Burst</code>; <code>Throughput = Completed / Total Time</code>.</li>
+  <li><strong>Paging (4 KB = 4096 B = 2<sup>12</sup> B):</strong> <code>p = ⌊LA / 4096⌋</code>; <code>d = LA mod 4096</code>; <code>PA = f × 4096 + d</code>.</li>
+  <li><strong>TLB EAT:</strong> <code>EAT = α(t<sub>TLB</sub> + t<sub>mem</sub>) + (1 − α)(t<sub>TLB</sub> + 2·t<sub>mem</sub>)</code>.</li>
+  <li><strong>Effective Read Time (Hit Ratio <code>h</code>):</strong> <code>ERT = h·t<sub>cache</sub> + (1 − h)·t<sub>miss</sub></code>.</li>
+  <li><strong>Permissions &amp; <code>umask</code>:</strong> <code>r=4, w=2, x=1</code>. New mode = <code>default &amp; (~umask)</code> (bitwise AND-NOT, NOT plain subtraction! Files start at <code>666</code>, dirs at <code>777</code>; e.g. <code>umask 027</code> → files <code>640</code>, dirs <code>750</code>; change temporarily with <code>umask 027</code> or permanently in <code>~/.bashrc</code>).</li>
 </ul>
-<p>Remaining gaps: Weeks 10-13 (IPC, security, distributed, Linux case studies) were previously treated as untaught; the Week 10 IPC, Week 11 Security and Week 12 Distributed slides plus the Linux CLI deck have now been added as topics O9-O12.</p>
+
+<h3 class="nb">High-Risk Traps to Avoid</h3>
+<ul>
+  <li><strong>RAG arrows:</strong> Request = <code>P → R</code>; Assignment = <code>R → P</code>. Never swap them!</li>
+  <li><strong>Banker's algorithm:</strong> Add <code>Allocation</code> (NOT <code>Max</code>!) back to <code>Work</code> when a process finishes.</li>
+  <li><strong>Round Robin WT:</strong> Always compute <code>WT = TAT − Burst</code>, never <code>FirstStart − Arrival</code>.</li>
+  <li><strong>SCAN vs LOOK:</strong> SCAN goes all the way to cylinder <code>0</code> or <code>max</code>; LOOK stops at the last request.</li>
+  <li><strong>Byte conversion:</strong> <code>4 KB = 4096 B</code>, NOT <code>4000 B</code>!</li>
+</ul>
 `);
 
 </script>

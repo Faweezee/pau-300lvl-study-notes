@@ -65,7 +65,7 @@ addTopics('csc308', [
     {h:'Worked example 2 (exam-level): Interpreting multi-threaded counter code', html:`<pre><code>let counter = Arc::new(Mutex::new(0));
 // Inside each of 4 spawned threads:
 let mut num = counter.lock().unwrap();
-*num += 1; // lock automatically released when `num` goes out of scope</code></pre>
+*num += 1; // lock automatically released when num goes out of scope</code></pre>
 <p><strong>Interpretation:</strong> Without <code>Mutex</code>, four threads reading-modifying-writing a shared counter interleave and lose updates (race condition). <code>Arc</code> lets all four threads safely own a handle to the same mutex; <code>lock()</code> blocks any other thread until the current guard <code>num</code> is dropped at the end of the scope, guaranteeing the final value is exactly <code>4</code>.</p>`},
     {h:'Common mistakes', html:`<ul><li>Listing page tables or open files as private to the TCB (those belong to the PCB and are shared!).</li><li>Forgetting the three private TCB execution items: <strong>Program Counter, Registers, and Stack Pointer</strong>.</li><li>Panicking about writing Rust from scratch — Mr. Francis confirmed you will <strong>NOT</strong> write Rust code, only <em>read and interpret</em> short snippets!</li></ul>`},
     {h:'How it connects', html:`<p>Shared memory among threads is why Synchronization (O4 — mutex, monitor, condvar) is mandatory, and why TCBs sit inside the scheduler's ready queues (O5).</p>`},
