@@ -1,59 +1,43 @@
 setGuide('csc308', `
-<h3 class="nb">Format and marks</h3>
-<p><strong>CSC 308 — Operating Systems, first semester.</strong> Exam date <strong>Thu 10 Dec 2026, 11:30 am – 2:30 pm</strong>; meta format says <strong>3 units</strong>. The papers in the folder put the theory paper around this slot, so treat the duration as 2 hours and prepare for a theory + systems-heavy paper.</p>
-
-<h3 class="nb">What the markers reward</h3>
-<ul><li>Exact lecturer terminology: <em>process states</em>, <em>PCB</em>, <em>context switch</em>, <em>mutex/semaphore/monitor</em>, <em>critical section</em>, <em>FCFS/SJF/SRTF/priority/RR</em>, <em>Gantt chart</em>, <em>deadlock conditions</em>, <em>Banker\'s algorithm</em>, <em>paging/lru/belady/thrash</em>, <em>inode/allocation/access methods</em>, <em>disk scheduling</em>.</li>
-<li>Full working: for algorithms give the setup and the formula; for traces give the Gantt table; for deadlock give the condition walk.</li>
-<li>Why, not only what: why isolation, why mutex, why preemptive, why demand paging, why thrashing matters.</li>
-<li>Complexity where relevant (context switch cost, page fault cost, scheduler behaviour).</li>
-
-<h3 class="nb">Topic-by-topic likelihood</h3>
-<div class="tablewrap"><table><thead><tr><th>Topic</th><th>Likelihood</th><th>Why</th></tr></thead><tbody>
-<tr><td>OS foundations</td><td>High</td><td>Always an early short question.</td></tr>
-<tr><td>Processes</td><td>High</td><td>Core of theory paper; context switch.</td></tr>
-<tr><td>Scheduling</td><td>High</td><td>Gantt charts, average times, FCFS/RR.</td></tr>
-<tr><td>Synchronization</td><td>High</td><td>Mutex/semaphores/monitor; classic problems.</td></tr>
-<tr><td>Deadlock</td><td>High</td><td>Coffman conditions, Banker, prevention.</td></tr>
-<tr><td>Memory/paging</td><td>High</td><td>Virtual memory, page table, replacement, Belady.</td></tr>
-<tr><td>Files/IO</td><td>Medium</td><td>Inode, allocation, access methods, disk scheduling.</td></tr>
-<tr><td>Threads/concurrency</td><td>High</td><td>Threads vs processes; mutex; race conditions.</td></tr>
-<tr><td>IPC</td><td>High</td><td>Pipes, message passing, shared memory, RPC, Rust channels.</td></tr>
-<tr><td>Security</td><td>High</td><td>Protection goals, ACLs, authentication vs authorisation.</td></tr>
-<tr><td>Distributed/cloud</td><td>High</td><td>Replication, consistency, CAP, fault tolerance.</td></tr>
-<tr><td>Linux CLI</td><td>Medium</td><td>Shell, file ops, processes, permissions.</td></tr>
-</tbody></table></div>
-
-<h3 class="nb">Time plan (2-hour exam)</h3>
-<div class="tablewrap"><table><thead><tr><th>Minutes</th><th>Work</th></tr></thead><tbody>
-<tr><td>0-10</td><td>Scan paper, choose long question.</td></tr>
-<tr><td>10-40</td><td>Long question.</td></tr>
-<tr><td>40-70</td><td>Second question.</td></tr>
-<tr><td>70-100</td><td>Third question.</td></tr>
-<tr><td>100-120</td><td>Finish/loose marks; check traces.</td></tr>
-</tbody></table></div>
-
-<h3 class="nb">Cheat sheet</h3>
+<h3 class="nb">CONFIRMED Exam Format &amp; Rules (Tuesday Revision Class + LMS)</h3>
+<p><strong>CSC 308 — Operating Systems (Mr. Chiname Francis Enemuo).</strong> Exam date: <strong>Thu 10 Dec 2026, 11:30 am – 2:30 pm</strong>.</p>
 <ul>
-<li>OS functions: process, memory, file, device management; hardware→kernel→library→programs.</li>
-<li>PCB: PC, registers, memory limits, accounting, open files.</li>
-<li>Mutex = binary semaphore; semaphore counts permits; monitor adds condition variables.</li>
-<li>Deadlock conditions: mutual exclusion, hold-and-wait, no preemption, circular waiting.</li>
-<li>Banker: safety check before grant; refuse if unsafe.</li>
-<li>FCFS: non-preemptive, simple. SJF/SRTF: shortest first. RR: preemptive, quantum. Priority: aging.</li>
-<li>Waiting = start − arrival; TAT = completion − arrival; TAT = waiting + burst.</li>
-<li>Paging: pages/frames, page table, TLB, demand paging. Replacement: FIFO/LRU/Optimal. Belady anomaly.</li>
-<li>Thrashing: reduce multiprogramming.</li>
-<li>Inode: metadata + data block pointers; allocation: contiguous/linked/indexed.</li>
-<li>Disk scheduling: FCFS/SSTF/SCAN/C-SCAN/LOOK.</li>
+  <li><strong>Structure (Hint #29 &amp; LMS):</strong> <strong>6 questions total — Answer 4</strong>. <strong>Question 1 is COMPULSORY (20 marks)</strong>, plus any 3 of Questions 2–6.</li>
+  <li><strong>Style (Hint #2):</strong> Most questions are framed as <strong>CASE STUDIES</strong> — always tie your OS concepts directly to the scenario!</li>
+  <li><strong>Calculator Mandatory (Hint #23 &amp; LMS):</strong> Bring a functional scientific calculator for CPU scheduling, 4 KB paging/offset, TLB EAT, Effective Read Time, and disk scheduling math.</li>
+  <li><strong>Code Rule (Hints #7, #40 &amp; LMS):</strong> You will <strong>NOT be made to write Rust code</strong> from scratch — you <em>will</em> be given short code snippets (mutex, monitor, condvar) and asked to <strong>read and interpret</strong> them.</li>
 </ul>
 
-<h3 class="nb">Common traps</h3>
+<h3 class="nb">Complete 40-Point Tuesday Revision Map (What You MUST Know)</h3>
+<div class="tablewrap"><table><thead><tr><th>Hints #</th><th>Topic Area</th><th>Exact Exam Targets</th><th>Study Tab</th></tr></thead><tbody>
+  <tr><td><strong>#1–#2</strong></td><td>OS Foundations &amp; Case Studies</td><td>What an OS is &amp; its core functions; answering in case-study format</td><td><code>O1</code></td></tr>
+  <tr><td><strong>#3–#6</strong></td><td>Processes &amp; Threads (<strong>Week 2 VERY IMPORTANT</strong>)</td><td>Program execution stages/components (code, data, heap, stack, state, resources); 5-state lifecycle; <strong>PCB &amp; TCB components</strong></td><td><code>O2, O3</code></td></tr>
+  <tr><td><strong>#7–#8, #40</strong></td><td>Synchronization &amp; Code Reading</td><td>Interpret code snippets (NO writing Rust!); <strong>mutex, monitor, condvar</strong></td><td><code>O3, O4</code></td></tr>
+  <tr><td><strong>#9–#13</strong></td><td>CPU Scheduling (<strong>CONFIRMED COMING OUT!</strong>)</td><td>Preemptive vs non-preemptive; interactive vs batch fit; Gantt charts on paper; WT, TAT, Throughput</td><td><code>O5</code></td></tr>
+  <tr><td><strong>#14–#19</strong></td><td>Deadlocks (<strong>READ VERY WELL!</strong>)</td><td>Circular wait &amp; Hold-and-Wait; <strong>RAG arrow directions</strong> (<code>P→R</code> request, <code>R→P</code> assignment); 4 Coffman conditions; Prevention strategies; Banker's safe vs unsafe state</td><td><code>O6</code></td></tr>
+  <tr><td><strong>#20–#26</strong></td><td>Memory &amp; Virtual Memory (<strong>Week 7 Math!</strong>)</td><td>Contiguous allocation; <strong>4 KB = 4096 B</strong> paging &amp; offset calculations; <code>KB→B</code>; <strong>TLB &amp; EAT</strong>; draw <strong>FIFO, LRU, Optimal</strong> page replacement diagrams</td><td><code>O7</code></td></tr>
+  <tr><td><strong>#27–#28</strong></td><td>Linux CLI &amp; Permissions</td><td>Unix/Linux commands; calculating <code>rwx</code> octal permissions (<code>r=4, w=2, x=1</code>)</td><td><code>O12</code></td></tr>
+  <tr><td><strong>#30–#35</strong></td><td>I/O, Hit Ratio &amp; Disk Scheduling</td><td>Justify <strong>Polling vs Interrupts vs DMA</strong> per device; <strong>Buffering, Caching, Spooling</strong>; <strong>Effective Read Time &amp; Hit Ratio</strong> ("what does X% hit ratio mean?"); <strong>FCFS, SSTF, SCAN, LOOK</strong> (most cylinders = FCFS, starvation/stagnation = SSTF); absolute paths &amp; hard vs symbolic links</td><td><code>O8</code></td></tr>
+  <tr><td><strong>#37–#39</strong></td><td>Security, Access Control &amp; <code>umask</code></td><td>AuthN, AuthZ, Accountability; Access Control &amp; <strong>Buffer Overflow</strong>; <code>chmod</code>; <strong><code>umask</code></strong> (<code>default &amp; (~umask)</code> on <code>666</code> files / <code>777</code> dirs; change via <code>umask 027</code> for session or add to <code>~/.bashrc</code> / <code>/etc/profile</code> permanently)</td><td><code>O10, O12</code></td></tr>
+</tbody></table></div>
+
+<p><em>Priority note:</em> Weeks 10 (IPC — <code>O9</code>) and 12 (Distributed/Cloud — <code>O11</code>) were NOT on Mr. Francis's 40-point revision list or LMS notice — revise <code>O1–O8</code>, <code>O10</code>, and <code>O12</code> first with 90% of your energy!</p>
+
+<h3 class="nb">Must-Memorize Exam Formulas (Bring Calculator!)</h3>
 <ul>
-<li>Confusing process and thread (thread shares address space).</li>
-<li>Writing a long answer without the "why".</li>
-<li>Forgetting to release a mutex / sem; forgetting hold-and-wait.</li>
-<li>Using FIFO when LRU is required; forgetting Belady anomaly.</li>
+  <li><strong>CPU Scheduling:</strong> <code>TAT = Completion − Arrival</code>; <code>WT = TAT − Burst</code>; <code>Throughput = Completed / Total Time</code>.</li>
+  <li><strong>Paging (4 KB = 4096 B = 2<sup>12</sup> B):</strong> <code>p = ⌊LA / 4096⌋</code>; <code>d = LA mod 4096</code>; <code>PA = f × 4096 + d</code>.</li>
+  <li><strong>TLB EAT:</strong> <code>EAT = α(t<sub>TLB</sub> + t<sub>mem</sub>) + (1 − α)(t<sub>TLB</sub> + 2·t<sub>mem</sub>)</code>.</li>
+  <li><strong>Effective Read Time (Hit Ratio <code>h</code>):</strong> <code>ERT = h·t<sub>cache</sub> + (1 − h)·t<sub>miss</sub></code>.</li>
+  <li><strong>Permissions &amp; <code>umask</code>:</strong> <code>r=4, w=2, x=1</code>. New mode = <code>default &amp; (~umask)</code> (bitwise AND-NOT, NOT plain subtraction! Files start at <code>666</code>, dirs at <code>777</code>; e.g. <code>umask 027</code> → files <code>640</code>, dirs <code>750</code>; change temporarily with <code>umask 027</code> or permanently in <code>~/.bashrc</code>).</li>
 </ul>
-<p>Remaining gaps: Weeks 10-13 (IPC, security, distributed, Linux case studies) were previously treated as untaught; the Week 10 IPC, Week 11 Security and Week 12 Distributed slides plus the Linux CLI deck have now been added as topics O9-O12.</p>
+
+<h3 class="nb">High-Risk Traps to Avoid</h3>
+<ul>
+  <li><strong>RAG arrows:</strong> Request = <code>P → R</code>; Assignment = <code>R → P</code>. Never swap them!</li>
+  <li><strong>Banker's algorithm:</strong> Add <code>Allocation</code> (NOT <code>Max</code>!) back to <code>Work</code> when a process finishes.</li>
+  <li><strong>Round Robin WT:</strong> Always compute <code>WT = TAT − Burst</code>, never <code>FirstStart − Arrival</code>.</li>
+  <li><strong>SCAN vs LOOK:</strong> SCAN goes all the way to cylinder <code>0</code> or <code>max</code>; LOOK stops at the last request.</li>
+  <li><strong>Byte conversion:</strong> <code>4 KB = 4096 B</code>, NOT <code>4000 B</code>!</li>
+</ul>
 `);
