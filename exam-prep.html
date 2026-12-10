@@ -71,7 +71,7 @@ html[data-theme="light"] .subnav{background:#e5efe6;color:#12301f}
 
 main{max-width:50rem;margin:0 auto;padding:0 1rem 6rem}
 .wide{max-width:62rem}
-.topic{padding-top:2.6rem;border-top:1px solid var(--line);margin-top:2.4rem;content-visibility:auto;contain-intrinsic-size:auto 4000px}
+.topic{padding-top:2.6rem;border-top:1px solid var(--line);margin-top:2.4rem}
 .topic:first-of-type{border-top:0;margin-top:0}
 .meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
 .diff{letter-spacing:.1em}
@@ -12537,7 +12537,13 @@ function route() {
       spy = new IntersectionObserver(es => {
         for (const e of es) if (e.isIntersecting) {
           const key = e.target.dataset.tid || e.target.id.split('-').pop();
-          subnav.querySelectorAll('a').forEach(a => { if (a.dataset.t === key) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({behavior:'instant', block:'nearest', inline:'nearest'}); } else a.removeAttribute('aria-current'); });
+          subnav.querySelectorAll('a').forEach(a => {
+            if (a.dataset.t === key) {
+              a.setAttribute('aria-current', 'true');
+              const r = a.getBoundingClientRect(), sr = subnav.getBoundingClientRect();
+              if (r.left < sr.left || r.right > sr.right) subnav.scrollLeft += (r.left - sr.left) - (sr.width - r.width) / 2;
+            } else a.removeAttribute('aria-current');
+          });
         }
       }, { rootMargin: '-120px 0px -70% 0px' });
       app.querySelectorAll('section.topic').forEach(s => spy.observe(s));
@@ -12551,6 +12557,8 @@ addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
   if (g) { location.hash = g.dataset.go === 'home' ? '#home' : '#' + g.dataset.go; }
+  const sa = e.target.closest('#subnav a[href^="#"]');
+  if (sa && location.hash === sa.getAttribute('href')) { e.preventDefault(); route(); }
   if (!e.target.closest('.search')) $('#results').classList.remove('on');
 });
 document.addEventListener('change', e => {
