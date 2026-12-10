@@ -1,241 +1,208 @@
 addTopics('sen301', [
-  {
-    id: 'S1',
-    title: 'Systems Thinking, IT vs IS & the SDLC (Waterfall, Prototyping, Agile)',
-    short: 'Systems & SDLC',
-    meta: 'Weeks 1–2 · Lectures 1–2 · Exam Q1 & Q2',
-    difficulty: 2,
-    exam: 'Guaranteed Section A (Q1/Q2)',
-    sections: [
-      {
-        kind: 'idea',
-        html: `An <strong>Information System (IS)</strong> is a socio-technical system of people, processes, data, and technology — NOT just hardware/software (IT). Building one reliably requires <strong>systems thinking</strong> (boundary, environment, inputs/outputs, control, feedback, emergent properties) guided by an iterative <strong>Software Development Life Cycle (SDLC)</strong>.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Software projects fail most often when teams jump straight into coding or pick a database/framework before understanding the business problem. Separating <strong>analysis</strong> (what the system must do) from <strong>logical design</strong> (how objects collaborate) and <strong>physical design</strong> (specific technology) prevents expensive rework and unstable object models.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>Confusing <strong>IT</strong> with <strong>IS</strong> is like confusing bricks and plumbing (IT) with a working hospital (IS). Buying faster servers does not fix a broken patient-intake workflow — you must redesign the whole system (people, rules, records, and software) together.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Core definitions (Lectures 1–2)',
-        html: `<ul>
-  <li><strong>System Characteristics:</strong> <em>Boundary</em> (what is inside vs outside system control), <em>Environment</em> (external actors/systems outside the boundary), <em>Input/Output</em> (data/events entering and leaving), <em>Control</em> (rules/validations enforcing correctness), <em>Feedback</em> (monitoring outputs to adjust behaviour), and <em>Emergent Properties</em> (system-wide capabilities like real-time analytics that no single part has alone).</li>
-  <li><strong>IT vs IS:</strong> <strong>IT</strong> = hardware, software, networks, databases. <strong>IS</strong> = IT + people + business processes + organizational data working together toward business goals.</li>
-  <li><strong>SDLC Phases:</strong> Planning → Analysis → Design (Logical then Physical) → Implementation → Testing/Verification → Deployment &amp; Maintenance.</li>
-  <li><strong>Coupling &amp; Cohesion:</strong> Aim for <strong>low coupling</strong> (minimal inter-module dependencies) and <strong>high cohesion</strong> (each class/module has one clear, focused responsibility).</li>
-</ul>`
-      },
-      {
-        h: 'Comparing SDLC Methodologies (Exam Q2b)',
-        html: `<div class="tablewrap"><table><thead><tr><th>Methodology</th><th>How it works</th><th>Best fit</th><th>Risk for unclear, reliability-critical systems</th></tr></thead><tbody>
-  <tr><td><strong>Waterfall</strong></td><td>Strict sequential phases; sign-off before next phase</td><td>Stable, well-understood requirements</td><td>High risk — unclear requirements freeze errors until late testing</td></tr>
-  <tr><td><strong>Throwaway Prototyping</strong></td><td>Build quick, disposable mockups during analysis to clarify requirements, then discard and build cleanly</td><td>Unclear requirements where reliability matters</td><td>Great for clarifying requirements early without shipping hacky code</td></tr>
-  <tr><td><strong>Agile (Iterative/Incremental)</strong></td><td>Short time-boxed sprints delivering working increments with continuous stakeholder feedback</td><td>Evolving requirements, rapid value delivery</td><td>Strong adaptability, but reliability-critical systems still need disciplined architecture &amp; verification</td></tr>
-</tbody></table></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Early commitment to technology (Exam Q2c):</strong> Choosing a specific vendor/database during analysis forces physical constraints into the domain model, undermining object-model stability whenever tech changes.</li>
-  <li><strong>Treating Agile as "no design":</strong> Agile still uses iterative OOAD refinement — classes, attributes, and behaviours evolve across sprints.</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p><strong>Exam Q1 (17 mks)</strong> tested systems characteristics during computerization, IT vs IS confusion, and why OO beats process-centred modelling. <strong>Exam Q2 (16 mks)</strong> tested iterative SDLC refinement, comparing Waterfall vs Throwaway Prototyping vs Agile, and why early tech commitment hurts quality.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Understanding', q: 'Distinguish between Information Technology (IT) and an Information System (IS).', a: '<p><strong>IT</strong> refers strictly to technical infrastructure (hardware, software, networks, databases). An <strong>IS</strong> is the complete socio-technical system combining IT, people, business procedures, and organizational data to achieve business goals.</p>' },
-      { kind: 'Application', q: 'How does computerizing a manual system change its boundary, control, feedback, and emergent properties?', a: '<p>The <strong>boundary</strong> expands to automate tasks formerly done by clerks; <strong>control</strong> shifts from manual checks to automated validation rules; <strong>feedback</strong> becomes near-real-time (dashboards, alerts); and new <strong>emergent properties</strong> appear (audit trails, instant cross-branch reporting) that no paper ledger had.</p>' },
-      { kind: 'Exam style', marks: 6, q: 'Why is Throwaway Prototyping often safer than Waterfall for a reliability-critical system with unclear requirements?', a: '<p>Waterfall locks in misunderstood requirements early and discovers defects too late. Throwaway Prototyping lets stakeholders validate screens and workflows cheaply during analysis, then <em>discards</em> the quick-and-dirty prototype so the production system is engineered cleanly for high reliability.</p>' },
-      { kind: 'Understanding', q: 'Why does early commitment to a specific technology undermine object-model stability?', a: '<p>Binding analysis to a specific database, UI framework, or vendor couples domain classes to physical implementation details. When requirements or technology change, the entire domain model must be rewritten instead of just the physical layer.</p>' },
-      { kind: 'Definition', q: 'Define coupling and cohesion and state the OO design goal.', a: '<p><strong>Coupling</strong> is the degree of interdependence between modules/classes; <strong>cohesion</strong> is how closely related the responsibilities inside a single module/class are. The OO goal is <strong>low coupling and high cohesion</strong>.</p>' },
-      { kind: 'Tricky', q: 'How does iterative refinement in the SDLC help refine classes, attributes, and behaviours?', a: '<p>Each iteration revisits analysis and design with fresh stakeholder feedback: initial coarse domain nouns become cohesive classes, missing attributes/constraints emerge, and responsibilities are redistributed to reduce coupling.</p>' }
-    ]
-  },
-  {
-    id: 'S2',
-    title: 'Object-Oriented Analysis & UML (Notation vs Methodology)',
-    short: 'OO & UML',
-    meta: 'Week 2–3 · Lectures 2–3 · Exam Q1(c) & Q3',
-    difficulty: 2,
-    exam: 'High — Section A (Q1c & Q3)',
-    sections: [
-      {
-        kind: 'idea',
-        html: `<strong>Object-Oriented Analysis and Design (OOAD)</strong> models a system around real-world <strong>objects</strong> that bundle state (attributes) and behaviour (methods) together — making models far more resilient to change than structured process-centred methods. <strong>UML</strong> is the standardized <em>visual notation</em> for drawing those models, NOT a development methodology.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Structured/process-centred methods (DFDs, separate data and procedures) scatter business logic across functions: changing one data structure ripples through dozens of procedures. OOAD localizes data and the operations on it inside cohesive classes so real-world concepts map 1-to-1 to software entities.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p><strong>UML vs Methodology:</strong> Musical staff notation (UML) lets any musician read and write a symphony, but it does not tell you <em>how</em> to compose a song or in what order to rehearse (Methodology — e.g. Unified Process, Scrum, Agile). You need both!</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Core OO principles & UML basics (Lectures 2–3)',
-        html: `<ul>
-  <li><strong>Class &amp; Object:</strong> A <em>class</em> is a blueprint defining attributes and operations; an <em>object</em> is a runtime instance with unique identity, state, and behaviour.</li>
-  <li><strong>Encapsulation:</strong> Bundling data and methods while hiding internal representation behind a controlled public interface (protects invariants).</li>
-  <li><strong>Abstraction:</strong> Exposing only the essential features relevant to a given perspective while suppressing irrelevant detail.</li>
-  <li><strong>Inheritance (Generalization):</strong> A subclass inherits attributes and operations from a superclass (<code>is-a</code> relationship) and may extend or override them.</li>
-  <li><strong>Polymorphism:</strong> Different subclasses respond to the same message/operation in their own specialized way (e.g., <code>Payment.process()</code> behaving differently for <code>CardPayment</code> vs <code>BankTransfer</code>).</li>
-  <li><strong>UML (Unified Modeling Language):</strong> A standard visual <em>notation</em> (14 diagram types grouped into Structural and Behavioural) — it defines diagram syntax/semantics, NOT project lifecycle steps.</li>
-</ul>`
-      },
-      {
-        h: 'How UML diagrams bridge Analysis to Logical Design (Exam Q3b–c)',
-        html: `<ol class="steps">
-  <li><strong>Use-Case Diagrams</strong> capture the system boundary, external actors, and high-level user goals.</li>
-  <li><strong>Use-Case Narratives (Descriptions)</strong> spell out main/alternate flows, preconditions, and postconditions — exposing candidate domain nouns (classes/attributes) and verbs (operations).</li>
-  <li><strong>Class Diagrams</strong> formalize those nouns and verbs into a cohesive logical design with multiplicities, associations, and interfaces.</li>
+{
+  id:'S1',
+  title:'Software Crisis, Inherent Complexity (Brooks, Booch & Gall\'s Law) & OO Decomposition',
+  short:'Complexity & OOD',
+  meta:'Weeks 1–2 · Lecture Note Wk 1 · Lectures 1 & 2 · Class Notes 1–5, 7–9',
+  difficulty:2,
+  exam:'Core Foundation · Essay / Q1c',
+  sections:[
+    {kind:'idea', html:`Industrial-strength software is <em>inherently</em> complex — not because developers code poorly, but because of four fundamental realities (Booch). Trying to beat that complexity with traditional top-down <strong>algorithmic decomposition</strong> collapses past ~100,000 lines of code; <strong>object-oriented decomposition</strong> manages complexity by mirroring nature's five attributes of complex systems and building stable, collaborating domain objects.`},
+    {h:'Why it exists: The "Software Crisis" as a Normal Malady', html:`<p>The <strong>Software Crisis</strong> is the industry's long-standing inability to deliver large systems <strong>on time</strong>, <strong>within budget</strong>, and <strong>aligned with user requirements</strong> (squandered time, drained budgets, mismatched requirements — Class Note 2). As <strong>Fred Brooks</strong> argued, software complexity is an <em>essential</em> property, not merely an accidental one (though engineers must eliminate arbitrary/accidental complexity).</p>
+<p><strong>Grady Booch</strong> pushed this further with a provocative thesis: a malady that has persisted for decades is no longer a crisis — it is <strong>"normal"</strong>. Industrial systems reaching millions of lines of code exceed raw human intellectual capacity for total comprehension. Therefore, software engineers must stop treating complexity as a bug to wish away and instead treat it as an <strong>inherent force to be engineered around</strong> using systematic software engineering frameworks.</p>`},
+    {h:'An everyday analogy', html:`<p>Building a backyard shed needs no blueprint — one carpenter keeps the entire design in their head. Building a 60-storey skyscraper cannot be done by improvising bricks on site: you need standardized steel girders, floor-by-floor subsystems (plumbing, electrical, structural), and clear interfaces between teams. Software is even harder than skyscrapers because software lacks uniform physical building codes and has billions of discrete states.</p>`},
+    {kind:'def', h:'Booch\'s 4 Core Causes of Inherent Software Complexity (Lecture 2 & Class Notes 2, 3, 7)', html:`<p>Booch organizes the four root causes along two axes — <strong>External World vs Internal Code</strong> and <strong>Human Limitation vs Physical/System Limitation</strong>:</p>
+<div class="tablewrap"><table><thead><tr><th>Cause</th><th>Axis</th><th>Why it makes large software unavoidably complex</th></tr></thead><tbody>
+  <tr><td><strong>1. Complexity of the Problem Domain</strong></td><td>External World · Human Limitation</td><td>Stakeholder requirements are nebulous and constantly evolving. A <strong>communication gap</strong> exists: users understand business needs but lack software vocabulary, while developers lack deep domain expertise (e.g. air traffic control or hydroponics).</td></tr>
+  <tr><td><strong>2. Difficulty of Managing the Development Process</strong></td><td>Internal Code · Human Limitation</td><td>Large systems require teams, yet adding developers creates a <strong>non-linear explosion in communication overhead</strong>. The architect's hardest job is preserving the <em>"unity and integrity of design"</em> across a cognitively dispersed team.</td></tr>
+  <tr><td><strong>3. Flexibility Possible Through Software</strong></td><td>Internal Code · Physical/System Limitation</td><td>Software is <em>"seductively flexible"</em>. Unlike construction (which uses uniform building codes and prefabricated steel girders), developers often hand-craft primitives from scratch, making software a labour-intensive custom craft with too many ways to build the same thing.</td></tr>
+  <tr><td><strong>4. Problems of Characterizing Discrete System State Transitions</strong></td><td>External World · Physical/System Limitation</td><td>In a continuous physical system (like a tossed ball), small input changes cause small output changes. Software is a <strong>discrete system</strong> suffering a <strong>combinatorial explosion of states</strong>: a single bit-flip can corrupt behaviour non-deterministically, making <strong>exhaustive mathematical testing of a large codebase impossible</strong>.</td></tr>
+</tbody></table></div>`},
+    {h:'How it works: Booch\'s 5 Attributes of a Complex System & Gall\'s Law (Lecture 2 & Class Notes 4–5, 9)', html:`<p>Complex systems that survive in nature and engineering share <strong>five canonical attributes</strong>:</p>
+<ol class="steps">
+  <li><strong>Hierarchic Structure:</strong> Complex systems are <em>"nearly decomposable"</em> — composed of interrelated subsystems, which in turn contain smaller subsystems, until reaching elementary parts.</li>
+  <li><strong>Relative Primitives:</strong> What counts as an atomic "primitive" depends entirely on the observer's level of abstraction. <em>Classic lecture example:</em> a <strong>NAND gate</strong> is a primitive to a computer architect, yet a complex system of transistors to a circuit designer.</li>
+  <li><strong>Separation of Concerns (Cohesion vs Coupling):</strong> <strong>Intracomponent linkages</strong> (high-frequency internal dynamics within a module) are significantly <em>stronger</em> than <strong>intercomponent linkages</strong> (low-frequency interactions across modules). This allows engineers to study and modify one component's internals in relative isolation.</li>
+  <li><strong>Common Patterns:</strong> Nature exhibits an <em>"economy of expression"</em> — reusing identical mechanisms across domains (e.g., vascular transport systems in both plants and animals; design patterns and reusable classes in software).</li>
+  <li><strong>Stable Intermediate Forms (Gall's Law):</strong> John Gall observed: <em>"A complex system that works is invariably found to have evolved from a simple system that worked. A complex system designed from scratch never works and cannot be patched up to make it work."</em> <strong>Stability must be earned, not decreed!</strong></li>
 </ol>
-<p><strong>Risk of UML without systems thinking (Exam Q3c):</strong> Drawing pretty UML diagrams in isolation produces fragmented, inconsistent models ("diagram-driven development") that miss cross-cutting business goals, external environment constraints, and feedback loops.</p>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Calling UML a methodology:</strong> Always state explicitly that UML is a <strong>notation</strong> (language), whereas UP/Agile/Waterfall are <strong>methodologies</strong> (processes).</li>
-  <li><strong>Overusing inheritance instead of composition:</strong> Use inheritance only for true <code>is-a</code> subtypes; use composition/aggregation for <code>has-a</code> parts.</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p><strong>Exam Q3 (16 mks)</strong> directly tested: (a) why UML is a notation rather than a methodology, (b) how use-case diagrams, narratives, and class diagrams bridge analysis to logical design, and (c) risks of using UML without systems thinking.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Exam style', marks: 5, q: 'Why is UML described as a notation rather than a methodology, and what does this imply for OOAD practice?', a: '<p>UML defines a standardized visual vocabulary (symbols and rules for diagrams), NOT a step-by-step process or lifecycle. Therefore, teams must pair UML with a methodology (such as Unified Process or Agile) to decide <em>which</em> diagrams to draw, <em>when</em> to refine them, and <em>who</em> validates them.</p>' },
-      { kind: 'Understanding', q: 'Why is OO modelling more natural and resilient than structured process-centred modelling?', a: '<p>Business processes change frequently, while core domain entities (Customer, Order, Account) stay relatively stable. OO aligns software directly with domain entities and encapsulates their data + behaviour together, isolating change.</p>' },
-      { kind: 'Definition', q: 'Explain encapsulation, abstraction, inheritance, and polymorphism concisely.', a: '<p><strong>Encapsulation:</strong> hiding internal data behind a controlled interface. <strong>Abstraction:</strong> exposing essential features while hiding detail. <strong>Inheritance:</strong> subclass reusing/specializing a superclass (<code>is-a</code>). <strong>Polymorphism:</strong> one interface, multiple concrete implementations.</p>' },
-      { kind: 'Application', q: 'How do use-case diagrams, use-case narratives, and class diagrams work together from analysis to logical design?', a: '<p>Use-case diagrams scope actors and goals; use-case narratives detail step-by-step interactions (revealing domain nouns and verbs); class diagrams turn those nouns/verbs into classes, attributes, operations, and relationships.</p>' },
-      { kind: 'Exam style', marks: 5, q: 'What are the risks of drawing UML diagrams without systems thinking on a large project?', a: '<p>Teams optimize local diagrams while missing the overall system boundary, stakeholder goals, external interfaces, and emergent interactions — creating inconsistent diagrams, duplicated classes, and software that passes syntax checks but fails the business.</p>' },
-      { kind: 'Tricky', q: 'Is "Car has an Engine" inheritance or composition? Why?', a: '<p><strong>Composition</strong> (strong <code>has-a</code>): an Engine is a part of a Car, not a subtype of Car.</p>' }
-    ]
-  },
-  {
-    id: 'S3',
-    title: 'Requirements Elicitation, Functional vs Non-Functional & Interviews',
-    short: 'Requirements',
-    meta: 'Week 3 · Lecture 3 · Exam Q5 & Q6',
-    difficulty: 2,
-    exam: 'Guaranteed Section B (Q5/Q6)',
-    sections: [
-      {
-        kind: 'idea',
-        html: `<strong>Requirements analysis</strong> discovers and classifies what a system must do (<strong>functional requirements</strong>) and how well it must perform (<strong>non-functional requirements</strong>) using elicitation techniques such as <strong>top-down</strong> and <strong>bottom-up interviews</strong>, questionnaires, observation, and document analysis.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Building the wrong system perfectly is still a total failure. Clear, testable requirements in a Software Requirements Specification (SRS) give stakeholders and developers a shared contract before design begins.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>Ordering a custom suit: <strong>functional requirements</strong> are the features ("two pockets, zip fly, dark blue wool"); <strong>non-functional requirements</strong> are the quality constraints ("ready by Friday, tear-resistant stitching, breathable in 35 °C heat").</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Functional vs Non-Functional Requirements & Prioritisation',
-        html: `<ul>
-  <li><strong>Functional Requirements (FR):</strong> Specific behaviours, services, or business rules the system must perform (e.g., <em>"The system shall verify that a customer has no overdue videos before allowing a new rental"</em>).</li>
-  <li><strong>Non-Functional Requirements (NFR):</strong> Quality attributes and constraints on how the system operates — <strong>Performance</strong> (response time), <strong>Security</strong> (authentication/access control), <strong>Reliability/Availability</strong>, <strong>Usability</strong>, <strong>Maintainability</strong>, <strong>Compliance/Auditability</strong>.</li>
-  <li><strong>MoSCoW Prioritisation:</strong> <strong>M</strong>ust have, <strong>S</strong>hould have, <strong>C</strong>ould have, <strong>W</strong>on't have (this release).</li>
-</ul>`
-      },
-      {
-        h: 'Top-Down vs Bottom-Up Interviewing (Exam Q5)',
-        html: `<div class="ext"><span class="tag">Outside slides — Exam Q5 Detail</span>Top-down vs bottom-up interviewing was tested for 16 marks in Exam Q5 (2025/26) though not covered in detail in the summary slide decks; standard systems-analysis definitions are provided here.</div>
-<div class="tablewrap"><table><thead><tr><th>Dimension</th><th>Top-Down Interview (Funnel)</th><th>Bottom-Up Interview (Pyramid)</th></tr></thead><tbody>
-  <tr><td><strong>Flow</strong></td><td>Starts with broad, open-ended strategic questions and narrows down to specific technical details</td><td>Starts with specific, concrete operational facts/incidents and generalizes upward to root causes &amp; policy</td></tr>
-  <tr><td><strong>Best interviewees</strong></td><td>Executives, managers, policy owners</td><td>Front-line staff, engineers, incident responders</td></tr>
-  <tr><td><strong>When to use (5 instances)</strong></td><td>(1) Defining project scope/vision; (2) Exploring unfamiliar problem domains; (3) Aligning business goals across departments; (4) Clarifying high-level governance/SLAs; (5) Setting strategic recovery priorities</td><td>(1) Post-incident root-cause analysis (logs/timelines); (2) Uncovering hidden operational bottlenecks; (3) Interviewing hesitant/defensive staff (easy factual openers); (4) Verifying exact edge-case rules; (5) Reconciling conflicting team reports</td></tr>
-</tbody></table></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Writing vague NFRs:</strong> Never write "the system shall be fast"; write measurable criteria ("search returns results in &lt; 2 seconds for 95% of queries").</li>
-  <li><strong>Forgetting implicit NFRs in scenario questions (like AVS Video Store Q6):</strong> Even when a scenario lists mostly functional rules, identify the implied NFRs (data integrity on overdue checks, security/authorization for manager-only actions, daily report timeliness/availability, auditability of damage charges).</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p><strong>Exam Q5 (16 mks)</strong> tested Top-Down vs Bottom-Up interviews (differences + 5 instances each), and <strong>Exam Q6 (16 mks)</strong> gave the AVS Video Store paragraph and asked you to categorize every requirement into Functional vs Non-Functional!</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Definition', q: 'Distinguish between functional and non-functional requirements with one example of each.', a: '<p><strong>Functional:</strong> what the system does (e.g., "Allow a customer with a valid AVS card to rent a video for 3 days"). <strong>Non-functional:</strong> how well/under what constraints it operates (e.g., "Only authorized store managers may remove damaged videos from the database").</p>' },
-      { kind: 'Exam style', marks: 6, q: 'Explain the difference between top-down and bottom-up interview approaches.', a: '<p><strong>Top-down (funnel)</strong> begins with broad, high-level open questions (goals, strategy) and narrows to specifics — ideal for executives and scoping. <strong>Bottom-up (pyramid)</strong> begins with concrete, specific factual questions (exact events, logs, daily tasks) and builds up to general patterns — ideal for technical staff and incident investigation.</p>' },
-      { kind: 'Application', q: 'Give three scenarios where a bottom-up interview is better than a top-down interview.', a: '<p>1. Investigating conflicting outage recovery timelines from engineers. 2. Capturing exact edge-case validation rules from front-line clerks. 3. Helping a reluctant interviewee warm up with easy factual questions before discussing broader failures.</p>' },
-      { kind: 'Application', q: 'In the AVS Video Store scenario, classify: (a) "Customers rent videos for 3 days" and (b) "Only the store manager can remove damaged videos".', a: '<p>(a) <strong>Functional requirement</strong> (core rental business rule). (b) <strong>Non-functional requirement — Security / Access Control</strong> (role-based authorization constraint).</p>' },
-      { kind: 'Understanding', q: 'What does MoSCoW stand for in requirements prioritisation?', a: '<p><strong>M</strong>ust have, <strong>S</strong>hould have, <strong>C</strong>ould have, <strong>W</strong>on\'t have (for the current release).</p>' },
-      { kind: 'Tricky', q: 'Why must every requirement have testable acceptance criteria?', a: '<p>Without measurable, testable criteria, neither the developer nor the client can objectively verify whether the requirement has been satisfied during acceptance testing.</p>' }
-    ]
-  },
-  {
-    id: 'S4',
-    title: 'Use-Case Modelling (Actors, Boundary, Include, Extend & Depends On)',
-    short: 'Use Cases',
-    meta: 'Week 4 · Lecture 4 & Lab -1 · Exam Q4',
-    difficulty: 2,
-    exam: 'Very High — Section B (Q4)',
-    sections: [
-      {
-        kind: 'idea',
-        html: `A <strong>use-case diagram</strong> captures external <strong>actors</strong> and the observable goals (<strong>use cases</strong>) they achieve with the system inside its <strong>system boundary</strong>. Use cases are NOT individual functional requirements — they are goal-oriented containers that organize, contextualize, and validate functional requirements.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Flat lists of 200 "The system shall…" bullets obscure who uses what and why. Use-case modelling provides a clean functional decomposition organized around user value while staying fully consistent with OOAD (because use-case narratives later drive domain object/class discovery).</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>A bank branch's service menu: Customers and Tellers (actors) sit <em>outside</em> the counter (system boundary), and each named service ("Withdraw Cash", "Open Account") is a use case inside the boundary.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Use-Case Relationships (Exam Q4b)',
-        html: `<div class="tablewrap"><table><thead><tr><th>Relationship</th><th>Arrow Direction &amp; Style</th><th>Meaning</th><th>Impact on Reuse / Complexity</th></tr></thead><tbody>
-  <tr><td><strong><code>&lt;&lt;include&gt;&gt;</code> (uses)</strong></td><td>Dashed arrow from <strong>Base → Included</strong></td><td><strong>Mandatory</strong> shared behaviour always executed as part of the base use case (e.g., <em>Place Order</em> <code>&lt;&lt;include&gt;&gt;</code> <em>Make Payment</em>)</td><td>Eliminates duplication by factoring common steps into one reusable sub-use-case</td></tr>
-  <tr><td><strong><code>&lt;&lt;extend&gt;&gt;</code></strong></td><td>Dashed arrow from <strong>Extension → Base</strong></td><td><strong>Optional / conditional</strong> behaviour inserted at an extension point (e.g., <em>Apply Promo Code</em> <code>&lt;&lt;extend&gt;&gt;</code> <em>Place Order</em>)</td><td>Keeps the base flow clean and simple while isolating optional/exceptional variants</td></tr>
-  <tr><td><strong><code>depends on</code></strong> <span class="tag">Outside slides</span></td><td>Dashed dependency arrow (<strong>Dependent → Prerequisite</strong>)</td><td>Precondition/sequencing dependency: one use case requires another to have succeeded earlier (e.g., <em>Track Delivery</em> depends on <em>Place Order</em>)</td><td>Guides <strong>development sequencing</strong> and sprint ordering (build prerequisites first)</td></tr>
-  <tr><td><strong>Generalization</strong></td><td>Solid line with hollow triangle (Child → Parent)</td><td>Specialized actor or use case inheriting from a general one (e.g., <em>Admin</em> inherits from <em>Registered User</em>)</td><td>Avoids repeating shared actor associations</td></tr>
-</tbody></table></div>`
-      },
-      {
-        h: 'Why Use Cases are NOT Functional Requirements yet remain essential (Exam Q4c)',
-        html: `<p>A use case describes an <em>end-to-end interaction scenario</em> (who, goal, trigger, main/alternate flows), whereas a <strong>functional requirement</strong> is an atomic, verifiable capability ("The system shall calculate 7.5% VAT"). Use cases remain essential in OOAD because they: (1) group related FRs into coherent user goals, (2) uncover missing edge cases and alternate flows, (3) give non-technical stakeholders a readable way to validate completeness, and (4) anchor end-to-end acceptance tests.</p>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Reversing the <code>&lt;&lt;extend&gt;&gt;</code> arrow:</strong> <code>&lt;&lt;include&gt;&gt;</code> points <em>from</em> base <em>to</em> included; <code>&lt;&lt;extend&gt;&gt;</code> points <em>from</em> extension <em>to</em> base!</li>
-  <li><strong>Putting actors inside the system boundary:</strong> Actors are ALWAYS external (stick figures outside the rectangle); even external payment gateways/banks are secondary actors outside the boundary.</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p><strong>Exam Q4 (16 mks)</strong> asked three deep analytical essays: (a) how use-case modelling supports functional decomposition while staying OO-consistent, (b) critical analysis of <code>include</code>, <code>extend</code>, and <code>depends on</code> (reuse, complexity, sequencing), and (c) why use cases aren't functional requirements yet are essential for defining/validating them.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Understanding', q: 'Which direction do the dashed arrows point for <<include>> vs <<extend>>?', a: '<p><strong><code>&lt;&lt;include&gt;&gt;</code>:</strong> Base → Included (base unconditionally calls included). <strong><code>&lt;&lt;extend&gt;&gt;</code>:</strong> Extension → Base (extension optionally injects itself into base at an extension point).</p>' },
-      { kind: 'Exam style', marks: 6, q: 'How do <<include>>, <<extend>>, and depends on each influence reuse, complexity management, and development sequencing?', a: '<p><strong><code>&lt;&lt;include&gt;&gt;</code></strong> drives <em>reuse</em> by extracting mandatory shared steps once. <strong><code>&lt;&lt;extend&gt;&gt;</code></strong> manages <em>complexity</em> by keeping optional/exceptional paths out of the main flow. <strong><code>depends on</code></strong> drives <em>development sequencing</em> by identifying which prerequisite use cases must be built and tested first.</p>' },
-      { kind: 'Understanding', q: 'Why are use cases NOT functional requirements, yet still essential in OOAD?', a: '<p>Use cases are goal-driven interaction stories rather than atomic "shall" specifications; however, they organize functional requirements around user value, expose missing alternate flows, and enable stakeholder validation and acceptance testing.</p>' },
-      { kind: 'Application', q: 'In FoodExpress, should "Apply Promo Code" be <<include>> or <<extend>> with respect to "Place Order"?', a: '<p><strong><code>&lt;&lt;extend&gt;&gt;</code></strong> (arrow from <em>Apply Promo Code</em> → <em>Place Order</em>), because applying a promo code is optional, whereas <em>Make Payment</em> is mandatory (<code>&lt;&lt;include&gt;&gt;</code>).</p>' },
-      { kind: 'Definition', q: 'What is the difference between a primary actor and a secondary actor?', a: '<p>A <strong>primary actor</strong> initiates a use case to achieve a goal (drawn on the left, e.g. Customer). A <strong>secondary actor</strong> is an external system/person invoked by the system to fulfill that goal (drawn on the right, e.g. Bank Payment Gateway).</p>' },
-      { kind: 'Tricky', q: 'How does use-case modelling remain consistent with OO philosophy even though it performs functional decomposition?', a: '<p>It decomposes by <em>external user goals</em> rather than internal procedural code, and its narratives identify domain entities and interactions that directly become cohesive classes and methods during OO design.</p>' }
-    ]
-  }
+<h4>Algorithmic Decomposition vs Object-Oriented Decomposition (Lecture 1 & Class Notes 1, 5, 8)</h4>
+<div class="tablewrap"><table><thead><tr><th>Dimension</th><th>Algorithmic (Structured) Decomposition</th><th>Object-Oriented Decomposition (OOD)</th></tr></thead><tbody>
+  <tr><td><strong>Core view</strong></td><td>Top-down procedural tree breaking a problem into progressively smaller functional steps/subprograms</td><td>A <strong>cooperative graph of autonomous agents (objects)</strong> that collaborate by passing messages</td></tr>
+  <tr><td><strong>Data vs Logic</strong></td><td>Separates global data structures from procedures/functions</td><td>Unifies data (state) and operations (behaviour) inside cohesive classes — little to no global data</td></tr>
+  <tr><td><strong>Scale limit</strong></td><td>Fails data abstraction, information hiding &amp; concurrency; historically <strong>"falls apart" past ~100,000 LOC</strong></td><td>Scales cleanly as layers of cooperative abstractions</td></tr>
+  <tr><td><strong>Resilience to change</strong></td><td>Changing a shared data structure triggers a devastating ripple effect across dozens of procedures</td><td><strong>Process changes, but domain objects remain</strong> — architectures are resilient, smaller via reuse, and evolve incrementally from stable intermediate forms</td></tr>
+</tbody></table></div>
+<h4>Tooling Caveat (Week 1 Compact)</h4>
+<p>CASE/UML tools such as <strong>StarUML</strong>, <strong>Visual Paradigm</strong>, and <strong>ArgoUML</strong> help manage diagrams (Menu Bar, Toolbar, Model Explorer, Diagram Area, Toolbox, Property/Inspector Area), but always remember <strong>Booch's caveat: "No tool does everything."</strong> Corner cases always appear — never let a modelling tool dictate your software architecture.</p>`},
+    {h:'Worked example 1 (simple): Applying the 5 Attributes to a University Portal', html:`<p>How does a large university ERP exhibit Booch's 5 attributes?</p>
+<ul>
+  <li><strong>Hierarchic structure:</strong> University ERP → Academic, Finance, Admissions subsystems → Course Registration, Grading modules.</li>
+  <li><strong>Relative primitives:</strong> To the Registrar, a <code>Transcript</code> is a primitive object; to the database engineer, it is a complex join across student, course, and grade tables.</li>
+  <li><strong>Separation of concerns:</strong> High cohesion inside <code>BillingEngine</code> (intracomponent), communicating with <code>RegistrationService</code> only via a thin invoice API (weak intercomponent coupling).</li>
+  <li><strong>Common patterns:</strong> Both Library fines and Tuition fees reuse the same <code>PaymentProcessor</code> mechanism.</li>
+  <li><strong>Stable intermediate forms:</strong> Launch basic course registration first (simple working system), then evolve into advising, automated billing, and analytics (Gall's Law).</li>
+</ul>`},
+    {h:'Worked example 2 (exam level): Why Algorithmic Decomposition Fails at Enterprise Scale', html:`<p>Suppose a hospital initially builds a procedural billing program where global patient records are read directly by 40 separate functions (<code>printBill</code>, <code>applyInsurance</code>, <code>dischargePatient</code>, etc.). When the hospital adds NHIS split-billing, changing the global patient struct breaks all 40 functions simultaneously.</p>
+<p>Under <strong>OO Decomposition</strong>, <code>Patient</code>, <code>Invoice</code>, and <code>InsurancePolicy</code> encapsulate their own state. Adding <code>NHISPolicy</code> as a specialized object leaves <code>Invoice</code> untouched because objects collaborate through stable message interfaces.</p>
+<div class="ok"><strong>Model sentence:</strong> "Algorithmic decomposition separates data from processes and collapses past ~100,000 lines of code due to ripple effects from global data; OO decomposition views the system as a cooperative graph of autonomous agents whose domain objects stay stable even as business workflows evolve."</div>`},
+    {h:'Common mistakes and traps', html:`<ul>
+  <li><strong>Treating the Software Crisis as "bad programmers":</strong> Brooks and Booch emphasize that complexity is an <em>essential/inherent</em> property of large discrete systems, not merely poor coding skill.</li>
+  <li><strong>Saying software can be exhaustively tested:</strong> Software is a discrete system with a combinatorial explosion of states — exhaustive mathematical testing of a large codebase is <strong>impossible</strong>.</li>
+  <li><strong>Reversing intra- vs intercomponent linkages:</strong> Good separation of concerns means <strong>intra</strong>component linkages are <em>stronger</em> (high cohesion) than <strong>inter</strong>component linkages (low coupling).</li>
+  <li><strong>Forgetting Gall's Law:</strong> Complex systems cannot be decreed stable from scratch; they must evolve from simpler working systems.</li>
+  <li><strong>Claiming algorithmic views are useless:</strong> Lecture 1 notes <em>both</em> views matter (algorithms highlight event ordering; objects highlight actors), yet OO decomposition is far superior as the primary architecture.</li>
+</ul>`},
+    {h:'How it connects', html:`<p>These four causes of complexity directly explain why we need formal SDLC methodologies (<strong>S2</strong> — iterative/incremental lifecycles embody Gall's Law!), why objects bundle state/behaviour/identity (<strong>S3–S4</strong>), and why UML separates structural and behavioural views (<strong>S6–S10</strong>).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>High-yield essay targets: (1) Explain Fred Brooks &amp; Grady Booch on why the Software Crisis is a "normal" malady; (2) Name and explain all <strong>4 core causes of software complexity</strong> (including the discrete-state testing impossibility); (3) List all <strong>5 attributes of a complex system</strong> with Gall's Law; (4) Contrast <strong>algorithmic vs object-oriented decomposition</strong> (directly tested in Exam Q1c!).</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Why does Grady Booch call the Software Crisis a "normal" malady rather than an abnormal emergency?', a:`<p>Because a problem that has persisted for decades across the entire industry is no longer a temporary crisis — it reflects the inherent essential complexity of industrial-strength software (millions of lines of code exceeding human cognitive capacity). Engineers must therefore stop viewing complexity as a mere bug and instead engineer systematically around it.</p>`},
+    {kind:'Exam style', marks:6, q:'State and explain Booch\'s four core causes of inherent software complexity.', a:`<p>1. <strong>Complexity of the problem domain:</strong> evolving, ambiguous requirements plus a communication gap between domain experts and developers. 2. <strong>Difficulty of managing the development process:</strong> large teams incur non-linear communication overhead, threatening unity and integrity of design. 3. <strong>Flexibility possible through software:</strong> unlike physical construction with standard girders, software forces custom building from scratch with too many design paths. 4. <strong>Problems of characterizing discrete system state transitions:</strong> combinatorial state explosion makes exhaustive mathematical testing impossible.</p>`},
+    {kind:'Definition', q:'State Gall\'s Law and identify which attribute of complex systems it defines.', a:`<p>Gall's Law defines <strong>Stable Intermediate Forms</strong>: <em>"A complex system that works is invariably found to have evolved from a simple system that worked."</em> Complex systems built from scratch rarely function — stability must be earned incrementally, not decreed.</p>`},
+    {kind:'Understanding', q:'Explain "Relative Primitives" and "Separation of Concerns" as attributes of complex systems.', a:`<p><strong>Relative primitives</strong> mean what counts as an elementary building block depends on the observer's abstraction level (e.g., a NAND gate is primitive to a computer architect but a complex transistor network to a circuit designer). <strong>Separation of concerns</strong> means intracomponent linkages (internal cohesion) are stronger than intercomponent linkages (external coupling), letting us study parts in relative isolation.</p>`},
+    {kind:'Exam style', marks:5, q:'Why does algorithmic (structured) decomposition fail at enterprise scale compared to OO decomposition?', a:`<p>Algorithmic decomposition separates global data structures from top-down subprograms, fails to support data abstraction/information hiding/concurrency, and historically collapses past ~100,000 LOC because changing a shared data structure triggers a devastating ripple effect across functions. OO decomposition models the system as a cooperative graph of autonomous agents unifying data and behaviour into stable domain objects.</p>`},
+    {kind:'Tricky', q:'Why is it mathematically impossible to exhaustively test a large software system?', a:`<p>Unlike continuous physical systems where small input changes produce smooth, predictable output changes, software is a <strong>discrete system</strong> with an astronomical combinatorial explosion of states where even a single bit-flip can trigger non-deterministic failure — making testing every state path impossible.</p>`}
+  ]
+},
+{
+  id:'S2',
+  title:'Systems Thinking, IT vs IS, SDLC Methodologies (Waterfall, Prototyping, Agile, USDP) & Macro/Micro Process',
+  short:'Systems & SDLC',
+  meta:'Weeks 3–4 · Lectures 3A & 3B · Class Note 6 · Exam Q1 & Q2',
+  difficulty:2,
+  exam:'Guaranteed Section A (Q1 & Q2)',
+  sections:[
+    {kind:'idea', html:`An <strong>Information System (IS)</strong> is a socio-technical whole (people, processes, data, and IT) governed by six <strong>systems characteristics</strong>. Building one reliably requires pairing a high-level <strong>Macro Process</strong> (Waterfall, Prototyping, Iterative/Incremental, Agile, or USDP/RUP) with the OO <strong>Micro Process</strong> — never freezing unclear requirements or committing prematurely to physical technology.`},
+    {h:'Why it exists', html:`<p>Industry surveys cited in Lecture 3A show that <strong>over half of software projects fail</strong> or miss user expectations — primarily because of poor requirements specification and weak communication between business stakeholders and engineers. Without a disciplined SDLC methodology, teams suffer productivity bottlenecks, cost overruns, missed deadlines, and fragile software.</p>`},
+    {h:'An everyday analogy', html:`<p>Confusing <strong>IT</strong> with <strong>IS</strong> is like confusing bricks and X-ray machines (IT) with a functioning hospital (IS). Buying faster hardware never fixes broken patient workflows. Likewise, using pure Waterfall on unclear requirements is like pouring concrete foundations before asking the owner how many rooms they want.</p>`},
+    {kind:'def', h:'Systems Characteristics, IT vs IS & Seamless OOSD (Exam Q1 & Lecture 3A)', html:`<ul>
+  <li><strong>Six Systems Characteristics (Exam Q1a):</strong> <strong>Boundary</strong> (separates what is inside system control from outside), <strong>Environment</strong> (external actors, regulators, and partner systems outside the boundary), <strong>Input/Output</strong> (data/events entering and results leaving across the boundary), <strong>Control</strong> (validation rules, policies, and access controls governing operation), <strong>Feedback</strong> (measuring outputs against goals to adjust performance), and <strong>Emergent Properties</strong> (system-wide capabilities like real-time analytics or audit trails that no single isolated component possesses alone).</li>
+  <li><strong>IT vs IS (Exam Q1b):</strong> <strong>Information Technology (IT)</strong> is strictly the technical artifacts (hardware, software, databases, networks). An <strong>Information System (IS)</strong> is the complete socio-technical system combining IT, people, organizational procedures, and business data. Confusing IT with IS during planning/analysis makes analysts design around servers/tables instead of business workflows and domain objects.</li>
+  <li><strong>Seamless Object-Oriented Systems Development (OOSD — Lecture 3A):</strong> Unifies modelling notation (UML), process steps, philosophy, and tools — providing a <em>seamless transition</em> across the lifecycle because the exact same abstraction (the <strong>object</strong>) is the primary unit of analysis, design, and implementation.</li>
+</ul>`},
+    {h:'How it works: Waterfall Pitfalls, Prototyping, Iterative/Incremental, Agile, USDP & Macro vs Micro', html:`<h4>1. Pure Waterfall &amp; Its 4 Inherent Deficiencies (Lecture 3A)</h4>
+<p>Formalized in the 1970s, Waterfall partitions development into linear sequential phases with frozen sign-off deliverables. Its <strong>four inherent deficiencies</strong> are:</p>
+<ol class="steps">
+  <li><strong>Unresponsiveness to Changing Requirements:</strong> Long lag between capture and delivery leaves the system satisfying <em>"yesterday's requirements"</em>.</li>
+  <li><strong>Late "Big Bang" Integration &amp; Testing:</strong> Architectural flaws and integration bottlenecks hide until the very end when fixes are exponentially expensive.</li>
+  <li><strong>Inflexible Architectural Commitments:</strong> Early choices cannot be altered later without discarding huge amounts of analysis/design work.</li>
+  <li><strong>Documentation Heavy over Working Software:</strong> Progress is measured by paper sign-offs rather than executable code, giving a false sense of security.</li>
+</ol>
+<h4>2. Breaking Out of Waterfall (Lecture 3B &amp; Class Note 6)</h4>
+<ul>
+  <li><strong>Behavioural / Throwaway Prototyping:</strong> Quick, disposable mockups built rapidly to clarify ambiguous user requirements or test technical feasibility, then <em>discarded</em> before engineering the production system. <strong>6-Step Prototyping Loop:</strong> <em>Initial Analysis → Define Objectives → Specify Prototype → Construct Prototype → Evaluate with Stakeholders → Refine (Complete)</em>.</li>
+  <li><strong>Iterative &amp; Incremental Development:</strong> <em>Iterative</em> partitions work into mini-project cycles (each looping through requirements, analysis, design, code, test); <em>Incremental</em> grows executable functionality slice by slice, tackling high-risk/high-value items first. <strong>4 Advantages:</strong> accommodates requirements drift, progressive continuous integration (no Big Bang), early risk mitigation, defects caught early.</li>
+  <li><strong>Plan-Driven vs Agile:</strong> <em>Plan-Driven</em> = high ceremony, upfront architecture, formal gateways (best for safety-critical, stable-scope, subcontracted systems). <em>Agile</em> (XP, Scrum, DSDM Atern, AUP) = rapid change response, self-organizing teams, short timeboxes. <strong>4 Agile Manifesto Values (2001):</strong> (1) <em>Individuals &amp; interactions</em> over processes &amp; tools; (2) <em>Working software</em> over comprehensive documentation; (3) <em>Customer collaboration</em> over contract negotiation; (4) <em>Responding to change</em> over following a plan.</li>
+  <li><strong>USDP / RUP (Unified Software Development Process):</strong> Organizes time into <strong>4 sequential phases</strong> (<em>Inception, Elaboration, Construction, Transition</em>) while executing <strong>5 core engineering disciplines (workflows)</strong> across every iteration: <em>Requirements, Analysis &amp; Design, Implementation, Test, Deployment</em>.</li>
+</ul>
+<h4>3. Macro Process vs Micro Process in OO Development (Lecture 3B Slides 15–16)</h4>
+<div class="tablewrap"><table><thead><tr><th>Level</th><th>Role</th><th>Specific Responsibilities</th></tr></thead><tbody>
+  <tr><td><strong>Macro Process</strong> (Controlling Lifecycle)</td><td>Project governance (e.g. USDP/RUP, Scrum, Waterfall)</td><td>Controls time, releases, phases, budgets, staffing, high-level milestones, and risk gateways</td></tr>
+  <tr><td><strong>Micro Process</strong> (Daily OO Execution)</td><td>Analytical &amp; design actions inside each iteration</td><td><strong>4 Steps:</strong> (1) Identify Classes &amp; Objects (<em>Vocabulary</em>); (2) Define Element Collaborations (<em>Mechanisms</em>); (3) Define Relationships (<em>Structure</em>); (4) Detail Element Semantics (<em>Protocols &amp; State Machines</em>)</td></tr>
+</tbody></table></div>`},
+    {h:'Worked example 1 (simple): Computerizing a Manual Information System (Exam Q1a)', html:`<p>When a hospital replaces paper patient folders with an OO computerized IS: the <strong>boundary</strong> expands to absorb manual filing/billing calculations; the <strong>environment</strong> adds digital partners (NHIS/HMOs, SMS gateways); <strong>inputs/outputs</strong> shift from paper forms to validated UI screens &amp; real-time dashboards; <strong>control</strong> shifts from manual supervisor checks to automated access control &amp; database invariants; <strong>feedback</strong> becomes real-time alerts instead of monthly audits; and <strong>emergent properties</strong> appear (cross-ward allergy warnings, instant audit trails).</p>`},
+    {h:'Worked example 2 (exam level): Choosing a Methodology for an Unclear, Reliability-Critical System (Exam Q2b–c)', html:`<p><strong>Scenario:</strong> A bank needs a complex, reliability-critical OO loan system whose requirements are still unclear.</p>
+<ul>
+  <li><strong>Waterfall:</strong> High failure risk — freezing unclear requirements guarantees late Big Bang defects and "yesterday's requirements".</li>
+  <li><strong>Throwaway Prototyping:</strong> Ideal for early analysis — lets stakeholders interact with mockups to resolve ambiguity cheaply, then discards the throwaway code so production is built cleanly for reliability.</li>
+  <li><strong>Agile / Iterative (e.g., USDP):</strong> Best overall delivery lifecycle — combines rapid stakeholder feedback with disciplined architectural elaboration and continuous verification (avoiding unguided hacking).</li>
+  <li><strong>Why early technology commitment fails (Exam Q2c):</strong> SDLC separates <em>logical design</em> (domain objects) from <em>physical design</em> (specific DB/framework). Committing to a vendor/database during analysis leaks physical constraints into domain classes, undermining object-model stability whenever technology changes.</li>
+</ul>
+<div class="ok"><strong>Model sentence:</strong> "Pairing Throwaway Prototyping in early analysis with an iterative-incremental lifecycle like USDP resolves ambiguous requirements without shipping hacky prototype code, while deferring physical technology decisions preserves logical object-model stability."</div>`},
+    {h:'Common mistakes and traps', html:`<ul>
+  <li><strong>Confusing Iterative with Incremental:</strong> Iterative = repeating full analysis-design-build-test loops to refine quality; Incremental = delivering working slices of functionality progressively.</li>
+  <li><strong>Shipping a throwaway prototype into production:</strong> Throwaway prototypes are built quick-and-dirty strictly to clarify requirements and MUST be discarded.</li>
+  <li><strong>Confusing Macro Process with Micro Process:</strong> Macro = lifecycle governance (phases, budgets, risk); Micro = daily OOAD modelling (vocabulary → collaborations → relationships → semantics).</li>
+  <li><strong>Forgetting all 6 systems characteristics in Exam Q1a:</strong> Hit every single one explicitly: boundary, environment, I/O, control, feedback, emergent properties!</li>
+</ul>`},
+    {h:'How it connects', html:`<p>The four steps of the <strong>Micro Process</strong> literally map onto the rest of this course: Step 1 (objects/classes → <strong>S3–S5</strong>), Step 2 (collaborations → <strong>S6, S9</strong>), Step 3 (relationships → <strong>S8, S10</strong>), Step 4 (protocols &amp; state machines → <strong>S9</strong>).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p><strong>Exam Q1 (17 mks) &amp; Q2 (16 mks)</strong> came straight from this topic! Expect: (1) 6 systems characteristics during computerization; (2) negative impact of confusing IT with IS; (3) iterative SDLC refinement of classes/attributes/behaviours; (4) comparing Waterfall, Throwaway Prototyping, and Agile; (5) why early tech commitment undermines quality &amp; object-model stability; and (6) USDP phases/disciplines &amp; Macro vs Micro Process.</p>`}
+  ],
+  qa:[
+    {kind:'Exam style', marks:7, q:'Using the six systems characteristics, analyze how a manual information system changes after OO computerization (Exam Q1a).', a:`<p><strong>Boundary</strong> expands to automate clerical tasks inside software; <strong>Environment</strong> adds digital external systems (payment gateways, APIs); <strong>Inputs/Outputs</strong> shift from paper ledgers to validated digital transactions and automated reports; <strong>Control</strong> shifts from manual inspection to enforced software business rules and RBAC; <strong>Feedback</strong> becomes near-real-time telemetry and alerts; and new <strong>Emergent Properties</strong> (concurrent access, instant cross-branch audit trails) arise that no manual ledger possessed.</p>`},
+    {kind:'Exam style', marks:5, q:'How does confusing IT with IS during planning and analysis negatively affect object identification and requirements in OOAD? (Exam Q1b)', a:`<p>IT covers only technical infrastructure (servers, databases, code), whereas an IS is the socio-technical system of people, workflows, data, and IT. Treating an IS project as an IT purchase shifts focus to technical tools instead of business goals — causing missed stakeholder requirements, premature technology-driven classes (e.g. database tables instead of domain objects), and poor user adoption.</p>`},
+    {kind:'Definition', q:'List the four inherent deficiencies of the traditional Waterfall model (Lecture 3A).', a:`<p>1. Unresponsiveness to changing requirements (delivering "yesterday's requirements"); 2. Late "Big Bang" integration and testing where defects are exponentially costly; 3. Inflexible early architectural commitments; 4. Heavy documentation prioritized over working software.</p>`},
+    {kind:'Understanding', q:'Distinguish between the Macro Process and the Micro Process in OO development, and list the four Micro Process steps.', a:`<p>The <strong>Macro Process</strong> is the controlling lifecycle (e.g., USDP, Scrum) managing phases, budgets, releases, and risk gateways. The <strong>Micro Process</strong> comprises the technical OOAD steps inside an iteration: (1) Identify classes &amp; objects (vocabulary), (2) Define element collaborations (mechanisms), (3) Define relationships (structure), and (4) Detail element semantics (protocols &amp; state machines).</p>`},
+    {kind:'Definition', q:'State the four values of the 2001 Agile Manifesto (Lecture 3B).', a:`<p>1. Individuals and interactions over processes and tools. 2. Working software over comprehensive documentation. 3. Customer collaboration over contract negotiation. 4. Responding to change over following a plan.</p>`},
+    {kind:'Exam style', marks:4, q:'Using SDLC principles, explain why early commitment to technology decisions undermines system quality and object-model stability (Exam Q2c).', a:`<p>SDLC separates logical design (platform-independent domain models) from physical design (specific databases, frameworks, or vendors). Locking in technology during analysis leaks physical implementation details into domain classes — creating tight coupling, brittle models that break when vendors change, and degraded architectural quality.</p>`}
+  ]
+},
+{
+  id:'S3',
+  title:'Object Foundation Model I: Objects (State, Behaviour, Identity), Abstraction, Message Passing & Design by Contract',
+  short:'OO Model I',
+  meta:'Week 4–5 · Lecture 4 · Class Notes 10–11',
+  difficulty:2,
+  exam:'Core Theory · Definitions & Essays',
+  sections:[
+    {kind:'idea', html:`An <strong>object</strong> is not just a struct with functions — per Grady Booch, every object has three essential characteristics: <strong>State</strong> (static properties + dynamic values), <strong>Behaviour</strong> (state-dependent actions &amp; reactions), and <strong>Identity</strong> (uniqueness independent of state or variable name). Objects communicate strictly by <strong>message passing</strong> governed by <strong>Bertrand Meyer's Contract Model</strong>.`},
+    {h:'Why it exists', html:`<p>To design resilient OO systems, you must separate an object's <strong>outside view</strong> (its contractual <em>interface/protocol</em> — what clients can rely on) from its <strong>inside view</strong> (its private <em>implementation/secrets</em>). That separation lets internal data structures evolve freely without breaking collaborating clients.</p>`},
+    {h:'An everyday analogy', html:`<p>Think of a <strong>vending machine</strong> (the exact example in Lecture 4!). Its <strong>static properties</strong> are its coin slot and stock slots; its <strong>dynamic state</strong> is <code>acceptedAmount = $2.50</code> (the cumulative result of coins inserted so far). Its <strong>behaviour</strong> depends on its state: pressing <code>dispenseProduct()</code> releases a snack if paid, or flashes an error if funds are insufficient. Even if two identical vending machines stand side-by-side holding the exact same snacks and cash, they remain two distinct physical machines (<strong>Identity</strong>).</p>`},
+    {kind:'def', h:'Core Definitions (Lecture 4 & Class Notes 10–11)', html:`<ul>
+  <li><strong>Object (Coad &amp; Yourdon verbatim):</strong> <em>"An abstraction of something in a problem domain, reflecting the capabilities of the system to keep information about it, interact with it, or both."</em></li>
+  <li><strong>State:</strong> Encompasses all of an object's (usually <em>static</em>) properties/attributes PLUS the current (usually <em>dynamic</em>) values of each property. State is the <strong>cumulative result of an object's historical behaviour</strong>, and all state in an OO system should be encapsulated inside objects.</li>
+  <li><strong>Behaviour:</strong> How an object acts and reacts in terms of its state changes and message passing — its outwardly visible and testable activity. Responses are <strong>state-dependent</strong>; certain operations produce <strong>side effects</strong> that alter internal state.</li>
+  <li><strong>Identity:</strong> That property of an object which distinguishes it from all other objects, <strong>regardless of its state or location</strong>. Confusing variable name, state value, and addressable identity causes subtle aliasing bugs.</li>
+  <li><strong>Class:</strong> Compile-time descriptor and architectural template — a set of objects sharing a common structure, common behaviour, and common semantics. (<em>Object</em> and <em>instance</em> are interchangeable.)</li>
+  <li><strong>Interface (Outside View) vs Implementation (Inside View):</strong> Interface exposes operation signatures (the contract clients rely on); Implementation holds the private "secrets" (attributes and method code).</li>
+</ul>`},
+    {h:'How it works: Abstraction Principles, Information Hiding, Message Passing & Design by Contract', html:`<h4>1. Abstraction, Encapsulation &amp; Information Hiding (Lecture 4 Slides 17–19)</h4>
+<ul>
+  <li><strong>Abstraction:</strong> Denotes the essential characteristics of an object distinguishing it from all other kinds of objects, creating crisp conceptual boundaries relative to the viewer's perspective. Governed by two principles:
+    <ul>
+      <li><strong>Principle of Least Commitment:</strong> The interface provides its essential behaviour, and <em>nothing more</em>.</li>
+      <li><strong>Principle of Least Astonishment:</strong> An abstraction captures complete expected behaviour with <em>no hidden side effects or surprises</em> beyond its specified scope.</li>
+    </ul>
+  </li>
+  <li><strong>Encapsulation:</strong> Compartmentalizing the structure and behaviour of an abstraction to separate its contractual interface from its implementation.</li>
+  <li><strong>Information Hiding (David Parnas):</strong> Keeping internal implementation details (physical data structures and algorithm mechanics) hidden as "secrets" so internal changes carry minimal risk of breaking client objects.</li>
+</ul>
+<h4>2. Operations, Signatures, Methods, Messages &amp; Dispatch (Slides 21–26)</h4>
+<div class="tablewrap"><table><thead><tr><th>Term</th><th>Exact Lecture 4 Meaning</th></tr></thead><tbody>
+  <tr><td><strong>Operation</strong></td><td>A service or action that an object can perform when requested</td></tr>
+  <tr><td><strong>Operation Signature</strong></td><td>Name + parameter types + return type; the full set of signatures forms the object's <strong>interface / protocol</strong></td></tr>
+  <tr><td><strong>Method</strong></td><td>The concrete procedural code implementing an operation inside a class</td></tr>
+  <tr><td><strong>Message</strong></td><td>An explicit request sent from a <em>client</em> object to a <em>supplier</em> object invoking a specific operation signature</td></tr>
+  <tr><td><strong>Synchronous Message</strong></td><td>Simple call: client suspends execution and waits for the supplier to process and return control</td></tr>
+  <tr><td><strong>Asynchronous Message</strong></td><td>Signal/event: client dispatches message to supplier's queue and immediately resumes its own thread without blocking</td></tr>
+</tbody></table></div>
+<h4>3. Bertrand Meyer's Contract Model — Design by Contract (Slide 25)</h4>
+<p>The outside view of an object defines a binding legal-style contract between <strong>Client</strong> and <strong>Supplier (Server)</strong>:</p>
+<ul>
+  <li><strong>Preconditions (Client's obligation):</strong> Valid arguments and state conditions the client MUST guarantee before calling the operation (e.g. <code>amount &gt; 0</code>).</li>
+  <li><strong>Postconditions (Supplier's guarantee):</strong> What the supplier guarantees is true upon returning (e.g. balance decreased by <code>amount</code>).</li>
+  <li><strong>Class Invariants:</strong> Conditions that MUST remain true before and after every public operation (e.g. <code>balance &gt;= 0</code>).</li>
+</ul>`},
+    {h:'Worked example 1 (simple): State, Behaviour & Identity on Two Student Objects', html:`<p>Suppose two objects exist in memory: <code>s1 = new Student("Ada", 300)</code> and <code>s2 = new Student("Ada", 300)</code>.</p>
+<ul>
+  <li><strong>State:</strong> Static properties = <code>{name, level}</code>; current dynamic values = <code>("Ada", 300)</code> for both.</li>
+  <li><strong>Identity:</strong> Even though their values are 100% identical, <code>s1</code> and <code>s2</code> have <em>different identities</em> (distinct memory addresses / object IDs). Promoting <code>s1.promote()</code> changes <code>s1.level</code> to <code>400</code> while <code>s2.level</code> stays <code>300</code>.</li>
+  <li><strong>Behaviour:</strong> Calling <code>s1.graduate()</code> succeeds only when <code>level == 400</code> (state-dependent reaction!).</li>
+</ul>`},
+    {h:'Worked example 2 (exam level): Design by Contract on BankAccount.withdraw()', html:`<p>Applying Bertrand Meyer's Contract Model to <code>withdraw(double amount)</code>:</p>
+<ul>
+  <li><strong>Invariant:</strong> <code>balance &gt;= 0</code> at all stable points.</li>
+  <li><strong>Precondition (Client):</strong> <code>amount &gt; 0</code> and <code>amount &lt;= balance</code>.</li>
+  <li><strong>Postcondition (Supplier):</strong> <code>newBalance == oldBalance − amount</code> and a withdrawal audit entry is recorded.</li>
+</ul>
+<div class="ok"><strong>Model sentence:</strong> "Under Bertrand Meyer's Contract Model, the client must satisfy preconditions before sending a message, while the supplier guarantees postconditions and preserves class invariants upon completion."</div>`},
+    {h:'Common mistakes and traps', html:`<ul>
+  <li><strong>Equating State with "just attributes":</strong> State is <em>both</em> static properties AND their current dynamic values — and it represents the cumulative result of historical behaviour.</li>
+  <li><strong>Confusing Operation with Method:</strong> Operation = the abstract service/contract in the interface; Method = the concrete code implementation inside a class.</li>
+  <li><strong>Confusing Identity with Equality of Values:</strong> Two distinct objects can hold identical attribute values and still have separate identities.</li>
+  <li><strong>Lumping Abstraction, Encapsulation, and Information Hiding together:</strong> Abstraction = <em>what</em> (outside view); Encapsulation = <em>packaging</em> interface apart from implementation; Information Hiding (Parnas) = <em>hiding secrets</em> (internal data structures/algorithms).</li>
+</ul>`},
+    {h:'How it connects', html:`<p>Lecture 5 (<strong>S4</strong>) builds directly on this foundation by showing how visibility modifiers enforce encapsulation in code, how inheritance shares contracts, and how polymorphism dispatches messages dynamically. Synchronous vs asynchronous messages also appear directly in UML Sequence Diagrams (<strong>S9</strong>).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Know verbatim: Coad &amp; Yourdon's definition of an object, Booch's <strong>State / Behaviour / Identity</strong>, Principle of Least Commitment vs Least Astonishment, Parnas's Information Hiding, Operation vs Signature vs Method vs Message, Bertrand Meyer's Design by Contract (Preconditions, Postconditions, Invariants), and Synchronous vs Asynchronous message dispatch.</p>`}
+  ],
+  qa:[
+    {kind:'Definition', q:'Give Coad & Yourdon\'s definition of an object and Booch\'s three essential characteristics of every software object.', a:`<p><strong>Coad &amp; Yourdon:</strong> An object is an abstraction of something in a problem domain, reflecting the capabilities of the system to keep information about it, interact with it, or both. <strong>Booch's 3 characteristics:</strong> <strong>State</strong> (static properties + dynamic values), <strong>Behaviour</strong> (state-dependent acting/reacting via message passing), and <strong>Identity</strong> (uniqueness independent of state or location).</p>`},
+    {kind:'Understanding', q:'Why is an object\'s state described as "the cumulative result of its historical behaviour"? Give an example.', a:`<p>Because an object's current attribute values reflect the sequence of operations performed on it over time. For example, inserting coins into a vending machine accumulates <code>acceptedAmount</code>, transitioning it from "waiting for coins" to "ready to dispense" — which in turn determines how it reacts to <code>dispenseProduct()</code>.</p>`},
+    {kind:'Definition', q:'Distinguish between the Principle of Least Commitment and the Principle of Least Astonishment in Abstraction.', a:`<p><strong>Principle of Least Commitment:</strong> an object's interface exposes its essential behaviour and <em>nothing more</em> (avoiding unnecessary promises). <strong>Principle of Least Astonishment:</strong> an abstraction delivers complete expected behaviour with <em>no hidden side effects or surprises</em> beyond its specification.</p>`},
+    {kind:'Understanding', q:'Distinguish clearly between Abstraction, Encapsulation, and Information Hiding (David Parnas).', a:`<p><strong>Abstraction</strong> focuses on the outside view ("what does this object do for a client?"). <strong>Encapsulation</strong> is the packaging mechanism that bundles attributes and operations while separating contractual interface from implementation. <strong>Information Hiding</strong> (Parnas) is the design principle of keeping internal data structures and algorithm mechanics secret so internal changes don't break clients.</p>`},
+    {kind:'Definition', q:'Explain Bertrand Meyer\'s Contract Model (Design by Contract) in terms of Preconditions, Postconditions, and Invariants.', a:`<p>The class interface forms a binding contract: the <strong>Client</strong> must satisfy <em>preconditions</em> (valid inputs/state before calling); the <strong>Supplier</strong> guarantees <em>postconditions</em> (valid outcome after execution) while preserving <em>class invariants</em> (rules that always hold, e.g. <code>balance &gt;= 0</code>).</p>`},
+    {kind:'Definition', q:'Differentiate Operation, Operation Signature, Method, and Message.', a:`<p>An <strong>operation</strong> is a service an object can perform; its <strong>signature</strong> specifies name, parameters, and return type (all signatures together form the interface/protocol); a <strong>method</strong> is the concrete code implementing that operation; a <strong>message</strong> is a runtime request sent from a client to a supplier invoking an operation.</p>`}
+  ]
+}
 ]);

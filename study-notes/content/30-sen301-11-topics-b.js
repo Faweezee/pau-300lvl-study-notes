@@ -1,138 +1,177 @@
 addTopics('sen301', [
-  {
-    id: 'S5',
-    title: 'Activity Diagrams (Workflows, Decisions, Forks/Joins & Swimlanes)',
-    short: 'Activity Diagrams',
-    meta: 'Week 5 · Lecture 5 & Lab -2',
-    difficulty: 2,
-    exam: 'High — Workflow modelling',
-    sections: [
-      {
-        kind: 'idea',
-        html: `An <strong>activity diagram</strong> models the step-by-step control and object flow of a business process or use case — showing sequential actions, guarded <strong>decision/merge</strong> branches, concurrent <strong>fork/join</strong> bars, and <strong>swimlanes (partitions)</strong> assigning responsibility to roles or systems.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Use cases state <em>what</em> goal an actor wants; activity diagrams show <em>how</em> the workflow unfolds, including parallel tasks (e.g., kitchen preparing food while a rider is dispatched) and error branches.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>A kitchen choreography chart with lanes for Cashier, Chef, and Delivery Rider: one order splits (fork) into "Cook meal" and "Assign rider", then synchronizes (join) at the pickup counter before handing off.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Core UML Activity Diagram Notation (Lab -2)',
-        html: `<ul>
-  <li><strong>Initial Node:</strong> Solid black circle (where execution starts).</li>
-  <li><strong>Activity Final Node:</strong> Bullseye (solid circle inside a ring) — terminates the entire activity. <em>Flow Final</em> (circle with an X) ends only one parallel branch.</li>
-  <li><strong>Action Node:</strong> Rounded rectangle containing a verb phrase (e.g., <code>Validate Payment</code>).</li>
-  <li><strong>Decision / Merge Node:</strong> Diamond. A <em>decision</em> has 1 incoming and ≥ 2 outgoing edges labelled with mutually exclusive <strong>guard conditions</strong> in brackets (<code>[valid]</code>, <code>[invalid]</code>); a <em>merge</em> recombines alternative paths.</li>
-  <li><strong>Fork / Join Bar:</strong> Thick black horizontal or vertical bar. A <em>fork</em> splits 1 flow into ≥ 2 concurrent flows; a <em>join</em> waits until ALL incoming concurrent flows finish before continuing.</li>
-  <li><strong>Swimlanes (Partitions):</strong> Vertical or horizontal columns grouping actions by actor, department, or subsystem.</li>
-</ul>`
-      },
-      {
-        h: 'Worked example — Online Order Processing with Fork/Join & Guards',
-        html: `<div class="ex"><span class="tag x">Worked Example — Order Workflow</span>
-<ol>
-  <li><code>Initial ●</code> → <code>Receive Order</code> → <code>Verify Payment</code> → <code>Decision ◇</code>:</li>
-  <li><code>[payment failed]</code> → <code>Notify Customer</code> → <code>Activity Final ◉</code>.</li>
-  <li><code>[payment approved]</code> → <code>Fork Bar ▬</code> splitting into two parallel branches:
+{
+  id:'S4',
+  title:'Object Foundation Model II: Encapsulation, Inheritance (Liskov & Multiple), Polymorphism & Dynamic Binding',
+  short:'OO Model II',
+  meta:'Week 5 · Lectures 5A & 5B',
+  difficulty:3,
+  exam:'Very High · Core OO Design & Code Concepts',
+  sections:[
+    {kind:'idea', html:`Four advanced pillars turn individual objects into scalable software architectures: <strong>Encapsulation</strong> protects invariants through visibility rules (<code>+ # - ~</code>), <strong>Inheritance</strong> factors shared behaviour into "Is-A" hierarchies (carefully avoiding Liskov's encapsulation leak and multiple-inheritance diamonds), and <strong>Polymorphism + Dynamic Binding</strong> eliminate brittle <code>if/switch</code> type checks by resolving overridden methods at runtime.`},
+    {h:'Why it exists', html:`<p>Without encapsulation, any client can set <code>account.balance = -500000</code> and bypass audit logs (Direct State Corruption). Without inheritance, <code>SavingsAccount</code> and <code>CheckingAccount</code> duplicate identical deposit/balance logic. Without polymorphism, every time you add a new payment method (<code>MobileWalletPayment</code>), you must hunt down and edit fragile <code>if/switch</code> blocks scattered across the codebase.</p>`},
+    {h:'An everyday analogy', html:`<p>A universal electrical wall outlet is <strong>polymorphism</strong>: whether you plug in a phone charger, a blender, or a fan (different subclasses), the wall simply delivers power through one standard plug interface (<code>processPayment()</code> / <code>withdraw()</code>), and each appliance executes its own internal mechanism at runtime (<strong>dynamic binding</strong>).</p>`},
+    {kind:'def', h:'Visibility Scope Matrix, Inheritance Hazards & Binding Definitions (Lectures 5A & 5B)', html:`<div class="tablewrap"><table><thead><tr><th>Visibility</th><th>UML Symbol</th><th>Access Scope &amp; Semantics</th></tr></thead><tbody>
+  <tr><td><strong>Public</strong></td><td><code>+</code></td><td>Accessible to all external client objects and subsystems — forms the contractual interface (Universal)</td></tr>
+  <tr><td><strong>Protected</strong></td><td><code>#</code></td><td>Accessible only to the class itself and its derived subclasses</td></tr>
+  <tr><td><strong>Private</strong></td><td><code>−</code></td><td>Accessible exclusively by operations inside the exact same class — hides attributes and helper secrets</td></tr>
+  <tr><td><strong>Package</strong></td><td><code>~</code></td><td>Accessible by any class within the same logical package namespace</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Barbara Liskov's Inheritance Warning (Lecture 5B Slide 2):</strong> Inheritance can <em>weaken encapsulation</em> because subclasses often rely on internal superclass fields/methods — meaning changes to the superclass can silently break subclasses. <strong>Rule of Thumb:</strong> prefer <code>private</code> instance variables with <code>protected</code>/<code>public</code> accessor methods over raw <code>protected</code> fields.</li>
+  <li><strong>Single vs Multiple Inheritance:</strong> <em>Single inheritance</em> derives from one immediate superclass. <em>Multiple inheritance</em> derives from multiple peer superclasses, introducing two classic hazards: <strong>Name Collisions</strong> (two parents declare identical attribute/method names) and the <strong>Repeated / Diamond Inheritance Lattice</strong> (<code>D</code> inherits from <code>B</code> and <code>C</code>, both inheriting from common ancestor <code>A</code>). <strong>Mixin Classes</strong> safely harness multiple inheritance as small, focused orthogonal-behaviour classes that do not stand alone.</li>
+  <li><strong>Polymorphism:</strong> ("Many forms") Allows a single superclass reference variable (e.g. <code>BankAccount</code> or <code>Employee</code>) to denote objects of different derived classes (<code>SavingsAccount</code>, <code>CheckingAccount</code>); sending a message invokes the receiver's class-specific behaviour.</li>
+  <li><strong>Static (Early) Binding vs Dynamic (Late) Binding:</strong> <em>Static binding</em> resolves call-to-code at <strong>compile time</strong> (fast, inflexible — e.g. Method Overloading). <em>Dynamic binding</em> defers resolution until <strong>runtime</strong> based on the actual object in heap memory (flexible, powers Method Overriding).</li>
+  <li><strong>Method Overriding vs Method Overloading:</strong> <em>Overriding</em> (Dynamic/Polymorphic) = subclass replaces an inherited operation keeping the <strong>exact same signature</strong>. <em>Overloading</em> (Static/Ad hoc) = multiple methods in the <strong>same class</strong> share a name with <strong>different parameter lists/types</strong>.</li>
+</ul>`},
+    {h:'Worked example 1 (simple): Direct State Corruption vs Encapsulated BankAccount (Lecture 5A)', html:`<p><strong>Broken (No Encapsulation):</strong> With <code>public double balance;</code>, external code executes <code>account.balance = -500000.00;</code>, violating the invariant <code>balance &gt;= 0</code> and bypassing transaction audit logging.</p>
+<p><strong>Encapsulated Solution (3 parts):</strong> (1) Make <code>accountNumber</code> and <code>balance</code> <code>private</code>; (2) Control mutation through <code>public boolean withdraw(double amount)</code> which blocks <code>amount &lt;= 0</code> or <code>amount &gt; balance</code> and invokes private <code>logTransaction()</code>; (3) Expose read-only state via accessor <code>public double getBalance()</code>.</p>`},
+    {h:'Worked example 2 (exam level): Polymorphic Dispatch Replacing Type-Check Switches (Lecture 5B)', html:`<p><strong>Anti-Pattern (Procedural Type-Checking):</strong> Writing <code>if (acc.type == "SAVINGS") ... else if (acc.type == "CHECKING") ...</code> breaks Open-Closed design — adding <code>FixedDepositAccount</code> forces editing every processor.</p>
+<p><strong>OO Polymorphic Solution:</strong> Define <code>public abstract class BankAccount</code> with <code>public abstract boolean withdraw(double amount);</code>. <code>SavingsAccount</code> overrides <code>withdraw()</code> enforcing a \$100 minimum balance; <code>CheckingAccount</code> overrides <code>withdraw()</code> allowing up to <code>-overdraftLimit</code>. Then <code>BankProcessor</code> loops cleanly over <code>List&lt;BankAccount&gt;</code> calling one line: <code>account.withdraw(amount)</code> — <strong>Dynamic Binding</strong> inspects the heap object at runtime and dispatches the exact subclass method automatically! (Same pattern as the Lecture 5B <code>PaymentGateway</code> → <code>CreditCardPayment</code> / <code>MobileMoneyPayment</code> exercise.)</p>
+<div class="ok"><strong>Model sentence:</strong> "Polymorphism paired with dynamic binding lets client code hold superclass references and invoke one uniform operation signature, eliminating fragile procedural type-checking switches and allowing new subclasses to be added without modifying client code."</div>`},
+    {h:'Common mistakes and traps', html:`<ul>
+  <li><strong>Confusing Method Overloading with Method Overriding:</strong> Overloading = same class, <em>different</em> parameter signatures, <strong>static/compile-time</strong> binding. Overriding = superclass/subclass, <em>identical</em> signature, <strong>dynamic/runtime</strong> binding.</li>
+  <li><strong>Forgetting Barbara Liskov's caution about inheritance:</strong> Inheritance increases coupling between subclass and superclass and can weaken encapsulation if parent fields are exposed directly.</li>
+  <li><strong>Thinking an abstract class can be instantiated:</strong> Abstract classes (<code>BankAccount</code>, <code>PaymentGateway</code>) define shared structure and abstract contracts; only concrete subclasses can be instantiated at runtime.</li>
+</ul>`},
+    {h:'How it connects', html:`<p>These exact mechanisms show up visually in UML Class Diagrams (<strong>S8</strong> — italic abstract classes/operations, <code>+ # - ~</code> visibility, generalization arrows) and in Object Diagrams (where only concrete subclasses like <code>CardPayment</code> — never abstract <code>Payment</code> — can appear as runtime instances!).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>Be ready to: (1) explain Direct State Corruption and the 3-part encapsulation fix (protected state, controlled mutator, controlled accessor); (2) reproduce the 4 UML visibility symbols (<code>+ # - ~</code>); (3) cite Liskov's warning on inheritance weakening encapsulation; (4) explain Multiple Inheritance challenges (name collisions, diamond lattice, mixins); and (5) contrast Static vs Dynamic Binding and Overloading vs Overriding with the <code>BankAccount</code> or <code>PaymentGateway</code> example.</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Why did Barbara Liskov warn that inheritance can weaken encapsulation, and what is the recommended rule of thumb?', a:`<p>Because subclasses often depend directly on a superclass's internal attributes or private helper mechanics, meaning changes to the parent can silently break derived subclasses. <strong>Rule of thumb:</strong> keep superclass attributes <code>private</code> and expose controlled <code>protected</code> or <code>public</code> accessor/mutator methods instead of raw protected variables.</p>`},
+    {kind:'Definition', q:'Compare Method Overriding and Method Overloading in terms of class location, signature, and binding time.', a:`<p><strong>Method Overriding</strong> occurs between a superclass and subclass using the <em>exact same signature</em> and is resolved via <strong>dynamic (late/runtime) binding</strong>. <strong>Method Overloading</strong> occurs within the <em>same class</em> using the same name with <em>different parameter lists/types</em> and is resolved via <strong>static (early/compile-time) binding</strong>.</p>`},
+    {kind:'Understanding', q:'Explain the two structural challenges of Multiple Inheritance and how Mixin Classes address them.', a:`<p>Multiple inheritance introduces <strong>Name Collisions</strong> (two parent classes define identical attribute/operation names) and the <strong>Repeated / Diamond Inheritance Lattice</strong> (subclass D inherits from B and C, which both inherit from ancestor A, duplicating A's state). <strong>Mixin classes</strong> use multiple inheritance safely by encapsulating small, focused, orthogonal behaviours that do not stand alone.</p>`},
+    {kind:'Application', q:'How does polymorphism with dynamic binding eliminate the "procedural type-checking anti-pattern"?', a:`<p>Instead of writing brittle <code>if/switch</code> chains checking an object's type tag, client code iterates over a superclass collection (e.g. <code>List&lt;PaymentGateway&gt;</code>) and sends one message (<code>processPayment()</code>). At runtime, dynamic binding inspects each actual heap object and invokes its subclass's overridden method automatically.</p>`},
+    {kind:'Definition', q:'List the four UML visibility levels, their symbols, and their access scopes.', a:`<p><strong>Public (<code>+</code>):</strong> universal access by all external clients; <strong>Protected (<code>#</code>):</strong> class and derived subclasses only; <strong>Private (<code>−</code>):</strong> declaring class only; <strong>Package (<code>~</code>):</strong> any class in the same package namespace.</p>`},
+    {kind:'Exam style', marks:5, q:'Explain Direct State Corruption using a BankAccount example and describe the three parts of the encapsulated solution.', a:`<p>If <code>balance</code> is <code>public</code>, any external caller can set <code>account.balance = -500000</code>, breaking the invariant <code>balance &gt;= 0</code> and bypassing audit logs. The encapsulated fix: (1) make internal fields <code>private</code>; (2) provide controlled mutators (<code>withdraw()</code>) enforcing business rules &amp; logging; (3) provide controlled read-only accessors (<code>getBalance()</code>).</p>`}
+  ]
+},
+{
+  id:'S5',
+  title:'Requirements Engineering, Fact-Finding, IEEE SRS, Noun-Verb Analysis, CRC Cards & Traceability',
+  short:'Requirements & OOA',
+  meta:'Week 6 · Lecture 6 · ExpressCare Exercise · Exam Q5 & Q6',
+  difficulty:2,
+  exam:'Guaranteed Section B (Q5 & Q6)',
+  sections:[
+    {kind:'idea', html:`<strong>Requirements Engineering</strong> bridges the gap between informal business expectations and formal technical UML models. Analysts elicit facts using <strong>five fact-finding techniques</strong>, classify them into <strong>Functional, Non-Functional, and Usability</strong> requirements inside an <strong>IEEE SRS + Supplementary Specification + Glossary</strong>, and translate text into candidate domain classes via <strong>Noun-Verb Analysis</strong>, <strong>CRC Cards</strong>, and <strong>Requirements Traceability</strong>.`},
+    {h:'Why it exists', html:`<p>Most failed software projects fail before a single line of code is written — because business stakeholders know their operational pain points but lack technical vocabulary, while engineers receive vague boundaries. Structured requirements modelling turns informal prose into verifiable, traceable models.</p>`},
+    {h:'An everyday analogy', html:`<p>Commissioning a custom house: <strong>fact-finding</strong> is interviewing the family, visiting their current home (observation), and reviewing past utility bills (document sampling); the <strong>SRS</strong> is the binding contract; <strong>Noun-Verb Analysis</strong> is highlighting all rooms/fixtures (nouns) and daily routines (verbs) before drawing floor plans.</p>`},
+    {kind:'def', h:'Requirements Model, 5 Fact-Finding Techniques, 3 Requirement Categories & IEEE SRS (Lecture 6)', html:`<p><strong>Requirements Model Components:</strong> (1) Requirements List (Functional &amp; Non-Functional), (2) <strong>Glossary</strong> (standardized unambiguous domain vocabulary), (3) Interface Prototypes, and (4) Use Case Model.</p>
+<h4>The 5 Primary Fact-Finding Techniques (Lecture 6 Slides 7–8)</h4>
+<ol class="steps">
+  <li><strong>Background Reading:</strong> Reviewing corporate reports, org charts, trade journals, and existing system docs to learn business context &amp; terminology.</li>
+  <li><strong>Interviews:</strong> Direct structured or semi-structured discussions with managers, operational staff, and clients.</li>
+  <li><strong>Observation (Contextual Inquiry):</strong> Watching operational staff in their real workplace to reveal implicit steps, unwritten rules, and real-world workarounds.</li>
+  <li><strong>Document Sampling:</strong> Collecting populated forms, invoices, paper logs, and database outputs to spot exact data elements and I/O fields.</li>
+  <li><strong>Questionnaires:</strong> Structured written surveys (MCQ, scaled, open-ended) gathering statistical feedback across large or geographically dispersed user groups.</li>
+</ol>
+<div class="ext"><span class="tag">Outside slides — Exam Q5 (Top-Down vs Bottom-Up Interviews)</span>
+<p><strong>Top-Down (Funnel) Interview:</strong> Starts with broad, open-ended strategic questions (goals, SLAs, scope) and narrows to specifics — ideal for executives, project scoping, unfamiliar domains, cross-department policy alignment, and letting senior stakeholders frame priorities. <strong>Bottom-Up (Pyramid) Interview:</strong> Starts with concrete, narrow factual questions (exact logs, timestamps, daily tasks) and generalizes up to root causes — ideal for front-line engineers, reconciling conflicting outage reports, interviewing defensive/stressed staff, verifying edge cases, and uncovering workarounds.</p></div>
+<h4>Three Requirement Categories &amp; Supporting Documents (Slides 9–12)</h4>
+<ul>
+  <li><strong>Functional Requirements:</strong> What the system must perform (processing steps, inputs, outputs, data to hold).</li>
+  <li><strong>Non-Functional Requirements (NFR):</strong> How well it performs (performance, reliability, security, scalability, availability, auditability).</li>
+  <li><strong>Usability Requirements:</strong> Criteria for user interaction, task speed, error rates, and user satisfaction.</li>
+  <li><strong>Supplementary Specification:</strong> Standalone document holding NFRs and global business constraints spanning multiple use cases.</li>
+  <li><strong>IEEE-Aligned SRS (5 Sections):</strong> (1) <em>Introduction</em> (scope, vision, definitions, references); (2) <em>Overall Description</em> (product perspective, user characteristics, environment, constraints); (3) <em>Functional Requirements</em> (mapped to candidate use cases); (4) <em>External Interface Requirements</em> (UI, hardware, software, protocols); (5) <em>Non-Functional &amp; Performance Requirements</em> (throughput, response times, availability, security, backup).</li>
+</ul>`},
+    {h:'How it works: 4 Steps Mapping Business Text to Technical OO Models (Lecture 6 Slides 16–23)', html:`<ol class="steps">
+  <li><strong>Candidate Object Identification — Noun-Verb Analysis (Grammatical Inspection):</strong>
+    <div class="tablewrap"><table><thead><tr><th>Grammatical Element in Text</th><th>Candidate Technical Modelling Unit</th></tr></thead><tbody>
+      <tr><td><strong>Nouns / Noun Phrases</strong></td><td>Candidate Classes / Objects</td></tr>
+      <tr><td><strong>Verbs / Verb Phrases</strong></td><td>Candidate Operations / Methods</td></tr>
+      <tr><td><strong>Adjectives</strong></td><td>Candidate Attributes / Values</td></tr>
+      <tr><td><strong>Possessive Phrases ("has a")</strong></td><td>Associations / Aggregations</td></tr>
+    </tbody></table></div>
+  </li>
+  <li><strong>Class-Responsibility-Collaboration (CRC) Brainstorming:</strong> Three-part index card per class: <em>Class Name</em>, <em>Responsibilities</em> (what the object knows/does — encapsulated knowledge &amp; services), and <em>Collaborators</em> (helper classes it sends messages to).</li>
+  <li><strong>Initial Architectural Packaging in UML:</strong> High-level grouping for separation of concerns across teams.</li>
+  <li><strong>Requirements Traceability:</strong> Ensuring every stated business requirement traces forward into use cases, classes, operations, test scripts, and executable code (Requirements Traceability Matrix — RTM).</li>
+</ol>`},
+    {h:'Worked example 1 (simple): Noun-Verb Analysis & CRC Card (Lecture 6 Slides 18 & 20)', html:`<p><strong>Text:</strong> <em>"The Campaign Manager assigns Staff Members to an Advertising Campaign and checks the Campaign Budget."</em></p>
+<ul>
+  <li><strong>Candidate Classes (Nouns):</strong> <code>CampaignManager</code> (Actor/Role), <code>StaffMember</code> (Entity), <code>AdvertisingCampaign</code> (Entity), <code>CampaignBudget</code> (Attribute/Entity).</li>
+  <li><strong>Candidate Operations (Verbs):</strong> <code>assignStaff()</code>, <code>checkBudget()</code>.</li>
+  <li><strong>CRC Card for <code>AdvertisingCampaign</code>:</strong> Responsibilities = (1) Track total estimated advert costs [Collaborator: <code>Advert</code>]; (2) Check remaining campaign budget [Collaborator: <code>Client</code>]; (3) Assign staff to campaign [Collaborator: <code>StaffMember</code>].</li>
+</ul>`},
+    {h:'Worked example 2 (exam level): AVS Video Store FR vs NFR Extraction (Exam Q6)', html:`<p>From a narrative paragraph (e.g., AVS Video Store — cataloguing videos, valid AVS card, 3-day loan, blocking customers with overdue videos or unpaid fees, daily morning overdue report, calling customers ≥ 2 days overdue, manager removing damaged videos and charging fees):</p>
+<ul>
+  <li><strong>Explicit Functional Requirements:</strong> Catalogue videos into DB; validate customer AVS card; record 3-day rentals; check &amp; block rentals for overdue videos or unpaid fees; print daily morning overdue report; allow manager to remove damaged videos and record charges.</li>
+  <li><strong>Implied Non-Functional Requirements (don't miss these!):</strong> <em>Security/RBAC</em> (only Store Manager removes damaged videos/levies charges); <em>Data Integrity</em> (real-time overdue &amp; fee accuracy); <em>Timeliness/Availability</em> (morning report ready before opening); <em>Auditability</em> (logging inventory removals &amp; damage charges); <em>Usability</em> (fast checkout).</li>
+</ul>`},
+    {h:'Common mistakes and traps', html:`<ul>
+  <li><strong>Forgetting Usability Requirements:</strong> Lecture 6 explicitly teaches <strong>three</strong> categories — Functional, Non-Functional, AND Usability!</li>
+  <li><strong>Turning every noun into a class blindly:</strong> After Noun-Verb extraction, filter out nouns that are merely scalar values/attributes (like <code>price</code> or <code>date</code>) or outside system scope.</li>
+  <li><strong>Listing only explicit FRs on scenario questions like AVS Video Store:</strong> Always extract implied NFRs (security, integrity, availability, auditability, usability) to score full 16/16 marks!</li>
+</ul>`},
+    {h:'How it connects', html:`<p>The Requirements Model feeds directly into Use Case Diagrams (<strong>S6</strong>), Noun-Verb &amp; CRC outputs seed Class Diagrams (<strong>S8</strong>), and Requirements Traceability verifies that every requirement survives intact into Sequence Diagrams (<strong>S9</strong>) and Packages (<strong>S10</strong>).</p>`},
+    {kind:'exam', h:'In the exam', html:`<p>High-yield targets: (1) 5 fact-finding techniques; (2) Top-Down vs Bottom-Up interviews + 5 instances each (<strong>Exam Q5</strong>); (3) Functional vs Non-Functional extraction on a case-study paragraph (<strong>Exam Q6</strong>); (4) Supplementary Specification &amp; Glossary; (5) IEEE SRS 5 sections; (6) Noun-Verb Analysis table &amp; CRC Card construction.</p>`}
+  ],
+  qa:[
+    {kind:'Definition', q:'List the five primary fact-finding techniques taught in Lecture 6 and explain when Observation beats Interviews.', a:`<p>1. Background Reading, 2. Interviews, 3. Observation, 4. Document Sampling, 5. Questionnaires. <strong>Observation</strong> beats interviews when uncovering implicit steps, unwritten rules, and real-world workarounds that staff forget to mention or hesitate to admit during interviews.</p>`},
+    {kind:'Definition', q:'What are the roles of the Supplementary Specification and the Glossary in a Requirements Model?', a:`<p>The <strong>Supplementary Specification</strong> stores non-functional requirements and global business constraints that cut across multiple use cases. The <strong>Glossary</strong> defines standardized domain terms so stakeholders, analysts, and developers share one unambiguous vocabulary.</p>`},
+    {kind:'Application', q:'State the four Noun-Verb Analysis grammatical mapping rules from Lecture 6.', a:`<p>Nouns/noun phrases → <strong>Candidate Classes/Objects</strong>; Verbs/verb phrases → <strong>Candidate Operations/Methods</strong>; Adjectives → <strong>Candidate Attributes/Values</strong>; Possessive phrases ("has a") → <strong>Associations/Aggregations</strong>.</p>`},
+    {kind:'Definition', q:'What are the three sections of a CRC Card and what is its purpose?', a:`<p><strong>Class Name</strong>, <strong>Responsibilities</strong> (what the class knows and does), and <strong>Collaborators</strong> (other classes it sends messages to). CRC cards test whether responsibilities are cleanly distributed before drawing detailed class diagrams.</p>`},
+    {kind:'Exam style', marks:6, q:'Distinguish Top-Down and Bottom-Up interview approaches and name two ideal scenarios for each (Exam Q5).', a:`<p><strong>Top-Down (funnel)</strong> opens with broad strategic questions and narrows to detail — ideal for executives, defining project scope, or aligning cross-unit SLAs. <strong>Bottom-Up (pyramid)</strong> opens with concrete factual details (logs, exact steps) and builds up to systemic causes — ideal for front-line engineers, post-incident root-cause reviews, and reconciling conflicting timelines.</p>`},
+    {kind:'Understanding', q:'What is Requirements Traceability and why does it matter in OOAD?', a:`<p>Requirements Traceability tracks every stated business requirement forward into use cases, domain classes, operations, code, and test scripts — preventing scope creep and proving that every client need was actually implemented and tested.</p>`}
+  ]
+},
+{
+  id:'S6',
+  title:'Use-Case Modelling (Ivar Jacobson, Black-Box View, Include/Extend/Depends On & ShopEasy Lab 1.1)',
+  short:'Use Cases',
+  meta:'Week 7 · Lecture 7 & Lab 1.1 · Exam Q3 & Q4',
+  difficulty:2,
+  exam:'Guaranteed Section B (Q4) & Q3b',
+  sections:[
+    {kind:'idea', html:`Pioneered by <strong>Ivar Jacobson</strong>, use-case modelling establishes a <strong>"black-box"</strong> external view of the system — capturing who interacts with it (<strong>Actors</strong> as roles), what measurable value-adding goals they achieve (<strong>Use Cases</strong> inside the <strong>System Boundary</strong>), and how goals relate via <strong><code>«include»</code></strong>, <strong><code>«extend»</code></strong>, <strong><code>depends on</code></strong>, and <strong>Generalization</strong>.`},
+    {h:'Why it exists', html:`<p>Static bullet lists of functional requirements hide context, user value, and system scope. Use-case modelling provides goal-oriented functional decomposition while remaining 100% consistent with OO philosophy — because use-case narratives directly feed domain class and sequence modelling.</p>`},
+    {h:'An everyday analogy', html:`<p>A restaurant's front-of-house menu: Diners and Delivery Couriers (actors) stand <em>outside</em> the kitchen counter (system boundary); each dish they order to achieve a goal ("Order Meal", "Pay Bill") is a use case inside the boundary — you do not show the chef's internal stove choreography (that belongs in Activity/Sequence diagrams!).</p>`},
+    {kind:'def', h:'Exact Use-Case Elements & Relationships (Lecture 7, Lab 1.1 & Exam Q4)', html:`<ul>
+  <li><strong>Actor (Stick Figure):</strong> An external entity (human user, hardware device, or external software system tagged <code>«system»</code>) interacting with the system. Actors represent <strong>roles</strong>, NOT specific individuals or job titles. <em>Primary actors</em> (left) initiate goals; <em>Secondary actors</em> (right, e.g. <code>Payment Gateway «system»</code>) are invoked by the system.</li>
+  <li><strong>Use Case (Oval):</strong> A complete, behaviourally related sequence of transactions performed by an actor and the system yielding a measurable result of value. Always named <strong>Verb + Noun</strong> (e.g. <em>"Place Order"</em>, NOT <em>"Order"</em> or <em>"Payment"</em>).</li>
+  <li><strong>System Boundary (Rectangle):</strong> Defines scope — use cases live strictly inside; actors stay strictly outside.</li>
+  <li><strong>Communication Association (Solid Line):</strong> Links an actor to a use case it initiates or participates in.</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>Relationship</th><th>Exact Arrow &amp; Direction</th><th>Meaning</th><th>Impact (Exam Q4b)</th></tr></thead><tbody>
+  <tr><td><strong><code>«include»</code> (uses)</strong></td><td>Dashed arrow: <strong>Base → Included</strong></td><td><strong>Mandatory</strong> shared sub-behaviour always executed; base cannot complete without it (e.g. <em>Place Order</em> <code>«include»</code> <em>Make Payment</em>)</td><td>Maximizes <strong>reuse</strong> &amp; eliminates duplication across use cases</td></tr>
+  <tr><td><strong><code>«extend»</code></strong></td><td>Dashed arrow: <strong>Extension → Base</strong></td><td><strong>Optional / conditional / exceptional</strong> behaviour inserted at an <em>Extension Point</em>; base is complete without it (e.g. <em>Apply Coupon</em> <code>«extend»</code> <em>Place Order</em>)</td><td>Manages <strong>complexity</strong> by keeping the main happy path uncluttered</td></tr>
+  <tr><td><strong><code>depends on</code></strong> <span class="tag">Outside slides</span></td><td>Dashed dependency: <strong>Dependent → Prerequisite</strong></td><td>Precondition/ordering dependency (e.g. <em>Track Order</em> depends on <em>Place Order</em>)</td><td>Drives <strong>development sequencing</strong> &amp; sprint ordering</td></tr>
+  <tr><td><strong>Generalization</strong></td><td>Solid line + hollow triangle: <strong>Child → Parent</strong></td><td>Specialized actor or use case inherits parent's associations/behaviour (e.g. <em>Registered Customer → Guest</em>; <em>Pay by Card → Make Payment</em>)</td><td>Avoids redundant lines (Registered Customer inherits Guest's Browse &amp; Register!)</td></tr>
+</tbody></table></div>`},
+    {h:'Worked example 1 (exam level): Complete ShopEasy E-Commerce Use Case Model (Lab 1.1)', html:`<p>From the official SEN 301 Lab 1.1 case study (<strong>ShopEasy</strong>):</p>
+<ul>
+  <li><strong>4 Actors:</strong> Left (Primary) = <code>Guest</code>, <code>Registered Customer</code>; Right = <code>Administrator</code>, <code>Payment Gateway «system»</code> (Secondary). <em>Out of scope:</em> outside courier delivery company!</li>
+  <li><strong>14 Use Cases (Verb + Noun):</strong> <em>Browse Products, Register Account, Log In, Manage Cart, Place Order, Track Order, Cancel Order, Make Payment, Pay by Card, Pay by Transfer, Apply Coupon, Process Refund, Manage Products, Update Order Status</em>.</li>
+  <li><strong>Key Relationships:</strong>
     <ul>
-      <li>Branch A (Kitchen lane): <code>Prepare Order</code></li>
-      <li>Branch B (Logistics lane): <code>Assign Rider</code></li>
+      <li><code>Place Order</code> —<code>«include»</code>→ <code>Make Payment</code> (every order must be paid).</li>
+      <li><code>Apply Coupon</code> —<code>«extend»</code>→ <code>Place Order</code> (optional; extension point: <em>coupon entered</em>).</li>
+      <li><code>Process Refund</code> —<code>«extend»</code>→ <code>Cancel Order</code> (conditional: only if already paid).</li>
+      <li><code>Pay by Card</code> —△ <code>Make Payment</code> and <code>Pay by Transfer</code> —△ <code>Make Payment</code> (use-case generalization).</li>
+      <li><code>Registered Customer</code> —△ <code>Guest</code> (actor generalization — inherits Browse &amp; Register without duplicate lines!).</li>
     </ul>
   </li>
-  <li>Both branches meet at <code>Join Bar ▬</code> → <code>Dispatch &amp; Deliver</code> → <code>Confirm Receipt</code> → <code>Activity Final ◉</code>.</li>
-</ol></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Confusing Merge (diamond) with Join (bar):</strong> A merge continues when <em>either</em> alternative branch arrives; a join blocks until <em>every</em> parallel branch arrives.</li>
-  <li><strong>Omitting guard brackets <code>[condition]</code>:</strong> Every branch leaving a decision diamond must have a clear, mutually exclusive guard condition.</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p>When asked to draw or explain an activity diagram, always include: initial node, rounded action boxes, guarded decision diamonds, fork/join bars if parallelism exists, swimlanes if multiple roles act, and the bullseye final node.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Understanding', q: 'What is the difference between a Merge node (diamond) and a Join node (thick bar)?', a: '<p>A <strong>merge</strong> reunites mutually exclusive alternative branches (execution continues as soon as one path reaches it). A <strong>join</strong> synchronizes concurrent branches created by a fork (execution waits until ALL incoming branches complete).</p>' },
-      { kind: 'Definition', q: 'What is the purpose of swimlanes (activity partitions) in an activity diagram?', a: '<p>Swimlanes visually group actions by the actor, role, department, or system component responsible for performing them, making handoffs explicit.</p>' },
-      { kind: 'Application', q: 'How do you distinguish an Activity Final node from a Flow Final node?', a: '<p>An <strong>Activity Final</strong> (bullseye) terminates the entire activity immediately. A <strong>Flow Final</strong> (circle with X) ends only that single token/branch without stopping other concurrent branches.</p>' },
-      { kind: 'Exam style', marks: 5, q: 'Trace an activity diagram for user login followed by an admin-only action.', a: '<p>Initial ● → <code>Enter Credentials</code> → <code>Authenticate</code> → Decision <code>[valid?]</code>: <code>[no]</code> → <code>Show Login Error</code> → Final ◉; <code>[yes]</code> → Decision <code>[isAdmin?]</code>: <code>[no]</code> → <code>Show Access Denied</code> → Final ◉; <code>[yes]</code> → <code>Execute Admin Action</code> → Final ◉.</p>' },
-      { kind: 'Understanding', q: 'How does an activity diagram differ from a use-case diagram?', a: '<p>A use-case diagram shows high-level user goals and system scope (<em>what</em>); an activity diagram models the internal step-by-step control flow, decisions, and concurrency (<em>how</em>).</p>' },
-      { kind: 'Tricky', q: 'Why must guard conditions on outgoing edges of a decision node be mutually exclusive and complete?', a: '<p>If two guards can be true simultaneously, the flow becomes non-deterministic; if no guard is true, the workflow deadlocks.</p>' }
-    ]
-  },
-  {
-    id: 'S6',
-    title: 'Class Diagrams & Object Diagrams (Relationships & Multiplicity)',
-    short: 'Class & Object',
-    meta: 'Week 6 · Lecture 6 & Labs -3, -4',
-    difficulty: 3,
-    exam: 'Very High — Core static structure',
-    sections: [
-      {
-        kind: 'idea',
-        html: `A <strong>class diagram</strong> is the central static blueprint of an OO system: it shows classes (name, attributes, operations), visibility (<code>+ - # ~</code>), multiplicities, and relationships (association, aggregation, composition, generalization, realization, dependency). An <strong>object diagram</strong> is a concrete runtime snapshot of specific instances at one instant in time.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Before writing code, developers need a single unambiguous structural contract showing what data each class owns, which operations it exposes, and how instances link together — class diagrams map almost 1-to-1 to OO source code.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>A <strong>class diagram</strong> is an architectural blueprint of a house type; an <strong>object diagram</strong> is a photograph of one specific furnished house at 3:00 pm showing exact furniture values.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Exact UML Class Diagram Notation (Labs -3 & -4)',
-        html: `<p><strong>Three Class Compartments:</strong> (1) Class Name (italic if abstract), (2) Attributes (<code>visibility name : Type</code>), (3) Operations (<code>visibility name(params) : ReturnType</code>). Visibility symbols: <code>+</code> public, <code>−</code> private, <code>#</code> protected, <code>~</code> package.</p>
-<div class="tablewrap"><table><thead><tr><th>Relationship</th><th>Exact UML Line &amp; Arrow</th><th>Meaning &amp; Example</th></tr></thead><tbody>
-  <tr><td><strong>Association</strong></td><td>Plain solid line (optional open arrowhead for navigability)</td><td>Structural link ("knows/uses"): <code>Customer 1 ——— 0..* Order</code></td></tr>
-  <tr><td><strong>Aggregation</strong></td><td>Solid line with <strong>hollow diamond ◇</strong> on the <em>whole</em> side</td><td>Weak whole-part (part can outlive whole): <code>Library ◇——— Book</code></td></tr>
-  <tr><td><strong>Composition</strong></td><td>Solid line with <strong>filled diamond ◆</strong> on the <em>whole</em> side</td><td>Strong whole-part (deleting whole destroys parts): <code>Order ◆——— 1..* OrderLine</code></td></tr>
-  <tr><td><strong>Generalization (Inheritance)</strong></td><td>Solid line with <strong>hollow closed triangle △</strong> pointing to superclass</td><td><code>is-a</code> subtype: <code>SavingsAccount ———△ Account</code></td></tr>
-  <tr><td><strong>Realization</strong></td><td><strong>Dashed</strong> line with <strong>hollow closed triangle △</strong> pointing to interface</td><td>Class implements interface: <code>CardPayment - - -△ &lt;&lt;interface&gt;&gt; IPayment</code></td></tr>
-  <tr><td><strong>Dependency</strong></td><td><strong>Dashed</strong> line with open arrowhead</td><td>Temporary usage (e.g. parameter/local var): <code>OrderService - - -&gt; ReceiptPrinter</code></td></tr>
-</tbody></table></div>
-<p><strong>Object Diagram notation (Lab -4):</strong> Instance names are <u>underlined</u> in the form <code><u>order101 : Order</u></code> with concrete attribute values (<code>total = 15000</code>, <code>status = "PAID"</code>) connected by plain solid <em>links</em> (no multiplicities).</p>`
-      },
-      {
-        h: 'Worked example — University Enrollment Class Diagram',
-        html: `<div class="ex"><span class="tag x">Worked Example — Student, Course, Enrollment</span>
-<ul>
-  <li><code>Student</code> (<code>-matricNo: String</code>, <code>-name: String</code>; <code>+register(c: Course)</code>)</li>
-  <li><code>Course</code> (<code>-code: String</code>, <code>-units: int</code>)</li>
-  <li><code>Enrollment</code> (association class / linking class with <code>-semester: String</code>, <code>-grade: char</code>)</li>
-  <li>Multiplicity: <code>Student 1 ——— 0..* Enrollment * ——— 1 Course</code> (a student can have many enrollments; each enrollment links exactly 1 student to 1 course).</li>
-</ul></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Putting the diamond on the wrong end:</strong> The hollow (aggregation) or filled (composition) diamond ALWAYS sits on the <strong>WHOLE</strong> class, never the part!</li>
-  <li><strong>Forgetting to underline object names:</strong> In an object diagram, <code><u>s1 : Student</u></code> MUST be underlined; plain <code>Student</code> is a class.</li>
-  <li><strong>Mixing up Generalization and Realization:</strong> Class-to-class inheritance uses a <em>solid</em> line + hollow triangle; class-to-interface uses a <em>dashed</em> line + hollow triangle.</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p>Know all six relationship arrow styles cold, always label multiplicities (<code>1</code>, <code>0..1</code>, <code>0..*</code>, <code>1..*</code>), include visibility markers (<code>+</code>, <code>−</code>), and remember how class diagrams evolve directly from use-case narratives (Exam Q3b).</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Definition', q: 'Distinguish between Aggregation and Composition in UML, including their exact symbols.', a: '<p>Both represent whole-part (<code>has-a</code>) relationships with the diamond on the <em>whole</em> side. <strong>Aggregation</strong> (hollow diamond ◇) is weak ownership where parts can exist independently (e.g. Department ◇— Professor). <strong>Composition</strong> (filled diamond ◆) is strong lifecycle ownership where deleting the whole destroys the parts (e.g. Order ◆— OrderLine).</p>' },
-      { kind: 'Understanding', q: 'How does UML distinguish Generalization (inheritance) from Realization (interface implementation)?', a: '<p><strong>Generalization</strong> uses a <em>solid</em> line with a hollow closed triangle pointing to the superclass. <strong>Realization</strong> uses a <em>dashed</em> line with a hollow closed triangle pointing to the <code>&lt;&lt;interface&gt;&gt;</code>.</p>' },
-      { kind: 'Application', q: 'How do you visually distinguish a Class Diagram from an Object Diagram?', a: '<p>An object diagram shows concrete runtime instances with <u>underlined</u> headers (<code><u>o1 : Order</u></code>), actual attribute values (<code>total = 5000</code>), no operations compartment, and plain links without multiplicities.</p>' },
-      { kind: 'Definition', q: 'What do the four UML visibility prefixes +, −, #, and ~ mean?', a: '<p><code>+</code> = public, <code>−</code> = private, <code>#</code> = protected (visible to subclasses), <code>~</code> = package-private.</p>' },
-      { kind: 'Exam style', marks: 5, q: 'Explain multiplicity 1..* vs 0..1 on an association between Customer and BankAccount.', a: '<p><code>Customer 1 ——— 1..* BankAccount</code> means every customer owns at least one account (1 or more), and each account belongs to exactly one customer. Changing to <code>0..1</code> on Customer would mean an account can optionally have at most one customer.</p>' },
-      { kind: 'Tricky', q: 'Why would you introduce an Association Class like Enrollment between Student and Course?', a: '<p>When a many-to-many relationship itself has attributes that belong to neither class alone — such as <code>grade</code> or <code>dateEnrolled</code>, which belong to a specific (Student, Course) pair.</p>' }
-    ]
-  }
+</ul>`},
+    {h:'Worked example 2 (exam level): Why Use Cases ≠ Functional Requirements & Analysis→Design Bridge (Exam Q3b & Q4c)', html:`<p><strong>Why use cases are NOT functional requirements yet remain essential (Exam Q4c):</strong> A <em>functional requirement</em> is an atomic, testable "system shall…" rule; a <em>use case</em> is a higher-level goal-oriented interaction dialogue bundling many FRs with actors, preconditions, and alternate/exception flows. They remain essential because they organize FRs around user value, uncover missing alternate paths, let non-technical clients validate scope, and anchor acceptance testing.</p>
+<p><strong>How Use-Case Diagrams + Narratives + Class Diagrams bridge Analysis to Logical Design (Exam Q3b):</strong> (1) Use-case diagrams bound scope and actors; (2) Use-case narratives detail step-by-step dialogues exposing domain nouns &amp; verbs; (3) Class diagrams formalize those nouns/verbs into cohesive logical classes, attributes, operations, and multiplicities.</p>`},
+    {h:'Common mistakes and traps (Lab 1.1 Slide 46)', html:`<ul>
+  <li><strong>Pointing the <code>«extend»</code> arrow the wrong way:</strong> <code>«extend»</code> ALWAYS points <em>from</em> the extension <em>to</em> the base — opposite of <code>«include»</code>!</li>
+  <li><strong>Treating a use-case diagram like a flowchart:</strong> Never draw <code>Log In → Place Order</code>; a use-case diagram shows <em>what</em> the system does, NOT chronological step order (that's Activity/Sequence diagrams!).</li>
+  <li><strong>Decomposing into tiny coding steps:</strong> "Click Submit Button" is NOT a use case; a use case must deliver measurable business value.</li>
+  <li><strong>Putting actors inside the boundary</strong> or omitting the <code>«system»</code> stereotype on external systems like Payment Gateway.</li>
+  <li><strong>Using vague noun-only names</strong> ("Payment", "Order Management") instead of <strong>Verb + Noun</strong> ("Make Payment", "Manage Orders").</li>
+</ul>`},
+    {h:'How it connects', html:`<p>Every major use case (like ShopEasy's <em>Place Order</em>) is elaborated internally by an <strong>Activity Diagram (S7)</strong> for workflow/concurrency and a <strong>Sequence Diagram (S9)</strong> for object-to-object message choreography.</p>`},
+    {kind:'exam', h:'In the exam', html:`<p><strong>Exam Q4 (16 mks)</strong> tested this verbatim: (a) how use-case modelling supports functional decomposition while staying OO-consistent; (b) critical analysis of <code>include</code>, <code>extend</code>, and <code>depends on</code> (reuse, complexity, sequencing); (c) why use cases are not functional requirements yet remain essential. Also be ready to list actors, verb+noun use cases, and relationships from any short scenario like ShopEasy!</p>`}
+  ],
+  qa:[
+    {kind:'Definition', q:'Who pioneered use-case modelling, and why is it called a "black-box" view of the system?', a:`<p>Pioneered by <strong>Ivar Jacobson</strong>. It is a "black-box" view because it defines system boundaries, external actors, and observable user goals without committing prematurely to internal classes, databases, or implementation mechanics.</p>`},
+    {kind:'Exam style', marks:6, q:'Critically compare «include», «extend», and depends on in terms of arrow direction, reuse, complexity management, and development sequencing (Exam Q4b).', a:`<p><strong><code>«include»</code></strong> (dashed arrow Base → Included) represents mandatory shared sub-behaviour, maximizing <strong>reuse</strong> and avoiding duplication. <strong><code>«extend»</code></strong> (dashed arrow Extension → Base) represents optional/conditional behaviour at an extension point, managing <strong>complexity</strong> by keeping the base flow clean. <strong><code>depends on</code></strong> (Dependent → Prerequisite) indicates one use case requires another to run first, guiding <strong>development sequencing</strong> across sprints.</p>`},
+    {kind:'Understanding', q:'In ShopEasy, why does Registered Customer NOT need direct association lines to Browse Products and Register Account?', a:`<p>Because <code>Registered Customer</code> is connected to <code>Guest</code> by an <strong>actor generalization</strong> (hollow triangle on <code>Guest</code>), so it automatically inherits all of Guest's use cases.</p>`},
+    {kind:'Application', q:'In ShopEasy, explain why "Apply Coupon" and "Process Refund" use «extend» while "Make Payment" uses «include».', a:`<p>Every order MUST be paid for (mandatory → <code>Place Order «include» Make Payment</code>). Most customers order without a coupon (optional → <code>Apply Coupon «extend» Place Order</code>), and a refund only runs if the cancelled order was already paid (conditional → <code>Process Refund «extend» Cancel Order</code>).</p>`},
+    {kind:'Exam style', marks:5, q:'Justify why use cases are not functional requirements yet remain essential for defining and validating them in OOAD (Exam Q4c).', a:`<p>Functional requirements are atomic, testable "shall" specifications, whereas use cases are goal-driven interaction stories combining actors, triggers, and main/alternate flows. They remain essential because they contextualize FRs around user value, expose hidden exception paths, let non-technical stakeholders validate completeness, and anchor acceptance tests.</p>`},
+    {kind:'Tricky', q:'Why is drawing an arrow from "Log In" to "Place Order" a classic use-case diagram mistake?', a:`<p>Because a use-case diagram is NOT a flowchart or timeline — it maps system capabilities to actors, not chronological execution sequences (workflow ordering belongs in Activity or Sequence diagrams).</p>`}
+  ]
+}
 ]);
