@@ -25,9 +25,9 @@ html[data-theme="light"]{
   --callout:#1b1d1b; --codebg:#ece9de;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:7.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h, 7.5rem) + .5rem)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 var(--font);-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--bar-h, 7.2rem);background:var(--bg);color:var(--fg);font:16px/1.65 var(--font);-webkit-text-size-adjust:100%}
 a{color:var(--accent)}
 code,pre,kbd{font-family:var(--mono);font-size:.88em}
 code{background:var(--codebg);padding:.1em .35em;border-radius:4px}
@@ -36,7 +36,7 @@ pre code{background:none;padding:0}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:.5rem;z-index:99}
 
 /* ---- top chrome ---- */
-.topbar{position:sticky;top:0;z-index:30;background:var(--bar);color:var(--barfg);border-bottom:1px solid var(--barline)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bar);color:var(--barfg);border-bottom:1px solid var(--barline)}
 .topbar-row{display:flex;align-items:center;gap:.75rem;padding:.35rem .9rem}
 .brand{font-weight:700;font-size:.95rem;white-space:nowrap}
 .brand small{font-weight:400;opacity:.7;margin-left:.4rem}
@@ -264,19 +264,25 @@ function homeHTML() {
 }
 
 /* ---------- routing ---------- */
-const app = $('#app'), coursenav = $('#coursenav'), subnav = $('#subnav');
+const app = $('#app'), coursenav = $('#coursenav'), subnav = $('#subnav'), topbar = $('.topbar');
+function syncBarH() {
+  if (topbar) document.documentElement.style.setProperty('--bar-h', topbar.offsetHeight + 'px');
+}
+addEventListener('resize', syncBarH);
 function buildCourseNav(active) {
   coursenav.innerHTML = [`<button data-go="home"${active === 'home' ? ' aria-current="page"' : ''}>300 level notes</button>`]
     .concat(STUDY.courses.map(c => `<button data-go="${c.id}"${active === c.id ? ' aria-current="page"' : ''}>${esc(c.tab || c.code)}</button>`)).join('');
+  syncBarH();
 }
 function buildSubNav(c) {
-  if (!c) { subnav.hidden = true; subnav.innerHTML = ''; return; }
+  if (!c) { subnav.hidden = true; subnav.innerHTML = ''; syncBarH(); return; }
   subnav.hidden = false;
   const links = c.topics.map(t => `<a href="#${c.id}/${t.id}" data-t="${t.id}"><span class="dot" data-s="${stat(c.id, t.id)}"></span>${esc(t.id)} ${esc(t.short || t.title)}</a>`);
   if (c.defs.length) links.push(`<a href="#${c.id}/defs" data-t="defs">Definitions</a>`);
   if (c.past.length) links.push(`<a href="#${c.id}/past" data-t="past">Past questions</a>`);
   if (c.guide) links.push(`<a href="#${c.id}/guide" data-t="guide">Exam guide</a>`);
   subnav.innerHTML = links.join('');
+  syncBarH();
 }
 let spy;
 const _loading = {};
