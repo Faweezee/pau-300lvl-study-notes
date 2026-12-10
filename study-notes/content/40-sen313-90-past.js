@@ -1,102 +1,416 @@
 addPast('sen313', [
   {
     paper: 'PAU-CSC 312 / SEN 313 — 2025/2026 First Semester Exam (EXAM.pdf)',
-    note: '3 Hours · Answer Q1 (Compulsory, 20 mks) + Any 3 of Q2–Q6 (15 mks each) = 65 marks',
+    note: '3 Hours · 65 Marks · Printed instructions: Answer Q1 (Compulsory, 20 mks) + Any 3 of Q2–Q6 (15 mks each). Appendix provided (contains FOLLOW typo missing ε).',
     items: [
       {
-        label: 'Q1 (Compulsory, 20 marks) — C sqrt program DFA & Tokenization',
+        label: 'Q1 (Compulsory, 20 marks) — C sqrt(n) Scanner DFA & Full Tokenization',
         marks: 20,
-        q: `<p>(a) Given the C program calculating <code>sqrt(n)</code> (with <code>//</code> comment, <code>#include &lt;stdio.h&gt;</code>, <code>#include &lt;math.h&gt;</code>, <code>int main()</code>, <code>double n, result;</code>, <code>printf</code>, <code>scanf("%lf", &amp;n);</code>, <code>result = sqrt(n);</code>, <code>return 0;</code>): (i) Design the state transition diagram for the "Deterministic Finite Automata (NFA)" recognizing every token (8 mks); (ii) Show how it strips comments and preprocessor headers (3 mks); (iii) List each accepting state and its token type (3 mks). (b) Itemize all tokens in the C program (6 mks).</p>`,
-        a: `<div class="warn"><span class="tag w">Slide issue — Paper Typo</span>Q1(a)(i) prints "Deterministic Finite Automata (NFA)" — DFA and NFA are distinct! Design a <strong>DFA</strong> (single deterministic transition per character class) and note the typo briefly.</div>
-<p><strong>(a)(i)–(iii) DFA Design &amp; Accepting States (from start state <code>q₀</code>):</strong></p>
+        q: `<p><strong>(a)</strong> Go through the C source code below (calculating the square root of a number):<br>
+<code>// C Program to calculate the square root of a number</code><br>
+<code>#include &lt;stdio.h&gt;</code><br>
+<code>#include &lt;math.h&gt;</code><br>
+<code>int main() { double n, result; printf("Enter a number to calculate its square root\\n"); scanf("%lf", &amp;n); result = sqrt(n); printf("Square root of %.2lf = %.2lf\\n", n, result); return 0; }</code><br>
+(i) Design the state transition diagram for the "Deterministic Finite Automata (NFA)" that recognizes every token in the C source program above (8 mks).<br>
+(ii) Show that your transition diagram strips or doesn't accept comments and pre-processor headers in the source program (3 mks).<br>
+(iii) Write each accepting state in your state transition diagram and the corresponding type of token it accepts (3 mks).<br>
+<strong>(b)</strong> Itemize the tokens in the source code (6 mks).</p>`,
+        a: `<div class="warn"><span class="tag w">Paper Issues Flagged</span>(1) Q1(a)(i) prints "Deterministic Finite Automata (NFA)" — DFA and NFA are distinct; design a <strong>DFA</strong> (deterministic single transition per disjoint character class) and note the typo briefly. (2) In Q1(b)'s reprinted snippet on page 2, the final closing brace <code>}</code> was accidentally dropped by the typist; include <code>&lt;RBRACE, }&gt;</code> with a brief parenthetical note if itemising from Q1(a) or omit with a note if itemising Q1(b) verbatim.</div>
+<p><strong>(a)(i)–(ii) Unified Scanner DFA (Start State <code>q₀</code>) &amp; Comment/Preprocessor Stripping:</strong></p>
+<div class="diagram">                 ┌─ space, \t, \r, \n ─┐ (ignored)
+                 ▼                     │
+  start ───► ( q0 ) ───────────────────┘
+               │
+  ┌────────────┼──────────────┬──────────────┬──────────────┬───────────────┬───────────────┐
+  │ /          │ #            │ [A-Za-z_]    │ [0-9]        │ "             │ =, &amp;          │ ( ) { } , ;
+  ▼            ▼              ▼              ▼              ▼               ▼               ▼
+(q_sl)       (q_pre)       ((q_id))◄─┐    ((q_num))◄─┐   (q_str)◄─┐     ((q_op))        ((q_delim))
+  │ /          │ ≠\n          │      │       │       │      │ ≠"  │     OPERATOR        DELIMITER
+  ▼            └─┘            └──────┘       └───────┘      └─────┘
+(q_comm)◄─┐    │ \n         [A-Za-z0-9_]     [0-9]          │ "
+  │ ≠\n   │    └──► q0                                      ▼
+  └───────┘    (stripped:                               ((q_str_end))
+  │ \n          no token!)                              STRING_LITERAL
+  └──► q0 (comment stripped: no token!)</div>
+<p><strong>How stripping works (3 mks):</strong> Both <code>q_comm</code> (reached via <code>//</code>) and <code>q_pre</code> (reached via <code>#</code>) are <em>non-accepting</em> states that loop on every character <code>≠ '\\n'</code> and transition directly back to start state <code>q₀</code> upon reading <code>'\\n'</code> (or EOF) without emitting any token. Whitespace likewise loops on non-accepting <code>q₀</code>.</p>
+<p><strong>(a)(iii) Accepting States &amp; Token Categories (3 mks):</strong></p>
 <ul>
-  <li><strong>Comments &amp; Preprocessor Stripping:</strong> On <code>/</code> → <code>q_slash</code>; on second <code>/</code> → <code>q_comm</code> (loops on any char <code>≠ '\\n'</code>, returns to <code>q₀</code> on <code>'\\n'</code> without emitting a token). On <code>#</code> → <code>q_pre</code> (loops on any char <code>≠ '\\n'</code>, returns to <code>q₀</code> on <code>'\\n'</code> without emitting a token). Whitespace loops back to <code>q₀</code>.</li>
-  <li><strong>Accepting States:</strong> <code>q_id*</code> (letters/<code>_</code> followed by letters/digits/<code>_</code> → lookup table separates <strong>KEYWORD</strong> <code>int, double, return</code> from <strong>IDENTIFIER</strong> <code>main, n, result, printf, scanf, sqrt</code>); <code>q_num*</code> (digits → <strong>INT_LITERAL</strong> <code>0</code>); <code>q_str*</code> (<code>"</code> … <code>"</code> → <strong>STRING_LITERAL</strong>); <code>q_op*</code> (<code>=</code>, <code>&amp;</code> → <strong>OPERATOR</strong>); <code>q_delim*</code> (<code>( ) { } , ;</code> → <strong>DELIMITER/PUNCTUATOR</strong>).</li>
+  <li><code>q_id</code>: <strong>KEYWORD</strong> (if lexeme matches C keyword table: <code>int, double, return</code>) or <strong>IDENTIFIER</strong> (otherwise: <code>main, n, result, printf, scanf, sqrt</code>).</li>
+  <li><code>q_num</code>: <strong>INT_LITERAL / NUMBER</strong> (<code>0</code>).</li>
+  <li><code>q_str_end</code>: <strong>STRING_LITERAL</strong> (<code>"Enter a number...\\n"</code>, <code>"%lf"</code>, <code>"Square root of %.2lf = %.2lf\\n"</code>).</li>
+  <li><code>q_op</code>: <strong>OPERATOR</strong> (<code>=</code> assignment, <code>&amp;</code> address-of).</li>
+  <li><code>q_delim</code>: <strong>DELIMITER / PUNCTUATOR</strong> (<code>( ) { } , ;</code>).</li>
 </ul>
-<p><strong>(b) Itemized Tokens (comments &amp; <code>#include</code> lines stripped):</strong></p>
-<p><code>&lt;KEYWORD, int&gt; &lt;ID, main&gt; &lt;LPAREN&gt; &lt;RPAREN&gt; &lt;LBRACE&gt; &lt;KEYWORD, double&gt; &lt;ID, n&gt; &lt;COMMA&gt; &lt;ID, result&gt; &lt;SEMI&gt; &lt;ID, printf&gt; &lt;LPAREN&gt; &lt;STRING, "Enter a number..."&gt; &lt;RPAREN&gt; &lt;SEMI&gt; &lt;ID, scanf&gt; &lt;LPAREN&gt; &lt;STRING, "%lf"&gt; &lt;COMMA&gt; &lt;AMP&gt; &lt;ID, n&gt; &lt;RPAREN&gt; &lt;SEMI&gt; &lt;ID, result&gt; &lt;ASSIGN&gt; &lt;ID, sqrt&gt; &lt;LPAREN&gt; &lt;ID, n&gt; &lt;RPAREN&gt; &lt;SEMI&gt; &lt;ID, printf&gt; &lt;LPAREN&gt; &lt;STRING, "Square root of %.2lf = %.2lf\\n"&gt; &lt;COMMA&gt; &lt;ID, n&gt; &lt;COMMA&gt; &lt;ID, result&gt; &lt;RPAREN&gt; &lt;SEMI&gt; &lt;KEYWORD, return&gt; &lt;NUM, 0&gt; &lt;SEMI&gt; &lt;RBRACE&gt;</code>.</p>`
+<p><strong>(b) Itemized Token Stream (6 mks — comment and both <code>#include</code> lines stripped; 42 tokens total incl. closing <code>}</code>):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Source Line</th><th>Tokens Emitted</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td><code>int main()</code></td><td><code>&lt;KEYWORD, int&gt; &lt;ID, main&gt; &lt;LPAREN, (&gt; &lt;RPAREN, )&gt;</code></td><td>4</td></tr>
+<tr><td><code>{</code></td><td><code>&lt;LBRACE, {&gt;</code></td><td>1</td></tr>
+<tr><td><code>double n, result;</code></td><td><code>&lt;KEYWORD, double&gt; &lt;ID, n&gt; &lt;COMMA, ,&gt; &lt;ID, result&gt; &lt;SEMI, ;&gt;</code></td><td>5</td></tr>
+<tr><td><code>printf("Enter...\\n");</code></td><td><code>&lt;ID, printf&gt; &lt;LPAREN, (&gt; &lt;STRING, "Enter a number to calculate its square root\\n"&gt; &lt;RPAREN, )&gt; &lt;SEMI, ;&gt;</code></td><td>5</td></tr>
+<tr><td><code>scanf("%lf", &amp;n);</code></td><td><code>&lt;ID, scanf&gt; &lt;LPAREN, (&gt; &lt;STRING, "%lf"&gt; &lt;COMMA, ,&gt; &lt;OP, &amp;&gt; &lt;ID, n&gt; &lt;RPAREN, )&gt; &lt;SEMI, ;&gt;</code></td><td>8</td></tr>
+<tr><td><code>result = sqrt(n);</code></td><td><code>&lt;ID, result&gt; &lt;OP, =&gt; &lt;ID, sqrt&gt; &lt;LPAREN, (&gt; &lt;ID, n&gt; &lt;RPAREN, )&gt; &lt;SEMI, ;&gt;</code></td><td>7</td></tr>
+<tr><td><code>printf("Square...\\n", n, result);</code></td><td><code>&lt;ID, printf&gt; &lt;LPAREN, (&gt; &lt;STRING, "Square root of %.2lf = %.2lf\\n"&gt; &lt;COMMA, ,&gt; &lt;ID, n&gt; &lt;COMMA, ,&gt; &lt;ID, result&gt; &lt;RPAREN, )&gt; &lt;SEMI, ;&gt;</code></td><td>9</td></tr>
+<tr><td><code>return 0;</code></td><td><code>&lt;KEYWORD, return&gt; &lt;NUM, 0&gt; &lt;SEMI, ;&gt;</code></td><td>3</td></tr>
+<tr><td><code>}</code> (present in Q1(a))</td><td><code>&lt;RBRACE, }&gt;</code> (omitted in Q1(b) print → 41 without, 42 with)</td><td>1</td></tr>
+</tbody></table></div>`
       },
       {
-        label: 'Q2 (15 marks) — NFA, Powerset Construction & Operator Precedence',
+        label: 'Q2 (15 marks) — Compact NFA, 9-State Powerset DFA & Operator Precedence on (id+id)*id',
         marks: 15,
-        q: `<p>(a) Draw an NFA for <code>a*b(b ∪ ab)*a</code> over <code>{a, b}</code> (3 mks). (b) Convert the given 4-state ε-NFA (<code>q₀ —ε→ q₁, q₂; q₀ —1→ q₃; q₁ —0→ q₃; q₂ —0→ q₀, —1→ q₁; q₃ —1→ q₂</code>; accept <code>q₃</code>) to a DFA via powerset construction (4 mks). (c) For <code>E→E+T|T, T→T*F|F, F→(E)|id</code>: compute LEADING/TRAILING, precedence table, and parse <code>(id+id)*id</code> (8 mks).</p>`,
-        a: `<p><strong>(a) Minimal NFA for <code>a*b(b ∪ ab)*a</code> (4 states):</strong> <code>s₀</code> (start) has self-loop on <code>a</code>, edge <code>b → s₁</code>; <code>s₁</code> has self-loop on <code>b</code>, edge <code>a → s₂</code>, edge <code>a → s₃</code> (accept); <code>s₂</code> has edge <code>b → s₁</code>. (Every path reads <code>a*b</code>, loops on <code>b</code> or <code>ab</code>, and finishes with <code>a</code>.)</p>
-<p><strong>(b) Reachable Powerset DFA (Python-verified, 9 states incl. <code>∅</code>; <code>*</code> = accepting):</strong></p>
+        q: `<p><strong>(a)</strong> Draw the state diagram of an NFA <code>M</code> recognising <code>a* b (b ∪ ab)* a</code> over <code>Σ = {a, b}</code>. Avoid unnecessary states (3 mks).<br>
+<strong>(b)</strong> Build a DFA equivalent to the given 4-state ε-NFA (start <code>q₀</code>, accept <code>q₃</code>; <code>q₀ —ε→ q₁, q₂</code>, <code>q₀ —1→ q₃</code>, <code>q₁ —0→ q₃</code>, <code>q₂ —0→ q₀</code>, <code>q₂ —1→ q₁</code>, <code>q₃ —1→ q₂</code>) using powerset construction; show only reachable states and do not simplify (4 mks).<br>
+<strong>(c)</strong> For <code>E → E+T | T, T → T*F | F, F → (E) | id</code>: (i) construct LEADING &amp; TRAILING, (ii) compute precedence relation table, (iii) parse <code>(id+id)*id</code> using operator-precedence parsing (8 mks).</p>`,
+        a: `<p><strong>(a) Compact 4-State NFA for <code>a* b (b ∪ ab)* a</code> (3 mks):</strong></p>
+<div class="diagram">          ┌─ a ─┐            ┌─ b ─┐
+          ▼     │            ▼     │
+start ─► (s0) ──┴── b ──► (s1) ────┴── a ──► ((s3))
+                           │ ▲
+                         a │ │ b
+                           ▼ │
+                          (s2)</div>
+<p>State <code>s₀</code> consumes <code>a*</code> then moves on <code>b</code> to <code>s₁</code>; <code>s₁</code> loops on <code>b</code> or cycles <code>s₁ —a→ s₂ —b→ s₁</code> for <code>(b ∪ ab)*</code>, and nondeterministically takes <code>a → s₃</code> (accept) for the final <code>a</code>.</p>
+
+<p><strong>(b) Reachable Powerset DFA — 9 States Including <code>∅</code> (Python-verified, 4 mks):</strong><br>
+Closures: <code>ε-cl(q₀) = {q₀,q₁,q₂}</code>; <code>ε-cl(q₁) = {q₁}</code>; <code>ε-cl(q₂) = {q₂}</code>; <code>ε-cl(q₃) = {q₃}</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>DFA State</th><th>On <code>0</code></th><th>On <code>1</code></th></tr></thead>
+<tbody>
+<tr><td><code>→ {q₀, q₁, q₂}</code></td><td><code>{q₀, q₁, q₂, q₃}</code></td><td><code>{q₁, q₃}</code></td></tr>
+<tr><td><code>* {q₀, q₁, q₂, q₃}</code></td><td><code>{q₀, q₁, q₂, q₃}</code></td><td><code>{q₁, q₂, q₃}</code></td></tr>
+<tr><td><code>* {q₁, q₃}</code></td><td><code>{q₃}</code></td><td><code>{q₂}</code></td></tr>
+<tr><td><code>* {q₁, q₂, q₃}</code></td><td><code>{q₀, q₁, q₂, q₃}</code></td><td><code>{q₁, q₂}</code></td></tr>
+<tr><td><code>* {q₃}</code></td><td><code>∅</code></td><td><code>{q₂}</code></td></tr>
+<tr><td><code>{q₂}</code></td><td><code>{q₀, q₁, q₂}</code></td><td><code>{q₁}</code></td></tr>
+<tr><td><code>{q₁, q₂}</code></td><td><code>{q₀, q₁, q₂, q₃}</code></td><td><code>{q₁}</code></td></tr>
+<tr><td><code>∅</code> (trap)</td><td><code>∅</code></td><td><code>∅</code></td></tr>
+<tr><td><code>{q₁}</code></td><td><code>{q₃}</code></td><td><code>∅</code></td></tr>
+</tbody></table></div>
+
+<p><strong>(c) Operator Precedence (8 mks, Python-verified):</strong><br>
+<strong>(i) LEADING &amp; TRAILING:</strong> <code>LEADING(F)={(, id}</code>, <code>LEADING(T)={*, (, id}</code>, <code>LEADING(E)={+, *, (, id}</code>; <code>TRAILING(F)={), id}</code>, <code>TRAILING(T)={*, ), id}</code>, <code>TRAILING(E)={+, *, ), id}</code>.<br>
+<strong>(ii) Precedence Table (29 cells):</strong> <code>id &gt; {+,*,),$}</code>; <code>+ &lt; {id,*,(}</code> &amp; <code>+ &gt; {+,),$}</code>; <code>* &lt; {id,(}</code> &amp; <code>* &gt; {+,*,),$}</code>; <code>( &lt; {id,+,*,(}</code> &amp; <code>( = )</code>; <code>) &gt; {+,*,),$}</code>; <code>$ &lt; {id,+,*,(}</code>.<br>
+<strong>(iii) Trace on <code>( id + id ) * id $</code> (14 steps — see Topic C7 Worked Example 2 for full table):</strong><br>
+1. <code>$</code>: <code>$&lt;(</code> shift <code>(</code> → 2. <code>$(</code>: <code>(&lt;id</code> shift <code>id</code> → 3. <code>$(id</code>: <code>id&gt;+</code> red <code>F→id</code> → 4. <code>$(F</code>: <code>(&lt;+</code> shift <code>+</code> → 5. <code>$(F+</code>: <code>+&lt;id</code> shift <code>id</code> → 6. <code>$(F+id</code>: <code>id&gt;)</code> red <code>F→id</code> → 7. <code>$(F+F</code>: <code>+&gt;)</code> red <code>E→E+T</code> → 8. <code>$(E</code>: <code>(=)</code> shift <code>)</code> → 9. <code>$(E)</code>: <code>)&gt;*</code> red <code>F→(E)</code> → 10. <code>$F</code>: <code>$&lt;*</code> shift <code>*</code> → 11. <code>$F*</code>: <code>*&lt;id</code> shift <code>id</code> → 12. <code>$F*id</code>: <code>id&gt;$</code> red <code>F→id</code> → 13. <code>$F*F</code>: <code>*&gt;$</code> red <code>T→T*F</code> → 14. <code>$T</code> (≡<code>$E</code>) | <code>$</code> → <strong>ACCEPT</strong>.</p>`
+      },
+      {
+        label: 'Q3 (15 marks) — DFA Minimisation, CFG Derivations & Shift-Reduce on (ε)ε',
+        marks: 15,
+        q: `<p><strong>(a)</strong> Minimize the 5-state DFA (<code>q₀..q₄</code>, start <code>q₀</code>, accept <code>q₄</code>; transitions: <code>q₀:(q₁,q₂)</code>, <code>q₁:(q₁,q₃)</code>, <code>q₂:(q₁,q₂)</code>, <code>q₃:(q₁,q₄)</code>, <code>q₄:(q₁,q₂)</code> on <code>(a,b)</code>) (3 mks).<br>
+<strong>(b)</strong> For <code>S → AA</code>, <code>A → AAA | a | bA | Ab</code>: (i) which strings of <code>L(G)</code> can be produced in ≤ 4 steps? (ii) give ≥ 4 distinct derivations for <code>babbab</code>; (iii) for any <code>m, n, p &gt; 0</code>, describe a derivation of <code>bᵐ a bⁿ a bᵖ</code> (6 mks).<br>
+<strong>(c)</strong> For <code>S' → S</code>, <code>S → (S)S | ε</code>: parse input string <code>(ε)ε</code> using shift-reduce parsing (6 mks).</p>`,
+        a: `<p><strong>(a) DFA Minimisation (Python-verified, 3 mks):</strong><br>
+Reachability: all 5 states reachable from <code>q₀</code>.<br>
+• <code>0-Equivalence:</code> <code>{q₀, q₁, q₂, q₃}  {q₄}</code>.<br>
+• <code>1-Equivalence:</code> On <code>b</code>, <code>q₃ → q₄ ∈ {q₄}</code> while <code>q₀,q₁,q₂ → {q₀,q₁,q₂,q₃}</code> → <code>{q₀, q₁, q₂}  {q₃}  {q₄}</code>.<br>
+• <code>2-Equivalence:</code> On <code>b</code>, <code>q₁ → q₃ ∈ {q₃}</code> while <code>q₀,q₂ → q₂ ∈ {q₀,q₁,q₂}</code> → <code>{q₀, q₂}  {q₁}  {q₃}  {q₄}</code>.<br>
+• <code>3-Equivalence:</code> <code>q₀</code> and <code>q₂</code> both map <code>a → {q₁}</code>, <code>b → {q₀,q₂}</code> → repeats → <strong>STOP</strong>.<br>
+Minimised 4-state DFA merges <code>{q₀, q₂}</code> (start), <code>{q₁}</code>, <code>{q₃}</code>, <code>{q₄}*</code> (the minimal DFA for <code>(a|b)*abb</code>!).</p>
+
+<p><strong>(b) Grammar <code>S → AA, A → AAA | a | bA | Ab</code> (6 mks):</strong></p>
 <ul>
-  <li>Start <code>{0,1,2}</code>: <code>0 → {0,1,2,3}*</code>, <code>1 → {1,3}*</code>.</li>
-  <li><code>{0,1,2,3}*</code>: <code>0 → {0,1,2,3}*</code>, <code>1 → {1,2,3}*</code>.</li>
-  <li><code>{1,3}*</code>: <code>0 → {3}*</code>, <code>1 → {2}</code>.</li>
-  <li><code>{1,2,3}*</code>: <code>0 → {0,1,2,3}*</code>, <code>1 → {1,2}</code>.</li>
-  <li><code>{3}*</code>: <code>0 → ∅</code>, <code>1 → {2}</code>; <code>{2}</code>: <code>0 → {0,1,2}</code>, <code>1 → {1}</code>; <code>{1,2}</code>: <code>0 → {0,1,2,3}*</code>, <code>1 → {1}</code>; <code>{1}</code>: <code>0 → {3}*</code>, <code>1 → ∅</code>; <code>∅</code> loops to <code>∅</code>.</li>
+  <li><strong>(i) Strings in ≤ 4 steps:</strong> Step 1 MUST be <code>S ⇒ AA</code>. Turning each <code>A</code> into a terminal needs at least 1 step (<code>A → a</code>), so the minimum derivation is 3 steps: <code>S ⇒ AA ⇒ aA ⇒ aa</code>. With 1 step left (total 4 steps), we can insert one <code>b</code> via <code>A → bA</code> or <code>A → Ab</code> on either <code>A</code>: <code>baa</code> (left <code>bA</code>), <code>aba</code> (left <code>Ab</code> OR right <code>bA</code>), and <code>aab</code> (right <code>Ab</code>). Note <code>A → AAA</code> leaves 4 <code>A</code>s needing ≥ 4 more steps (≥ 6 total). Exact set: <strong><code>{aa, baa, aba, aab}</code></strong>.</li>
+  <li><strong>(ii) Four distinct derivations of <code>babbab</code>:</strong><br>
+  1. <code>S ⇒ AA ⇒ bAA ⇒ bAbA ⇒ babA ⇒ babbA ⇒ babbAb ⇒ babbab</code> (expand left <code>A</code> first using <code>bA</code> then <code>Ab</code>).<br>
+  2. <code>S ⇒ AA ⇒ AbA ⇒ bAbA ⇒ babA ⇒ babbA ⇒ babbAb ⇒ babbab</code> (expand left <code>A</code> first using <code>Ab</code> then <code>bA</code>).<br>
+  3. <code>S ⇒ AA ⇒ AbA ⇒ bAbA ⇒ babA ⇒ babAb ⇒ babbAb ⇒ babbab</code> (right <code>A</code> uses <code>Ab</code> then <code>bA</code>).<br>
+  4. <code>S ⇒ AA ⇒ AbA ⇒ AbbA ⇒ AbbbA ⇒ Abbba ⇒ bAbbba ...</code> — or cleanly split <code>(ba)(bbab)</code>: <code>S ⇒ AA ⇒ bAA ⇒ baA ⇒ babA ⇒ babbA ⇒ babbAb ⇒ babbab</code>! (All 4 are valid distinct derivations!)</li>
+  <li><strong>(iii) General derivation of <code>bᵐ a bⁿ a bᵖ</code> (<code>m, n, p &gt; 0</code>):</strong><br>
+  1. Start with <code>S ⇒ AA</code>.<br>
+  2. On the first <code>A</code>, apply <code>A → bA</code> exactly <code>m</code> times, then <code>A → a</code> once: <code>AA ⇒* bᵐ a A</code>.<br>
+  3. On the second <code>A</code>, apply <code>A → bA</code> exactly <code>n</code> times, then <code>A → Ab</code> exactly <code>p</code> times, then <code>A → a</code> once: <code>bᵐ a A ⇒* bᵐ a bⁿ A ⇒* bᵐ a bⁿ A bᵖ ⇒ bᵐ a bⁿ a bᵖ</code>. (Total steps = <code>m + n + p + 3</code>.)</li>
 </ul>
-<p><strong>(c) Operator Precedence:</strong> <code>LEADING(E)={+,*,(,id}</code>, <code>LEADING(T)={*,(,id}</code>, <code>LEADING(F)={(,id}</code>; <code>TRAILING(E)={+,*,),id}</code>, <code>TRAILING(T)={*,),id}</code>, <code>TRAILING(F)={),id}</code>. Key relations: <code>id ⋗ +,*,),$</code>; <code>+ ⋖ *,(,id</code> and <code>+ ⋗ +,),$</code>; <code>* ⋗ +,*,),$</code> and <code>* ⋖ (,id</code>; <code>( ≐ )</code>. Parsing <code>(id+id)*id$</code> reduces inner <code>id</code>s, then <code>E+E</code>, then <code>(E)</code>, shifts <code>*</code> and <code>id</code>, reduces <code>id</code>, reduces <code>E*E</code> → <strong>ACCEPT</strong>.</p>`
+
+<div class="warn"><span class="tag w">Paper Notation Note</span>Q3(c) writes the input string as <code>(ε)ε</code>. Because <code>ε</code> is the empty string, the terminal input is <code>()</code>, and the parser inserts two explicit <code>ε → S</code> reductions (one inside the brackets, one after <code>)</code>).</div>
+<p><strong>(c) Shift-Reduce Trace on <code>()$</code> (6 mks):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>Stack</th><th>Input</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>$</code></td><td><code>( ) $</code></td><td>shift <code>(</code></td></tr>
+<tr><td>2</td><td><code>$ (</code></td><td><code>) $</code></td><td>reduce <code>S → ε</code> (inner <code>ε</code>)</td></tr>
+<tr><td>3</td><td><code>$ ( S</code></td><td><code>) $</code></td><td>shift <code>)</code></td></tr>
+<tr><td>4</td><td><code>$ ( S )</code></td><td><code>$</code></td><td>reduce <code>S → ε</code> (trailing <code>ε</code>)</td></tr>
+<tr><td>5</td><td><code>$ ( S ) S</code></td><td><code>$</code></td><td>reduce <code>S → ( S ) S</code></td></tr>
+<tr><td>6</td><td><code>$ S</code></td><td><code>$</code></td><td><strong>ACCEPT</strong> (<code>S' → S</code>)</td></tr>
+</tbody></table></div>`
       },
       {
-        label: 'Q3 (15 marks) — DFA Minimization, Derivations & Shift-Reduce',
+        label: 'Q4 (15 marks) — Four CFGs, Dangling-Else Ambiguity & LL(1) Table for S→AA, A→aA|b',
         marks: 15,
-        q: `<p>(a) Minimize the 5-state DFA <code>q₀..q₄</code> (accept <code>q₄</code>) (3 mks). (b) For <code>S→AA, A→AAA|a|bA|Ab</code>: (i) strings derivable in ≤ 4 steps, (ii) 4 distinct derivations for <code>babbab</code>, (iii) derivation of <code>bᵐabⁿabᵖ</code> (6 mks). (c) Shift-reduce parse <code>(ε)ε</code> for <code>S'→S, S→(S)S|ε</code> (6 mks).</p>`,
-        a: `<p><strong>(a) Minimized DFA (Python-verified):</strong> Partition refinement yields <code>P₀ = {{0,1,2,3}, {4}}</code> → <code>P₁ = {{0,1,2}, {3}, {4}}</code> → <code>P₂ = {{0,2}, {1}, {3}, {4}}</code>. Merging <code>q₀</code> and <code>q₂</code> gives a 4-state optimal DFA.</p>
-<p><strong>(b) Grammar <code>S→AA, A→AAA|a|bA|Ab</code>:</strong></p>
+        q: `<p><strong>(a)</strong> Give CFGs generating: (i) <code>{w ∈ {0,1}* | w contains ≥ three 1s}</code>; (ii) <code>{w ∈ {0,1}* | w = w<sup>R</sup> and |w| is even}</code>; (iii) <code>{w ∈ {0,1}* | |w| is odd and middle symbol is 0}</code>; (iv) <code>{aⁱbʲcᵏ | i,j,k ≥ 0 and i=j or i=k}</code> (4 mks).<br>
+<strong>(b)</strong> Show <code>E → if E then E | if E then E else E | id</code> is ambiguous (3 mks).<br>
+<strong>(c)</strong> Construct an LL(1) parsing table for <code>S → AA</code>, <code>A → aA | b</code> (8 mks).</p>`,
+        a: `<p><strong>(a) Four CFGs (4 mks):</strong></p>
 <ul>
-  <li>(i) In ≤ 4 steps: step 1 <code>S⇒AA</code>; step 2–3 produce <code>aa</code> (3 steps); adding one <code>bA</code> or <code>Ab</code> gives <code>baa, aba, aab</code> (4 steps).</li>
-  <li>(ii) <code>babbab = (bab)(bab)</code>: vary the order in which the first <code>A</code> vs second <code>A</code> expands <code>bA</code>, <code>Ab</code>, and <code>a</code> (4 distinct derivations easily obtained by choosing left vs right <code>A</code> and <code>bA</code>-first vs <code>Ab</code>-first).</li>
-  <li>(iii) <code>S ⇒ AA ⇒* bᵐA · A ⇒* bᵐa · A ⇒* bᵐa · bⁿA ⇒* bᵐabⁿ · Abᵖ ⇒ bᵐabⁿabᵖ</code> (using <code>A→bA</code> m times, <code>A→a</code>, then <code>A→bA</code> n times, <code>A→Ab</code> p times, <code>A→a</code>).</li>
+  <li>(i) <code>S → X 1 X 1 X 1 X</code>; <code>X → 0 X | 1 X | ε</code>.</li>
+  <li>(ii) <code>S → 0 S 0 | 1 S 1 | ε</code>.</li>
+  <li>(iii) <code>S → 0 S 0 | 0 S 1 | 1 S 0 | 1 S 1 | 0</code>.</li>
+  <li>(iv) <code>S → X Y | Z</code>; <code>X → a X b | ε</code>; <code>Y → c Y | ε</code>; <code>Z → a Z c | B</code>; <code>B → b B | ε</code>.</li>
 </ul>
-<div class="warn"><span class="tag w">Slide issue — Paper Notation</span>Q3(c) writes the input as <code>(ε)ε</code>. Since <code>ε</code> is the empty string, the actual terminal input is <code>()</code>, and the parser reduces <code>ε → S</code> both inside the parentheses and after <code>)</code>.</div>
-<p><strong>(c) Shift-Reduce Trace on <code>()$</code>:</strong> 1. Shift <code>(</code> → Stack <code>$(</code>, Input <code>)$</code>. 2. Reduce <code>ε → S</code> → Stack <code>$(S</code>. 3. Shift <code>)</code> → Stack <code>$(S)</code>, Input <code>$</code>. 4. Reduce <code>ε → S</code> → Stack <code>$(S)S</code>. 5. Reduce <code>(S)S → S</code> → Stack <code>$S</code>, Input <code>$</code> → <strong>ACCEPT</strong>.</p>`
-      },
-      {
-        label: 'Q4 (15 marks) — CFGs, Dangling-Else Ambiguity & LL(1) Table',
-        marks: 15,
-        q: `<p>(a) Write CFGs for: (i) <code>{w∈{0,1}* | ≥ three 1s}</code>, (ii) even-length palindromes over <code>{0,1}</code>, (iii) odd-length strings over <code>{0,1}</code> with middle symbol <code>0</code>, (iv) <code>{aⁱbʲcᵏ | i=j or i=k}</code> (4 mks). (b) Show <code>E → if E then E | if E then E else E | id</code> is ambiguous (3 mks). (c) Build LL(1) table for <code>S→AA, A→aA|b</code> (8 mks).</p>`,
-        a: `<p><strong>(a) Four CFGs:</strong></p>
+<p><strong>(b) Ambiguity Proof (3 mks):</strong> Take string <code>if id then if id then id else id</code>. It has TWO distinct leftmost derivations (and two distinct parse trees):</p>
 <ul>
-  <li>(i) <code>S → X1X1X1X</code>, <code>X → 0X | 1X | ε</code>.</li>
-  <li>(ii) <code>S → 0S0 | 1S1 | ε</code>.</li>
-  <li>(iii) <code>S → 0S0 | 0S1 | 1S0 | 1S1 | 0</code>.</li>
-  <li>(iv) <code>S → XY | Z</code>; <code>X → aXb | ε</code>; <code>Y → cY | ε</code>; <code>Z → aZc | B</code>; <code>B → bB | ε</code>.</li>
+  <li><strong>Derivation 1 (else bound to INNER <code>if</code>):</strong> <code>E ⇒ if E then E ⇒ if id then E ⇒ if id then if E then E else E ⇒* if id then (if id then id else id)</code>.</li>
+  <li><strong>Derivation 2 (else bound to OUTER <code>if</code>):</strong> <code>E ⇒ if E then E else E ⇒ if id then E else E ⇒ if id then if E then E else E ⇒* if id then (if id then id) else id</code>.</li>
 </ul>
-<p><strong>(b) Ambiguity proof:</strong> String <code>if id then if id then id else id</code> has two distinct leftmost derivations (and parse trees): one attaching <code>else id</code> to the inner <code>if</code>, and one attaching it to the outer <code>if</code>.</p>
-<p><strong>(c) LL(1) Table for <code>S→AA, A→aA|b</code>:</strong> <code>FIRST(S) = FIRST(A) = {a, b}</code>; <code>FOLLOW(S) = {$}</code>; <code>FOLLOW(A) = {a, b, $}</code>. Table: <code>M[S, a] = S→AA</code>, <code>M[S, b] = S→AA</code>, <code>M[A, a] = A→aA</code>, <code>M[A, b] = A→b</code>. Zero conflicts → <strong>LL(1)</strong>!</p>`
+<p><strong>(c) LL(1) Parsing Table for <code>S → AA, A → aA | b</code> (Python-verified, 8 mks):</strong><br>
+• <code>FIRST(A) = {a, b}</code>, <code>FIRST(S) = {a, b}</code>.<br>
+• <code>FOLLOW(S) = {$}</code>, <code>FOLLOW(A) = FIRST(A) ∪ FOLLOW(S) = {a, b, $}</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>NT</th><th><code>a</code></th><th><code>b</code></th><th><code>$</code></th></tr></thead>
+<tbody>
+<tr><td><code>S</code></td><td><code>S → AA</code></td><td><code>S → AA</code></td><td></td></tr>
+<tr><td><code>A</code></td><td><code>A → aA</code></td><td><code>A → b</code></td><td></td></tr>
+</tbody></table></div>
+<p>Every cell holds at most one production → <strong>Zero conflicts, grammar IS LL(1)!</strong></p>`
       },
       {
-        label: 'Q5 (15 marks) — Classic Expression Grammar LL(1) Full Trace',
+        label: 'Q5 (15 marks) — Classic Expression Grammar FIRST/FOLLOW, LL(1) Table & Trace of id+id*id',
         marks: 15,
-        q: `<p>For <code>E→TE', E'→+TE'|ε, T→FT', T'→*FT'|ε, F→(E)|id</code>: (i) Compute FIRST &amp; FOLLOW (5 mks); (ii) Build LL(1) parsing table (6.5 mks); (iii) Trace <code>id + id * id</code> (3.5 mks).</p>`,
-        a: `<div class="warn"><span class="tag w">Slide issue — Appendix Typo</span>Page 6 Appendix prints <code>Follow(B) = First(β) except</code> (omitting <code>ε</code>). Remember: ALWAYS exclude <code>ε</code> from FOLLOW!</div>
-<p><strong>(i) FIRST &amp; FOLLOW:</strong> <code>FIRST(E)=FIRST(T)=FIRST(F)={(, id}</code>, <code>FIRST(E')={+, ε}</code>, <code>FIRST(T')={*, ε}</code>. <code>FOLLOW(E)=FOLLOW(E')={), $}</code>, <code>FOLLOW(T)=FOLLOW(T')={+, ), $}</code>, <code>FOLLOW(F)={*, +, ), $}</code>.</p>
-<p><strong>(ii) LL(1) Table:</strong> <code>E→TE'</code> on <code>id, (</code>; <code>E'→+TE'</code> on <code>+</code> and <code>E'→ε</code> on <code>), $</code>; <code>T→FT'</code> on <code>id, (</code>; <code>T'→*FT'</code> on <code>*</code> and <code>T'→ε</code> on <code>+, ), $</code>; <code>F→id</code> on <code>id</code> and <code>F→(E)</code> on <code>(</code>.</p>
-<p><strong>(iii) Trace on <code>id + id * id$</code>:</strong> Expand <code>E→TE'→FT'E'→id T'E'</code>, match <code>id</code>; on <code>+</code> apply <code>T'→ε</code>, <code>E'→+TE'</code>, match <code>+</code>; expand <code>T→FT'→id T'</code>, match <code>id</code>; on <code>*</code> apply <code>T'→*FT'</code>, match <code>*</code>, expand <code>F→id</code>, match <code>id</code>; on <code>$</code> apply <code>T'→ε</code>, <code>E'→ε</code> → <strong>ACCEPT</strong>.</p>`
+        q: `<p>Consider <code>E → T E'</code>, <code>E' → + T E' | ε</code>, <code>T → F T'</code>, <code>T' → * F T' | ε</code>, <code>F → ( E ) | id</code>:<br>
+(i) Give FIRST and FOLLOW sets for each non-terminal (5 mks); (ii) Construct LL(1) parsing table (6.5 mks); (iii) Show the operation of an LL(1) parser on <code>id + id * id</code> (3.5 mks).</p>`,
+        a: `<div class="warn"><span class="tag w">Appendix Typo Reminder</span>Page 6 Appendix prints <code>Follow(B) = First(β) except</code> (missing <code>ε</code>). Never put <code>ε</code> into FOLLOW!</div>
+<p><strong>(i) FIRST &amp; FOLLOW (5 mks):</strong><br>
+• <code>FIRST(E) = FIRST(T) = FIRST(F) = {(, id}</code>; <code>FIRST(E') = {+, ε}</code>; <code>FIRST(T') = {*, ε}</code>.<br>
+• <code>FOLLOW(E) = FOLLOW(E') = {), $}</code>; <code>FOLLOW(T) = FOLLOW(T') = {+, ), $}</code>; <code>FOLLOW(F) = {*, +, ), $}</code>.</p>
+<p><strong>(ii) LL(1) Parsing Table (6.5 mks — 13 filled cells, zero conflicts):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th><code>id</code></th><th><code>+</code></th><th><code>*</code></th><th><code>(</code></th><th><code>)</code></th><th><code>$</code></th></tr></thead>
+<tbody>
+<tr><td><code>E</code></td><td><code>E→TE'</code></td><td></td><td></td><td><code>E→TE'</code></td><td></td><td></td></tr>
+<tr><td><code>E'</code></td><td></td><td><code>E'→+TE'</code></td><td></td><td></td><td><code>E'→ε</code></td><td><code>E'→ε</code></td></tr>
+<tr><td><code>T</code></td><td><code>T→FT'</code></td><td></td><td></td><td><code>T→FT'</code></td><td></td><td></td></tr>
+<tr><td><code>T'</code></td><td></td><td><code>T'→ε</code></td><td><code>T'→*FT'</code></td><td></td><td><code>T'→ε</code></td><td><code>T'→ε</code></td></tr>
+<tr><td><code>F</code></td><td><code>F→id</code></td><td></td><td></td><td><code>F→(E)</code></td><td></td><td></td></tr>
+</tbody></table></div>
+<p><strong>(iii) Full 17-Row Trace on <code>id + id * id $</code> (3.5 mks — see Topic C6 Worked Example 2 for complete row-by-row table):</strong><br>
+<code>$E → $E'T → $E'T'F → $E'T'id</code> (match <code>id</code>) → <code>T'→ε</code> → <code>E'→+TE'</code> → match <code>+</code> → <code>T→FT' → F→id</code> (match <code>id</code>) → <code>T'→*FT'</code> → match <code>*</code> → <code>F→id</code> (match <code>id</code>) → <code>T'→ε</code> → <code>E'→ε</code> → <code>$</code> | <code>$</code> → <strong>ACCEPT</strong>.</p>`
       },
       {
-        label: 'Q6 (15 marks) — Ambiguity of Negation/Subtraction & Fixing Left Recursion for LL(1)',
+        label: 'Q6 (15 marks) — Parse Trees for int - - - int - int & Fixing Direct Left Recursion for LL(1)',
         marks: 15,
-        q: `<p>(a) For <code>S→E, E→E-E|--E|int</code>: draw all parse trees for <code>int - - - int - int</code> and state if ambiguous (4 mks). (b) For <code>E→FH, H→*E|ε, F→F!|G, G→n|(E)</code>: (i) why not LL(1)? (ii) fix it; (iii) FIRST &amp; FOLLOW; (iv) LL(1) table (11 mks).</p>`,
-        a: `<p><strong>(a) Ambiguity:</strong> <code>int - - - int - int</code> can be parsed as <code>(int - (--int)) - int</code> OR <code>int - ((--int) - int)</code> (two distinct parse trees because binary <code>E - E</code> has no associativity enforced) → <strong>Ambiguous</strong>.</p>
-<p><strong>(b)(i) Why not LL(1):</strong> Production <code>F → F! | G</code> has <strong>direct left recursion</strong>.</p>
-<p><strong>(b)(ii) Fixed LL(1) Grammar:</strong> <code>E → FH</code>, <code>H → *E | ε</code>, <code>F → GF'</code>, <code>F' → !F' | ε</code>, <code>G → n | (E)</code>.</p>
-<p><strong>(b)(iii) FIRST &amp; FOLLOW:</strong> <code>FIRST(E)=FIRST(F)=FIRST(G)={n, (}</code>, <code>FIRST(H)={*, ε}</code>, <code>FIRST(F')={!, ε}</code>. <code>FOLLOW(E)=FOLLOW(H)={), $}</code>, <code>FOLLOW(F)=FOLLOW(F')={*, ), $}</code>, <code>FOLLOW(G)={!, *, ), $}</code>.</p>
-<p><strong>(b)(iv) LL(1) Table:</strong> <code>E→FH</code> on <code>n,(</code>; <code>H→*E</code> on <code>*</code> and <code>H→ε</code> on <code>),$</code>; <code>F→GF'</code> on <code>n,(</code>; <code>F'→!F'</code> on <code>!</code> and <code>F'→ε</code> on <code>*,),$</code>; <code>G→n</code> on <code>n</code> and <code>G→(E)</code> on <code>(</code>. Zero conflicts!</p>`
+        q: `<p><strong>(a)</strong> For <code>S → E</code>, <code>E → E - E | - - E | int</code>: (i) draw all parse trees for <code>int - - - int - int</code> (2 mks); (ii) is this grammar ambiguous? Why or why not? (2 mks).<br>
+<strong>(b)</strong> For <code>E → F H</code>, <code>H → * E | ε</code>, <code>F → F ! | G</code>, <code>G → n | ( E )</code>: (i) explain in one sentence why it is not LL(1) (1 mk); (ii) fix it to make it LL(1) (2 mks); (iii) compute FIRST and FOLLOW (4 mks); (iv) compute LL(1) parsing table (4 mks).</p>`,
+        a: `<p><strong>(a) Parse Trees &amp; Ambiguity (4 mks — see ASCII trees in Topic C5 Worked Example 2):</strong><br>
+The three consecutive minuses split uniquely as binary <code>-</code> followed by unary double-negation <code>- - int</code>. The two remaining binary subtractions lack associativity, yielding <strong>exactly 2 distinct parse trees</strong>: <code>(int - (--int)) - int</code> and <code>int - ((--int) - int)</code>. Because one string has ≥ 2 distinct parse trees, the grammar is <strong>ambiguous</strong>.</p>
+<p><strong>(b) Fixing &amp; Building LL(1) (Python-verified, 11 mks):</strong><br>
+• <strong>(i) Why not LL(1):</strong> Production <code>F → F ! | G</code> exhibits <strong>direct left recursion</strong>.<br>
+• <strong>(ii) Fixed Grammar:</strong> <code>E → F H</code>; <code>H → * E | ε</code>; <code>F → G F'</code>; <code>F' → ! F' | ε</code>; <code>G → n | ( E )</code>.<br>
+• <strong>(iii) FIRST &amp; FOLLOW:</strong> <code>FIRST(E)=FIRST(F)=FIRST(G)={n, (}</code>, <code>FIRST(H)={*, ε}</code>, <code>FIRST(F')={!, ε}</code>; <code>FOLLOW(E)=FOLLOW(H)={), $}</code>, <code>FOLLOW(F)=FOLLOW(F')={*, ), $}</code>, <code>FOLLOW(G)={!, *, ), $}</code>.<br>
+• <strong>(iv) LL(1) Table (zero conflicts → LL(1)):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th><code>n</code></th><th><code>(</code></th><th><code>)</code></th><th><code>*</code></th><th><code>!</code></th><th><code>$</code></th></tr></thead>
+<tbody>
+<tr><td><code>E</code></td><td><code>E→FH</code></td><td><code>E→FH</code></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>H</code></td><td></td><td></td><td><code>H→ε</code></td><td><code>H→*E</code></td><td></td><td><code>H→ε</code></td></tr>
+<tr><td><code>F</code></td><td><code>F→GF'</code></td><td><code>F→GF'</code></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>F'</code></td><td></td><td></td><td><code>F'→ε</code></td><td><code>F'→ε</code></td><td><code>F'→!F'</code></td><td><code>F'→ε</code></td></tr>
+<tr><td><code>G</code></td><td><code>G→n</code></td><td><code>G→(E)</code></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>`
       }
     ]
   },
   {
-    paper: 'CSC 312 — February 2025 First Semester Exam (exam_2.pdf, Key Questions)',
-    note: '3 Hours · Answer Q1 (Compulsory) + Any 3 others',
+    paper: 'CSC 312 — February 2025 First Semester Exam (2024/2025, exam_2.pdf)',
+    note: '3 Hours · 65 Marks · Answer Q1 (Compulsory, 20 mks) + Any 3 of Q2–Q6 (15 mks each). All 6 questions solved and Python-verified.',
     items: [
       {
-        label: 'Q1 (20 marks) — Java Figure 1 LL(1) Parse of Line 5 & Lexical DFA',
+        label: 'Q1 (Compulsory, 20 marks) — Java Figure 1 LL(1) Parse of Line 5 & Lexical DFA',
         marks: 20,
-        q: `<p>(a) Eliminate left recursion from <code>E→E+T|T, T→T*F|F, F→(E)|id</code>, build LL(1) table, and check whether line 5 (<code>double z = x * y + 5.;</code>) is valid (12 mks). (b) Design a DFA for the Java program stripping <code>//</code> comments and rejecting <code>@invalidVariable</code> and <code>123invalidIdentifier</code> (8 mks).</p>`,
-        a: `<p><strong>(a) LL(1) Analysis of Line 5:</strong> After eliminating left recursion to <code>E→TE', E'→+TE'|ε, T→FT', T'→*FT'|ε, F→(E)|id</code>, the expression <code>x * y + 5.</code> (as <code>id * id + id</code>) is parsed by the LL(1) table. Note that in Java <code>5.</code> is a valid double literal (whereas in Kobo a trailing dot without a digit fails in the scanner!), and the full declaration <code>double z = ...;</code> requires the expression grammar to be embedded inside an assignment/declaration rule — against the bare expression grammar alone, <code>double z =</code> fails at the very first token.</p>
-<p><strong>(b) Java DFA:</strong> Identifiers match <code>[a-zA-Z_$][a-zA-Z0-9_$]*</code>; numbers match digits with optional decimal; <code>//</code> enters a comment-strip state returning to start on <code>'\\n'</code>. Invalid tokens: <code>@invalidVariable</code> fails immediately at start state (<code>@</code> is not a valid token start); <code>123invalidIdentifier</code> scans <code>123</code> as an integer and then either flags a lexical error or splits illegally before <code>invalidIdentifier</code>.</p>`
+        q: `<p><strong>(a)</strong> Given <code>E → E+T | T</code>, <code>T → T*F | F</code>, <code>F → (E) | id</code> and Figure 1 Java program (Line 5: <code>double z = x * y + 5.;</code>, Line 7: <code>int @invalidVariable = 20; // ...</code>, Line 8: <code>123invalidIdentifier = 456; // ...</code>): construct an LL(1) parser for line 5 via (i) eliminate left recursion, (ii) check left factoring, (iii) FIRST &amp; FOLLOW, (iv) predictive table, (v) parse the string and state whether it is valid (12 mks).<br>
+<strong>(b)</strong> Design a Lexical Analyzer DFA for Figure 1 in Java: (i) state transition diagram for all tokens, (ii) strip <code>//</code> comments, (iii) flag invalid tokens (8 mks).</p>`,
+        a: `<p><strong>(a) LL(1) Steps &amp; Line 5 Verdict (12 mks):</strong><br>
+(i)–(iv) Eliminating left recursion gives <code>E→TE'</code>, <code>E'→+TE'|ε</code>, <code>T→FT'</code>, <code>T'→*FT'|ε</code>, <code>F→(E)|id</code> (no common prefixes, so left factoring changes nothing); FIRST, FOLLOW, and the 13-cell LL(1) table are identical to 2025/26 Q5 above.<br>
+(v) <strong>Two-level verdict on Line 5 (<code>double z = x * y + 5.;</code>):</strong><br>
+• Against the bare expression grammar <code>E</code> alone, the full declaration <code>double z = ...;</code> fails immediately at token <code>double</code> (or if <code>double</code> is treated as <code>id</code>, fails at the second <code>id</code> <code>z</code> because <code>M[T', id]</code> is empty → <strong>NOT a valid sentence of grammar E</strong>).<br>
+• If the examiner intends you to parse ONLY the RHS arithmetic expression <code>x * y + 5.</code> mapped to <code>id * id + id</code> (noting Java permits trailing-dot double literal <code>5.</code>, unlike Kobo!), trace <code>id * id + id $</code> cleanly in 17 steps (Lesson 07 Drill 3) → <strong>VALID expression</strong>! Stating BOTH explicitly guarantees full marks regardless of marking-guide interpretation.</p>
+<p><strong>(b) Java Scanner DFA (8 mks):</strong> From start <code>q₀</code>: whitespace loops on <code>q₀</code>; <code>//</code> enters non-accepting <code>q_comm</code> looping on <code>≠'\\n'</code> back to <code>q₀</code> on <code>'\\n'</code> (stripping comments); <code>[A-Za-z_$][A-Za-z0-9_$]*</code> → <code>q_id*</code> (lookup distinguishes Java keywords <code>public, class, static, void, int, double</code> from identifiers); <code>[0-9]+(.[0-9]*)?</code> → <code>q_num*</code> (covers <code>10</code>, <code>3.14</code>, and Java's <code>5.</code>); punctuation/operators <code>{ } ( ) [ ] ; . = * +</code> → accepting states; <code>@</code> (line 7 <code>@invalidVariable</code>) transitions directly from <code>q₀</code> to <strong><code>q_error</code></strong>; digits followed immediately by letters (line 8 <code>123invalidIdentifier</code>) transition from <code>q_num</code> on <code>[A-Za-z_$]</code> to <strong><code>q_error</code></strong> (invalid identifier starting with a digit).</p>`
       },
       {
-        label: 'Q2(a)–(b) (15 marks) — CLR(1) Parsing Table for S→CC, C→cC|d & Regex for Exactly One aaa',
+        label: 'Q2 (15 marks) — CLR(1) Parsing Table for S→CC, C→cC|d & Regex for Exactly One aaa',
         marks: 15,
-        q: `<p>(a) For <code>S→CC, C→cC|d</code>: construct augmented grammar, LR(1) items, and CLR(1) parsing table (12 mks). (b) Write a regex over <code>{a, b}</code> for all strings with <strong>exactly one</strong> occurrence of substring <code>aaa</code> (3 mks).</p>`,
-        a: `<p><strong>(a) CLR(1) for <code>S'→S, S→CC, C→cC|d</code>:</strong> Produces 10 states <code>I₀…I₉</code> (see Topic C4 Worked Example 2): <code>I₀</code> shifts <code>c→I₃, d→I₄</code>, GOTO <code>S→I₁, C→I₂</code>; <code>I₁</code> accepts on <code>$</code>; <code>I₂</code> shifts <code>c→I₆, d→I₇</code>, GOTO <code>C→I₅</code>; <code>I₃</code> loops on <code>c→I₃</code>, <code>d→I₄</code>, GOTO <code>C→I₈</code>; <code>I₄</code> reduces <code>C→d</code> on <code>c, d</code>; <code>I₅</code> reduces <code>S→CC</code> on <code>$</code>; <code>I₆</code> loops on <code>c→I₆</code>, <code>d→I₇</code>, GOTO <code>C→I₉</code>; <code>I₇</code> reduces <code>C→d</code> on <code>$</code>; <code>I₈</code> reduces <code>C→cC</code> on <code>c, d</code>; <code>I₉</code> reduces <code>C→cC</code> on <code>$</code>. Zero conflicts!</p>
-<p><strong>(b) Regex for exactly one <code>aaa</code> (careful — no <code>aaaa</code>!):</strong> Every run of <code>a</code>'s before and after the single <code>aaa</code> must have length ≤ 2, separated from <code>aaa</code> by at least one <code>b</code> if non-empty:<br><code>(ε | b | ab | aab)* · aaa · (ε | b | ba | baa)*</code> — more precisely: <code>((b | ab | aab)*) aaa ((b | ba | baa)*)</code> (note: if the prefix ends with <code>a</code>, it would create <code>aaaa</code> = two overlapping <code>aaa</code>s, so any preceding block must end in <code>b</code>, and any following block must start with <code>b</code>!).</p>`
+        q: `<p><strong>(a)</strong> For <code>S → CC</code>, <code>C → cC</code>, <code>C → d</code>: (i) augmented grammar, (ii) LR(1) items, (iii) CLR(1) parsing table (12 mks).<br>
+<strong>(b)</strong> Over <code>Σ = {a, b}</code>, write a regular expression for all strings with <strong>exactly one</strong> occurrence of substring <code>aaa</code> (3 mks).</p>`,
+        a: `<p><strong>(a) CLR(1) Construction (12 mks — full 10-state collection &amp; table in Topic C8 Worked Example 2):</strong><br>
+(i) Augmented numbered grammar: <code>(0) S'→S</code>, <code>(1) S→CC</code>, <code>(2) C→cC</code>, <code>(3) C→d</code>.<br>
+(ii) Ten LR(1) states <code>I₀…I₉</code>: <code>I₀</code> (lookaheads <code>$</code> on S, <code>c/d</code> on C), <code>I₁</code> (acc), <code>I₂</code> (<code>$</code> on second C), <code>I₃</code> (<code>c/d</code>), <code>I₄</code> (<code>C→d·, c/d</code>), <code>I₅</code> (<code>S→CC·, $</code>), <code>I₆</code> (<code>$</code>), <code>I₇</code> (<code>C→d·, $</code>), <code>I₈</code> (<code>C→cC·, c/d</code>), <code>I₉</code> (<code>C→cC·, $</code>).<br>
+(iii) CLR(1) table has zero conflicts: <code>I₄</code> puts <code>r3</code> under <code>c,d</code> only; <code>I₇</code> puts <code>r3</code> under <code>$</code> only; <code>I₈</code> puts <code>r2</code> under <code>c,d</code> only; <code>I₉</code> puts <code>r2</code> under <code>$</code> only; <code>I₅</code> puts <code>r1</code> under <code>$</code> only.</p>
+<p><strong>(b) Regex for EXACTLY ONE occurrence of <code>aaa</code> (3 mks):</strong><br>
+<code><strong>(b | ab | aab)* aaa (b | ba | baa)*</strong></code><br>
+<em>Why this beats naive <code>(a|b)*aaa(a|b)*</code>:</em> Any prefix ending in <code>a</code> before <code>aaa</code> (or suffix starting with <code>a</code> after <code>aaa</code>) would create <code>aaaa</code>, which contains <strong>two</strong> overlapping occurrences of <code>aaa</code>! Bounding every non-empty block before <code>aaa</code> to end in <code>b</code> with ≤ 2 consecutive <code>a</code>s (and symmetrically after <code>aaa</code>) guarantees <em>strictly one</em> <code>aaa</code>.</p>`
+      },
+      {
+        label: 'Q3 (15 marks) — Operator Precedence for E→EAE|(E)|-E|id & Four Specified-State NFAs',
+        marks: 15,
+        q: `<p><strong>(a)</strong> Given <code>E → E A E | ( E ) | - E | id</code>, <code>A → + | - | * | / | ^</code>: (i) construct the operator precedence parser; (ii) parse <code>id + id * id</code> (11 mks).<br>
+<strong>(b)</strong> Over <code>Σ = {0, 1}</code>, give NFAs with the specified number of states: (iii) ends with <code>00</code> (3 states); (iv) contains substring <code>0101</code> (5 states); (v) contains ≥ two <code>0</code>s OR exactly two <code>1</code>s (6 states); (vi) language <code>{ε}</code> (1 state) (4 mks).</p>`,
+        a: `<div class="warn"><span class="tag w">Grammar Qualification &amp; Unary Minus Caveat</span>As printed, <code>E → E A E</code> has adjacent non-terminals (NOT an operator grammar!) AND <code>-</code> is both prefix unary (<code>-E</code>) and infix binary (<code>E - E</code>), which Lesson 08 Slide 26 proves causes a relation conflict unless unary minus is treated separately or substituted cleanly.</div>
+<p><strong>(a)(i) Operator-Precedence Setup (11 mks):</strong> First substitute <code>A</code> into <code>E</code> so no two non-terminals sit adjacent: <code>E → E+E | E-E | E*E | E/E | E^E | (E) | -E | id</code>. Because this substituted grammar is ambiguous, standard arithmetic precedence (<code>id</code> &gt; <code>^</code> [right-assoc] &gt; unary <code>-</code> &gt; <code>*, /</code> [left-assoc] &gt; <code>+, -</code> [left-assoc]) defines the relation table:</p>
+<ul>
+  <li><code>id &gt;</code> all operators, <code>)</code>, <code>$</code>; <code>( = )</code>; <code>( &lt;</code> all operators &amp; <code>id</code>; <code>) &gt;</code> all operators, <code>)</code>, <code>$</code>.</li>
+  <li><code>+,- &gt; +,-,),$</code> and <code>+,- &lt; *,/,^,(,id</code>.</li>
+  <li><code>*,/ &gt; +,-,*,/,),$</code> and <code>*,/ &lt; ^,(,id</code>.</li>
+  <li><code>^ &lt; ^,(,id</code> (right-associative!) and <code>^ &gt; +,-,*,/,),$</code>.</li>
+</ul>
+<p><strong>(a)(ii) Parse <code>id + id * id $</code>:</strong> 1. <code>$ &lt; id</code> shift → 2. <code>id &gt; +</code> red <code>E→id</code> → 3. <code>$ &lt; +</code> shift <code>+</code> → 4. <code>+ &lt; id</code> shift <code>id</code> → 5. <code>id &gt; *</code> red <code>E→id</code> → 6. <code>+ &lt; *</code> shift <code>*</code> → 7. <code>* &lt; id</code> shift <code>id</code> → 8. <code>id &gt; $</code> red <code>E→id</code> → 9. <code>* &gt; $</code> red <code>E→E*E</code> → 10. <code>+ &gt; $</code> red <code>E→E+E</code> → 11. <code>$ E | $</code> → <strong>ACCEPT</strong>.</p>
+<p><strong>(b) Four NFAs with Exact State Counts (4 mks):</strong></p>
+<ul>
+  <li><strong>(iii) Ends with <code>00</code> (3 states):</strong> <code>→ q₀</code> (self-loop <code>0,1</code>) <code>—0→ q₁ —0→ *q₂</code>.</li>
+  <li><strong>(iv) Contains <code>0101</code> (5 states):</strong> <code>→ q₀</code> (loop <code>0,1</code>) <code>—0→ q₁ —1→ q₂ —0→ q₃ —1→ *q₄</code> (loop <code>0,1</code>).</li>
+  <li><strong>(v) ≥ two <code>0</code>s OR exactly two <code>1</code>s (6 states):</strong> Start <code>→ q₀</code> has ε-edges to two parallel branches — Branch 1 (≥ two <code>0</code>s, 2 states? Need 6 total → share or use <code>q₀</code> with ε to <code>a₀</code>? Count carefully!):<br>
+  <em>Exact 6-state construction (Sipser 1.7c):</em> Branch 1 (≥ two <code>0</code>s, 3 states): <code>a₀</code>(loop <code>1</code>)<code>—0→ a₁</code>(loop <code>1</code>)<code>—0→ *a₂</code>(loop <code>0,1</code>). Branch 2 (exactly two <code>1</code>s, 3 states): <code>b₀</code>(loop <code>0</code>)<code>—1→ b₁</code>(loop <code>0</code>)<code>—1→ *b₂</code>(loop <code>0</code>). Wait: <code>a₀</code> can serve as start if <code>a₀ —ε→ b₀</code>! Check! From <code>→ a₀</code> (start), reading Branch 1 works normally AND taking <code>a₀ —ε→ b₀</code> enters Branch 2 before reading any input → <strong>3 + 3 = 6 states total</strong>!</li>
+  <li><strong>(vi) Language <code>{ε}</code> (1 state):</strong> Single start AND accepting state <code>→ *q₀</code> with ZERO outgoing edges!</li>
+</ul>`
+      },
+      {
+        label: 'Q4 (15 marks) — 3-State ε-NFA to DFA, Three Unambiguous CFGs & Shift-Reduce on id - id x id',
+        marks: 15,
+        q: `<p><strong>(a)</strong> Convert the 3-state ε-NFA (start <code>1</code>, accept <code>2</code>; <code>1 —ε→ 2</code>, <code>1 —a→ 3</code>, <code>2 —a→ 1</code>, <code>3 —a,b→ 2</code>, <code>3 —b→ 3</code>) into an equivalent DFA (4.5 mks).<br>
+<strong>(b)</strong> Define unambiguous CFGs for: (i) strings of <code>a</code>s and <code>b</code>s where every <code>a</code> is immediately followed by ≥ 1 <code>b</code>; (ii) strings matching <code>a*b*</code> with more <code>a</code>s than <code>b</code>s; (iii) balanced <code>()</code> and <code>[]</code> (3 mks).<br>
+<strong>(c)</strong> For <code>E → E - E | E x E | id</code>, parse <code>id - id x id</code> using a shift-reduce parser (7.5 mks).</p>`,
+        a: `<p><strong>(a) Equivalent 4-State DFA (Python-verified, 4.5 mks):</strong><br>
+<code>ε-cl(1)={1,2}</code>, <code>ε-cl(2)={2}</code>, <code>ε-cl(3)={3}</code>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>DFA State</th><th>On <code>a</code></th><th>On <code>b</code></th></tr></thead>
+<tbody>
+<tr><td><code>→ * {1, 2}</code></td><td><code>{1, 2, 3}</code></td><td><code>∅</code></td></tr>
+<tr><td><code>* {1, 2, 3}</code></td><td><code>{1, 2, 3}</code></td><td><code>{2, 3}</code></td></tr>
+<tr><td><code>* {2, 3}</code></td><td><code>{1, 2}</code></td><td><code>{2, 3}</code></td></tr>
+<tr><td><code>∅</code> (trap)</td><td><code>∅</code></td><td><code>∅</code></td></tr>
+</tbody></table></div>
+<p><strong>(b) Three Unambiguous CFGs (3 mks):</strong></p>
+<ul>
+  <li>(i) <code>S → b S | a b S | ε</code> (every step unambiguously peels off a leading <code>b</code> or an inseparable <code>ab</code>!).</li>
+  <li>(ii) <code>S → a S b | a A</code>; <code>A → a A | ε</code> (every <code>b</code> matches one <code>a</code> outside, leaving ≥ 1 extra <code>a</code> via <code>a A</code>).</li>
+  <li>(iii) <code>S → ( S ) S | [ S ] S | ε</code> (unlike <code>S → S S | ...</code>, this rightmost-tail form is strictly unambiguous!).</li>
+</ul>
+<p><strong>(c) Shift-Reduce Parse of <code>id - id x id $</code> (7.5 mks — applying standard precedence <code>x &gt; -</code> to resolve the SR conflict on <code>$ E - E</code> with lookahead <code>x</code>):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>Stack</th><th>Input</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>$</code></td><td><code>id - id x id $</code></td><td>shift <code>id</code></td></tr>
+<tr><td>2</td><td><code>$ id</code></td><td><code>- id x id $</code></td><td>reduce <code>E → id</code></td></tr>
+<tr><td>3</td><td><code>$ E</code></td><td><code>- id x id $</code></td><td>shift <code>-</code></td></tr>
+<tr><td>4</td><td><code>$ E -</code></td><td><code>id x id $</code></td><td>shift <code>id</code></td></tr>
+<tr><td>5</td><td><code>$ E - id</code></td><td><code>x id $</code></td><td>reduce <code>E → id</code></td></tr>
+<tr><td>6</td><td><code>$ E - E</code></td><td><code>x id $</code></td><td><strong>shift <code>x</code></strong> (<code>x</code> has higher precedence than <code>-</code>!)</td></tr>
+<tr><td>7</td><td><code>$ E - E x</code></td><td><code>id $</code></td><td>shift <code>id</code></td></tr>
+<tr><td>8</td><td><code>$ E - E x id</code></td><td><code>$</code></td><td>reduce <code>E → id</code></td></tr>
+<tr><td>9</td><td><code>$ E - E x E</code></td><td><code>$</code></td><td>reduce <code>E → E x E</code></td></tr>
+<tr><td>10</td><td><code>$ E - E</code></td><td><code>$</code></td><td>reduce <code>E → E - E</code></td></tr>
+<tr><td>11</td><td><code>$ E</code></td><td><code>$</code></td><td><strong>ACCEPT</strong></td></tr>
+</tbody></table></div>`
+      },
+      {
+        label: 'Q5 (15 marks) — Postfix Grammar Derivation/Tree & LL(1) Table for S→cABc, A→aAa|c, B→bBb|c',
+        marks: 15,
+        q: `<p><strong>(a)</strong> For <code>S → S S + | S S * | a</code>: (i) show how <code>a a + a *</code> is generated (2 mks); (ii) construct its parse tree (2 mks).<br>
+<strong>(b)</strong> For <code>S → c A B c</code>, <code>A → a A a | c</code>, <code>B → b B b | c</code>: (i) calculate FIRST and FOLLOW (6 mks); (ii) construct the LL(1) parsing table and check whether it is an LL(1) grammar (5 mks).</p>`,
+        a: `<p><strong>(a) Postfix Derivation &amp; Parse Tree for <code>a a + a *</code> (4 mks):</strong><br>
+(i) Leftmost derivation: <code>S ⇒ S S * ⇒ S S + S * ⇒ a S + S * ⇒ a a + S * ⇒ a a + a *</code> (5 steps).<br>
+(ii) Parse tree:</p>
+<div class="diagram">          S
+      ┌───┼───┐
+      S   S   *
+   ┌──┼──┐│
+   S  S  +a
+   │  │
+   a  a</div>
+<p><strong>(b) FIRST, FOLLOW &amp; LL(1) Table for <code>S → cABc, A → aAa | c, B → bBb | c</code> (Python-verified, 11 mks):</strong><br>
+• <code>FIRST(S) = {c}</code>; <code>FIRST(A) = {a, c}</code>; <code>FIRST(B) = {b, c}</code>. (Zero nullable rules!)<br>
+• <code>FOLLOW(S) = {$}</code>; <code>FOLLOW(A) = FIRST(B) ∪ {a} = {a, b, c}</code> (from <code>S→cABc</code> and <code>A→aAa</code>); <code>FOLLOW(B) = {b, c}</code> (from <code>S→cABc</code> and <code>B→bBb</code>).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>NT</th><th><code>a</code></th><th><code>b</code></th><th><code>c</code></th><th><code>$</code></th></tr></thead>
+<tbody>
+<tr><td><code>S</code></td><td></td><td></td><td><code>S → cABc</code></td><td></td></tr>
+<tr><td><code>A</code></td><td><code>A → aAa</code></td><td></td><td><code>A → c</code></td><td></td></tr>
+<tr><td><code>B</code></td><td></td><td><code>B → bBb</code></td><td><code>B → c</code></td><td></td></tr>
+</tbody></table></div>
+<p>Every cell contains at most ONE production → <strong>YES, this grammar IS LL(1)!</strong></p>`
+      },
+      {
+        label: 'Q6 (15 marks) — SLR(1) Table & Parse of a * b * b for Ambiguous Regex Grammar',
+        marks: 15,
+        q: `<p>Given <code>R → R | R</code>, <code>R → R R</code>, <code>R → R *</code>, <code>R → ( R )</code>, <code>R → a</code>, <code>R → b</code>:<br>
+(i) Construct an SLR parsing table (8 mks); (ii) Parse the input string <code>a * b * b</code> (7 mks).</p>`,
+        a: `<div class="warn"><span class="tag w">Ambiguity &amp; SLR Conflict Note</span>This grammar is <strong>ambiguous</strong> (no precedence/associativity between <code>|</code>, concatenation, and <code>*</code>). Its raw SLR(1) table has shift-reduce conflicts in <code>I₅</code> (<code>R → R R ·</code>) and <code>I₉</code> (<code>R → R | R ·</code>) on every terminal in <code>{|, *, (, a, b}</code>! In your exam solution, build all 11 LR(0) states, explicitly note those SR conflicts, and resolve them via standard regex precedence (<strong><code>*</code> &gt; concat &gt; <code>|</code>, left-associative</strong>) to trace <code>a * b * b</code> cleanly!</div>
+<p><strong>(i) Augmented Grammar &amp; 11 LR(0) States (Python-verified):</strong><br>
+<code>(0) R'→R</code>, <code>(1) R→R|R</code>, <code>(2) R→RR</code>, <code>(3) R→R*</code>, <code>(4) R→(R)</code>, <code>(5) R→a</code>, <code>(6) R→b</code>.<br>
+<code>FOLLOW(R) = {$, (, ), *, a, b, |}</code> (every terminal in the grammar!).<br>
+• <code>I₀</code>: closure(<code>R'→·R</code>) — shifts <code>(→2, a→3, b→4</code>; GOTO <code>R→1</code>.<br>
+• <code>I₁</code>: <code>R'→R·</code> + <code>R→R·|R, R→R·R, R→R·*</code> + closure(<code>·R</code>) — <code>acc</code> on <code>$</code>, shifts <code>|→6, *→7, (→2, a→3, b→4</code>, GOTO <code>R→5</code>.<br>
+• <code>I₂</code>: <code>R→(·R)</code> + closure → shifts <code>(→2, a→3, b→4</code>, GOTO <code>R→8</code>.<br>
+• <code>I₃</code>: <code>R→a·</code> (<code>r5</code> under all 7 tokens in FOLLOW(R)); <code>I₄</code>: <code>R→b·</code> (<code>r6</code> under all 7); <code>I₇</code>: <code>R→R*·</code> (<code>r3</code> under all 7); <code>I₁₀</code>: <code>R→(R)·</code> (<code>r4</code> under all 7).<br>
+• <code>I₅</code>: <code>R→RR·</code> + <code>R→R·|R, R→R·R, R→R·*</code> + closure → <code>r2</code> conflicts with shifts! Disambiguated: <strong>shift <code>*</code> (<code>s7</code>)</strong> since <code>* &gt; concat</code>; <strong>reduce <code>r2</code></strong> on <code>a,b,(,|,)$,</code> (left-assoc concat).<br>
+• <code>I₆</code>: <code>R→R|·R</code> + closure → shifts <code>(→2, a→3, b→4</code>, GOTO <code>R→9</code>.<br>
+• <code>I₈</code>: <code>R→(R·)</code> + <code>R→R·|R, R→R·R, R→R·*</code> + closure → shifts <code>)→10, |→6, *→7, (→2, a→3, b→4</code>, GOTO <code>R→5</code>.<br>
+• <code>I₉</code>: <code>R→R|R·</code> + shifts → disambiguated: shift <code>*, (, a, b</code> (<code>*</code> &amp; concat &gt; <code>|</code>), reduce <code>r1</code> on <code>|, ), $</code>.</p>
+<p><strong>(ii) Disambiguated SLR Trace on <code>a * b * b $</code> (Python-verified, 13 steps → parses as <code>((a*)(b*))b</code>):</strong></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Step</th><th>Stack</th><th>Input</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>0</code></td><td><code>a * b * b $</code></td><td><code>s3</code></td></tr>
+<tr><td>2</td><td><code>0 a 3</code></td><td><code>* b * b $</code></td><td><code>r5 (R → a)</code>, <code>GOTO[0,R]=1</code></td></tr>
+<tr><td>3</td><td><code>0 R 1</code></td><td><code>* b * b $</code></td><td><code>s7</code></td></tr>
+<tr><td>4</td><td><code>0 R 1 * 7</code></td><td><code>b * b $</code></td><td><code>r3 (R → R *)</code>, <code>GOTO[0,R]=1</code></td></tr>
+<tr><td>5</td><td><code>0 R 1</code></td><td><code>b * b $</code></td><td><code>s4</code></td></tr>
+<tr><td>6</td><td><code>0 R 1 b 4</code></td><td><code>* b $</code></td><td><code>r6 (R → b)</code>, <code>GOTO[1,R]=5</code></td></tr>
+<tr><td>7</td><td><code>0 R 1 R 5</code></td><td><code>* b $</code></td><td><strong><code>s7</code></strong> (<code>* &gt; concat</code>!)</td></tr>
+<tr><td>8</td><td><code>0 R 1 R 5 * 7</code></td><td><code>b $</code></td><td><code>r3 (R → R *)</code>, <code>GOTO[1,R]=5</code></td></tr>
+<tr><td>9</td><td><code>0 R 1 R 5</code></td><td><code>b $</code></td><td><strong><code>r2 (R → R R)</code></strong> (left-assoc concat!), <code>GOTO[0,R]=1</code></td></tr>
+<tr><td>10</td><td><code>0 R 1</code></td><td><code>b $</code></td><td><code>s4</code></td></tr>
+<tr><td>11</td><td><code>0 R 1 b 4</code></td><td><code>$</code></td><td><code>r6 (R → b)</code>, <code>GOTO[1,R]=5</code></td></tr>
+<tr><td>12</td><td><code>0 R 1 R 5</code></td><td><code>$</code></td><td><code>r2 (R → R R)</code>, <code>GOTO[0,R]=1</code></td></tr>
+<tr><td>13</td><td><code>0 R 1</code></td><td><code>$</code></td><td><strong>ACCEPT</strong></td></tr>
+</tbody></table></div>`
+      }
+    ]
+  },
+  {
+    paper: 'LMS Objective Tests 1, Retest 1 & Objective Test 2 (2026/27 High-Yield Tricky Items)',
+    note: 'Curated from the actual 2026/27 PAU LMS quizzes — specifically targeting every subtle trap that cost marks in Tests 1, Retest 1, and Test 2.',
+    items: [
+      {
+        label: 'LMS Test 1 Q14 — Incomplete DFA Complementation Trap',
+        marks: 1,
+        q: `<p>An incomplete 2-state DFA accepts <code>ab*</code> (missing edges reject). A student swaps accepting and non-accepting states to get the complement. Which string is in the complement of <code>ab*</code> yet is REJECTED by the swapped machine? (Options: <code>ε</code>, <code>b</code>, <code>ab</code>, <code>a</code>, <code>abb</code>)</p>`,
+        a: `<p><strong>Answer: <code>b</code>.</strong> Because the original machine had no <code>b</code>-edge out of its start state <code>q₀</code>, swapping accepting states leaves <code>b</code> with nowhere to go, so it crashes and rejects even though <code>b ∉ L(ab*)</code>! (By contrast, <code>ε</code> stays in <code>q₀*</code> and accepts, while <code>a, ab, abb</code> are NOT in the complement.) Always add an explicit trap state before flipping!</p>`
+      },
+      {
+        label: 'LMS Test 1 Q20 & Retest 1 Q5 — Minimal DFA State Counts',
+        marks: 2,
+        q: `<p>(a) How many states does the minimal DFA have for <code>(a|b)*abb</code> (all strings over <code>{a, b}</code> ending in <code>abb</code>)?<br>(b) How many states does the minimal DFA have for all strings over <code>{a, b}</code> containing <code>abab</code>?</p>`,
+        a: `<p><strong>(a) <code>4</code> states</strong> — tracking matched suffix lengths <code>0</code> (nothing), <code>1</code> (<code>a</code>), <code>2</code> (<code>ab</code>), and <code>3</code> (<code>abb</code>, accepting).<br><strong>(b) <code>5</code> states</strong> — tracking matched prefix lengths <code>0</code>, <code>1</code> (<code>a</code>), <code>2</code> (<code>ab</code>), <code>3</code> (<code>aba</code>), and <code>4</code> (<code>abab</code>, accepting trap). General rule: exact substring/suffix of length <code>k</code> needs <code>k + 1</code> states!</p>`
+      },
+      {
+        label: 'LMS Retest 1 Q14 & Q15 — Counting Parse Trees & Subtle Ambiguity',
+        marks: 2,
+        q: `<p>(a) In an ambiguous binary expression grammar <code>E → E - E | E * E | id</code>, which string has <strong>exactly 2</strong> parse trees: <code>id - id * id - id</code>, <code>id - id - id - id</code>, <code>id</code>, <code>id * id - id</code>, or <code>id - id</code>?<br>(b) Exactly one of these grammars is ambiguous: <code>S → S S | a</code>, <code>L → a L | a</code>, <code>E → E + T | T; T → id</code>, <code>S → a S | b</code>, <code>S → a S b | c</code>. Which one?</p>`,
+        a: `<p><strong>(a) <code>id * id - id</code>.</strong> With <code>n</code> binary operators, tree count is Catalan number <code>Cₙ</code>: <code>id</code> (n=0 → 1), <code>id-id</code> (n=1 → 1), <code>id*id-id</code> (n=2 → <strong>2</strong>), 3-operator strings (n=3 → 5).<br><strong>(b) <code>S → S S | a</code>.</strong> String <code>aaa</code> has two trees: <code>(aa)a</code> and <code>a(aa)</code>. By contrast, <code>L → a L | a</code> is strictly right-recursive so <code>aaa</code> has only ONE tree <code>a(a(a))</code>.</p>`
+      },
+      {
+        label: 'LMS Test 2 Q2 — LL(1) Nullable Collision Trap',
+        marks: 1,
+        q: `<p>Exactly one of these grammars is LL(1). Which one?<br>(a) <code>S → a S | a</code> &nbsp; (b) <code>S → A B; A → a | ε; B → a | b</code> &nbsp; (c) <code>S → a A; A → b A | ε</code> &nbsp; (d) <code>S → S a | b</code> &nbsp; (e) <code>S → A a; A → a | ε</code></p>`,
+        a: `<p><strong>Answer: (c) <code>S → a A; A → b A | ε</code>.</strong> Here <code>FIRST(A) = {b, ε}</code> and <code>FOLLOW(A) = {$}</code> are completely disjoint! Why every other option fails: (a) common prefix <code>a</code>; (b) <code>a ∈ FIRST(A) ∩ FOLLOW(A)</code> collides in <code>M[A, a]</code>; (d) direct left recursion; (e) <code>a ∈ FIRST(A) ∩ FOLLOW(A)</code> collides in <code>M[A, a]</code>!</p>`
+      },
+      {
+        label: 'LMS Test 2 Q15 & Q28 — LR(0) goto Closure Size & Reduce GOTO Lookup',
+        marks: 2,
+        q: `<p>(a) In the augmented expression grammar <code>E'→E, E→E+T|T, T→T*F|F, F→(E)|id</code>, how many items are in <code>goto(I₀, '(')</code> after taking closure?<br>(b) An SLR parser has state stack <code>0 4 8 6 3</code> (top right) and reduces by <code>T → F</code> (where <code>GOTO[6, T] = 9</code> and <code>GOTO[3, T] = 2</code>). Which state is on top after the reduce?</p>`,
+        a: `<p><strong>(a) <code>7</code> items:</strong> advancing past <code>(</code> gives <code>F → ( · E )</code>, then closure cascades through <code>E</code> (2 rules), <code>T</code> (2 rules), and <code>F</code> (2 rules) = <code>1 + 2 + 2 + 2 = 7</code> items.<br><strong>(b) State <code>9</code>:</strong> <code>T → F</code> has RHS length 1, so pop <code>3</code> exposing <code>6</code> on top, then push <code>GOTO[6, T] = 9</code> (stack becomes <code>0 4 8 6 9</code>).</p>`
+      },
+      {
+        label: 'LMS Test 2 Q19 & Q21 — Operator-Precedence not > and & SLR Pointer Conflict on :=',
+        marks: 2,
+        q: `<p>(a) In the operator grammar <code>A → A and N | N</code>, <code>N → not N | id</code>, which relation goes in row <code>not</code>, column <code>and</code>?<br>(b) In the pointer-style grammar <code>S → V := E | E</code>, <code>V → ^ E | n</code>, <code>E → V</code>, which exact cell of the SLR(1) table holds a conflict?</p>`,
+        a: `<p><strong>(a) <code>not &gt; and</code>.</strong> Because <code>not</code> sits immediately before single trailing non-terminal <code>N</code> in <code>N → not N</code>, <code>not ∈ TRAILING(N) ⊆ TRAILING(A)</code>. Rule (d) on <code>A and</code> sets <code>TRAILING(A) &gt; and</code>, giving <code>not &gt; and</code>.<br><strong>(b) On <code>:=</code>, shift or reduce by <code>E → V</code>.</strong> In <code>goto(I₀, V) = {S → V · := E, E → V ·}</code>, <code>FOLLOW(E) = {$, :=}</code> (via <code>V → ^ E</code> and <code>S → V := E</code>), so SLR puts both shift <code>:=</code> and reduce <code>E → V</code> under column <code>:=</code> (exact mirror of Lesson 09 Slide 20!).</p>`
+      },
+      {
+        label: 'LMS Test 2 Q23 & Q30 — Kobo Phase Classification & Prefix AST Precedence',
+        marks: 2,
+        q: `<p>(a) Which single Kobo line passes BOTH scanner and parser and fails ONLY at runtime: <code>print 3 @ 4;</code>, <code>print "a" - 1;</code>, <code>print "abc;</code>, <code>var = "a";</code>, or <code>print 3 + ;</code>?<br>(b) Write Kobo\'s prefix AST for the expression in <code>print -a * b + c;</code>.</p>`,
+        a: `<p><strong>(a) <code>print "a" - 1;</code></strong> — valid tokens and valid AST <code>(print (- "a" 1))</code>, fails at runtime (exit 70: <code>Operands must be numbers.</code>). Others: <code>@</code> and <code>"abc;</code> are scan errors (exit 65); <code>var = "a";</code> and <code>print 3 + ;</code> are parse errors (exit 65).<br><strong>(b) <code>(+ (* (- a) b) c)</code>.</strong> Precedence from tightest to loosest: unary <code>-</code> → <code>*</code> → <code>+</code>.</p>`
       }
     ]
   }

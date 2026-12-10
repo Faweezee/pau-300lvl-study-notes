@@ -1,7 +1,7 @@
 registerCourse({
   "id": "sen322",
   "code": "SEN/CSC 322",
-  "title": "Innovation and New Technologies",
+  "title": "Software Engineering Innovation and New Technology",
   "tab": "SEN 322 Innovation",
   "exam": {
     "date": "Mon 14 Dec 2026",
@@ -9,6 +9,6 @@ registerCourse({
     "iso": "2026-12-14",
     "format": "2 hrs · 65 marks: Q1 compulsory (25) + any two of Q2-Q5 (20 each)"
   },
-  "lecturers": "Pius Onobhayedo · Ms Anjolaoluwa Olowokere",
-  "intro": "Every framework is taught with its author, its parts, an example in a Nigerian setting and how marks are awarded (the CA 1 marking guide gives 0.5 mark for the exact named concept and 0.5 for the linked, scenario-specific explanation). Built from the six slide decks, the From Idea to Exit guest lecture, the syllabus readings and the 2025/26 exam. The marketing topics (4Cs, converged media, attention economy, OVP) are in the exam but not in the slide decks, so they are written from the syllabus readings and tagged."
+  "lecturers": "Dr. Pius Onobhayedo · Ms. Anjolaoluwa Olowokere (Guest: Odunoluwa Longe, TLP Advisory)",
+  "intro": "Slide-complete study notes built from all six lecture decks, the 46-slide TLP Advisory 'From Idea to Exit' legal module, class notes (note2–note15), required readings (Stanford, Investopedia, IMD, Onobhayedo 2021 CAIS SILST, Onobhayedo et al. 2026 JCIS), the 2026/27 CA 1 official marking guide, Nov 2025 CA 1, and the Feb 2026 exam. Every framework is taught with exact authors, Latin/French roots, statutory sections, Nigerian case studies, and the 0.5 + 0.5 rubric rule (0.5 mark for the named concept/author + 0.5 mark for the scenario-linked action). Digital & Experiential Marketing (4Cs, Converged Media, Attention Economy, OVP — worth 26 marks in Feb 2026 despite not appearing in Decks 1–6) is covered in full and explicitly tagged."
 });

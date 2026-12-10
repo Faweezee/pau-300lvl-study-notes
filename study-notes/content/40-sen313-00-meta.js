@@ -1,14 +1,14 @@
 registerCourse({
-  "id": "sen313",
-  "code": "PAU-SEN 313",
-  "title": "Compiler Construction",
-  "tab": "SEN 313 Compilers",
-  "exam": {
-    "date": "Sat 12 Dec 2026",
-    "time": "11:30 am - 2:30 pm",
-    "iso": "2026-12-12",
-    "format": "2025/26 paper: 3 hrs · Q1 compulsory + any three"
+  id: 'sen313',
+  code: 'PAU-SEN 313',
+  title: 'Compiler Construction',
+  tab: 'SEN 313 Compilers',
+  exam: {
+    date: 'Sat 12 Dec 2026',
+    time: '11:30 am - 2:30 pm',
+    iso: '2026-12-12',
+    format: '3 hrs · 65 marks · Q1 compulsory (20m) + 2 of Q2–Q4 + 1 of Q5–Q6'
   },
-  "lecturers": "Taiwo Amoo · Francis Okocha-Ojeah",
-  "intro": "Every topic is taught step by step with traces, tables built line by line, analogies, common mistakes, how it connects, what the exam asks and questions to check yourself. Built from Lessons 01-10 and the Kobo language specification (slides re-downloaded 3 Dec, including the new CA1/CA2/CA3 code decks), your LMS tests and the two past exams. Francis has said the exam will not ask you to write code, but will ask questions about the code (Kobo) you wrote. Weeks 12-13 have no uploaded slides."
+  lecturers: 'Taiwo Amoo · Francis Okocha-Ojeah',
+  intro: 'Slide-complete, gold-standard study notes covering Lessons 01–10, the CA1 Scanner, CA2 Parser, and CA3 Resolver/Interpreter official code slides, the Kobo Language Specification (v0.3), LMS Objective Tests 1, Retest 1 & 2, and both past final exams (2024/25 and 2025/26). Every automaton, DFA minimisation, FIRST/FOLLOW, LEADING/TRAILING, LL(1), and LR(0)/SLR(1)/CLR(1)/LALR(1) table and trace is programmatically verified. Note: (old) Lesson 11.pptx (Intermediate Code / TAC) was removed from the portal on 3 Dec and is explicitly excluded from the examinable syllabus; Francis has also confirmed you will not write raw Rust from scratch in the exam, but will be asked to explain and trace your Kobo compiler design.'
 });

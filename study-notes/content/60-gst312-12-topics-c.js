@@ -1,124 +1,288 @@
 addTopics('gst312', [
-  {
-    id: 'G5',
-    title: 'Selected Nigerian Conflict Case Studies (1966 Coup, Indigene-Settler, Farmers-Herders)',
-    short: 'Nigerian Conflicts',
-    meta: 'Weeks 8–9 · Case Studies & CA2 Group Project',
-    difficulty: 2,
-    exam: 'Guaranteed Case-Study Essay',
-    sections: [
-      {
-        kind: 'idea',
-        html: `Nigeria's recurring conflicts — from the <strong>1966 military coup and pogroms</strong> to <strong>indigene–settler crises</strong>, <strong>farmers–herders clashes</strong>, and <strong>ethno-religious violence</strong> — stem from intersecting historical, economic, political, and identity grievances, and require both structural justice and ethical reconciliation to resolve.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Ethical principles stay abstract until tested against real Nigerian history. Analyzing concrete national conflicts equips graduates to diagnose root causes objectively rather than repeating tribal stereotypes or retaliatory narratives.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>Treating a recurring Nigerian communal conflict with only short-term curfews is like taking paracetamol for an infected wound — unless you clean the underlying infection (land rights, citizenship justice, accountability), the fever returns.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Four Core Nigerian Conflict Case Studies (Weeks 8–9 & CA2)',
-        html: `<div class="tablewrap"><table><thead><tr><th>Case Study</th><th>Key Triggers &amp; Root Causes</th><th>Ethical &amp; Resolution Lessons</th></tr></thead><tbody>
-  <tr><td><strong>1966 Military Coup, Counter-Coup &amp; Pogroms</strong> (CA2 Project)</td><td>Post-independence regional distrust, election crises, Jan 15 1966 coup (perceived regionally lopsided casualties), July 1966 counter-coup, anti-Igbo pogroms → Nigerian Civil War (1967–1970)</td><td>Violated Principle 5 (willing harm), Fairness, and Just War norms; shows how political assassination and collective ethnic retaliation spiral into catastrophic war</td></tr>
-  <tr><td><strong>Indigene–Settler Conflicts</strong> (e.g. Jos / Plateau, Ife–Modakeke)</td><td>Constitutional ambiguity between "indigene" and "citizen", exclusion from land ownership, scholarships, and political representation</td><td>Structural violence undermines positive peace; calls for <strong>Fairness/Impartiality</strong>, residency-based civic rights, and inclusive local governance</td></tr>
-  <tr><td><strong>Farmers–Herders Crises</strong> (Middle Belt &amp; nationwide)</td><td>Climate change/desertification in the north, shrinking grazing routes, population growth, crop destruction, cattle rustling, weak rural policing</td><td>Resource-driven conflict often misframed as purely ethnic/religious; requires modern ranching/livestock policy, fair compensation, rule of law, and community dialogue</td></tr>
-  <tr><td><strong>Religious &amp; Ethno-Religious Conflicts</strong></td><td>Extremism, political manipulation of religion, mutual suspicion, inflammatory rhetoric (cultural violence), poverty/unemployment</td><td>Requires interfaith dialogue, legal accountability for hate speech/violence, youth economic inclusion, and upholding universal human dignity (Solidarity)</td></tr>
-</tbody></table></div>`
-      },
-      {
-        h: 'Worked example — Structuring a High-Mark Nigerian Conflict Essay',
-        html: `<div class="ex"><span class="tag x">Worked Example — 4-Step Essay Template for Any Nigerian Case Study</span>
+{
+  id:'G5',
+  title:'Peace, Expanded Conflict Typologies & International Peacebuilding',
+  short:'Peace, Conflicts & AU/ECOWAS',
+  meta:'Weeks 6–7 & 11 · Lecture 5 (Slides 2–11), Lecture 6 (Slides 1–12, 24–26) + NUC/Galtung/Moore Expansion',
+  difficulty:3,
+  exam:'Rule 4 mandatory — Dr. Kezie: "READ MORE ON TYPES OF CONFLICTS ONLINE!!"',
+  sections:[
+    {kind:'idea', html:`<strong>Peace</strong> is never merely the silence of guns (<em>negative peace</em>) or accommodating an aggressor ("peace at any price"); authentic <strong>positive peace</strong> is a state of harmony characterized by <strong>justice</strong>, <strong>human dignity</strong>, and interior-to-exterior order. Because <strong>conflict</strong> itself is not inherently violent—it becomes destructive only when poorly managed—mastering multi-dimensional conflict typologies (Lecture 6, Galtung, Moore, NUC) and regional peacebuilding (UN, AU, ECOWAS) is essential for turning fragile ceasefires into lasting justice.`},
+
+    {h:'Why it exists: diagnosing the iceberg beneath visible violence', html:`<p>Dr. Kezie explicitly instructed students in class: <strong>"READ MORE ON TYPES OF CONFLICTS ONLINE!!"</strong> Why? Because his uploaded slides cover only the tip of the subject—Lecture 6 (Slide 8 &amp; Slide 24) lists 6 levels of conflict and 6 African warfare types, and Week 11 (UN/AU/ECOWAS peacebuilding) appears only briefly on Slides 5–6. Yet on the 70%/30% final exam, students who merely say "conflict is fighting" lose the 30% independent research marks.</p>
+<p>Real conflicts—whether in Ogoniland, Borno, Benue, or Sudan—are never single-cause events. As Lecture 5 (Slides 9–11) insists, <em>"Conflict is a system of interacting pressures: structural, ecological, political, economic, and cultural pressures interact over time, making violence more likely. Lasting peace requires addressing root causes—not only visible violence."</em> To diagnose those layers accurately, peace scholars combine Dr. Kezie's lectures with <strong>Johan Galtung's Violence Triangle</strong>, <strong>Christopher Moore's Circle of Conflict</strong>, standard <strong>NUC conflict classifications</strong>, and the <strong>UN–AU–ECOWAS</strong> institutional architecture.</p>`},
+
+    {h:'An everyday analogy: treating a fever versus curing the infection', html:`<p>Suppose a patient has severe malaria with a 40°C fever. Putting ice packs on their forehead lowers the temperature for an hour—that is <strong>negative peace</strong> (silencing visible symptoms/gunfire without touching the disease). If a doctor bribes the patient to stop complaining instead of prescribing antimalarials, that is <strong>"peace at any price"</strong>. Genuine <strong>positive peace</strong> is diagnosing the parasite in the blood (<em>structural and cultural violence</em>), administering targeted treatment (<em>just laws, fair resource distribution, dialogue, accountability</em>), and draining stagnant mosquito breeding grounds (<em>institutional reform &amp; peacebuilding</em>) so the fever does not return.</p>`},
+
+    {kind:'def', h:'Core Peace & Conflict Definitions (Lecture 1 S13, Lecture 5 S3–6, Lecture 6 S2–8)', html:`<p><strong>Peace (Lecture 1, Slide 13; Lecture 6, Slide 2):</strong> <em>"A state of harmony characterized by justice. A peaceful state is devoid of violence, war, and threat to human freedom and dignity. Interior peace is manifest in exterior peace – Plato's chariot analogy."</em> Lecture 5 (Slide 3) connects Peace (Security, Justice, Dignity, Trust) to three macro outcomes: <strong>Human Flourishing</strong>, <strong>Nation-Building</strong>, and <strong>National Integration</strong>.</p>
+<p><strong>Other Notions of Peace (Lecture 6, Slide 3):</strong> (1) End of violence or formal cessation of conflict ("Peace has finally returned…" — <em>negative peace</em>); (2) Return to resolving conflict by political means rather than military might; (3) <strong>"Peace at any price"</strong>—accommodating an aggressor, which is <em>"oftentimes self-defeating"</em> because it sacrifices justice.</p>
+<p><strong>Conflict (Lecture 5, Slide 6; Lecture 6, Slide 8):</strong> <em>"A situation in which individuals or groups perceive their interests, needs, values, goals, identities, or expectations to be incompatible"</em> (a state of disharmony). <strong>Crucial rule:</strong> Conflict is <em>not necessarily violent nor always destructive</em>—it can be expressed via debate, protest, competition, or negotiation, and escalates into violence only when poorly managed.</p>
+<p><strong>Key Peace Studies Terms (Lecture 6, Slides 5–6):</strong></p>
+<ul>
+<li><strong>Peacebuilding:</strong> Post-conflict efforts at reconciliation and rebuilding—expanded to include alternative dispute resolution (ADR), human rights protection, IDP resettlement, and peace education (plus DDR/SSR).</li>
+<li><strong>Pacifism:</strong> Principled rejection of conflict or war of any kind.</li>
+<li><strong>Peacemakers:</strong> Mediating/intervening bodies—e.g., UN, AU, ECOWAS, Commissions of Inquiry, Negotiators.</li>
+<li><strong>Peace Enforcement:</strong> Coercive measures ensuring peacemakers' resolutions take effect or post-conflict order holds.</li>
+<li><strong>Peace Dividend:</strong> Cutting down on military spending and reinvesting the savings into social welfare packages.</li>
+</ul>`},
+
+    {h:'How it works: Foundations of Peace, Complete Conflict Typologies & UN/AU/ECOWAS', html:`<h4>1. The Seven Foundations of Peace (Lecture 6, Slide 4)</h4>
+<ol class="steps">
+<li><strong>Christian/spiritual identity of man</strong> (Slide explicitly notes: <em>"NOT as opposed to any other religion"</em>—pointing to the transcendent dignity of every human person).</li>
+<li><strong>Respect for human dignity</strong> (treating every person as an end, never a tool).</li>
+<li><strong>Respect for freedom</strong> (freedom of conscience, lawful expression, self-determination).</li>
+<li><strong>The other as a gift — "I–Thou"</strong> (Martin Buber's relational ethics: encountering fellow citizens as unique persons, never objects/"I–It").</li>
+<li><strong>Respect for one's religious beliefs</strong> (freedom of worship and mutual tolerance).</li>
+<li><strong>Just laws</strong> (positive laws aligned with Natural Law and impartial enforcement).</li>
+<li><strong>Respect for truth — responsible media</strong> (rejecting hate speech, rumours, and state disinformation).</li>
+</ol>
+
+<h4>2. Slide Classifications: Lecture 6's 6 Levels &amp; 6 African Warfare Types (Slides 8, 24–25)</h4>
+<div class="grid2">
+<div class="callout"><strong>6 Levels of Conflict (Lecture 6, Slide 8)</strong>
 <ol>
-  <li><strong>Historical Context &amp; Root Causes:</strong> Distinguish immediate triggers from deeper structural causes (economic, political, environmental, identity).</li>
-  <li><strong>Ethical Analysis:</strong> Apply Elegido's Principles (Solidarity, Fairness, Refraining from Willing Harm, Role Responsibility) and/or Just War criteria.</li>
-  <li><strong>Peacebuilding Remedies:</strong> Combine immediate security/mediation with long-term structural reforms (rule of law, inclusive citizenship, economic livelihoods, inter-community dialogue).</li>
-  <li><strong>Conclusion:</strong> Tie back to moving from fragile <em>negative peace</em> to durable <em>positive peace</em>.</li>
-</ol></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Blaming one ethnic or religious group wholesale:</strong> Always analyze <em>structural</em>, <em>political</em>, and <em>economic</em> drivers objectively and reject collective guilt (Fairness &amp; Solidarity).</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p>Expect at least one essay asking you to critically analyze a Nigerian conflict (indigene–settler, farmers–herders, religious crisis, or the 1966 coup/pogroms) using Elegido's Fundamental Ethical Principles and peacebuilding frameworks.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Understanding', q: 'Why are Nigeria\'s farmers-herders clashes primarily resource conflicts rather than purely religious conflicts?', a: '<p>Their primary drivers are desertification, climate pressure, shrinking grazing corridors, population growth, crop destruction, and weak rural policing — though politicians and media often inflame them along ethnic or religious lines.</p>' },
-      { kind: 'Application', q: 'How does the indigene-settler divide illustrate structural violence?', a: '<p>Even during periods without open fighting, excluding long-term tax-paying residents from land titles, public jobs, or local representation institutionalizes inequality — creating structural violence that repeatedly erupts into direct violence.</p>' },
-      { kind: 'Exam style', marks: 6, q: 'Critically appraise the January 15, 1966 military coup using Elegido\'s Fundamental Ethical Principles.', a: '<p>While plotters cited anti-corruption motives, the coup violated <strong>Refraining from Willing Harm</strong> (deliberately killing leaders as a means), <strong>Role Responsibility</strong> (soldiers betraying their constitutional oath), and <strong>Fairness/Rationality</strong> (producing regionally lopsided deaths that triggered retaliatory pogroms and civil war).</p>' },
-      { kind: 'Application', q: 'Propose three practical, non-violent solutions to Nigeria\'s farmers-herders crisis.', a: '<p>1. Transitioning to modern ranching/intensive livestock farming with clear land agreements. 2. Effective rural policing and impartial prosecution of violent offenders on all sides. 3. Local farmer-herder peace committees for rapid compensation and mediation.</p>' },
-      { kind: 'Understanding', q: 'How does cultural violence fuel ethno-religious conflicts in Nigeria?', a: '<p>Stereotypes, dehumanizing labels, and incendiary propaganda normalize hatred and make communities view violent retaliation against innocent neighbours as "justified".</p>' },
-      { kind: 'Tricky', q: 'Why must peacebuilding in Nigeria address BOTH security and structural justice?', a: '<p>Security deployments alone only impose temporary <em>negative peace</em>; lasting <em>positive peace</em> requires fair citizenship rights, accountable governance, and economic opportunity.</p>' }
-    ]
-  },
-  {
-    id: 'G6',
-    title: 'Conflict Typologies, Peacebuilding (UN/AU/ECOWAS) & Just War Theory',
-    short: 'Peacebuilding & Just War',
-    meta: 'Weeks 6–7, 11–12 · Conflict Types, Peacekeeping & Just War Theory',
-    difficulty: 3,
-    exam: 'Guaranteed — Just War & Peacebuilding',
-    sections: [
-      {
-        kind: 'idea',
-        html: `Conflict resolution moves through <strong>peacemaking</strong> (negotiation/mediation), <strong>peacekeeping</strong> (separating combatants — UN, AU, ECOWAS/ECOMOG), and <strong>peacebuilding</strong> (rebuilding just institutions). When armed force is contemplated, <strong>Just War Theory</strong> imposes strict ethical limits <em>before</em> war (<strong>Jus ad Bellum</strong>), <em>during</em> war (<strong>Jus in Bello</strong>), and <em>after</em> war (<strong>Jus post Bellum</strong>).`
-      },
-      {
-        h: 'Why it exists',
-        html: `<div class="ext"><span class="tag">Outside slides — Standard Just War &amp; Peacebuilding Reference</span>Where lecture slides summarize Weeks 11–12 briefly, standard international-ethics definitions of UN/AU/ECOWAS mechanisms and Just War criteria are included here for full essay readiness.</div>
-<p>Between absolute pacifism (never using force even against genocide) and cynical realism ("anything goes in war"), Just War Theory insists that even in extreme necessity, human dignity and moral law still bind states and soldiers.</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p><strong>Peacemaking</strong> is mediating a dispute between neighbours; <strong>Peacekeeping</strong> is stationing a neutral officer between their fences so neither throws stones; <strong>Peacebuilding</strong> is fixing the shared water pipe that caused the fight in the first place.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Conflict Typologies, Peace Approaches & Just War Criteria (Weeks 6–7, 11–12)',
-        html: `<ul>
-  <li><strong>Conflict Typologies:</strong> <em>Intrapersonal</em> (within oneself), <em>Interpersonal</em> (between individuals), <em>Intragroup</em> (within a team/community), <em>Intergroup / Communal</em> (between ethnic/social groups), and <em>International / Interstate</em> (between nations).</li>
-  <li><strong>Conflict Management &amp; Resolution Methods:</strong> Negotiation (direct talks), Mediation (neutral third party facilitates), Arbitration (binding third-party ruling), Adjudication (courts), and Track-II / Community Dialogue.</li>
-  <li><strong>Global &amp; Regional Peace Agencies:</strong> <strong>UN</strong> (UN Peacekeeping "Blue Helmets", Security Council, Peacebuilding Commission), <strong>AU</strong> (African Union Peace and Security Council, African Standby Force), and <strong>ECOWAS</strong> (West African regional bloc — famously deployed <strong>ECOMOG</strong> in Liberia and Sierra Leone, plus mediation in The Gambia and regional crises).</li>
+<li><strong>Within man</strong> — <em>vice</em> (intrapersonal struggle; Plato's Chariot).</li>
+<li><strong>Interpersonal conflict</strong> (between individuals).</li>
+<li><strong>Man vs. nature</strong> (floods, drought, desertification, ecological crises).</li>
+<li><strong>Man vs. God</strong> — <em>sin</em> (spiritual alienation).</li>
+<li><strong>Organizational conflict</strong> (e.g., shareholders vs. management).</li>
+<li><strong>Ethnic, state, national &amp; international levels</strong>.</li>
+</ol></div>
+<div class="callout"><strong>6 Types of Conflicts &amp; Wars in Africa (Slide 24)</strong>
+<ol>
+<li><strong>Secessionist wars</strong> (breaking away to form a new state — e.g., Biafra 1967–70, Eritrea).</li>
+<li><strong>Irredentist wars</strong> (reclaiming ethnic kin across borders — e.g., <em>Somalis in Kenya</em> / Ogaden).</li>
+<li><strong>Wars of devolution</strong> (forcing regional autonomy/federal restructuring — e.g., <em>Sudan / South Sudan</em>).</li>
+<li><strong>Wars of regime change</strong> (marching to overthrow central government — e.g., <em>Uganda</em>, Museveni NRA).</li>
+<li><strong>Wars of Social Banditry</strong> (outlaw terror undermining/discrediting government — e.g., NW Nigeria).</li>
+<li><strong>Inter-communal insurrection</strong> (local armed clash between communities — e.g., <em>Aguleri–Umuleri</em>).</li>
+</ol></div>
+</div>
+<p><strong>Four Root Causes of Conflicts in Africa (Lecture 6, Slide 25):</strong> (1) <em>Historical experiences distorting the concept of the human person</em> (transatlantic/internal slavery); (2) <em>Colonial legacy</em>—arbitrary borders lumping incompatible groups or splitting one nation across states (e.g., <strong>Somalia</strong> split across Djibouti, Kenya, Ethiopia, and Somalia); (3) <em>Politicized ethnicity and religion</em> (e.g., <strong>Hutu vs. Tutsi in Rwanda</strong>); and (4) <em>Modern weapons proliferation</em>.</p>
+
+<h4>3. Expanded Conflict Typologies Beyond the Slides (Dr. Kezie's Research Mandate!)</h4>
+<div class="ext"><span class="tag">Outside slides</span> <strong>Essential Peace Studies &amp; NUC Typologies (Galtung, Moore &amp; Structural Classifications):</strong>
+<p><strong>A. Johan Galtung's Violence Triangle &amp; Negative vs. Positive Peace:</strong></p>
+<div class="diagram">                    ▲  DIRECT VIOLENCE (Visible Tip)
+                   / \  Behavior: killing, bombings, kidnappings,
+                  /   \ war, torture, riots (Stops → Negative Peace)
+                 /─────\
+                /       \
+   STRUCTURAL  / HIDDEN  \  CULTURAL VIOLENCE
+   VIOLENCE   /   BASE    \ Attitude: hate speech, supremacist
+   Contradiction:          \ myths, dehumanizing labels ("saboteurs",
+   poverty, oil pollution,  \ "infidels", "settlers") that justify
+   corruption, bad schools,  \ direct &amp; structural violence!
+   unequal resource laws     ▼ (Cured → POSITIVE PEACE!)</div>
+<ul>
+<li><strong>Negative Peace:</strong> Mere absence of direct physical violence (a truce, ceasefire, or buying off militants via stipends while injustice persists).</li>
+<li><strong>Positive Peace:</strong> Presence of structural justice, equitable institutions, healed relationships, and conditions for human flourishing (<em>eudaimonia</em>).</li>
 </ul>
-<div class="tablewrap"><table><thead><tr><th>Just War Pillar</th><th>Timing</th><th>Core Ethical Criteria</th></tr></thead><tbody>
-  <tr><td><strong>Jus ad Bellum</strong></td><td><em>Before</em> war (right to go to war)</td><td>(1) <strong>Just Cause</strong> (self-defence / stopping grave aggression); (2) <strong>Legitimate Authority</strong>; (3) <strong>Right Intention</strong> (aiming at just peace, not revenge/plunder); (4) <strong>Last Resort</strong>; (5) <strong>Reasonable Probability of Success</strong>; (6) <strong>Proportionality</strong> (good achieved outweighs harm of war)</td></tr>
-  <tr><td><strong>Jus in Bello</strong></td><td><em>During</em> war (right conduct in war)</td><td>(1) <strong>Discrimination / Non-combatant Immunity</strong> (never intentionally target civilians); (2) <strong>Proportionality</strong> (no excessive force); (3) <strong>No intrinsically evil means</strong> (no torture, rape, chemical/biological weapons)</td></tr>
-  <tr><td><strong>Jus post Bellum</strong></td><td><em>After</em> war (justice after war)</td><td>Fair peace settlement, accountability for war crimes, reconstruction, reconciliation, and restoring legitimate governance</td></tr>
-</tbody></table></div>`
-      },
-      {
-        h: 'Worked example — Applying Just War Theory to a Humanitarian Intervention',
-        html: `<div class="ex"><span class="tag x">Worked Example — Evaluating ECOWAS/ECOMOG Intervention</span>
-<p>When ECOWAS deployed ECOMOG to halt mass civilian killings in Liberia/Sierra Leone: <em>Jus ad Bellum</em> checks regional authority, just cause (protecting innocent life), and diplomatic exhaustion (last resort); <em>Jus in Bello</em> requires peacekeepers to protect civilians strictly and avoid abuses; <em>Jus post Bellum</em> requires disarmament, democratic elections, and truth/reconciliation commissions.</p></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Mixing up <em>Jus ad Bellum</em> and <em>Jus in Bello</em>:</strong> <em>ad Bellum</em> = BEFORE war (whether going to war is just); <em>in Bello</em> = DURING war (how you fight); <em>post Bellum</em> = AFTER war (just peace &amp; rebuilding). Even a side with a just cause commits war crimes if it violates <em>Jus in Bello</em>!</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p>Dr. Kezie's Course Outline explicitly lists <em>"Know the ethics of wars before, during and after they occur"</em> and <em>"AU/ECOWAS/Global peacekeeping agencies"</em> as core learning outcomes — memorize all 3 Latin pillars and all 6 <em>Jus ad Bellum</em> criteria!</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Exam style', marks: 6, q: 'List the six criteria of Jus ad Bellum (justice before going to war).', a: '<p>1. <strong>Just Cause</strong>; 2. <strong>Legitimate Authority</strong>; 3. <strong>Right Intention</strong>; 4. <strong>Last Resort</strong>; 5. <strong>Reasonable Probability of Success</strong>; 6. <strong>Proportionality</strong>.</p>' },
-      { kind: 'Definition', q: 'What are the core principles of Jus in Bello (right conduct during war)?', a: '<p>1. <strong>Discrimination (Non-combatant immunity):</strong> never intentionally target civilians. 2. <strong>Proportionality:</strong> military force must not exceed what is necessary for a legitimate objective. 3. <strong>Ban on intrinsically evil means</strong> (torture, biological/chemical weapons).</p>' },
-      { kind: 'Definition', q: 'What is Jus post Bellum and why does it matter for positive peace?', a: '<p>Justice <em>after</em> war — fair peace treaties, war-crimes accountability, reconstruction, and reconciliation. Without <em>Jus post Bellum</em>, humiliating or unjust settlements simply sow the seeds of the next war.</p>' },
-      { kind: 'Understanding', q: 'Distinguish between peacemaking, peacekeeping, and peacebuilding.', a: '<p><strong>Peacemaking:</strong> diplomatic negotiation/mediation to end hostilities. <strong>Peacekeeping:</strong> deploying neutral forces (UN/AU/ECOWAS) to monitor ceasefires and protect civilians. <strong>Peacebuilding:</strong> long-term structural reconstruction of justice, governance, and economy to prevent relapse.</p>' },
-      { kind: 'Application', q: 'Give one concrete example of ECOWAS regional peacekeeping in West Africa.', a: '<p><strong>ECOMOG</strong> (ECOWAS Monitoring Group), led significantly by Nigeria, intervened in the Liberian and Sierra Leonean civil wars in the 1990s to halt mass atrocities and restore stability.</p>' },
-      { kind: 'Tricky', q: 'Can a country fighting in legitimate self-defence still commit an unjust act during war?', a: '<p><strong>Yes!</strong> Satisfying <em>Jus ad Bellum</em> never excuses violating <em>Jus in Bello</em> — intentionally targeting civilians or torturing prisoners remains morally wrong even in a defensive war.</p>' }
-    ]
-  }
+
+<p><strong>B. Christopher Moore's Circle of Conflict (5 Substantive Drivers + Identity):</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Moore's Category</th><th>Core Mechanism</th><th>Nigerian Example</th></tr></thead><tbody>
+<tr><td><strong>1. Data Conflicts</strong></td><td>Missing info, misinformation, contested facts/statistics, or no trusted fact-finding body.</td><td>Disputed census figures (1962–63); contested crop-damage facts in Middle Belt; conflicting Lekki Toll Gate casualty reports.</td></tr>
+<tr><td><strong>2. Interest / Resource Conflicts</strong></td><td>Competition over tangible scarce assets (land, oil, water, revenue, jobs) or procedural/psychological interests.</td><td>Niger Delta oil derivation (50% → 1.5% → 13%); Zamfara gold mining; grazing pasture vs. farmland.</td></tr>
+<tr><td><strong>3. Structural Conflicts</strong></td><td>Unequal power/authority, weak institutions, geography, and discriminatory legal/constitutional designs.</td><td>1969 Petroleum Act, 1978 Land Use Act, constitutional indigene vs. citizen ambiguity (s.41/42 vs. local certificates).</td></tr>
+<tr><td><strong>4. Value Conflicts</strong></td><td>Incompatible moral, ideological, or religious worldviews defining what is sacred or legitimate.</td><td>Boko Haram's Salafi-jihadist rejection of secular democracy and Western schooling vs. constitutional pluralism.</td></tr>
+<tr><td><strong>5. Relationship Conflicts</strong></td><td>Deep emotional trauma, historical grievances, stereotyping, and broken communication between groups.</td><td>Post-1966 coup/pogrom mistrust; retaliatory cycles between Tiv and Jukun or farming and pastoral villages.</td></tr>
+<tr><td><strong>+ Identity Conflicts</strong></td><td>Clashes over ethnic, religious, or ancestral belonging—<em>hardest to negotiate</em> because identity feels non-negotiable.</td><td>Jos/Plateau indigene–settler crises; politicized ethno-religious framing of ecological farmer–herder clashes.</td></tr>
+</tbody></table></div>
+
+<p><strong>C. Additional NUC Classifications (Quick Exam Vocabulary):</strong></p>
+<ul>
+<li><strong>By Visibility / Stage:</strong> <em>Latent conflict</em> (simmering beneath the surface—structural grievances not yet erupted) vs. <em>Manifest conflict</em> (open protests, lawsuits, or armed clashes).</li>
+<li><strong>By Power Balance:</strong> <em>Symmetric conflict</em> (parties of roughly equal military/state power, e.g., conventional inter-state war) vs. <em>Asymmetric conflict</em> (strong state army vs. smaller guerrilla/insurgent groups using ambush/terror, e.g., Nigerian military vs. MEND or Boko Haram).</li>
+<li><strong>By Scale (Expanded 7-Level NUC Scale):</strong> Intrapersonal → Interpersonal → <em>Intragroup</em> (factional infighting, e.g., Boko Haram vs. ISWAP; Asari's NDPVF vs. Ateke Tom's NDV) → <em>Intergroup/Communal</em> (Tiv–Jukun, Aguleri–Umuleri) → <em>National/Intra-State</em> → <em>Regional/Transnational</em> (Lake Chad Basin, Sahel arms) → <em>International/Inter-State</em> (Bakassi Peninsula diplomatic settlement, Russia–Ukraine).</li>
+</ul></div>
+
+<h4>4. International &amp; Regional Peacebuilding Architecture: UN, AU &amp; ECOWAS (Closing Week 11 Gap)</h4>
+<div class="warn"><span class="tag w">Slide issue</span> The Course Outline assigns <strong>Week 11</strong> to <em>"Peacebuilding Approaches: AU/ECOWAS/Global peacekeeping agencies,"</em> yet no standalone Week 11 slide deck was uploaded—only brief bullet mentions appear on Lecture 6 Slides 5–6. Below closes that syllabus gap completely.</div>
+<div class="ext"><span class="tag">Outside slides</span> <strong>UN, AU &amp; ECOWAS Peace Architecture + Post-Conflict Tools:</strong>
+<div class="tablewrap"><table><thead><tr><th>Institution</th><th>Legal Mandate &amp; Doctrinal Framework</th><th>Key Peace Mechanisms &amp; African Role</th></tr></thead><tbody>
+<tr><td><strong>United Nations (UN)</strong></td><td><strong>Charter Chapter VI</strong> (peaceful settlement: mediation, arbitration, inquiry); <strong>Chapter VII</strong> (binding peace enforcement, sanctions, authorization of force); <strong>Chapter VIII</strong> (partnering with regional agencies like AU &amp; ECOWAS).</td><td>UN Security Council, Blue Helmet Peacekeeping Operations, UN Peacebuilding Commission, UNHCR (refugees/IDPs), ICJ (peaceful Nigeria–Cameroon Bakassi border ruling).</td></tr>
+<tr><td><strong>African Union (AU)</strong><br><em>(Replaced OAU in 2002)</em></td><td>Historic doctrinal shift from OAU's rigid <em>non-interference</em> to AU's <strong>"non-indifference"</strong> under <strong>Article 4(h)</strong> of the Constitutive Act (right to intervene in war crimes, genocide, and crimes against humanity).</td><td><strong>Peace and Security Council (PSC)</strong> &amp; <strong>African Peace and Security Architecture (APSA)</strong>: Continental Early Warning System (CEWS), Panel of the Wise, African Standby Force (ASF), Peace Fund; sanctions against unconstitutional coups.</td></tr>
+<tr><td><strong>ECOWAS &amp; ECOMOG</strong></td><td>Founded 1975 for economic integration; evolved into a premier security community via the <strong>1999 Mechanism for Conflict Prevention, Management, Resolution, Peacekeeping and Security</strong> and 2001 Supplementary Protocol on Democracy and Good Governance.</td><td>Deployed <strong>ECOMOG</strong> (1990) in <strong>Liberia, Sierra Leone, Guinea-Bissau, and Côte d'Ivoire</strong>—with <strong>Nigeria</strong> supplying the bulk of troops, funding, and diplomacy before transitioning missions to UN peacekeeping. Also drives West African small-arms control (ECOWAS Convention on SALW).</td></tr>
+</tbody></table></div>
+<p><strong>Core Peacebuilding Tools &amp; Four Operational Distinctions:</strong></p>
+<ul>
+<li><strong>Peacemaking:</strong> Diplomatic negotiation, mediation, and dialogue to reach a settlement among hostile parties.</li>
+<li><strong>Peacekeeping:</strong> Neutral deployment of troops/monitors <em>with host consent</em> after a ceasefire to separate combatants and monitor compliance.</li>
+<li><strong>Peace Enforcement:</strong> Coercive military/sanction measures (UN Ch. VII, AU Art. 4(h), ECOMOG) <em>without requiring full aggressor consent</em> to stop atrocities or enforce agreements.</li>
+<li><strong>Peacebuilding (Long-Term Positive Peace):</strong> Structural transformation via <strong>DDR</strong> (<em>Disarmament, Demobilization, and Reintegration</em> of ex-combatants), <strong>SSR</strong> (<em>Security Sector Reform</em>—building accountable police/military), <strong>Transitional Justice</strong> (truth commissions, victim reparations, fair trials), <strong>IDP Resettlement</strong>, and <strong>Peace Education</strong>.</li>
+</ul></div>`},
+
+    {h:'Worked example 1 (simple): classifying a single conflict across all four typologies', html:`<p><strong>Prompt:</strong> Take the <strong>Lake Chad / Boko Haram–ISWAP crisis</strong> and classify it simultaneously using (1) Lecture 6 Levels &amp; African Warfare Types, (2) Galtung's Violence Triangle, (3) Moore's Circle of Conflict, and (4) NUC Scale/Power typologies.</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li>Apply Lecture 6 scale &amp; African warfare typology.</li>
+<li>Map Galtung's Direct, Structural, and Cultural Violence layers.</li>
+<li>Diagnose Moore's substantive drivers (Value, Structural, Data, Relationship, Interest).</li>
+<li>Add NUC asymmetric, intragroup, and transnational dimensions + ethical link.</li>
+</ol></div>
+<p><strong>Classification:</strong> (1) Under <strong>Lecture 6</strong>, it operates at the <em>ethnic/state/national/international level</em> (Slide 8) and combines elements of a <em>war of regime change</em> (seeking to overthrow secular constitutional order) with <em>social banditry/terror</em> (Slide 24). (2) Under <strong>Galtung's Violence Triangle</strong>, bombings and the 2014 Chibok abduction are <em>Direct Violence</em>; Borno's 76.5% multidimensional poverty, weak policing, and low literacy are <em>Structural Violence</em>; and extremist Salafi-jihadist propaganda labelling secular schools "haram" and civilians "infidels" is <em>Cultural Violence</em>. (3) Under <strong>Moore's Circle</strong>, it is primarily a <em>Value conflict</em> (clashing ideological worldviews) reinforced by <em>Structural</em> (state neglect/extrajudicial custody killing of Yusuf), <em>Relationship</em> (trauma and mistrust), and <em>Interest</em> (control of Lake Chad fish/tax trade) drivers. (4) Under <strong>NUC categories</strong>, it is an <em>asymmetric</em>, <em>manifest</em>, <em>transnational</em> conflict (Nigeria, Chad, Niger, Cameroon), featuring <em>intragroup</em> rivalry between Shekau's JAS faction and ISWAP (2016 split). This proves why military force alone cannot produce Positive Peace.</p>`},
+
+    {h:'Worked example 2 (exam level): "It is reasonable..." prompt on "Peace at any price" & AU non-indifference', html:`<p><strong>Exam-style prompt:</strong> <em>"It is reasonable to pursue 'peace at any price' in Africa—and uphold strict OAU-style non-interference—because any armed intervention only causes more bloodshed."</em> Critically discuss.</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li><strong>Superficial Plausibility (Strengths):</strong> Horror of war (Eisenhower/Tolkien quotes, Lecture 6 Slide 27), Pacifist respect for life, fear of foreign neo-colonial meddling.</li>
+<li><strong>Philosophical &amp; Ethical Refutation:</strong> Negative vs. Positive Peace; why "peace at any price" is self-defeating (Lecture 6 Slide 3); 7 Foundations of Peace; Object/Intention/Circumstance.</li>
+<li><strong>Theories (Strengths &amp; Weaknesses) &amp; Elegido Principles:</strong> Consequentialism vs. Natural Law/Deontology; Solidarity, Fairness, Role-Responsibility, No Intentional Harm vs. Double Effect.</li>
+<li><strong>Institutional Evolution (OAU → AU &amp; ECOWAS):</strong> Why Rwanda 1994 forced AU Article 4(h) "non-indifference" and ECOMOG peace enforcement.</li>
+<li><strong>Verdict Grounded in Human Dignity &amp; <em>Eudaimonia</em>:</strong> Just peace requires active protection of the innocent alongside diplomacy.</li>
+</ol></div>
+<p><strong>1. Where the Claim Sounds Superficially Plausible:</strong> War inflicts horrific suffering—as Dwight Eisenhower noted (Lecture 6, Slide 27), <em>"I hate war as only a soldier who has lived it can."</em> Pacifism rightly prizes human life, and African states historically guarded OAU non-interference to protect fragile post-colonial sovereignty from external meddling.</p>
+<p><strong>2. Why "Peace at Any Price" Collapses under Right Reason:</strong> Lecture 6 (Slide 3) explicitly warns that <strong>"peace at any price — accommodating the aggressor — is oftentimes self-defeating."</strong> Appeasing genocide, ethnic cleansing, or brutal tyranny achieves neither Positive Peace nor even durable Negative Peace; it emboldens aggressors to destroy human dignity on an even larger scale (as seen in the 1994 Rwandan genocide, where global indifference enabled ~800,000 deaths). Evaluating non-intervention via <strong>Object + Intention + Circumstances</strong>: refusing to aid helpless victims out of cowardice or indifference violates Elegido's <strong>Principle of Solidarity</strong> ("we must be concerned with the well-being of all human beings") and regional <strong>Role-Responsibility</strong>. Under <strong>Aquinas's Natural Law</strong> (strength: grounds universal human rights above abusive sovereignty; weakness: intervention must still meet strict rational limits) and <strong>Kantian Deontology</strong> (strength: treats victims as ends; weakness: rigid pacifism abandons the innocent), a regime that slaughters its citizens forfeits legitimate sovereignty (Lecture 6, Slide 19).</p>
+<p><strong>3. Institutional Proof (OAU → AU &amp; ECOWAS):</strong> Recognizing this exact ethical truth, Africa replaced the OAU with the <strong>African Union (2002)</strong>, adopting <strong>"non-indifference" (Article 4(h))</strong> via the PSC and APSA, while <strong>ECOWAS/ECOMOG</strong> (anchored by Nigeria) intervened in Liberia and Sierra Leone to halt atrocities and transition to UN peacekeeping and DDR. True peace combines diplomatic peacemaking first with principled peace enforcement as a last resort, followed by structural peacebuilding and a genuine <strong>peace dividend</strong>.</p>`},
+
+    {h:'Common mistakes and traps', html:`<ul>
+<li><strong>Defining Conflict as "war" or "violence":</strong> Lecture 5 (Slide 6) and Lecture 6 (Slide 8) stress that conflict is <em>perceived incompatibility of goals/values/interests</em>—it is NOT inherently violent and can even spark constructive reform when managed ethically through dialogue.</li>
+<li><strong>Stopping at Lecture 6's slides for Conflict Types:</strong> Dr. Kezie specifically warned students to <strong>read more on types of conflicts online</strong>. Omitting <strong>Galtung's Violence Triangle</strong> (Direct/Structural/Cultural), <strong>Negative vs. Positive Peace</strong>, and <strong>Moore's Circle of Conflict</strong> (Data, Interest, Value, Structural, Relationship) leaves major 30% independent-research marks on the table.</li>
+<li><strong>Confusing Peacemaking, Peacekeeping, Peace Enforcement, and Peacebuilding:</strong> Peacekeeping requires <em>consent</em> and monitors a ceasefire; Peace Enforcement is <em>coercive</em> (UN Ch. VII / ECOMOG); Peacebuilding is <em>long-term structural transformation</em> (DDR, SSR, justice, reconciliation).</li>
+<li><strong>Mixing up Lecture 6 Slide 24's African warfare examples:</strong> Memorize the exact slide pairings: <em>Irredentist</em> = Somalis in Kenya; <em>Devolution</em> = Sudan; <em>Regime change</em> = Uganda; <em>Inter-communal insurrection</em> = Aguleri–Umuleri; <em>Social banditry</em> = to discredit government.</li>
+<li><strong>Forgetting the caveat on Foundation #1 of Peace:</strong> Lecture 6 Slide 4 says <em>"Christian identity of man (NOT as opposed to any other religion)"</em>—always include that parenthetical nuance so your essay reflects pluralistic respect!</li>
+</ul>`},
+
+    {h:'How it connects', html:`<p>Topic <strong>G5</strong> translates the personal ethical foundations of <strong>G1–G4</strong> into social and international conflict analysis. Notice how Plato's Chariot (<strong>G1</strong>) returns on Lecture 6 Slide 2; Elegido's <em>Solidarity</em>, <em>Fairness</em>, and <em>Effectiveness</em> (<strong>G4</strong>) define what <strong>Positive Peace</strong> looks like in practice; and every conflict typology here (Galtung, Moore, Lecture 6 African types) will be applied directly to Nigeria's six major crises in <strong>G6</strong> and <strong>G7</strong>, before culminating in the ethics of armed force in <strong>G8 (Just War Theory)</strong>.</p>`},
+
+    {kind:'exam', h:'In the exam', html:`<p>Dr. Kezie's <strong>Rule 4</strong> ("READ MORE ON TYPES OF CONFLICTS ONLINE!!") makes G5 a guaranteed high-yield pillar. Be prepared for: (1) defining Peace (harmony + justice, interior→exterior Plato's Chariot, Negative vs. Positive Peace, critique of "peace at any price") and reproducing the <strong>7 Foundations of Peace</strong>; (2) classifying conflicts across <strong>ALL THREE major schemas</strong> (Lecture 6's 6 levels &amp; 6 African types + <strong>Galtung's Violence Triangle</strong> + <strong>Moore's Circle of Conflict</strong>); and (3) explaining <strong>UN (Ch. VI–VIII)</strong>, <strong>AU (non-indifference / Art. 4(h) / PSC / APSA)</strong>, and <strong>ECOWAS (1999 Mechanism / ECOMOG / Nigeria's leadership)</strong> alongside DDR, SSR, and the peace dividend.</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Explain the difference between Negative Peace, Positive Peace, and "Peace at any price", linking them to Dr. Kezie\'s definition of authentic peace.', a:`<p>Dr. Kezie defines authentic <strong>Peace</strong> as <em>"a state of harmony characterized by justice, devoid of violence, war, and threat to human freedom and dignity"</em> (Lecture 1 S13; Lecture 6 S2). <strong>Negative Peace</strong> (Galtung; Lecture 6 S3) is merely the temporary cessation of overt physical violence or gunfire while underlying injustice and poverty remain untouched (e.g., buying off militants without cleaning polluted rivers). <strong>Positive Peace</strong> goes deeper: it establishes just laws, equitable institutions, healed relationships, and conditions for human flourishing (<em>eudaimonia</em>). <strong>"Peace at any price"</strong> (Lecture 6 S3) means capitulating to or accommodating an aggressor to avoid confrontation—which is self-defeating because sacrificing justice invites worse future oppression.</p>`},
+    {kind:'Understanding', q:'Explain Johan Galtung\'s Violence Triangle (Direct, Structural, and Cultural Violence) and show how the three corners reinforce one another in a Nigerian conflict.', a:`<p>Johan Galtung models conflict as an iceberg with three interlocking corners: <strong>Direct Violence</strong> (visible physical/psychological harm like killings, bombings, and kidnappings), <strong>Structural Violence</strong> (hidden systemic deprivation built into laws and institutions—poverty, corruption, poisoned water, excluded schools—which "kills slowly"), and <strong>Cultural Violence</strong> (ideologies, ethnic stereotypes, religious distortions, or media hate speech that make direct and structural violence appear normal or justified). For instance, in the Niger Delta, oil pollution and revenue exclusion (<em>structural violence</em>) triggered armed militancy and military crackdowns like Odi (<em>direct violence</em>), while dismissing protesters as mere "economic saboteurs" or justifying theft as "reappropriation" served as <em>cultural violence</em>.</p>`},
+    {kind:'Understanding', q:'List all five drivers in Christopher Moore\'s Circle of Conflict (plus Identity) and explain why Identity conflicts are uniquely difficult to resolve.', a:`<p>Christopher Moore classifies substantive conflict drivers into five categories: (1) <strong>Data conflicts</strong> (lack of information, rumours, contested facts/statistics), (2) <strong>Interest/Resource conflicts</strong> (competition over land, oil, water, jobs, or power), (3) <strong>Structural conflicts</strong> (unequal power, weak institutions, discriminatory laws), (4) <strong>Value conflicts</strong> (incompatible religious or moral worldviews), and (5) <strong>Relationship conflicts</strong> (historical trauma, mistrust, stereotyping)—alongside <strong>Identity conflicts</strong> (ethnicity, religion, indigeneity). While resource/interest disputes can often be negotiated through fair sharing formulas, <strong>Identity conflicts</strong> are uniquely stubborn because parties experience compromise as a threat to their very existence and self-definition, requiring dignity-affirming dialogue and impartial citizenship laws.</p>`},
+    {kind:'Application', q:'Match each of the following to Lecture 6 (Slide 24)\'s six African warfare types: (a) Biafra 1967–70; (b) Somalis in Kenya; (c) Sudan/South Sudan autonomy struggle; (d) Uganda (Museveni NRA); (e) NW Nigeria ransom gangs; (f) Aguleri–Umuleri.', a:`<p>Using Lecture 6 (Slide 24)'s exact typology: (a) Biafra 1967–70 = <strong>Secessionist war</strong> (attempting to break away into an independent state); (b) Somalis in Kenya = <strong>Irredentist war</strong> (seeking to reunite ethnic kin across colonial borders); (c) Sudan = <strong>War of devolution</strong> (forcing regional self-rule/decentralization); (d) Uganda = <strong>War of regime change</strong> (overthrowing the central government); (e) NW Nigeria ransom gangs = <strong>War of social banditry</strong> (outlaw violence undermining and discrediting state authority); and (f) Aguleri–Umuleri = <strong>Inter-communal insurrection</strong> (localized armed clash between neighbouring communities).</p>`},
+    {kind:'Exam style', marks:6, q:'Compare the roles of the UN, the African Union (AU), and ECOWAS in African peacebuilding, noting the historic OAU-to-AU doctrinal shift and Nigeria\'s role in ECOMOG.', a:`<p>The <strong>United Nations (UN)</strong> acts globally via Charter <em>Chapter VI</em> (peaceful mediation/inquiry), <em>Chapter VII</em> (coercive peace enforcement and sanctions), and <em>Chapter VIII</em> (partnering with regional blocs). The <strong>African Union (AU)</strong> replaced the OAU in 2002 with a landmark doctrinal shift from rigid <em>non-interference</em> to <strong>"non-indifference"</strong> under Article 4(h) of its Constitutive Act—authorizing intervention in genocide, war crimes, and crimes against humanity through its <strong>Peace and Security Council (PSC)</strong> and <strong>African Peace and Security Architecture (APSA)</strong>. Sub-regionally, <strong>ECOWAS</strong> adopted its <strong>1999 Mechanism for Conflict Prevention, Management, Resolution, Peacekeeping and Security</strong> and deployed <strong>ECOMOG</strong> (from 1990) in Liberia, Sierra Leone, Guinea-Bissau, and Côte d'Ivoire, with <strong>Nigeria</strong> providing decisive troops, funding, and diplomatic leadership before transitioning missions to UN peacekeeping and long-term DDR/SSR peacebuilding.</p>`},
+    {kind:'Tricky', q:'Why does Lecture 6 (Slide 25) trace modern African conflicts back to "historical experiences that have distorted a good idea of the human person—slavery" alongside colonial borders?', a:`<p>Because conflict is never merely geographical or economic—it is fundamentally <strong>anthropological and ethical</strong> (linking back to G1's <em>agere sequitur esse</em> and Rule 6). Centuries of transatlantic and domestic slavery normalized treating human beings as commodities and instruments rather than ends in themselves—a profound assault on <strong>human dignity</strong> that poisoned civic trust and elite-citizen relations long before independence. When arbitrary colonial borders then lumped incompatible communities together or split peoples like the Somalis across four states, and modern weapons flooded weak institutions, politicized ethnicity and religion easily weaponized that inherited deficit of solidarity into mass violence.</p>`}
+  ]
+},
+{
+  id:'G6',
+  title:'Conflicts in Nigeria I — Boko Haram/ISWAP, Niger Delta & Farmers–Herders',
+  short:'Nigeria Conflicts I',
+  meta:'Weeks 8–9 · Lecture 5 (Slides 9–21) + CA2 Team Pelican & Team Phoenix Research',
+  difficulty:3,
+  exam:'High-yield essay case studies — pair with Elegido & Just War!',
+  sections:[
+    {kind:'idea', html:`Nigeria's three most protracted contemporary crises—<strong>Boko Haram/ISWAP (North-East)</strong>, the <strong>Niger Delta resource-militancy conflict (South-South)</strong>, and the <strong>Farmers–Herders crisis (Middle Belt)</strong>—share a common structural anatomy: <strong>weak governance, inequality, resource pressures, and institutional distrust</strong>. Yet ethical analysis insists on a crucial double verdict: <strong>legitimate structural grievances never justify terrorism, kidnapping, or ecocide, AND state authority never justifies extrajudicial killings, corruption, or disproportionate force</strong>.`},
+
+    {h:'Why it exists: moving from newspaper narration to rigorous ethical diagnosis', html:`<p>In Lecture 1 (Slide 15), Dr. Kezie quotes a sobering diagnosis of Nigeria: <em>"Though our country Nigeria is NOT officially at war with any foreign country, she is not at peace with herself either; from Boko Haram terrorism in Northeast to farmers-herdsmen clashes in North central; kidnapping and banditry albeit killings by unknown gunmen in Southeast and southwest, and ravaging poverty across the lands."</em></p>
+<p>Lecture 5 (Slides 9–21) examines the first three of Nigeria's five core conflicts—<strong>Boko Haram</strong>, <strong>Niger Delta</strong>, and <strong>Farmers–Herders</strong>—before the uploaded slide deck abruptly stops at Slide 21 (we close the remaining cases in <strong>G7</strong>). In the GST 312 exam, narrating historical facts alone earns a mediocre pass at best. To earn top marks (70% materials + 30% independent analysis), you must pair verified dates, actors, and root causes with <strong>Galtung's Violence Triangle</strong>, <strong>Object + Intention + Circumstances</strong>, <strong>Elegido's 7 Principles</strong>, and <strong>Just War Theory</strong>.</p>`},
+
+    {h:'An everyday analogy: a leaking roof, a match, and a flood', html:`<p>Why does Lecture 5 (Slide 14) warn that <em>"unemployment alone does not cause terrorism"</em> and (Slide 17) ask how peaceful demands escalate into militancy <em>"without treating violence as inevitable"</em>? Think of a house with a rotted roof and dry timber stacked inside (<strong>structural violence</strong>: poverty, pollution, corruption, shrinking grazing corridors). Dry timber does not spontaneously burst into flame on its own! It takes a deliberate human spark (<strong>ideological radicalization, state extrajudicial brutality like Yusuf's 2009 custody death or Saro-Wiwa's 1995 execution, or ethnic politicking</strong>)—free <em>human acts</em> (<em>actus humanus</em>)—to ignite a fire. Therefore, ethics holds BOTH the arsonists (terrorists, militants, corrupt elites) AND those who negligently left the roof rotting (failing state institutions) morally accountable.</p>`},
+
+    {kind:'def', h:'Core Analytical Anchors from Lecture 5 (Slides 9–21)', html:`<p><strong>Guiding Principle (Lecture 5, Slide 9):</strong> <em>"Lasting peace requires addressing root causes—not only visible violence."</em></p>
+<p><strong>Five Key Conflicts in Nigeria (Lecture 5, Slide 10; Lecture 6, Slide 10):</strong> (1) <strong>Boko Haram</strong> (North-East), (2) <strong>Niger Delta</strong> (South-South), (3) <strong>Farmer–Pastoralist</strong> (Middle Belt), (4) <strong>Banditry</strong> (North-West), and (5) <strong>Indigene/Settler conflict</strong> (Plateau State) — plus <em>Tiv–Jukun</em> and <em>Aguleri–Umuleri</em> in Slide 12 group presentations.</p>
+<p><strong>Common Underlying Issues (Slide 10):</strong> Poverty, weak governance, inequality, competition over resources, political exclusion, distrust of governance, and ineffective state institutions.</p>
+<p><strong>Niger Delta Core Paradox (Slide 17):</strong> The region produces Nigeria's primary oil and gas wealth, while host communities suffer oil pollution, poverty, limited services, and destroyed fishing/farming livelihoods.</p>
+<p><strong>Resource Control vs. Derivation Principle (CA2 Team Pelican / Nigerian Fiscal Federalism):</strong> <em>Resource control</em> is the struggle over who owns and governs petroleum wealth and how much reaches producing communities; the <em>Derivation Principle</em> returns a constitutional share of natural-resource revenue to the producing state (50% in 1960/63 → 1.5–3% under military centralisation → minimum <strong>13% under Section 162(2) of the 1999 Constitution</strong> + <strong>3% OPEX Host Community Fund under the 2021 Petroleum Industry Act [PIA]</strong>).</p>`},
+
+    {h:'How it works: Complete Case-by-Case Breakdown & Ethical Verdicts', html:`<h4>Case Study 1: Boko Haram / ISWAP Insurgency (North-East Nigeria — Lecture 5, Slides 13–15)</h4>
+<ul>
+<li><strong>Origins &amp; Meaning:</strong> Founded around <strong>2002 in Maiduguri (Borno State)</strong> by Salafi-Wahhabi preacher <strong>Ustaz Mohammed Yusuf</strong> as a religious study centre and mosque (<em>Jamā'at Ahl as-Sunnah lid-Da'wah wa'l-Jihād</em>; popularly nicknamed <em>Boko Haram</em> — "Western education is forbidden"). Early welfare/micro-loans attracted marginalized youths, dropouts, and Almajirai; an early commune clash occurred at Kanama (2003).</li>
+<li><strong>2009 Turning Point:</strong> Confrontations with police in <strong>July 2009</strong> triggered a violent crackdown; Mohammed Yusuf was captured and <strong>killed extrajudicially in police custody</strong>—a catastrophic state failure that radicalized survivors underground.</li>
+<li><strong>Escalation &amp; Fracturing:</strong> <strong>Abubakar Shekau</strong> took leadership (2009), escalating to mass bombings (2011 UN HQ Abuja bombing; 2012 Kano attacks), assassinations, and the <strong>14 April 2014 abduction of 276 schoolgirls from Chibok</strong> (sparking global <strong>#BringBackOurGirls [#BBOG]</strong> advocacy led by Oby Ezekwesili, Hadiza Bala Usman, and Aisha Yesufu—with 83–91 girls still unaccounted for over a decade later). In <strong>2015–2016</strong>, after pledging allegiance to ISIS, the group split over Shekau's indiscriminate cruelty toward fellow Muslims: <strong>ISWAP</strong> (Islamic State West Africa Province, led by Abu Musab al-Barnawi) emerged, adding an <em>intragroup</em> war dimension; Shekau reportedly died in 2021 clashes with ISWAP in Sambisa Forest.</li>
+<li><strong>Drivers &amp; Impacts (Slides 14–15):</strong> North-East states (Adamawa, Bauchi, Borno, Gombe, Taraba, Yobe) suffered severe structural vulnerability (~76.5% multidimensional poverty in 2022 NBS data; disrupted schooling, farming, markets, and millions of IDPs across Nigeria, Chad, Niger, and Cameroon). <em>Crucial Lecture 5 Slide 14 caveat:</em> <strong>"Weak governance, exclusion, insecurity and socio-economic vulnerability—but unemployment alone does not cause terrorism."</strong></li>
+<li><strong>Ethical Evaluation (Elegido + Theories + Just War):</strong>
+  <ul>
+  <li><em>Insurgents:</em> Deliberately bombing markets and abducting 276 schoolgirls have intrinsically evil <strong>Moral Objects</strong>, grossly violating Elegido's <strong>No Intentional Harm</strong>, <strong>Life Plan</strong> (destroying young women's education and autonomy), <strong>Fairness</strong>, and <strong>Solidarity</strong>; under Kantian Deontology, using schoolgirls as ideological pawns destroys human dignity; under <em>Jus in bello</em>, attacking non-combatants is a war crime.</li>
+  <li><em>State Conduct:</em> Yusuf's extrajudicial custody killing (2009) violated <strong>Natural Law</strong>, <strong>Fairness</strong> (due process), and state <strong>Role-Responsibility</strong>, proving that unlawful state brutality fuels rather than cures insurgency. Delayed protection of Chibok and failing education/poverty indicators violate <strong>Effectiveness/Dedication</strong>.</li>
+  <li><em>Positive Peace Path:</em> Combine lawful, civilian-protecting counter-insurgency with regional Lake Chad cooperation (MNJTF/AU/ECOWAS), safe school restoration, deradicalization/rehabilitation (DDR), accountability for abuses, and economic reconstruction.</li>
+  </ul>
+</li>
+</ul>
+
+<h4>Case Study 2: The Niger Delta Conflict (South-South Nigeria — Lecture 5, Slides 16–19 + CA2 Research)</h4>
+<div class="diagram">  1956 Oloibiri Oil  ──► 50% → 1.5–3% Derivation Cut + Oil Spills/Gas Flaring
+        │                (Galtung Structural Violence: Resource Curse Paradox)
+        ▼
+  1990–95 MOSOP &amp;    ──► Peaceful Advocacy → 10 Nov 1995 Execution of Ogoni Nine
+  Ken Saro-Wiwa          (State violence destroys trust in nonviolent channels!)
+        │
+        ▼
+  1999–2009 Militancy ──► NDPVF (Dokubo, 2004) &amp; MEND (Tompolo, Camp 5, 2006)
+  &amp; JTF Force             Kidnapping + Bunkering vs. Odi (1999) &amp; Odioma (2005)
+        │
+        ▼
+  25 June 2009 PAP    ──► Yar'Adua Amnesty (Sec. 175): 20,192–30,000 enrolled
+  &amp; Post-Amnesty          ₦65k stipends + Tompolo Tantita contract (₦48bn/yr)
+                          = NEGATIVE PEACE (guns quieter, oil 2.2m bpd),
+                            NOT POSITIVE PEACE (pollution &amp; fairness unresolved!)</div>
+<ul>
+<li><strong>Timeline &amp; Actors:</strong> Oil discovered commercially at <strong>Oloibiri (Bayelsa) on 15 Jan 1956</strong> (production 1957; Shell, Mobil, Chevron, Agip, Elf). <strong>Ken Saro-Wiwa</strong> founded peaceful <strong>MOSOP</strong> (1990, <em>Ogoni Bill of Rights</em>); Shell left Ogoniland (1993); Saro-Wiwa and eight Ogoni leaders were executed on <strong>10 Nov 1995</strong>, sparking global outrage and deepening militant distrust. Following Nigeria's 1999 return to democracy, armed militias surged: <strong>Alhaji Mujahid Dokubo-Asari</strong> (founded <strong>NDPVF</strong>, 2004, Eastern Delta, <em>Operation Locust Feast</em>) and <strong>High Chief Government Ekpemupolo ("Tompolo")</strong> (Western Delta, <strong>MEND</strong> operational commander at <strong>Camp 5</strong>). Tactics included illegal crude <strong>bunkering</strong>, pipeline bombings (shutting in up to 800,000 bpd), and kidnapping expatriate oil workers.</li>
+<li><strong>State Responses (Obasanjo → Tinubu):</strong>
+  <ol>
+  <li><em>Military Force (Obasanjo):</em> <strong>Nov 1999 Odi destruction</strong> (Bayelsa, after policemen were killed; federal court later awarded ₦37bn damages), Aug 2003 <strong>Operation Restore Hope (JTF)</strong>, and <strong>Feb 2005 Odioma</strong> civilian killings/demolitions (separate from Odi!).</li>
+  <li><em>2009 Presidential Amnesty Programme (Yar'Adua):</em> Proclaimed <strong>25 June 2009</strong> under <strong>Section 175 of the 1999 Constitution</strong> (60-day window ending <strong>4 Oct 2009</strong>) after May 2009 JTF assaults on Camp 5 failed to secure lasting peace. Over <strong>20,192</strong> combatants initially enrolled (capped at <strong>30,000</strong> across Phases 1–3), surrendering 2,760 firearms for immunity, vocational training, and ₦65,000/month stipends. <strong>Dokubo rejected</strong> amnesty ("freedom fighter, not criminal"); <strong>Tompolo accepted</strong> on 4 Oct 2009.</li>
+  <li><em>Subnational Accountability &amp; Pipeline Contracts (Jonathan, Buhari, Tinubu):</em> Despite 13% derivation (1999 Const. s.162(2)) and over <strong>₦10.8 trillion</strong> in net FAAC inflows to South-South states (2011–mid-2024; 90%+ to Delta, Akwa Ibom, Rivers, Bayelsa), elite capture and corruption persisted—exemplified by convictions of former Bayelsa Governor <strong>Diepreye Alamieyeseigha</strong> (UK arrest 2005, 2007 false-asset guilty plea) and Delta Governor <strong>James Ibori</strong> (2012 UK money-laundering conviction). Meanwhile, lucrative pipeline-surveillance contracts to ex-militants (Tompolo's <strong>Tantita Security Services</strong>, ~₦48bn/yr, renewed 2023/24) recovered stolen crude yet raised acute moral-hazard questions. Institutional steps include the <strong>2011 UNEP Ogoniland Assessment / HYPREP cleanup</strong>, the <strong>2021 PIA (3% OPEX host-community fund)</strong>, and <strong>2025 Ogoniland reconciliation talks &amp; recognition of the Ogoni Nine</strong> under President Tinubu.</li>
+  </ol>
+</li>
+<li><strong>Ethical Evaluation (Double Accountability!):</strong>
+  <ul>
+  <li><em>Militants:</em> Possessed real <em>structural grievances</em> (Just Cause in principle), yet failed <em>Proper Authority</em>, <em>Right Intention</em> (criminal bunkering self-enrichment), and <em>Jus in bello</em> (kidnapping non-combatants + pipeline ecocide poisoning their own people's water—violating <strong>No Intentional Harm</strong> and <strong>Solidarity</strong>).</li>
+  <li><em>State &amp; Governors:</em> Odi/Odioma violated <em>Jus in bello</em> Discrimination &amp; Proportionality; corrupt governors breached Kantian duty, <strong>Role-Responsibility</strong>, and distributive <strong>Fairness</strong>.</li>
+  <li><em>2009 Amnesty &amp; Tantita:</em> Achieved consequentialist <strong>Negative Peace</strong> (halted gunbattles, restored oil output to 2.2m+ bpd; Tantita showed operational <em>Efficiency</em>), yet violated Elegido's <strong>Fairness</strong> ("bandit premium" / moral hazard rewarding armed ex-militants while ignoring peaceful, impoverished youths), <strong>State Role-Responsibility</strong> (outsourcing Max Weber's state monopoly on force / Constitution s.217), and <em>Jus post bellum</em> <strong>Rights Vindication</strong> (leaving UNEP environmental remediation incomplete).</li>
+  </ul>
+</li>
+</ul>
+
+<h4>Case Study 3: Farmers–Herders Crisis (Middle Belt, e.g., Benue/Yelewata — Lecture 5, Slides 20–21)</h4>
+<div class="warn"><span class="tag w">Slide issue</span> <strong>Lecture 5 stops abruptly at Slide 21</strong> right after summarizing Farmers–Herders, leaving North-West Banditry, Plateau Indigene–Settler, Tiv–Jukun, and Aguleri–Umuleri without dedicated slides—all closed in Topic <strong>G7</strong>.</div>
+<ul>
+<li><strong>Historical Symbiosis Broken (Slide 21):</strong> Historically, farming and pastoralist livelihoods were <em>mutually beneficial</em>: crop residues fed cattle after harvest, and cattle manure fertilized farmland.</li>
+<li><strong>Multi-Layered Drivers (Moore + Galtung + Slide 21):</strong>
+  <ol>
+  <li><em>Ecological &amp; Demographic Pressures:</em> Rapid population growth, expanding mechanized/subsistence cultivation, Lake Chad shrinkage, drought, and Sahelian desertification pushing herders southward year-round.</li>
+  <li><em>Shrinking Grazing Routes &amp; Land Law Disputes:</em> Encroachment on historic colonial/First Republic grazing reserves and cattle corridors vs. state anti-open-grazing laws (e.g., Benue 2017).</li>
+  <li><em>Institutional Failure (Moore's Data/Structural Conflict):</em> Lecture 5 Slide 21 highlights that <em>"conflict becomes more likely when there is no trusted process for fact-finding and compensation"</em> when crops are trampled or cattle are rustled.</li>
+  <li><em>Cultural Violence &amp; Politicization:</em> Ethnicity and religion (predominantly Christian Middle Belt farming communities vs. predominantly Muslim Fulani pastoralists) become weaponized by elites and sensational media—hardening a material/ecological dispute into existential hatred, culminating in horrific massacres such as <strong>Yelewata in Benue State</strong>.</li>
+  </ol>
+</li>
+<li><strong>Ethical Evaluation &amp; Positive Peace Solutions:</strong> Nighttime raids on farming villages and reprisal killings of innocent herders both violate <strong>No Intentional Harm</strong>, <strong>Solidarity</strong>, and civilian immunity—turning a solvable resource dispute into atrocities against <strong>human dignity</strong>. State failure to prosecute perpetrators or establish fair compensation breaches <strong>Role-Responsibility</strong> and <strong>Effectiveness/Dedication</strong>. Sustainable Positive Peace requires: (1) impartial criminal prosecution of all armed attackers (ending impunity), (2) transparent local <strong>fact-finding &amp; compensation tribunals</strong> (curing Moore's Data conflict), (3) modern <strong>commercial ranching and livestock transformation</strong> (respecting both farmers' property rights and pastoralists' <em>Life Plans</em>), and (4) inter-communal peace committees rejecting ethnic stereotyping (<em>"I–Thou"</em> solidarity).</li>
+</ul>`},
+
+    {h:'Worked example 1 (simple): comparing Ken Saro-Wiwa\'s MOSOP with MEND militancy', html:`<p><strong>Prompt:</strong> Using Lecture 5 (Slide 17), <em>Object + Intention + Circumstances</em>, and Elegido's Principles, contrast Ken Saro-Wiwa's MOSOP campaign (1990–1995) with later MEND militancy (2006–2009).</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li>Identify the shared structural grievance (oil pollution, marginalization, resource-control injustice).</li>
+<li>Contrast the <strong>Moral Object</strong> and methods (nonviolent advocacy vs. kidnapping/pipeline bombings).</li>
+<li>Apply Elegido's Principles (No Intentional Harm, Solidarity, Rationality, Fairness).</li>
+<li>Conclude on why violence is never ethically "inevitable" even after state repression.</li>
+</ol></div>
+<p><strong>Analysis:</strong> Both MOSOP and MEND responded to the same <em>structural violence</em> in the Niger Delta—contaminated farms/rivers and unfair revenue sharing—so their stated <em>intentions</em> (environmental justice and fair benefit-sharing) overlapped initially. The decisive moral gulf lies in the <strong>Moral Object</strong> and <strong>Circumstances (How)</strong>. Ken Saro-Wiwa's MOSOP pursued <strong>nonviolent mass protest, international advocacy, and the <em>Ogoni Bill of Rights</em></strong>—honouring <strong>No Intentional Harm</strong>, <strong>Solidarity</strong>, <strong>Truth</strong>, and <strong>Human Dignity</strong>; his 1995 execution was a grave state injustice, not a moral failure of nonviolence. By contrast, MEND's kidnapping of civilian expatriates and detonation of crude pipelines chose intrinsically harmful <em>means</em> that violated <strong>No Intentional Harm</strong>, poisoned their own people's rivers (violating <strong>Solidarity</strong>), and degenerated into lucrative bunkering. As Lecture 5 (Slide 17) stresses, state brutality explains the <em>escalation</em> without ever making terrorism morally inevitable or permissible.</p>`},
+
+    {h:'Worked example 2 (exam level): "It is reasonable..." thesis on the 2009 Niger Delta Amnesty', html:`<p><strong>Exam-style prompt:</strong> <em>"It is reasonable to argue that President Umaru Musa Yar'Adua's 2009 Presidential Amnesty Programme was an ethically sound and comprehensive conflict resolution model for the Niger Delta."</em> Critically discuss.</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li><strong>Introduction &amp; Anthropological Anchor:</strong> <em>Agere sequitur esse</em>, human dignity, and Negative vs. Positive Peace.</li>
+<li><strong>Apparent Reasonableness (Consequentialist Strengths):</strong> Cessation of creek warfare, macroeconomic rescue (800k → 2.2m+ bpd), DDR enrollment of 20,192–30,000 youths.</li>
+<li><strong>Critical Ethical Failures (Weaknesses under Elegido's Principles):</strong> Breach of Fairness (moral hazard / "bandit premium"), abdication of State Role-Responsibility (Tantita pipeline outsourcing), and weak Effectiveness/Dedication (corruption, ghost rosters).</li>
+<li><strong>Just War Evaluation (<em>Jus post bellum</em>):</strong> Failure of Rights Vindication (UNEP cleanup &amp; resource restructuring ignored) and Due Punishment (blanket impunity without victim restitution).</li>
+<li><strong>Reasoned Moral Verdict:</strong> Effective short-term <em>negative peace</em>, ethically incomplete until matched by environmental restoration, accountability, and fair development (<em>positive peace</em>).</li>
+</ol></div>
+<p><strong>1. Superficial Plausibility &amp; Strengths:</strong> Through a <strong>Consequentialist</strong> lens (strength: prioritizes immediate cessation of bloodshed and economic collapse), Yar'Adua's 25 June 2009 Amnesty (Constitution s.175) appears eminently reasonable. Following destructive May 2009 JTF assaults on Camp 5, amnesty halted kinetic violence, rescued Nigeria's federation from fiscal insolvency (rebounding oil output from &lt;1m to 2.2m+ bpd), and provided DDR training and ₦65,000 stipends to 20,192–30,000 ex-combatants.</p>
+<p><strong>2. Fatal Ethical Weaknesses (Elegido &amp; <em>Jus post bellum</em>):</strong> Yet under <strong>Kantian Deontology</strong>, <strong>Natural Law</strong>, and <strong>Elegido's Principles</strong>, the model was deeply flawed. First, it breached <strong>Fairness (Golden Rule)</strong> by creating a toxic <em>moral hazard</em>: armed warlords who bombed pipelines received cash stipends, overseas degrees, and multi-billion-naira security contracts (Tompolo's Tantita), while millions of peaceful, law-abiding Delta youths received nothing. Second, outsourcing maritime pipeline policing compromised state <strong>Role-Responsibility</strong> and constitutional monopoly on force (s.217). Third, under <em>Jus post bellum</em>, it failed <strong>Rights Vindication</strong> (leaving UNEP-documented Ogoniland pollution largely uncleaned and host-community poverty intact despite ₦10.8trn FAAC inflows) and bypassed <strong>Due Punishment</strong> and victim restitution.</p>
+<p><strong>3. Verdict:</strong> The 2009 Amnesty achieved a valuable tactical <strong>Negative Peace</strong>, but cannot be called a comprehensive or ethically sound conflict resolution model until Nigeria delivers accelerated UNEP/HYPREP remediation, transparent governance of 13% derivation and PIA 3% funds, and dignity-centred development for peaceful host communities.</p>`},
+
+    {h:'Common mistakes and traps', html:`<ul>
+<li><strong>Claiming "unemployment causes terrorism":</strong> Lecture 5 (Slide 14) explicitly flags this error: <em>"unemployment alone does not cause terrorism"</em>—ideology, governance failure, exclusion, and state brutality interact.</li>
+<li><strong>Confusing Odi (Nov 1999) with Odioma (Feb 2005):</strong> Both were Bayelsa military operations under President Obasanjo, but they are two separate incidents six years apart (CA2 Team Pelican Slide 6).</li>
+<li><strong>Excusing only one side:</strong> Never argue "militants were right because oil companies polluted" OR "the military was right because militants disrupted oil." Dr. Kezie rewards <strong>double ethical accountability</strong>: grievances never justify kidnapping/ecocide, and state authority never justifies Odi/Odioma, Yusuf's custody killing, or governor corruption.</li>
+<li><strong>Reducing Farmers–Herders purely to "religious war":</strong> Lecture 5 (Slide 21) proves farming and herding were historically <em>symbiotic</em>—climate, desertification, shrinking grazing routes, and absent fact-finding/compensation came first, before elites politicized ethnicity and religion.</li>
+<li><strong>Forgetting exact Niger Delta derivation figures:</strong> Always cite <strong>50%</strong> (1960/63 Constitutions) → <strong>1.5–3%</strong> (military centralisation) → <strong>13% minimum</strong> (1999 Constitution s.162(2)) + <strong>3% OPEX</strong> (2021 PIA).</li>
+</ul>`},
+
+    {h:'How it connects', html:`<p>Topic <strong>G6</strong> applies the conflict typologies of <strong>G5</strong> (Galtung, Moore, Negative vs. Positive Peace) and the ethical machinery of <strong>G1–G4</strong> to Nigeria's North-East, South-South, and Middle Belt crises. It pairs directly with <strong>G7</strong> (which closes Lecture 5's missing Nigerian conflicts: NW Banditry, Plateau/Tiv–Jukun Indigene–Settler, Aguleri–Umuleri, 1966 Coups/Biafra, and #EndSARS) and feeds directly into <strong>G8 (Just War Theory)</strong>—especially when testing Odi, Camp 5, Boko Haram, and the 2009 Amnesty against <em>Jus ad bellum</em>, <em>Jus in bello</em>, and <em>Jus post bellum</em>.</p>`},
+
+    {kind:'exam', h:'In the exam', html:`<p>Expect essay prompts asking you to <em>"Critically discuss"</em> or evaluate an <em>"It is reasonable..."</em> thesis on Boko Haram, the Niger Delta Amnesty/militancy, or Farmers–Herders—often asking you to compare <strong>two or three Nigerian conflicts</strong> in one answer. Always: (1) start with a numbered outline, (2) diagnose <strong>multi-layered causes</strong> using Galtung's Triangle and Moore's Circle, (3) cite exact dates/actors (Maiduguri 2002, Yusuf 2009, Chibok 2014, ISWAP 2016; Oloibiri 1956, MOSOP/Saro-Wiwa 1995, Odi 1999, Dokubo/Tompolo, Yar'Adua Amnesty 25 June 2009, 13% derivation, PIA 3%; Middle Belt symbiosis &amp; Yelewata), (4) hold <strong>both state and non-state actors</strong> accountable via <em>Object/Intention/Circumstances</em>, classical theories (strengths + weaknesses), and Elegido's Principles, and (5) chart concrete <strong>Positive Peace</strong> reforms.</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Why does Lecture 5 (Slide 14) warn that "unemployment alone does not cause terrorism" in analyzing Boko Haram, and what key events drove its escalation?', a:`<p>Millions of unemployed youths across Nigeria never turn to terrorism; reducing Boko Haram solely to poverty erases human moral agency (<em>actus humanus</em>) and misses how <strong>ideological radicalization</strong>, <strong>weak governance</strong>, <strong>political exclusion</strong>, and <strong>state brutality</strong> interact. Founded by Mohammed Yusuf in Maiduguri (~2002), the movement escalated catastrophically after July 2009 clashes and Yusuf's extrajudicial death in police custody. Under Abubakar Shekau, it launched mass bombings and the April 2014 abduction of 276 Chibok schoolgirls (#BringBackOurGirls), before fracturing in 2015–16 into rival factions when ISWAP broke away over Shekau's attacks on fellow Muslims—demonstrating that enduring peace demands governance reform, education, justice, and deradicalization alongside security.</p>`},
+    {kind:'Understanding', q:'Explain the "core paradox" of the Niger Delta conflict (Lecture 5, Slide 17) and trace how the Derivation Principle evolved from 1960 to the 2021 PIA.', a:`<p>The core paradox of the Niger Delta is that while the region generates the bulk of Nigeria's petroleum revenue and foreign exchange (since Oloibiri 1956), host communities suffer severe oil spillage, gas flaring, ruined fishing/farming livelihoods, and persistent poverty. Politically, the <strong>Derivation Principle</strong>—returning resource revenue to producing areas—fell from <strong>50%</strong> under the 1960 and 1963 Constitutions to <strong>1.5–3%</strong> during military centralisation, fuelling intense perceived injustice. Section 162(2) of the 1999 Constitution restored a minimum <strong>13% derivation</strong> (generating over ₦10.8 trillion in net FAAC inflows to South-South states from 2011 to mid-2024), and the <strong>2021 Petroleum Industry Act (PIA)</strong> added a 3% OPEX Host Community Development Trust—yet subnational corruption (e.g., Alamieyeseigha and Ibori) and slow UNEP/HYPREP cleanup prevented wealth from translating into local human flourishing.</p>`},
+    {kind:'Application', q:'Evaluate the award of multi-billion-naira pipeline surveillance contracts (e.g., Tompolo\'s Tantita Security Services) using both Consequentialism/Efficiency and Deontology/Elegido\'s Fairness & Role-Responsibility.', a:`<p>This policy illustrates a classic ethical clash. From a <strong>Consequentialist</strong> and Elegido <strong>Principle of Efficiency</strong> angle (strengths), Tantita leveraged intimate knowledge of the mangrove creeks to uncover massive illegal taps (such as the 4km Trans-Forcados line), curbing crude theft and boosting national oil revenues that fund hospitals and budgets across Nigeria. However, from a <strong>Kantian Deontological</strong>, <strong>Role-Responsibility</strong>, and <strong>Fairness</strong> perspective (weaknesses), outsourcing sovereign maritime defence compromises the state's constitutional monopoly on legitimate force (1999 Constitution s.217; Max Weber) and institutionalizes a <strong>moral hazard / protection racket</strong>—enriching ex-militant commanders who once sabotaged pipelines while peaceful Niger Delta communities still wait for clean water and jobs. Ethically, temporary community intelligence cooperation must never replace rebuilding accountable, uncorrupted state security forces and genuine host-community justice.</p>`},
+    {kind:'Application', q:'How did Nigeria\'s Middle Belt Farmers–Herders relationship shift from historical symbiosis to deadly violence (e.g., Yelewata in Benue State), and which Elegido principles guide a sustainable solution?', a:`<p>As Lecture 5 (Slide 21) details, farmers and pastoralists historically enjoyed economic symbiosis: cattle grazed on post-harvest crop residues while manure enriched farmland. That equilibrium broke down under interacting pressures: rapid population growth, expanding farmland, Lake Chad shrinkage and Sahelian desertification pushing herders southward, shrinking grazing corridors, and—critically—the <strong>absence of trusted local mechanisms for fact-finding and compensation</strong> (Moore's Data/Structural conflict). Politicizing these resource clashes along ethnic and religious lines (Cultural Violence) triggered retaliatory massacres like Yelewata. Applying Elegido's principles: <strong>No Intentional Harm</strong> condemns every village raid and reprisal; <strong>Role-Responsibility</strong> requires the state to arrest perpetrators impartially; <strong>Fairness</strong> demands transparent compensation and modern ranching frameworks respecting both farmers' property and herders' <em>Life Plans</em>; and <strong>Solidarity</strong> rebuilds inter-communal peace.</p>`},
+    {kind:'Exam style', marks:6, q:'"Neither militants nor corrupt governors nor excessive military crackdowns are ethically excused in the Niger Delta." Defend this statement using Object/Intention/Circumstances and Elegido\'s Principles.', a:`<p>Ethical objectivism applies the exact same universal moral standard (<strong>Fairness / Golden Rule</strong>) to every actor in the Niger Delta. First, <strong>militants (NDPVF/MEND)</strong> cannot justify kidnapping civilian expatriates or blowing up crude pipelines through a noble <em>intention</em> of resource control, because the <em>moral object</em> violates <strong>No Intentional Harm</strong> and poisons their own communities' waters (violating <strong>Solidarity</strong>). Second, <strong>corrupt regional governors</strong> (such as convicted former governors Alamieyeseigha and Ibori) betrayed their fiduciary <strong>Role-Responsibility</strong> and distributive <strong>Fairness</strong> by diverting derivation funds meant to lift host communities out of poverty. Third, <strong>federal military operations</strong> at Odi (1999) and Odioma (2005) breached <em>Jus in bello</em> Discrimination and Proportionality by inflicting collective punishment on civilians. Authentic <em>Positive Peace</em> requires moral accountability from all three.</p>`},
+    {kind:'Tricky', q:'Why did Alhaji Mujahid Dokubo-Asari reject the 2009 Presidential Amnesty Programme while Government Tompolo accepted it on 4 October 2009, and what ethical debate does Dokubo\'s objection expose?', a:`<p>Dokubo-Asari refused to sign the 2009 Amnesty register on the ground that amnesty is a pardon granted to <em>criminals</em>, whereas he framed himself as a <em>freedom fighter</em> resisting an unjust petro-state; Tompolo, whose Camp 5 fortress had just been bombarded by the JTF in May 2009, accepted on the final deadline of 4 October 2009 to secure immunity, demobilization, and later maritime/pipeline contracts. Ethically, Dokubo's objection exposes a real flaw in purely top-down amnesties under <em>Jus post bellum</em>: granting blanket criminal pardons without addressing <strong>Rights Vindication</strong> (environmental cleanup, fair resource governance) treats a deep structural injustice as mere criminal rebellion—yet Dokubo's own earlier endorsement of illegal bunkering ("Operation Locust Feast") simultaneously fails <strong>No Intentional Harm</strong> and <strong>Fairness</strong> because grievance never legalizes theft or environmental destruction.</p>`}
+  ]
+}
 ]);

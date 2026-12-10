@@ -1,122 +1,254 @@
 addTopics('gst312', [
-  {
-    id: 'G1',
-    title: 'Role of Ethics & Philosophical Anthropology in Peace and Conflict',
-    short: 'Ethics & Human Nature',
-    meta: 'Week 1 · Lecture 1 · Dr. Celestine Kezie',
-    difficulty: 1,
-    exam: 'Core foundation / essay opener',
-    sections: [
-      {
-        kind: 'idea',
-        html: `In GST 312, peace and conflict resolution begin with <strong>philosophical anthropology</strong> because <strong>"action follows being"</strong> (<em>agere sequitur esse</em>): to know how humans should act to achieve inner peace and social harmony, we must first understand what a human person is — a rational, free, social being ordered toward flourishing.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>Treaties and policing alone cannot create lasting peace if individuals choose selfishness, tribalism, or violence. Ethics bridges inner character (peace in oneself) with harmonious interaction with others (peace in society).</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>If you try to use a smartphone as a hammer, you break it — because you ignored its <em>nature</em>. Similarly, when human beings act against their rational, social nature (through injustice or hatred), both personal flourishing and societal peace break down.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Core definitions (Week 1 Outline & Lecture 1)',
-        html: `<ul>
-  <li><strong>"Action follows being" (<em>agere sequitur esse</em>):</strong> Every being must act in accordance with its nature in order to flourish.</li>
-  <li><strong>Human Freedom:</strong> Unlike animals driven solely by instinct, human beings possess intellect and free will — we can choose our behaviour, reactions, and feelings, making us morally responsible.</li>
-  <li><strong>Ethics:</strong> The branch of philosophy dealing with moral principles that guide human actions toward fulfilment and progressive development according to human nature.</li>
-  <li><strong>Negative Peace vs Positive Peace:</strong> <strong>Negative peace</strong> is merely the absence of war or direct violence; <strong>positive peace</strong> is the active presence of justice, equity, mutual respect, and institutions that support human flourishing.</li>
-  <li><strong>Three Forms of Violence (Galtung):</strong> <em>Direct</em> (physical harm/war), <em>Structural</em> (systemic injustice/exclusion built into laws or economies), and <em>Cultural</em> (ideologies/hate speech that legitimize direct or structural violence).</li>
-</ul>`
-      },
-      {
-        h: 'Worked example — Linking Ethics to Conflict Resolution',
-        html: `<div class="ex"><span class="tag x">Worked Example — Why Ethics Matters in Peacebuilding</span>
-<p>Consider a community ceasefire where two rival groups stop shooting (<em>negative peace</em>), yet one group remains excluded from land rights and local governance (<em>structural violence</em>). Without ethical principles — fairness, solidarity, and respect for human dignity — resentment builds and war resumes. True <em>positive peace</em> requires ethical transformation alongside political agreements.</p></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Defining peace only as "no war":</strong> Always contrast <em>negative peace</em> (absence of violence) with <em>positive peace</em> (presence of justice and human flourishing).</li>
-  <li><strong>Forgetting "action follows being":</strong> Dr. Kezie's outline explicitly emphasizes linking philosophical anthropology to ethics — weave this phrase into your essay introductions!</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p>Use <strong>"action follows being"</strong>, human freedom/responsibility, and <strong>negative vs positive peace</strong> as the anchor for introductory essay questions on why ethics is indispensable to peace and conflict resolution.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Definition', q: 'What does the principle "action follows being" mean in GST 312?', a: '<p>It means every being must act in accordance with its own nature to flourish. Because human beings are rational, free, and social, acting ethically (justly and peacefully) is how we achieve true fulfilment.</p>' },
-      { kind: 'Understanding', q: 'Distinguish between negative peace and positive peace.', a: '<p><strong>Negative peace</strong> is merely the absence of direct violence or war (e.g., a fragile ceasefire). <strong>Positive peace</strong> is the presence of justice, fairness, harmonious relationships, and institutions that enable everyone to flourish.</p>' },
-      { kind: 'Definition', q: 'Differentiate direct, structural, and cultural violence.', a: '<p><strong>Direct violence:</strong> visible physical harm or war. <strong>Structural violence:</strong> systemic injustice, poverty, or exclusion embedded in social/political institutions. <strong>Cultural violence:</strong> beliefs, stereotypes, or rhetoric used to justify direct or structural harm.</p>' },
-      { kind: 'Understanding', q: 'How does human freedom make ethics possible and necessary?', a: '<p>Because humans are not locked into automatic instinct, we can choose our actions, reactions, and attitudes — making us morally accountable and requiring ethical principles to guide our choices toward peace.</p>' },
-      { kind: 'Application', q: 'Why can a truce without justice fail to produce lasting peace?', a: '<p>A truce only creates <em>negative peace</em>; if underlying structural violence (injustice, marginalization) remains unresolved, grievances fester and trigger renewed conflict.</p>' },
-      { kind: 'Exam style', marks: 5, q: 'Explain how inner peace connects to societal peace in Dr. Kezie\'s course framework.', a: '<p>Ethics aims first to cultivate harmony and self-mastery within the individual person (choosing rational, virtuous responses over anger/revenge), which then radiates outward into fair, harmonious interaction with others and societal flourishing.</p>' }
-    ]
-  },
-  {
-    id: 'G2',
-    title: 'Moral Relativism vs Objective Morality',
-    short: 'Moral Relativism',
-    meta: 'Week 2 · Lecture 2',
-    difficulty: 2,
-    exam: 'High — Classic essay & critique question',
-    sections: [
-      {
-        kind: 'idea',
-        html: `<strong>Moral relativism</strong> claims there are no universal, objective moral truths — right and wrong depend solely on an individual's feelings (<em>subjectivism</em>) or a society's culture (<em>cultural relativism</em>). While it sounds tolerant on the surface, it collapses under logic and destroys any moral basis to condemn atrocities like genocide or slavery.`
-      },
-      {
-        h: 'Why it exists',
-        html: `<p>In a diverse country like Nigeria (over 250 ethnic groups and multiple religions), students naturally wonder whether morality is "just cultural". GST 312 examines moral relativism carefully to separate healthy <strong>cultural diversity</strong> (customs, dress, food) from universal <strong>objective moral truths</strong> (respect for innocent human life, justice, truth-telling).</p>`
-      },
-      {
-        h: 'An everyday analogy',
-        html: `<p>Driving on the left (UK) vs driving on the right (Nigeria) is a <em>convention</em> that legitimately varies by country; refusing to deliberately run over pedestrians is an <em>objective moral truth</em> everywhere on earth.</p>`
-      },
-      {
-        kind: 'def',
-        h: 'Forms of Relativism & Four Classic Critiques (Lecture 2)',
-        html: `<ul>
-  <li><strong>Individual Subjectivism:</strong> "Right" simply means "what I personally approve of."</li>
-  <li><strong>Cultural Relativism:</strong> "Right" simply means "what my culture/society approves of."</li>
-  <li><strong>Ethical Objectivism / Moral Realism:</strong> Certain core moral truths (e.g., torturing innocent people is wrong) hold objectively across all cultures and eras, grounded in shared human nature.</li>
+{
+  id:'G1',
+  title:'Foundations of Ethics, Morality of the Human Act & Human Fulfilment',
+  short:'Foundations & Human Act',
+  meta:'Week 1 · Lecture 1 & Lecture 2 (Slides 1–5)',
+  difficulty:2,
+  exam:'Rule 1 & Rule 6 anchor — required in EVERY essay',
+  sections:[
+    {kind:'idea', html:`Ethics is not a collection of arbitrary taboos or private gut-feelings. Because <strong>"action follows being"</strong> (<em>agere sequitur esse</em>), human beings—who uniquely possess <strong>rationality and freedom</strong>—act morally to achieve <strong>authentic human fulfilment (<em>eudaimonia</em>)</strong>, protect <strong>human dignity</strong>, and cultivate interior peace that radiates outward into a just, peaceful society.`},
+
+    {h:'Why it exists: connecting anthropology, ethics and peace', html:`<p>Dr. Celestine Kezie opens GST 312 with a striking institutional diagnosis (Lecture 1, Slide 4): <strong>"History has shown that nations and institutions fail more due to lack of ethical agents than due to lack of technical experts. More so, unethical conducts instigate conflicts."</strong> A brilliant engineer who builds a bridge with substandard steel, a governor who diverts healthcare budgets, or a soldier who massacres civilians does not lack technical skill—they lack moral integrity.</p>
+<p>This explains why Pan-Atlantic University's mission—"to form competent and committed professionals and encourage them to serve with personal initiative and social responsibility"—and its 2027–2031 strategic pillar ("to become Africa's premier university for ethical leadership") place Ethics at the centre of Peace and Conflict Resolution. You cannot sustainably resolve Nigeria's conflicts (Boko Haram, Niger Delta militancy, Farmers–Herders clashes, banditry, or political violence) merely through weapons or technical treaties if you misunderstand the nature of the human person.</p>
+<p>Hence the Course Outline (Page 1) anchors everything in <strong>philosophical anthropology</strong>: <em>"To understand peace and conflict resolution, it is important that one first understands the nature of the human person since 'action follows being'."</em> Every being flourishes only when it acts in harmony with its nature. Plants grow by photosynthesis; animals act by instinct; human beings possess <strong>intellect (reason)</strong> and <strong>free will (freedom)</strong>, enabling them to choose their behaviour, reactions, and feelings—and therefore making them morally responsible agents.</p>`},
+
+    {h:'An everyday analogy: tuning a guitar and driving Plato\'s chariot', html:`<p>Imagine an expensive acoustic guitar. Its wooden body, neck, and steel strings define its <em>being</em> (what it is). If you use the guitar as a hammer to drive nails into a wall, you act <em>against its being</em>—you shatter the instrument and achieve nothing musical. When you tune the strings accurately and pluck them according to musical harmony, the guitar flourishes and produces beauty. In classical ethics, <strong><em>agere sequitur esse</em> ("action follows being")</strong> works the exact same way: human beings are wired for truth, friendship, justice, and rational self-direction. Acting corruptly, violently, or selfishly is like hammering nails with a guitar—it damages both the victim and the agent's own humanity.</p>
+<p>Dr. Kezie also invokes <strong>Plato's Chariot Analogy</strong> (Lecture 1, Slide 13; Lecture 6, Slide 2) to show how personal ethics produces social peace:</p>
+<div class="ext"><span class="tag">Outside slides</span> <strong>Closing the Lecture 1 Slide 13 &amp; Lecture 6 Slide 2 gap (Plato's <em>Phaedrus</em>):</strong> The slides mention <em>"Interior peace is manifest in exterior peace – Plato's chariot analogy"</em> without unpacking the image. In Plato's dialogue <em>Phaedrus</em>, the human soul is a winged chariot driven by a <strong>charioteer (Reason / Intellect)</strong> pulling two contrasting horses: a noble white horse (<strong><em>thumos</em> — the spirited part</strong>, oriented toward honour, courage, and righteous anger) and an unruly dark horse (<strong><em>epithumia</em> — the appetitive part</strong>, driven by bodily urges, greed, and short-term pleasure). When Reason firmly holds the reins, the two horses pull in harmony, producing <strong>interior peace</strong>. When passions hijack the chariot, the soul descends into inner chaos (<em>vice</em>), which inevitably spills outward as greed, aggression, injustice, and social conflict.</div>`},
+
+    {kind:'def', h:'Definitions & Philosophy Map (Lecture 1, Slides 8–12 & Lecture 2, Slides 2–5)', html:`<p><strong>Etymology &amp; Definition of Ethics (Lecture 1, Slide 9):</strong> From the Greek word <em>ethos</em>—meaning <em>character, habit, custom; manner of being</em>. <strong>"Ethics evaluates human acts/conduct in the light of moral principles (the principles can be individually or collectively constructed) to ascertain their moral appropriateness or otherwise with rational justifications."</strong> It is both <em>theoretical</em> and <em>practical</em>.</p>
+<p><strong>Ethical Analysis (Lecture 2, Slide 3):</strong> <em>"Effective moral decision-making that employs critical thinking skills. It critically and reflectively examines different viewpoints and arguments on ethical issues."</em></p>
+<p><strong>Right Reason (<em>recta ratio</em>) (Lecture 2, Slide 3):</strong> <em>"The reason which knows without error the ends which man must seek with his acts. It is the natural guide of the good will."</em></p>
+<p><strong>Last End (Lecture 2, Slide 3 Speaker Note):</strong> <em>"The last end is that which is wanted absolutely, and because of which everything else is wanted"</em> (for classical ethics and Elegido, authentic <strong>human fulfilment / <em>eudaimonia</em></strong>).</p>
+<p><strong>Moral Object (Lecture 2, Slide 5):</strong> <em>"The nature of an act. It is the capacity it has to bring one closer to authentic fulfillment."</em></p>
+<p><strong>Intention (Lecture 2, Slide 5):</strong> <em>"The motive for which a person commits an act. An evil intention makes an act morally bad, even though the moral object is good."</em></p>
+<p><strong>Circumstances (Lecture 2, Slides 4–5 &amp; Speaker Notes):</strong> Secondary elements surrounding an act—<strong>Who?</strong> (subject acting &amp; persons affected), <strong>Where?</strong> (place), <strong>How?</strong> (manner), and <strong>When?</strong> (time &amp; duration). <em>"Circumstances adjusts the volume but cannot change the tune."</em></p>`},
+
+    {h:'How it works: Philosophy Map, Approaches, Human Acts & the 3 Moral Components', html:`<h4>1. Locating Ethics on the Philosophy Map (Lecture 1, Slide 8)</h4>
+<p>Dr. Kezie locates Ethics explicitly inside the wider architecture of Philosophy so you never confuse it with empirical sociology or mere personal taste:</p>
+<div class="diagram">                            PHILOSOPHY
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+   Metaphysics /           EPISTEMOLOGY /            AXIOLOGY
+   Anthropology                LOGIC            (Science of Values)
+  (Being &amp; Nature)         (Knowledge &amp;                 │
+                             Reasoning)         ┌───────┴───────┐
+                                                ▼               ▼
+                                             ETHICS         AESTHETICS
+                                          (Human Acts:      (Beauty &amp;
+                                         Right &amp; Wrong)     Artistic Value)</div>
+<p>Notice the sibling relationship: under <strong>Axiology</strong> (the philosophical study of value), <strong>Ethics</strong> investigates moral value in <em>human acts</em>, while <strong>Aesthetics</strong> investigates artistic value in <em>beauty</em>.</p>
+
+<h4>2. Three Approaches to Ethics &amp; Two Things Ethics Is NOT (Lecture 1, Slide 10)</h4>
+<div class="tablewrap"><table><thead><tr><th>Branch / Distinction</th><th>Core Question / Method</th><th>Example</th></tr></thead><tbody>
+<tr><td><strong>Descriptive / Scientific Ethics</strong></td><td>Empirical description of how people <em>actually</em> behave (psychology, sociology, anthropology).</td><td>Surveying what percentage of citizens admit paying bribes at checkpoints.</td></tr>
+<tr><td><strong>Normative / Prescriptive Ethics</strong></td><td>Formulates and rationally defends moral principles about what people <em>ought</em> to do.</td><td>Evaluating whether bribery violates Fairness, Solidarity, and the Common Good.</td></tr>
+<tr><td><strong>Meta-ethics / Analytic Ethics</strong></td><td>Analyses the meaning, logic, and truth-status of moral concepts (<em>good, bad, duty, equality</em>).</td><td>Asking whether "murder is wrong" states an objective truth or merely expresses an emotion.</td></tr>
+<tr><td><strong>NOT Spontaneous Moral Knowledge</strong></td><td>Rejects mere "gut-feeling" lacking clear-cut rational criteria.</td><td>Saying "I just feel it's okay" without rational defence.</td></tr>
+<tr><td><strong>NOT Moral Theology</strong></td><td>Difference lies in source of light: philosophical ethics relies on <strong>unaided human reason</strong>; moral theology uses <strong>reason enlightened by faith/revelation</strong>.</td><td>Aquinas's Natural Law is accessible to any rational person regardless of religion; Divine Law belongs to theology.</td></tr>
+</tbody></table></div>
+
+<h4>3. Closing the Slide 9 Gap: Human Acts (<em>Actus Humanus</em>) vs. Acts of Man (<em>Actus Hominis</em>)</h4>
+<div class="warn"><span class="tag w">Slide issue</span> <strong>Lecture 1, Slide 9</strong> poses the direct question: <em>"What do you think is the difference between human acts and acts of man?"</em>—and leaves no written answer on the slide. Because Dr. Kezie explicitly tests Rule 1 ("Morality should reflect in your answers"), you must know this classical Thomistic distinction cold.</div>
+<div class="ext"><span class="tag">Outside slides</span> <strong>Classical Thomistic / Elegido Distinction:</strong>
+<ul>
+<li><strong>Human Acts (<em>Actus Humanus</em>):</strong> Actions performed with <strong>knowledge (intellect)</strong>, <strong>deliberation</strong>, and <strong>free consent (will)</strong>—for example, choosing to falsify an election result, donating anonymously to flood victims, or refusing a bribe. Because the agent consciously owns the choice, human acts are <strong>morally imputable</strong> (praiseworthy or blameworthy) and are the proper subject matter of Ethics.</li>
+<li><strong>Acts of Man (<em>Actus Hominis</em>):</strong> Biological, involuntary, instinctive, or unreflective acts performed by a human being without rational deliberation or free consent—for example, heartbeat, digestion, sneezing, blinking by reflex, sleepwalking, or actions under total physical compulsion. They are <strong>not morally imputable</strong> (neither morally good nor evil in themselves).</li>
 </ul>
-<p><strong>Four Fatal Critiques of Moral Relativism:</strong></p>
+<p><em>Exam test:</em> If a driver deliberately texts while speeding and hits a pedestrian, the crash stems from a negligent <em>human act</em> (voluntary recklessness). If a healthy driver suffers a sudden, unforeseeable epileptic seizure at the wheel, the loss of control is an <em>act of man</em>.</p></div>
+
+<h4>4. Dr. Kezie's Three Foundational Questions &amp; Exact Answers (Lecture 1, Slides 11–12; Lecture 2, Slide 2)</h4>
 <ol class="steps">
-  <li><strong>Self-contradiction:</strong> The claim <em>"There are no absolute moral truths"</em> is itself an absolute claim; similarly, relativists often preach universal tolerance while denying universal values.</li>
-  <li><strong>Cannot condemn atrocities:</strong> If culture defines morality, we have no moral grounds to condemn the Holocaust, slavery, ethnic cleansing, or the 1966 pogroms — they would merely be "different cultural practices".</li>
-  <li><strong>Makes moral progress impossible:</strong> Reformers like Martin Luther King Jr. or abolitionists would be "immoral" because they opposed their society's prevailing norms!</li>
-  <li><strong>Confuses disagreement with non-existence of truth:</strong> People once disagreed about whether the earth was flat, yet an objective truth still existed; cultural disagreement on customs does not disprove objective moral principles.</li>
-</ol>`
-      },
-      {
-        h: 'Worked example — Applying the Critique to Peacebuilding',
-        html: `<div class="ex"><span class="tag x">Worked Example — Why Relativism Fails in Conflict Resolution</span>
-<p>Suppose two warring factions justify attacking civilians by saying "that is our group's code." Under cultural relativism, no mediator or international court (UN/AU) can say either side is wrong. Objective ethics gives peacemakers a shared universal standard — human dignity — to judge atrocities and negotiate just settlements.</p></div>`
-      },
-      {
-        h: 'Common mistakes & how it connects',
-        html: `<ul>
-  <li><strong>Equating moral objectivism with intolerance:</strong> Objectivism respects legitimate cultural differences (language, cuisine, dress) while insisting on universal dignity and basic human rights.</li>
-</ul>`
-      },
-      {
-        kind: 'exam',
-        h: 'In the exam',
-        html: `<p>Be ready to define individual vs cultural relativism, distinguish conventions from objective moral truths, and deliver the <strong>four classic critiques</strong> (self-contradiction, inability to condemn atrocities, impossibility of moral reform, and disagreement ≠ no truth) with concrete examples.</p>`
-      }
-    ],
-    qa: [
-      { kind: 'Definition', q: 'Distinguish between Individual Subjectivism and Cultural Relativism.', a: '<p><strong>Individual subjectivism</strong> holds that moral truth depends on each individual\'s personal feelings/opinions. <strong>Cultural relativism</strong> holds that moral truth is determined solely by the norms of each society or culture.</p>' },
-      { kind: 'Exam style', marks: 6, q: 'Give three strong philosophical objections against Cultural Relativism.', a: '<p>1. <strong>Cannot condemn atrocities</strong> (slavery, genocide, ethnic pogroms) if approved by a society. 2. <strong>Eliminates moral progress/reform</strong> (moral reformers opposing unjust cultural norms would automatically be wrong). 3. <strong>Self-contradiction</strong> (claiming "no moral truths are universal" while demanding universal tolerance).</p>' },
-      { kind: 'Understanding', q: 'Does rejecting moral relativism mean rejecting all cultural diversity?', a: '<p>No! Ethical objectivism distinguishes arbitrary <em>cultural conventions</em> (dress, food, greetings, traffic side) from <em>universal moral principles</em> grounded in shared human nature (respect for innocent life, honesty, fairness).</p>' },
-      { kind: 'Application', q: 'Why does cultural disagreement about morality not prove that objective moral truth does not exist?', a: '<p>Disagreement exists in science and history too (e.g. flat earth vs round earth), yet objective facts still exist; moreover, most cultures actually share core values like protecting children and prohibiting murder, differing mainly in how they apply them.</p>' },
-      { kind: 'Understanding', q: 'Why is moral relativism dangerous for international peacekeeping and human rights?', a: '<p>If no objective moral standard transcends local group norms, international bodies (UN, AU, ECOWAS) have no moral authority to condemn war crimes, ethnic cleansing, or oppression.</p>' },
-      { kind: 'Tricky', q: 'How does the claim "you must respect all cultures equally" contradict cultural relativism?', a: '<p>It sneaks in a <em>universal objective moral rule</em> ("universal tolerance") — the very thing cultural relativism claims does not exist!</p>' }
-    ]
-  }
+<li><strong>Why are human beings moral?</strong> → <strong>Rationality + Freedom</strong>. Without reason we cannot know the good; without freedom we cannot choose it. Animals have instinct, not morality.</li>
+<li><strong>What makes an action good (right) or bad (wrong)?</strong> → <strong>Object + Intention + Circumstance</strong>.</li>
+<li><strong>How do we arrive at the conclusion of rightness or wrongness of a human action?</strong> → <strong>Ethical analysis: Right reason (<em>recta ratio</em>) + critical thinking</strong>.</li>
+</ol>
+
+<h4>5. The Three Components of a Moral Choice (Lecture 2, Slides 4–5 &amp; Speaker Notes)</h4>
+<p>This triad is the engine of every ethical verdict in GST 312. Remember the ancient maxim <em>bonum ex integra causa, malum ex quocumque defectu</em> ("an action is good only if ALL essential parts are good; a defect in any essential part makes it bad"):</p>
+<div class="diagram">                 MORAL EVALUATION OF A HUMAN ACT
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+  1. MORAL OBJECT         2. INTENTION           3. CIRCUMSTANCES
+ (What the act IS)      (WHY the agent acts)    (Who, Where, How, When)
+        │                       │                       │
+  Must be GOOD or         Must be GOOD            Adjusts gravity
+  morally neutral         (evil motive spoils     ("volume"), NEVER
+  (NEVER intrinsically    even a good object)     turns an evil object
+   evil / mala in se)                             into good ("tune")
+        │                       │                       │
+        └───────────────────────┴───────────────────────┘
+                                │
+                                ▼
+       GOOD OBJECT + GOOD INTENTION + APPROPRIATE CIRCUMSTANCES
+                   = MORALLY GOOD HUMAN ACT</div>
+<ul>
+<li><strong>Rule A — "The end does not justify the means" (Lecture 2, Slide 4 Speaker Note):</strong> If the <em>moral object</em> is intrinsically evil (<em>mala in se</em>—such as rape, chattel slavery, torturing an innocent child, or murdering a political rival to fight corruption), no noble intention and no emergency circumstance can ever make the act morally good.</li>
+<li><strong>Rule B — Evil intention corrupts a good object (Slide 5):</strong> Giving scholarships to orphans has a good moral object; doing so solely to launder stolen money or humiliate rivals corrupts the act through a bad intention.</li>
+<li><strong>Rule C — "Circumstances adjusts the volume but cannot change the tune" (Slides 4–5 Speaker Notes):</strong> Stealing ₦500 from a billionaire vs. stealing ₦500 (the last meal money) from a starving widow involves the same bad moral object (theft), but the <em>Who</em> and <em>How</em> circumstances dramatically amplify the gravity of stealing from the widow. Conversely, stealing food while starving diminishes personal culpability (volume turned down), yet theft remains objectively disordered unless a separate principle of extreme necessity applies.</li>
+</ul>
+
+<h4>6. Human Dignity &amp; Human Fulfilment (<em>Eudaimonia</em>) — Why Rule 6 Grounds Everything</h4>
+<p>In Elegido's <em>Introduction to Ethics</em> and Dr. Kezie's lectures, morality is never framed as a joyless list of rules imposed by a cosmic policeman. We are moral <strong>to become fulfilled human beings</strong> and to protect <strong>human dignity</strong>:</p>
+<ul>
+<li><strong>Authentic Human Fulfilment (<em>Eudaimonia</em>):</strong> Achieved through progressive development according to human nature by participating in <strong>Basic Human Goods</strong>—life/health, knowledge/truth, friendship/community, excellence in work, play/aesthetics, intelligent self-direction, and harmony with the transcendent.</li>
+<li><strong>Human Dignity:</strong> Because every human person is a rational, free being capable of knowing truth and loving others, every person possesses inviolable intrinsic worth—an <strong>end in themselves</strong>, never a mere tool, bargaining chip, or disposable resource.</li>
+</ul>`},
+
+    {h:'Worked example 1 (simple): evaluating an act with Object, Intention & Circumstances', html:`<p><strong>Scenario:</strong> A 300-level university student notices that an elderly lecturer forgot to lock his office door. The student sneaks in, photographs the upcoming GST 312 exam paper, and shares it freely with struggling coursemates so nobody fails and loses their scholarship. Apply Dr. Kezie's three components of moral choice.</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li>Identify the act as a deliberate <em>actus humanus</em> (free, knowing choice).</li>
+<li>Evaluate the <strong>Moral Object</strong> (theft of confidential exam material and academic fraud).</li>
+<li>Evaluate the <strong>Intention</strong> (helping struggling coursemates keep scholarships).</li>
+<li>Evaluate the <strong>Circumstances</strong> (Who, Where, How, When—and the "volume vs. tune" rule).</li>
+<li>Reasoned verdict grounded in <em>recta ratio</em>, human dignity, and authentic fulfilment.</li>
+</ol></div>
+<p><strong>Analysis:</strong> First, sneaking into the office and photographing the script is a fully deliberate <em>actus humanus</em> (rationality + freedom), hence morally imputable. Second, the <strong>Moral Object</strong> is theft of confidential property and facilitating deception/fraud—an objectively bad act that attacks the basic human goods of <em>truth/knowledge</em> and <em>fairness</em>. Third, the <strong>Intention</strong> (helping financially stressed coursemates) appears benevolent, yet under Lecture 2 Slide 4, <em>"the end does not justify the means."</em> Fourth, the <strong>Circumstances</strong>—<em>Who</em> (a student betraying institutional trust), <em>Where</em> (a lecturer's private office), <em>How</em> (stealth exploitation of an unlocked door), and <em>When</em> (right before finals)—do not convert fraud into virtue; at best, the coursemates' financial distress slightly reduces the "volume" of malice compared to selling the paper for profit, but cannot change the "tune." Using <strong>Right Reason (<em>recta ratio</em>)</strong>, the act is morally wrong: it harms the coursemates' own authentic fulfilment (<em>eudaimonia</em>) by substituting fake grades for real competence.</p>
+<div class="ok"><strong>Model verdict sentence:</strong> "Because the moral object (exam theft and fraud) is objectively wrong, neither the sympathetic intention of saving scholarships nor the tempting circumstance of an unlocked door can render the act morally good; authentic fulfilment requires mastering knowledge honestly."</div>`},
+
+    {h:'Worked example 2 (exam level): "It is reasonable..." prompt on human acts and interior peace', html:`<p><strong>Exam-style prompt:</strong> <em>"It is reasonable to argue that Nigeria's peace crisis is purely a technical security problem that requires better weapons and laws, not philosophical ethics or personal character."</em> Critically discuss.</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li><strong>Thesis Dissection:</strong> Where the claim sounds superficially reasonable (tactical security and laws are necessary) vs. where it collapses.</li>
+<li><strong>Philosophical Anthropology &amp; Ethics:</strong> <em>Agere sequitur esse</em>, Rationality + Freedom, <em>actus humanus</em>, and PAU's diagnosis (Lecture 1, Slide 4).</li>
+<li><strong>Plato's Chariot &amp; Interior-to-Exterior Peace:</strong> Why weapons without interior virtue fail.</li>
+<li><strong>Object, Intention, Circumstances &amp; Right Reason:</strong> How unethical agency corrupts even strong technical institutions.</li>
+<li><strong>Verdict Grounded in Human Dignity &amp; Fulfilment (<em>Eudaimonia</em>):</strong> Integrating technical competence with ethical leadership.</li>
+</ol></div>
+<p><strong>1. Superficial Plausibility (Strengths of the Claim):</strong> At first glance, the statement appears pragmatic. When armed bandits raid villages in Zamfara or insurgents bomb markets in Borno, citizens need concrete military capability, intelligence technology, and enforceable statutes—not abstract classroom lectures. Strong laws and security logistics are indeed necessary conditions for public order.</p>
+<p><strong>2. Why the Thesis Collapses under Right Reason:</strong> However, reducing peace to technical weaponry ignores Dr. Kezie's foundational insight (Lecture 1, Slide 4): <em>"nations and institutions fail more due to lack of ethical agents than due to lack of technical experts."</em> Weapons and laws are morally neutral tools operated by free human beings through deliberate <strong>human acts (<em>actus humanus</em>)</strong>. When security budgets are looted, when soldiers collude in illegal oil bunkering or commit extrajudicial killings (e.g., Odi 1999, Mohammed Yusuf's 2009 custody death), or when judges sell verdicts, superior weapons actually <em>worsen</em> conflict.</p>
+<p><strong>3. Plato's Chariot &amp; <em>Agere Sequitur Esse</em>:</strong> Under <em>agere sequitur esse</em>, human beings flourish only when reason guides their passions. In Plato's Chariot analogy, a leader whose intellect fails to govern greed (<em>epithumia</em>) and partisan rage (<em>thumos</em>) lacks interior peace; that inner disorder inevitably erupts as exterior corruption, electoral rigging, and ethnic incitement. Evaluating public policy through <strong>Object + Intention + Circumstances</strong> and <strong>Right Reason</strong> shows that laws detached from justice and <strong>human dignity</strong> produce at best a brittle ceasefire, never authentic fulfilment (<em>eudaimonia</em>).</p>
+<p><strong>4. Verdict:</strong> The thesis is fatally one-sided. Nigeria needs technical security and legal architecture <em>directed by</em> ethically formed agents whose interior peace, respect for human dignity, and commitment to the common good prevent power from mutating into oppression.</p>`},
+
+    {h:'Common mistakes and traps', html:`<ul>
+<li><strong>Conflating Ethics with "gut-feeling" or Moral Theology:</strong> Lecture 1 Slide 10 explicitly separates Ethics from spontaneous moral knowledge (lacks rational criteria) and from Moral Theology (which relies on reason enlightened by faith, whereas philosophical ethics relies on <em>unaided human reason</em>).</li>
+<li><strong>Leaving out <em>actus humanus</em> vs. <em>actus hominis</em>:</strong> Students who only memorize slides skip Slide 9's unanswered question. Always know that only free, deliberate human acts are morally imputable.</li>
+<li><strong>Thinking circumstances can justify an intrinsically bad act:</strong> Saying "killing an innocent man was right because the circumstances were desperate" directly violates Lecture 2 Slides 4–5 (<em>"circumstances adjust the volume, not the tune"</em>).</li>
+<li><strong>Confusing Descriptive Ethics with Normative Ethics:</strong> Reporting that "80% of people cheat" is <em>descriptive</em>; concluding "therefore cheating is permissible" is an invalid jump into <em>normative</em> ethics.</li>
+<li><strong>Ignoring Human Dignity &amp; <em>Eudaimonia</em>:</strong> Writing purely legalistic answers without showing <em>why</em> morality exists (to achieve authentic human fulfilment according to human nature) misses Dr. Kezie's Rule 6.</li>
+</ul>`},
+
+    {h:'How it connects', html:`<p>Topic <strong>G1</strong> supplies the ontological floor for the entire course. The triad <strong>Object + Intention + Circumstances</strong> and <strong>Right Reason</strong> anchor our refutation of Moral Relativism (<strong>G2</strong>), our strengths-and-weaknesses critique of the Five Classical Ethical Theories (<strong>G3</strong>), and Elegido's Seven Fundamental Principles (<strong>G4</strong>—especially why emotions derail fulfilment and why No Intentional Harm forbids evil means). Likewise, <strong>Plato's Chariot</strong> ("interior peace manifests as exterior peace") connects directly to Peace &amp; Conflict Typologies (<strong>G5</strong>), Nigerian conflict ethics (<strong>G6–G7</strong>), and Just War's <em>Right Intention</em> and <em>mala in se</em> bans (<strong>G8</strong>).</p>`},
+
+    {kind:'exam', h:'In the exam', html:`<p>Dr. Kezie's <strong>Rule 1</strong> ("Morality should reflect in your answers") and <strong>Rule 6</strong> ("Human dignity &amp; human fulfilment ground everything") mean G1 is not merely a standalone Topic 1—it is the <strong>opening anchor of every essay you write</strong>. Expect direct short questions on the <strong>Philosophy Map</strong> (Philosophy → Axiology → Ethics &amp; Aesthetics), the <strong>3 Foundational Questions &amp; exact answers</strong>, <strong><em>actus humanus</em> vs. <em>actus hominis</em></strong>, <strong>Descriptive/Normative/Meta-ethics</strong>, and <strong>Plato's Chariot</strong>. In long essays, always name <em>agere sequitur esse</em>, evaluate <strong>Object + Intention + Circumstances</strong> explicitly, invoke <strong>Right Reason (<em>recta ratio</em>)</strong>, and tie your verdict to <strong>human dignity and <em>eudaimonia</em></strong>—after writing a neat numbered outline first!</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Locate Ethics on Dr. Kezie\'s Philosophy Map and explain how Ethics differs from both spontaneous moral knowledge and moral theology.', a:`<p>On Lecture 1 (Slide 8), Philosophy branches into <strong>Axiology</strong> (the science of values), which divides into <strong>Ethics</strong> (studying moral value in human acts) and <strong>Aesthetics</strong> (studying beauty). According to Lecture 1 (Slide 10), Ethics differs from <strong>spontaneous moral knowledge</strong> because spontaneous knowledge is merely an unexamined "gut-feeling" lacking clear-cut rational criteria, whereas philosophical ethics provides systematic rational justifications. It also differs from <strong>moral theology</strong> in its epistemic source: philosophical ethics investigates right and wrong through <em>unaided human reason</em> accessible to all rational persons, whereas moral theology uses <em>reason enlightened by religious faith and divine revelation</em>.</p>`},
+    {kind:'Understanding', q:'Distinguish clearly between a "human act" (actus humanus) and an "act of man" (actus hominis), giving two examples of each.', a:`<p>A <strong>human act (<em>actus humanus</em>)</strong> is an action performed deliberately with intellect (knowing what one is doing) and free will (voluntary consent), which makes the agent morally responsible (imputable) for it—for instance, intentionally forging a signature or choosing to return a lost wallet. An <strong>act of man (<em>actus hominis</em>)</strong> is an involuntary, biological, or unreflective action performed by a human being without rational deliberation or free consent—for instance, digesting food, sneezing, sleepwalking, or a reflex blink. Ethics properly evaluates <em>human acts</em> because morality presupposes rationality and freedom (Lecture 1, Slides 9 &amp; 12).</p>`},
+    {kind:'Understanding', q:'State Dr. Kezie\'s three Foundational Questions of Ethics and give their exact answers from Lectures 1–2.', a:`<p>Dr. Kezie's three Foundational Questions (Lecture 1, Slides 11–12; Lecture 2, Slide 2) are: (1) <strong>Why are human beings moral?</strong> Answer: <em>Rationality + Freedom</em>—reason lets us grasp the good and freedom lets us choose it. (2) <strong>What makes an action good (right) or bad (wrong)?</strong> Answer: <em>Object + Intention + Circumstance</em>. (3) <strong>How do we arrive at the conclusion of rightness or wrongness of a human action?</strong> Answer: <em>Ethical analysis: Right reason (recta ratio) + critical thinking</em>.</p>`},
+    {kind:'Application', q:'A wealthy politician donates ₦50 million to build a public clinic, solely to distract anti-corruption investigators from a ₦2 billion road fraud he just committed. Evaluate this act using Object, Intention, and Circumstances.', a:`<p>First, the <strong>Moral Object</strong>—funding a community healthcare clinic—is objectively good because it promotes the basic human good of life and health. Second, the <strong>Intention</strong>—covering up massive public embezzlement and deceiving citizens—is corrupt and self-serving; as Lecture 2 (Slide 5) states, <em>"an evil intention makes an act morally bad, even though the moral object is good."</em> Third, the <strong>Circumstances</strong> (<em>Who</em>: a public official bound by fiduciary trust; <em>How</em>: using stolen/tainted influence to shield a ₦2 billion crime) aggravate the moral gravity. Therefore, while the clinic may produce a useful external facility, the politician's human act is morally corrupt and fails Right Reason.</p>`},
+    {kind:'Exam style', marks:6, q:'Explain the maxim "circumstances adjust the volume, but cannot change the tune" (Lecture 2, Slides 4–5 Speaker Notes), and illustrate it with one concrete Nigerian ethical example.', a:`<p>In Dr. Kezie's moral-choice triad, the <strong>Moral Object</strong> sets the "tune" (whether the act is intrinsically good, neutral, or evil), while <strong>Circumstances</strong> (Who, Where, How, When) adjust the "volume" (increasing or diminishing moral seriousness and personal culpability). Circumstances can never transform an intrinsically evil moral object into a morally good act—because <em>"the end does not justify the means."</em> For example, kidnapping an innocent traveller on the Abuja–Kaduna highway has an intrinsically evil moral object (violating human dignity and freedom). Extreme youth poverty (circumstance) may explain the desperation and slightly adjust culpability compared to a wealthy syndicate boss, yet poverty can never turn kidnapping into a morally right action.</p>`},
+    {kind:'Tricky', q:'How does Plato\'s Chariot Analogy explain why an unethical individual cannot easily be an authentic peacemaker in society?', a:`<p>In Plato's <em>Phaedrus</em>, the soul is governed by a charioteer (<strong>Reason</strong>) directing two horses: <strong><em>thumos</em></strong> (spirit/honour) and <strong><em>epithumia</em></strong> (appetite/greed). When Reason controls both horses, the person enjoys <strong>interior peace</strong>; when greed or rage seizes the reins, the individual lives in interior conflict (<em>vice</em>). As Lecture 1 (Slide 13) and Lecture 6 (Slide 2) teach, <em>"interior peace is manifest in exterior peace."</em> An individual who cannot govern personal greed, tribal hostility, or lust for power inevitably externalizes that inner disorder through biased decisions, corruption, and exploitation—making genuine social peacebuilding impossible until character and reason are aligned with human dignity.</p>`}
+  ]
+},
+{
+  id:'G2',
+  title:'Moral Relativism vs Ethical Objectivism & Basic Human Goods',
+  short:'Relativism & Objectivism',
+  meta:'Week 2 · Lecture 2 (Slides 6–10) & Lecture 3 Case 1',
+  difficulty:2,
+  exam:'Rule 2 core — frequent "It is reasonable..." thesis target',
+  sections:[
+    {kind:'idea', html:`<strong>Moral Relativism</strong> claims that right and wrong are merely matters of personal opinion or cultural convention. Though it wears the attractive mask of "tolerance," it collapses under logic because <strong>disagreement does not abolish truth</strong>, it commits the <strong>descriptive-to-normative fallacy</strong>, and it leaves society powerless to condemn slavery, rape, corruption, or genocide. <strong>Moral Objectivism</strong> (Aquinas, Finnis, Elegido) defends universal basic human goods while respecting legitimate cultural pluralism.`},
+
+    {h:'Why it exists: why peacebuilding collapses without objective morality', html:`<p>In a multi-ethnic, multi-religious nation like Nigeria—with over 250 ethnic groups, Christian, Muslim, and traditional communities, and fierce regional rivalries—students often hear a seductive shortcut: <em>"Every culture has its own morality; who are we to judge another group's practices?"</em> If that claim were true, Peace Studies and Conflict Resolution would be impossible.</p>
+<p>Think about what happens in a conflict resolution room if Moral Relativism holds: when militants kidnap oil workers, when terrorists abduct 276 Chibok schoolgirls, when mobs carry out the 1966 anti-Igbo pogroms, or when corrupt officials defend nepotism as "our cultural loyalty," a consistent relativist cannot say <em>"That is genuinely unjust."</em> They can only say <em>"My culture dislikes it, while yours approves of it."</em> Without objective moral truth grounded in shared human nature, law becomes merely the will of whoever holds the bigger gun. Lecture 2 equips you to refute relativism rigorously without becoming culturally arrogant.</p>`},
+
+    {h:'An everyday analogy: ancient astronomy and the shape of the earth', html:`<p>Dr. Kezie gives a crisp, unforgettable analogy in the <strong>Lecture 2, Slide 9 Speaker Notes</strong>: throughout history, human cultures held wildly conflicting beliefs about the earth and the sun. Some said the sun circled the earth; others said the earth circled the sun; others imagined the earth standing on the back of a giant elephant. Did that radical diversity of opinions mean there was <em>no objective astronomical truth</em> and every view was equally right? Of course not! Disagreement merely showed that discovering truth is difficult—and that <strong>one view could be objectively right while others were mistaken</strong>.</p>
+<p>Similarly, consider traffic rules versus human life. Driving on the right in Nigeria and on the left in the United Kingdom is a legitimate <strong>convention</strong> (multiple valid ways of organizing traffic). Deliberately running over pedestrians is an <strong>objective moral wrong</strong> in both Lagos and London. Ethical Objectivism respects the first while firmly defending the second.</p>`},
+
+    {kind:'def', h:'Definitions (Lecture 2, Slides 6–10 & Speaker Notes)', html:`<p><strong>Moral Relativism (Lecture 2, Slide 6):</strong> <em>"Everything in morality is a matter of opinion and/or convention."</em> (In meta-ethics, this appears as <strong>Subjectivism</strong>—truth depends on each individual's opinion—or <strong>Cultural Relativism</strong>—truth depends on each society's convention.)</p>
+<p><strong>Descriptive-to-Normative Fallacy (Lecture 2, Slide 10):</strong> The logical error of <em>"jumping from descriptive instances to a normative conclusion"</em>—inferring from the empirical fact that cultures disagree (<em>is</em>) that no objective moral standard exists (<em>ought</em>).</p>
+<p><strong>Moral Objectivism (Lecture 2, Slide 10):</strong> The position (associated with <strong>Thomas Aquinas, John Finnis, and Juan Manuel Elegido</strong>) holding that <em>"some actions are objectively right and some objectively wrong"</em>—compatible with recognizing that practical application often depends on circumstances and culture, combining (1) <strong>basic principles valid for all</strong>, (2) <strong>some absolute negative norms</strong>, and (3) <strong>no single valid way of life</strong>.</p>
+<p><strong>Basic Human Goods (Elegido / Finnis; Lecture 2 Slide 9 &amp; Lecture 4 Slide 30):</strong> Intrinsic, self-evident dimensions of authentic human flourishing recognized across cultures—<strong>life and health, truth/knowledge, friendship/harmony with people, community/justice, play/aesthetics, intelligent control of one's life (practical reasonableness), and religion/meaning</strong>.</p>`},
+
+    {h:'How it works: Arguments FOR Relativism, 5-Point Refutation & Objectivist Architecture', html:`<h4>1. The Two Main Arguments FOR Moral Relativism (Lecture 2, Slides 7–8)</h4>
+<p>Remember Dr. Kezie's rule for <em>"Critically discuss"</em> and <em>"It is reasonable..."</em> questions: always understand why an opposing view sounds superficially plausible before refuting it!</p>
+<ol class="steps">
+<li><strong>The Tolerance Argument (Slide 7):</strong> Relativists argue that believing in objective moral truth breeds fanaticism and cultural imperialism, whereas believing morality is relative fosters humble tolerance and peaceful coexistence.</li>
+<li><strong>The Alleged Radical Diversity Argument (Slide 8 — "Most popular argument in favour of moral relativism"):</strong> Relativists point to the wide diversity of moral opinions both <em>among cultures</em> across history and <em>among people within contemporary pluralistic societies</em>, concluding that morality must be merely socially constructed.</li>
+</ol>
+
+<h4>2. Dr. Kezie &amp; Elegido's Five-Point Refutation of Moral Relativism (Slides 7, 9–10 &amp; Speaker Notes)</h4>
+<div class="tablewrap"><table><thead><tr><th>Refutation Pillar</th><th>Core Logical Argument</th><th>Lecture / Real-World Proof</th></tr></thead><tbody>
+<tr><td><strong>1. Diversity ≠ No Truth</strong><br><em>(Slide 9 &amp; Notes)</em></td><td>The existence of conflicting opinions does not prove all opinions are equal or false; <strong>one may be right</strong> while others err because moral truth is complex.</td><td>Sun/Earth astronomy analogy (earth on elephant vs. heliocentrism); medical disagreements do not prove disease is "just opinion."</td></tr>
+<tr><td><strong>2. Disagreement ≠ Radical Diversity</strong><br><em>(Slide 9 &amp; Notes)</em></td><td>Apparent moral clashes often reflect either (a) <strong>different social priorities</strong> under harsh environments, or (b) <strong>different beliefs about matters of fact</strong>, rather than rejecting core moral principles.</td><td>Speaker Note: refusal to become a soldier, or contrasting indifference to pain among historic <strong>Apaches vs. contemporary Yorubas</strong>; societies banning a food thinking it causes disease share the same value (protecting health) with different factual beliefs.</td></tr>
+<tr><td><strong>3. Cross-Cultural Commonalities</strong><br><em>(Slide 9)</em></td><td>Human societies converge remarkably on foundational values—and more developed societies share many specific legal and ethical norms.</td><td>All cultures recognize basic values: <strong>truth, life, sexual restrictions, community/justice, play, religion</strong>. No stable society treats arbitrary murder of its own members or constant lying as virtues.</td></tr>
+<tr><td><strong>4. Self-Refutation &amp; Inability to Criticize Injustice</strong><br><em>(Slide 7)</em></td><td>(a) Relativists spontaneously appeal to objective fairness in <em>"unguarded moments"</em> whenever they themselves are cheated or harmed. (b) Consistent relativism makes it <strong>logically impossible to condemn injustice</strong>—and even destroys its own tolerance argument (why should a brutal culture value tolerance if tolerance isn't objectively good?).</td><td>Cannot condemn <strong>chattel slavery, apartheid, genocide, rape, Ted Bundy's murders (Lecture 3 Case 1), or a lecturer's sexual blackmail</strong> as genuinely evil—only as "unpopular locally." Also makes moral reformers (Abolitionists, Mandela, Saro-Wiwa) automatically "wrong" for dissenting from their society!</td></tr>
+<tr><td><strong>5. Descriptive-to-Normative Fallacy</strong><br><em>(Slide 10)</em></td><td>Jumping from a <em>descriptive</em> premise ("people disagree about X") to a <em>normative</em> conclusion ("therefore there is no objective truth about X") is logically invalid (an <em>Is–Ought</em> leap).</td><td>Empirical surveys of bribery or child marriage describe social behaviour; they never prove that bribery or abuse ought to be accepted.</td></tr>
+</tbody></table></div>
+
+<h4>3. How Moral Objectivism Avoids Cultural Imperialism (Slide 10 &amp; Speaker Notes)</h4>
+<p>Students often fear that rejecting relativism forces everyone to live identical Western or single-culture lives. Aquinas, Finnis, and Elegido dismantle that caricature by organizing Moral Objectivism into <strong>three balanced tiers</strong>:</p>
+<div class="diagram">             MORAL OBJECTIVISM (AQUINAS · FINNIS · ELEGIDO)
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        ▼                       ▼                       ▼
+  TIER 1: UNIVERSAL      TIER 2: ABSOLUTE        TIER 3: PLURALISM OF
+  BASIC PRINCIPLES       NEGATIVE NORMS           VALID WAYS OF LIFE
+        │                       │                       │
+  Basic human goods      Acts ALWAYS wrong       "No single valid way
+  (life, truth, justice, regardless of culture   of life": positive norms
+  friendship, play,      or circumstance:        (e.g., how to give alms,
+  religion) + Fairness   • Chattel slavery       dress, architecture,
+  (same standards for    • Rape                  cuisine, marriage rites,
+  all persons)           • Gratuitous torture    career plans) validly
+                           of children           adapt to culture &amp;
+                         • Sexual blackmail      circumstance!</div>
+<p>Notice the sharp distinction in the <strong>Lecture 2, Slide 10 Speaker Notes</strong>:</p>
+<ul>
+<li><strong>Absolute Negative Norms ("Never do X"):</strong> Bind always and everywhere with zero exceptions—e.g., <em>chattel slavery</em>, <em>rape</em>, <em>gratuitous torture of children</em>, <em>a lecturer engaging in sexual blackmail</em>.</li>
+<li><strong>Positive Norms ("Do good Y"):</strong> Bind always in principle, yet <em>how, when, and to what extent</em> you fulfil them depends rationally on circumstances and culture—e.g., <em>giving alms</em>, <em>being conscientious in grading tests</em>, or designing a life plan.</li>
+</ul>`},
+
+    {h:'Worked example 1 (simple): Lecture 3 Case 1 — The Ted Bundy Relativism Test', html:`<p><strong>Case (Lecture 3, Slide 2 — citing Michael Huemer, 2017):</strong> <em>"During the 1970s, Ted Bundy, one of history's most notorious psychopaths, murdered a series of more than 30 women, apparently for entertainment purposes. He was finally executed in Florida in 1989."</em> (a) How would a consistent moral relativist try to defend Bundy? (b) On what rational basis does an ethical objectivist condemn him?</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li>Define Moral Relativism (subjectivist vs. cultural forms) vs. Ethical Objectivism.</li>
+<li>Show how consistent relativism struggles to condemn Bundy—and how it self-destructs.</li>
+<li>Deliver the Objectivist condemnation using <em>Object + Intention + Circumstances</em>, Basic Human Goods, and Elegido's Principles.</li>
+<li>Conclude with human dignity and authentic human fulfilment (<em>eudaimonia</em>).</li>
+</ol></div>
+<p><strong>(a) The Relativist Dilemma:</strong> A <em>subjectivist</em> relativist—holding that morality is purely individual opinion—would have to claim that Bundy's murders were "right for Bundy" because they aligned with his personal preference for entertainment, and therefore Florida imposed an arbitrary external preference by executing him. Even a <em>cultural</em> relativist can only say Bundy violated 1970s American social consensus—meaning that if Bundy lived in a society that approved killing outsiders for sport, his actions would suddenly become "morally right." This exposes Lecture 2 Slide 7's lethal critique: <strong>relativism makes it impossible to condemn genuine atrocity as objectively unjust</strong>.</p>
+<p><strong>(b) The Objectivist Condemnation:</strong> An ethical objectivist (Aquinas, Finnis, Elegido) condemns Bundy on objective rational grounds independent of opinion or polls. First, Bundy's murders were deliberate <strong><em>actus humanus</em></strong> whose <strong>Moral Object</strong> (deliberately destroying innocent human life) and <strong>Intention</strong> (sadistic entertainment) directly violate an <strong>absolute negative norm</strong> and destroy the most foundational <strong>Basic Human Good</strong> (<em>life</em>). Second, Bundy violated Elegido's <strong>Principle of No Intentional Harm</strong> (treating over 30 women as mere instruments for amusement), <strong>Principle of Fairness/Golden Rule</strong> (he would never consent to be murdered for another's pleasure), and <strong>Principle of Solidarity</strong>. Third, under <em>agere sequitur esse</em>, Bundy's acts assaulted the inviolable <strong>human dignity</strong> of his victims and utterly corrupted his own human fulfilment.</p>`},
+
+    {h:'Worked example 2 (exam level): "It is reasonable..." thesis on Nigerian cultural diversity', html:`<p><strong>Exam-style prompt:</strong> <em>"It is reasonable to accept moral relativism, because different Nigerian ethnic groups and world cultures hold conflicting customs; imposing one moral standard is intolerant."</em> Critically examine this thesis.</p>
+<div class="callout"><strong>Pre-Answer Schematic Outline</strong>
+<ol>
+<li><strong>Superficial Plausibility (Strengths):</strong> Why tolerance and respect for Nigeria's 250+ cultural traditions matter.</li>
+<li><strong>Logical Refutation of Moral Relativism:</strong> Descriptive-to-normative fallacy, Sun/Earth diversity analogy, social priorities vs. factual beliefs (Apache/Yoruba), cross-cultural shared goods, and self-refutation/inability to condemn injustice.</li>
+<li><strong>Moral Objectivism &amp; Human Act Analysis:</strong> Aquinas/Finnis/Elegido's 3-tier framework (universal principles, absolute negative norms, plural valid ways of life) + <em>Object, Intention, Circumstances</em>.</li>
+<li><strong>Ethical Theories &amp; Elegido's Principles:</strong> Natural Law &amp; Kantian Deontology (strengths + weaknesses) + Rationality, Fairness, Solidarity, Life Plan.</li>
+<li><strong>Nigerian Application &amp; Verdict:</strong> Distinguishing rich harmless customs (dress, languages, hospitality) from objective wrongs (widowhood abuse, bribery, sectarian pogroms) to defend human dignity.</li>
+</ol></div>
+<p><strong>1. Where the Thesis Sounds Superficially Reasonable:</strong> In a diverse federation like Nigeria—spanning Yoruba, Igbo, Hausa, Fulani, Ijaw, Tiv, Kanuri, and hundreds of other nationalities—forcing every community into one cultural uniform breeds resentment and conflict. The thesis rightly warns against arrogance and cultural chauvinism. Respecting diverse languages, attire, cuisines, and communal greetings is genuinely valuable.</p>
+<p><strong>2. Why Moral Relativism Collapses under Critical Analysis:</strong> Yet jumping from cultural diversity to Moral Relativism commits the <strong>descriptive-to-normative fallacy</strong> (Lecture 2, Slide 10). First, <em>diversity does not imply the absence of truth</em> (just as competing ancient theories about the sun and earth did not erase astronomical fact). Second, many cross-cultural differences reflect varying <em>social priorities</em> or <em>factual beliefs</em> rather than radical moral disagreement—for instance, contrasting historical attitudes to endurance and pain among Apaches and contemporary Yorubas (Slide 9 Speaker Note). Third, all enduring cultures converge on <strong>Basic Human Goods</strong>: truth, life, sexual restrictions, community/justice, play, and religion. Fourth, relativism is <strong>self-refuting</strong>: it claims tolerance is objectively good while denying objective moral truths, and it leaves us unable to condemn chattel slavery, the 1966 anti-Igbo pogroms, widowhood dispossession, or bribery as truly unjust.</p>
+<p><strong>3. Objectivism, Classical Theories &amp; Elegido's Principles:</strong> Under <strong>Aquinas's Natural Law</strong> (strength: grounds universal human rights above unjust customs; weakness: requires careful reasoning to distinguish rational nature from raw impulse) and <strong>Kantian Deontologism</strong> (strength: unconditionally protects every person as an end; weakness: duty alone does not exhaust human flourishing), morality rests on <strong>Right Reason</strong> and <strong>Object + Intention + Circumstances</strong>. Elegido's <strong>Principle of Fairness (Golden Rule)</strong>, <strong>Solidarity</strong>, and <strong>Life Plan</strong> allow Nigerians to celebrate rich cultural pluralism ("no single valid way of life") while holding every citizen and leader accountable to absolute negative norms (never murder, enslave, rape, or defraud).</p>
+<p><strong>4. Verdict:</strong> Authentic tolerance requires <strong>Ethical Objectivism</strong>, not Moral Relativism—because only an objective commitment to universal <strong>human dignity</strong> and <strong>human fulfilment (<em>eudaimonia</em>)</strong> gives diverse Nigerian communities a shared moral floor on which to coexist in justice.</p>`},
+
+    {h:'Common mistakes and traps', html:`<ul>
+<li><strong>Conflating Moral Objectivism with Cultural Uniformity / Intolerance:</strong> Objectivism explicitly affirms <em>"no single valid way of life"</em> (Lecture 2, Slide 10). Never argue that everyone must adopt one culture; argue that universal basic human goods and absolute negative norms set a moral floor inside which diverse good cultures flourish.</li>
+<li><strong>Writing pure polemic without conceding what sounds reasonable:</strong> On Dr. Kezie's <em>"It is reasonable..."</em> prompts, you lose marks if you fail to acknowledge the genuine appeal of tolerance and cultural diversity before exposing the logical fallacy.</li>
+<li><strong>Forgetting the two reasons behind apparent moral disagreement:</strong> Always cite Lecture 2 Slide 9's exact pair: (1) <em>different social priorities</em> (e.g., Apache vs. contemporary Yoruba endurance/soldiering) and (2) <em>different beliefs about matters of fact</em>.</li>
+<li><strong>Confusing absolute negative norms with positive norms:</strong> Chattel slavery and rape are <em>absolute negative norms</em> (never permissible); giving alms is a <em>positive norm</em> (context-sensitive in execution).</li>
+<li><strong>Forgetting the "unguarded moments" self-refutation:</strong> Even a committed relativist immediately appeals to objective fairness if someone steals their laptop or grades their exam dishonestly!</li>
+</ul>`},
+
+    {h:'How it connects', html:`<p>Topic <strong>G2</strong> bridges the foundations of the human act (<strong>G1</strong>) to the Five Classical Ethical Theories (<strong>G3</strong>). Once Moral Relativism is refuted and Moral Objectivism is established, the next logical question is: <em>which objective framework best identifies right and wrong?</em> That leads directly into Intuitionism, Consequentialism, Kantian Deontologism, Virtue Ethics, and Natural Law (<strong>G3</strong>), and from Aquinas/Finnis's Basic Human Goods straight into Elegido's Seven Fundamental Ethical Principles (<strong>G4</strong>). In Nigerian conflict analysis (<strong>G6–G7</strong>), refuting relativism dismantles corrupt "it's our culture/turn to eat" excuses and extremist ideological justifications.</p>`},
+
+    {kind:'exam', h:'In the exam', html:`<p>Moral Relativism vs. Objectivism is explicitly named in <strong>Dr. Kezie's Rule 2</strong> and is one of the highest-probability targets for his <strong>"It is reasonable..., it is..."</strong> question form. A full-mark answer ALWAYS: (1) starts with a numbered outline, (2) defines Relativism and Objectivism cleanly, (3) acknowledges the two arguments <em>for</em> relativism (tolerance &amp; diversity), (4) delivers all 5 refutations (citing the <em>descriptive-to-normative fallacy</em>, the <em>Sun/Earth analogy</em>, <em>social priorities/factual beliefs</em>, <em>cross-cultural Basic Human Goods</em>, and <em>unguarded moments / inability to condemn injustice</em>), (5) distinguishes <strong>absolute negative norms</strong> from <strong>plural valid ways of life</strong> (Aquinas, Finnis, Elegido), and (6) anchors the verdict in <strong>human dignity</strong> and <strong>Nigerian multi-ethnic peacebuilding</strong>.</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Why does Lecture 2 call jumping from cultural disagreement to Moral Relativism a "descriptive-to-normative fallacy"?', a:`<p>The observation that different cultures hold different moral beliefs is a <strong>descriptive</strong> (empirical) statement about what people <em>actually believe or do</em>. Moral Relativism, however, draws a <strong>normative</strong> (prescriptive) conclusion that <em>no objective moral truth exists</em> and all beliefs are equally valid. Logically, you cannot deduce what <em>ought</em> to be true merely from counting disagreements about what <em>is</em> believed—just as conflicting historical theories about whether the sun circles the earth never proved there was no objective astronomical fact (Lecture 2, Slides 9–10).</p>`},
+    {kind:'Understanding', q:'Explain how Moral Objectivism (Aquinas, Finnis, Elegido) accommodates cultural diversity without sliding into Moral Relativism.', a:`<p>Lecture 2 (Slide 10) explains that Moral Objectivism combines three harmonious elements: (1) <strong>basic principles valid for all</strong> (such as Basic Human Goods and Fairness), (2) <strong>some absolute negative norms</strong> that are always wrong regardless of culture (such as rape, chattel slavery, and gratuitous torture of children), and (3) <strong>no single valid way of life</strong>. Positive norms (like giving alms, family customs, dress, and career choices) rightly adapt to local culture and circumstances, while absolute negative norms protect universal human dignity across every culture.</p>`},
+    {kind:'Understanding', q:'List the six cross-cultural basic values named in Lecture 2 (Slide 9) and explain how "different social priorities" or "factual beliefs" account for apparent moral clashes.', a:`<p>Lecture 2 (Slide 9) notes that all cultures recognize six foundational values: <strong>truth, life, sexual restrictions, community/justice, play, and religion</strong>. Many apparent clashes are not radical rejections of these values at all: some arise from <strong>different social priorities</strong> shaped by environment (e.g., Dr. Kezie's speaker note contrasting historic Apache attitudes toward pain/soldiering with contemporary Yorubas), while others arise from <strong>different beliefs about matters of fact</strong> (two societies may both value human health while disagreeing empirically on whether a certain herb heals or harms).</p>`},
+    {kind:'Application', q:'A colleague argues that because gift-giving to elders is a respected Nigerian tradition, giving a ₦500,000 cash "appreciation" to a government procurement officer before a bid is awarded is culturally acceptable. Refute this using Lecture 2.', a:`<p>This argument confuses a legitimate cultural convention (respectful hospitality toward elders) with an objectively unjust act (bribery/corrupting public office). Using Lecture 2's framework, first, appealing to local practice commits the <strong>descriptive-to-normative fallacy</strong>. Second, evaluating <strong>Object + Intention + Circumstances</strong> exposes the act: the moral object is subverting impartial public procurement, the intention is buying unfair advantage, and the circumstance (before a public contract bid) proves it is not innocent hospitality. Under <strong>Moral Objectivism</strong> and Elegido's <strong>Fairness (Golden Rule)</strong>, Nigeria's genuine cultural respect for elders can never justify violating universal justice and truth.</p>`},
+    {kind:'Exam style', marks:6, q:'Explain why Moral Relativism fails its own "Tolerance" argument and makes moral reform impossible.', a:`<p>First, the Tolerance Argument is <strong>self-refuting</strong>: if relativists argue that we <em>ought</em> to tolerate other cultures, they are smuggling in <em>tolerance</em> as an objective universal moral rule—which contradicts their claim that no objective moral truths exist! Without objective truth, a violently intolerant culture is just as "valid" as a tolerant one. Second, Cultural Relativism defines morality strictly by prevailing social consensus, which renders moral reformers—such as anti-slavery abolitionists, Nelson Mandela opposing apartheid, or Ken Saro-Wiwa opposing environmental abuse—automatically "immoral" simply for dissenting from their society's dominant power structure. Real tolerance and moral reform both require <strong>Ethical Objectivism</strong> grounded in human dignity.</p>`},
+    {kind:'Tricky', q:'Does Moral Objectivism mean that every moral rule has zero exceptions in any circumstance?', a:`<p>No—and confusing the two is a classic exam trap. Lecture 2 (Slide 10 &amp; Speaker Notes) distinguishes <strong>absolute negative norms</strong> from <strong>positive norms</strong>. Absolute negative norms—such as never committing rape, chattel slavery, sexual blackmail, or gratuitously torturing children—admit zero exceptions because their moral object is intrinsically evil. Positive norms—such as giving alms, returning a borrowed weapon (which you should withhold if the owner returns in a murderous rage), or choosing how to serve your community—depend rationally on <strong>circumstances</strong>, roles, and local context while remaining anchored in objective Basic Human Goods.</p>`}
+  ]
+}
 ]);

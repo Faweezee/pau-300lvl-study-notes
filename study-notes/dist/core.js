@@ -85,25 +85,25 @@ registerCourse({
 
 /* 40-sen313-00-meta.js */
 registerCourse({
-  "id": "sen313",
-  "code": "PAU-SEN 313",
-  "title": "Compiler Construction",
-  "tab": "SEN 313 Compilers",
-  "exam": {
-    "date": "Sat 12 Dec 2026",
-    "time": "11:30 am - 2:30 pm",
-    "iso": "2026-12-12",
-    "format": "2025/26 paper: 3 hrs · Q1 compulsory + any three"
+  id: 'sen313',
+  code: 'PAU-SEN 313',
+  title: 'Compiler Construction',
+  tab: 'SEN 313 Compilers',
+  exam: {
+    date: 'Sat 12 Dec 2026',
+    time: '11:30 am - 2:30 pm',
+    iso: '2026-12-12',
+    format: '3 hrs · 65 marks · Q1 compulsory (20m) + 2 of Q2–Q4 + 1 of Q5–Q6'
   },
-  "lecturers": "Taiwo Amoo · Francis Okocha-Ojeah",
-  "intro": "Every topic is taught step by step with traces, tables built line by line, analogies, common mistakes, how it connects, what the exam asks and questions to check yourself. Built from Lessons 01-10 and the Kobo language specification (slides re-downloaded 3 Dec, including the new CA1/CA2/CA3 code decks), your LMS tests and the two past exams. Francis has said the exam will not ask you to write code, but will ask questions about the code (Kobo) you wrote. Weeks 12-13 have no uploaded slides."
+  lecturers: 'Taiwo Amoo · Francis Okocha-Ojeah',
+  intro: 'Slide-complete, gold-standard study notes covering Lessons 01–10, the CA1 Scanner, CA2 Parser, and CA3 Resolver/Interpreter official code slides, the Kobo Language Specification (v0.3), LMS Objective Tests 1, Retest 1 & 2, and both past final exams (2024/25 and 2025/26). Every automaton, DFA minimisation, FIRST/FOLLOW, LEADING/TRAILING, LL(1), and LR(0)/SLR(1)/CLR(1)/LALR(1) table and trace is programmatically verified. Note: (old) Lesson 11.pptx (Intermediate Code / TAC) was removed from the portal on 3 Dec and is explicitly excluded from the examinable syllabus; Francis has also confirmed you will not write raw Rust from scratch in the exam, but will be asked to explain and trace your Kobo compiler design.'
 });
 
 /* 50-sen322-00-meta.js */
 registerCourse({
   "id": "sen322",
   "code": "SEN/CSC 322",
-  "title": "Innovation and New Technologies",
+  "title": "Software Engineering Innovation and New Technology",
   "tab": "SEN 322 Innovation",
   "exam": {
     "date": "Mon 14 Dec 2026",
@@ -111,38 +111,38 @@ registerCourse({
     "iso": "2026-12-14",
     "format": "2 hrs · 65 marks: Q1 compulsory (25) + any two of Q2-Q5 (20 each)"
   },
-  "lecturers": "Pius Onobhayedo · Ms Anjolaoluwa Olowokere",
-  "intro": "Every framework is taught with its author, its parts, an example in a Nigerian setting and how marks are awarded (the CA 1 marking guide gives 0.5 mark for the exact named concept and 0.5 for the linked, scenario-specific explanation). Built from the six slide decks, the From Idea to Exit guest lecture, the syllabus readings and the 2025/26 exam. The marketing topics (4Cs, converged media, attention economy, OVP) are in the exam but not in the slide decks, so they are written from the syllabus readings and tagged."
+  "lecturers": "Dr. Pius Onobhayedo · Ms. Anjolaoluwa Olowokere (Guest: Odunoluwa Longe, TLP Advisory)",
+  "intro": "Slide-complete study notes built from all six lecture decks, the 46-slide TLP Advisory 'From Idea to Exit' legal module, class notes (note2–note15), required readings (Stanford, Investopedia, IMD, Onobhayedo 2021 CAIS SILST, Onobhayedo et al. 2026 JCIS), the 2026/27 CA 1 official marking guide, Nov 2025 CA 1, and the Feb 2026 exam. Every framework is taught with exact authors, Latin/French roots, statutory sections, Nigerian case studies, and the 0.5 + 0.5 rubric rule (0.5 mark for the named concept/author + 0.5 mark for the scenario-linked action). Digital & Experiential Marketing (4Cs, Converged Media, Attention Economy, OVP — worth 26 marks in Feb 2026 despite not appearing in Decks 1–6) is covered in full and explicitly tagged."
 });
 
 /* 60-gst312-00-meta.js */
 registerCourse({
   "id": "gst312",
   "code": "GST 312",
-  "title": "Peace Studies and Conflict Resolution",
+  "title": "Peace, Conflict Resolution & Ethics",
   "tab": "GST 312 Peace Studies",
   "exam": {
     "date": "Wed 16 Dec 2026",
     "time": "9:00 - 11:00 am",
     "iso": "2026-12-16",
-    "format": "Exam 65% · 70% knowledge of materials + 30% independent thought"
+    "format": "65% Final Exam · 70% knowledge + 30% independent thought · Outline-first essays"
   },
-  "lecturers": "Dr Celestine Kezie Jr.",
-  "intro": "Essay-style course: each topic gives the theory, the exact terms (including the Latin), Elegido's wording, a Nigerian example and an outline-first answer pattern. Built from Lectures 1-6, the group presentations, the course outline and your earlier exam-prep files. Several slide gaps (human acts vs acts of man, Plato's chariot, Life plan, types of conflict, peacebuilding bodies) are filled from standard sources and tagged."
+  "lecturers": "Dr. Celestine Kezie Jr., PhD (IOH)",
+  "intro": "Complete essay-mastery curriculum built from Dr. Celestine Kezie's Lectures 1–6 (including presenter speaker notes), the 2026/27 Course Outline, Juan Manuel Elegido's Introduction to Ethics / Fundamentals of Business Ethics, and CA2 group research. Every topic embeds Dr. Kezie's 8 mandatory exam elements—morality of the human act, relativism refutation & all 5 ethical theories (strengths + weaknesses), Elegido's 7 principles + Double Effect, expanded conflict typologies (Galtung, Moore, NUC, African warfare), 3-phase Just War Theory, human dignity/fulfilment (eudaimonia), and outline-first essay structure. Every slide gap (Lecture 1 Slide 9, Plato's Chariot, Life Plan, Lecture 5 stopping at Slide 21, Week 11 AU/ECOWAS/UN, and expanded conflict types) is explicitly flagged and closed."
 });
 
 /* 70-sen317-00-meta.js */
 registerCourse({
-  "id": "sen317",
-  "code": "PAU-SEN 317",
-  "title": "Introduction to Numerical Analysis",
-  "tab": "SEN 317 Numerical",
-  "exam": {
-    "date": "Thu 17 Dec 2026",
-    "time": "12:00 - 2:00 pm",
-    "iso": "2026-12-17",
-    "format": "2 hrs · Q1 compulsory (25) + any two of Q2-Q5 · all answers to 5 s.f., symmetric rounding"
+  id: 'sen317',
+  code: 'PAU-SEN 317',
+  title: 'Introduction to Numerical Analysis',
+  tab: 'SEN 317 Numerical',
+  exam: {
+    date: 'Thu 17 Dec 2026',
+    time: '12:00 – 2:00 pm',
+    iso: '2026-12-17',
+    format: '2 hrs · Answer 3: Q1 Compulsory (25m) + Any 2 of Q2–Q5 · 5 s.f. symmetric rounding'
   },
-  "lecturers": "Prof. Kingsley O. Muka",
-  "intro": "Every method is taught step by step: why it exists, the formula and where it comes from, a full worked example with every iteration shown and verified by computer, common mistakes, and questions to check yourself. Built from the CSC317 2026 lecture note, the Numerical Error and Nonlinear Systems handouts, the tutorial sheet, CA 1/CA 2 and past exams. Only the topics your lecturer actually taught are covered in full; untaught sections of the note are listed in the exam guide."
+  lecturers: 'Prof. Kingsley O. Muka',
+  intro: 'Complete, lecture-note-faithful study guide built from Prof. Kingsley O. Muka\'s CSC317 2026 Lecture Note, Numerical Error and Nonlinear Systems slides, 2026/2027 Tutorial Sheet, CA 1/CA 2 papers, and February 2025 & February 2026 past exams. Every topic follows the exact 9-topic taught syllabus (N1–N9), with every single numerical example, iteration table, and past question verified in Python to 5 significant figures using symmetric rounding, and every lecture-note typo explicitly flagged.'
 });
