@@ -25,9 +25,10 @@ html[data-theme="light"]{
   --callout:#1b1d1b; --codebg:#ece9de;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h, 7.5rem) + .5rem)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;padding-top:var(--bar-h, 7.2rem);background:var(--bg);color:var(--fg);font:16px/1.65 var(--font);-webkit-text-size-adjust:100%}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.65 var(--font);-webkit-text-size-adjust:100%}
+#view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;outline:none}
+@media (prefers-reduced-motion:reduce){#view{scroll-behavior:auto}}
 a{color:var(--accent)}
 code,pre,kbd{font-family:var(--mono);font-size:.88em}
 code{background:var(--codebg);padding:.1em .35em;border-radius:4px}
@@ -36,8 +37,8 @@ pre code{background:none;padding:0}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:.5rem;z-index:99}
 
 /* ---- top chrome ---- */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bar);color:var(--barfg);border-bottom:1px solid var(--barline)}
-.topbar-row{display:flex;align-items:center;gap:.75rem;padding:.35rem .9rem}
+.studynav{flex:none;z-index:30;background:var(--bar);color:var(--barfg);border-bottom:1px solid var(--barline)}
+.studynav-row{display:flex;align-items:center;gap:.75rem;padding:.35rem .9rem}
 .brand{font-weight:700;font-size:.95rem;white-space:nowrap}
 .brand small{font-weight:400;opacity:.7;margin-left:.4rem}
 .search{margin-left:auto;position:relative}
@@ -145,7 +146,8 @@ mark{background:#e9b94966;color:inherit}
 footer{max-width:50rem;margin:0 auto;padding:2rem 1rem 4rem;color:var(--muted);font-size:.8rem}
 @media (max-width:640px){.brand small{display:none}.search input{width:9rem}}
 @media print{
-  .topbar,.status,.search{display:none}
+  html,body,#view{height:auto;overflow:visible;display:block}
+  .studynav,.status,.search{display:none}
   details.q:not([open])>.ans{display:block}
   body{background:#fff;color:#000}
 }
@@ -153,8 +155,8 @@ footer{max-width:50rem;margin:0 auto;padding:2rem 1rem 4rem;color:var(--muted);f
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
-<header class="topbar">
-  <div class="topbar-row">
+<div class="studynav" role="banner">
+  <div class="studynav-row">
     <div class="brand">300 Level Study Notes<small>Semester 1 · 2026/27 · offline</small></div>
     <div class="search">
       <input id="q" type="search" placeholder="Search all notes…" aria-label="Search all notes" autocomplete="off">
@@ -164,9 +166,11 @@ footer{max-width:50rem;margin:0 auto;padding:2rem 1rem 4rem;color:var(--muted);f
   </div>
   <nav class="coursenav scroller" id="coursenav" aria-label="Courses"></nav>
   <nav class="subnav scroller" id="subnav" aria-label="Topics in this course" hidden></nav>
-</header>
+</div>
+<div id="view" tabindex="-1">
 <div id="app"></div>
 <footer>Built from your lecture slides, past papers, marking guides and tutoring sessions. Items tagged <span class="tag">Outside slides</span> come from standard textbooks, not your lecturer's slides — check them against your notes. Items tagged <span class="tag w">Slide issue</span> are errors or ambiguities found in the slides or papers.</footer>
+</div>
 
 <script>
 /* ============================================================
@@ -12508,25 +12512,19 @@ function homeHTML() {
 }
 
 /* ---------- routing ---------- */
-const app = $('#app'), coursenav = $('#coursenav'), subnav = $('#subnav'), topbar = $('.topbar');
-function syncBarH() {
-  if (topbar) document.documentElement.style.setProperty('--bar-h', topbar.offsetHeight + 'px');
-}
-addEventListener('resize', syncBarH);
+const app = $('#app'), view = $('#view'), coursenav = $('#coursenav'), subnav = $('#subnav');
 function buildCourseNav(active) {
   coursenav.innerHTML = [`<button data-go="home"${active === 'home' ? ' aria-current="page"' : ''}>300 level notes</button>`]
     .concat(STUDY.courses.map(c => `<button data-go="${c.id}"${active === c.id ? ' aria-current="page"' : ''}>${esc(c.tab || c.code)}</button>`)).join('');
-  syncBarH();
 }
 function buildSubNav(c) {
-  if (!c) { subnav.hidden = true; subnav.innerHTML = ''; syncBarH(); return; }
+  if (!c) { subnav.hidden = true; subnav.innerHTML = ''; return; }
   subnav.hidden = false;
   const links = c.topics.map(t => `<a href="#${c.id}/${t.id}" data-t="${t.id}"><span class="dot" data-s="${stat(c.id, t.id)}"></span>${esc(t.id)} ${esc(t.short || t.title)}</a>`);
   if (c.defs.length) links.push(`<a href="#${c.id}/defs" data-t="defs">Definitions</a>`);
   if (c.past.length) links.push(`<a href="#${c.id}/past" data-t="past">Past questions</a>`);
   if (c.guide) links.push(`<a href="#${c.id}/guide" data-t="guide">Exam guide</a>`);
   subnav.innerHTML = links.join('');
-  syncBarH();
 }
 let spy;
 function route() {
@@ -12551,12 +12549,15 @@ function route() {
             } else a.removeAttribute('aria-current');
           });
         }
-      }, { rootMargin: '-120px 0px -70% 0px' });
+      }, { root: view, rootMargin: '-24px 0px -75% 0px' });
       app.querySelectorAll('section.topic').forEach(s => spy.observe(s));
     }
   }
-  if (c && tid) { const el = document.getElementById(`${c.id}-${tid}`); if (el) el.scrollIntoView({behavior:'instant', block:'start'}); }
-  else window.scrollTo({top: 0, behavior:'instant'});
+  if (c && tid) {
+    const el = document.getElementById(`${c.id}-${tid}`);
+    if (el) view.scrollTop += el.getBoundingClientRect().top - view.getBoundingClientRect().top - 8;
+  } else view.scrollTop = 0;
+  if (document.activeElement === document.body) view.focus({preventScroll: true});
   document.title = (c ? c.code + ' ' + c.title : '300 Level Study Notes') + ' · Study Notes';
 }
 addEventListener('hashchange', route);
