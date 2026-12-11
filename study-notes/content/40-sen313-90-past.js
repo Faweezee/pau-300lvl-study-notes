@@ -413,5 +413,191 @@ The three consecutive minuses split uniquely as binary <code>-</code> followed b
         a: `<p><strong>(a) <code>print "a" - 1;</code></strong> — valid tokens and valid AST <code>(print (- "a" 1))</code>, fails at runtime (exit 70: <code>Operands must be numbers.</code>). Others: <code>@</code> and <code>"abc;</code> are scan errors (exit 65); <code>var = "a";</code> and <code>print 3 + ;</code> are parse errors (exit 65).<br><strong>(b) <code>(+ (* (- a) b) c)</code>.</strong> Precedence from tightest to loosest: unary <code>-</code> → <code>*</code> → <code>+</code>.</p>`
       }
     ]
+  },
+  {
+    paper: 'Francis\'s LMS Kahoot Coding Questions (2026/27 — Official 30-Question Kobo Code-Knowledge Quiz)',
+    note: 'Verbatim 30-question LMS Kahoot quiz uploaded by Francis Okocha-Ojeah as the exact format for code-knowledge questions on the theory exam. Drill every question below (items marked ★ are high-trap questions!).',
+    items: [
+      {
+        label: 'Kahoot Q1 (Scanner) — --tokens for x>=3',
+        marks: 1,
+        q: `<p>Token types printed by <code>--tokens</code> for <code>x&gt;=3</code> (ignore EOF):<br>(a) <code>IDENTIFIER GREATER EQUAL NUMBER</code> · (b) <code>IDENTIFIER EQUAL GREATER NUMBER</code> · (c) <code>IDENTIFIER GREATER_EQUAL NUMBER</code> · (d) <code>IDENTIFIER GREATER_EQUAL IDENTIFIER</code></p>`,
+        a: `<p><strong>Answer: (c) <code>IDENTIFIER GREATER_EQUAL NUMBER</code>.</strong> After consuming <code>'&gt;'</code>, <code>scan_token()</code> calls <code>matches('=')</code>; because the very next character is <code>'='</code>, it consumes it immediately and emits a single <code>GREATER_EQUAL</code> token (maximal munch / longest match wins).</p>`
+      },
+      {
+        label: 'Kahoot Q2 (Scanner) — Error for var n = 3.;',
+        marks: 1,
+        q: `<p>What does the scanner report for <code>var n = 3.;</code>?<br>(a) <code>Number is not finished.</code> · (b) <code>Character is not part of any token.</code> · (c) <code>Expect digit after '.'.</code> · (d) <code>Unexpected end of file.</code></p>`,
+        a: `<p><strong>Answer: (b) <code>Character is not part of any token.</code></strong> Inside <code>number()</code>, the scanner checks <code>peek() == '.' &amp;&amp; peek_next().is_ascii_digit()</code> before consuming the decimal point. Because <code>';'</code> is not a digit, <code>'.'</code> is left unconsumed and falls into the default arm of <code>scan_token()</code>, which emits one of Kobo's only two scan error strings.</p>`
+      },
+      {
+        label: 'Kahoot Q3 ★ (Scanner) — Opening Line of Unterminated String',
+        marks: 1,
+        q: `<p>Which line does the scanner report for:<br><code>print 1;<br>print "ab;<br>print 2;</code><br>(a) line 4 · (b) line 3 · (c) line 1 · (d) line 2</p>`,
+        a: `<p><strong>Answer: (d) <code>line 2</code>.</strong> <code>string()</code> saves the line number where the opening <code>"</code> appeared (<code>line 2</code>) before scanning forward across newlines to EOF. Even though EOF is reached on line 3, Kobo always reports the opening line (<code>[line 2] Error: String is never closed.</code>) so the programmer knows where the unclosed literal started.</p>`
+      },
+      {
+        label: 'Kahoot Q4 (Scanner) — Comments Produce No Token',
+        marks: 1,
+        q: `<p>Token types printed by <code>--tokens</code> for <code>4 / 2 // 1</code> (ignore EOF):<br>(a) <code>NUMBER SLASH NUMBER</code> · (b) <code>NUMBER SLASH NUMBER NUMBER</code> · (c) <code>NUMBER SLASH NUMBER SLASH SLASH NUMBER</code> · (d) <code>NUMBER SLASH NUMBER COMMENT</code></p>`,
+        a: `<p><strong>Answer: (a) <code>NUMBER SLASH NUMBER</code>.</strong> On the first <code>'/'</code>, <code>matches('/')</code> is false so it emits <code>SLASH</code>. On <code>//</code>, <code>matches('/')</code> is true, starting a line comment that skips everything up to <code>'\n'</code> or EOF without calling <code>add()</code> — comments produce zero tokens.</p>`
+      },
+      {
+        label: 'Kahoot Q5 (Scanner) — Whitespace Breaks Multi-Char Operators',
+        marks: 1,
+        q: `<p>Token types printed by <code>--tokens</code> for <code>a ! = b</code> (ignore EOF):<br>(a) <code>IDENTIFIER BANG_EQUAL IDENTIFIER</code> · (b) <code>IDENTIFIER EQUAL BANG IDENTIFIER</code> · (c) <code>IDENTIFIER BANG EQUAL_EQUAL IDENTIFIER</code> · (d) <code>IDENTIFIER BANG EQUAL IDENTIFIER</code></p>`,
+        a: `<p><strong>Answer: (d) <code>IDENTIFIER BANG EQUAL IDENTIFIER</code>.</strong> <code>matches('=')</code> inspects only the immediately following character at <code>self.current</code>. Because a space sits between <code>!</code> and <code>=</code>, <code>matches('=')</code> returns <code>false</code>, emitting separate <code>BANG</code> and <code>EQUAL</code> tokens.</p>`
+      },
+      {
+        label: 'Kahoot Q6 (Scanner) — Multiple Lexical Errors in One Pass',
+        marks: 1,
+        q: `<p>How many errors does the scanner report for <code>a @ b # c</code>?<br>(a) 0 · (b) 1 · (c) 2 · (d) 3</p>`,
+        a: `<p><strong>Answer: (c) <code>2</code>.</strong> When <code>scan_token()</code> hits an illegal character, <code>error()</code> records the message into <code>self.errors</code> and scanning continues to EOF rather than aborting on the first bad character. Both <code>@</code> and <code>#</code> are reported in one run (then Kobo exits with code <code>65</code> without parsing).</p>`
+      },
+      {
+        label: 'Kahoot Q7 (Scanner) — Dispatch Arm for Double Quote',
+        marks: 1,
+        q: `<p>In <code>scanner.rs</code>, which method does <code>scan_token()</code> call when it reads a double quote <code>"</code>?<br>(a) <code>number</code> · (b) <code>advance</code> · (c) <code>identifier</code> · (d) <code>string</code></p>`,
+        a: `<p><strong>Answer: (d) <code>string</code>.</strong> <code>scan_token()</code> switches on the first consumed character <code>c = self.advance()</code>; the match arm for <code>'"'</code> delegates directly to <code>self.string()</code>, which scans until the closing quote or EOF.</p>`
+      },
+      {
+        label: 'Kahoot Q8 (Scanner) — Identifiers with Underscores & Digits',
+        marks: 1,
+        q: `<p>Token types printed by <code>--tokens</code> for <code>rate_2x</code> (ignore EOF):<br>(a) <code>IDENTIFIER NUMBER</code> · (b) <code>IDENTIFIER NUMBER IDENTIFIER</code> · (c) <code>NUMBER IDENTIFIER</code> · (d) <code>IDENTIFIER</code></p>`,
+        a: `<p><strong>Answer: (d) <code>IDENTIFIER</code>.</strong> An identifier starts with a letter or underscore, and <code>identifier()</code> continues consuming all subsequent ASCII letters, digits, and underscores (<code>[A-Za-z0-9_]</code>), so <code>rate_2x</code> is scanned as one single <code>IDENTIFIER</code> token.</p>`
+      },
+      {
+        label: 'Kahoot Q9 (Scanner) — Maximal Munch Left-to-Right on a===b',
+        marks: 1,
+        q: `<p>Token types printed by <code>--tokens</code> for <code>a===b</code> (ignore EOF):<br>(a) <code>IDENTIFIER EQUAL_EQUAL EQUAL IDENTIFIER</code> · (b) <code>IDENTIFIER EQUAL_EQUAL EQUAL_EQUAL IDENTIFIER</code> · (c) <code>IDENTIFIER EQUAL EQUAL EQUAL IDENTIFIER</code> · (d) <code>IDENTIFIER EQUAL EQUAL_EQUAL IDENTIFIER</code></p>`,
+        a: `<p><strong>Answer: (a) <code>IDENTIFIER EQUAL_EQUAL EQUAL IDENTIFIER</code>.</strong> Scanning strictly left-to-right, the first <code>'='</code> calls <code>matches('=')</code> and greedily grabs the second <code>'='</code> to emit <code>EQUAL_EQUAL</code>; the third <code>'='</code> is followed by <code>'b'</code>, so it stands alone as <code>EQUAL</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q10 (Scanner) — Why identifier() Loops on peek() Not advance()',
+        marks: 1,
+        q: `<p>Why does <code>identifier()</code> loop on <code>peek()</code> and not on <code>advance()</code>?<br>(a) <code>peek()</code> reads the whole word in one call · (b) <code>advance()</code> cannot be used inside a while loop · (c) <code>peek()</code> looks without consuming, so the next token starts in the right place · (d) <code>peek()</code> turns letters to lower case</p>`,
+        a: `<p><strong>Answer: (c) <code>peek()</code> looks without consuming, so the next token starts in the right place.</strong> If the loop condition called <code>advance()</code>, the non-identifier delimiter character (like <code>;</code>, <code>+</code>, or <code>)</code>) that terminates the loop would already be swallowed and lost before the next <code>scan_token()</code> begins.</p>`
+      },
+      {
+        label: 'Kahoot Q11 (Scanner) — Why run() Resets self.start = self.current',
+        marks: 1,
+        q: `<p>In <code>run()</code>, why is <code>self.start</code> set to <code>self.current</code> before every <code>scan_token()</code>?<br>(a) So the next lexeme begins at the first character of the new token · (b) So the scanner can go back if invalid · (c) So whitespace is added to the previous lexeme · (d) So the line number restarts</p>`,
+        a: `<p><strong>Answer: (a) So the next lexeme begins at the first character of the new token.</strong> <code>add()</code> extracts the token's lexeme string by slicing <code>source[self.start..self.current]</code>; without resetting <code>self.start = self.current</code> before each token, every new lexeme would still include previous tokens and whitespace.</p>`
+      },
+      {
+        label: 'Kahoot Q12 (Trivia) — Creator of Kobo',
+        marks: 1,
+        q: `<p>Who created Kobo, the language you are building a compiler for?<br>(a) Bjarne Stroustrup · (b) Guido van Rossum · (c) Francis Okocha-Ojeah · (d) Dennis Ritchie</p>`,
+        a: `<p><strong>Answer: (c) Francis Okocha-Ojeah.</strong> Kobo was designed specifically for PAU's CSC 312 / SEN 313 course by your lecturer. (For reference: Guido van Rossum created Python, Dennis Ritchie created C, and Bjarne Stroustrup created C++.)</p>`
+      },
+      {
+        label: 'Kahoot Q13 (Parser) — --ast Left Associativity of Subtraction',
+        marks: 1,
+        q: `<p>What does <code>--ast</code> print for <code>print 1 - 2 - 3;</code>?<br>(a) <code>(print (+ (- 1 2) 3))</code> · (b) <code>(print (- (- 1 2) 3))</code> · (c) <code>(print (- 1 (- 2 3)))</code> · (d) <code>(print (- 1 2 3))</code></p>`,
+        a: `<p><strong>Answer: (b) <code>(print (- (- 1 2) 3))</code>.</strong> <code>term()</code> uses a <code>while</code> loop that repeatedly wraps each new right-hand operand around the tree built so far (<code>expr = Binary(expr, op, right)</code>), making <code>-</code> and <code>+</code> strictly left-associative.</p>`
+      },
+      {
+        label: 'Kahoot Q14 (Parser) — --ast Right Associativity of Assignment',
+        marks: 1,
+        q: `<p>What does <code>--ast</code> print for <code>a = b = 1;</code>?<br>(a) <code>(expr (= a 1))</code> · (b) <code>(expr (= a (= b 1)))</code> · (c) <code>(expr (= (= a b) 1))</code> · (d) <code>(expr (= a b) (= b 1))</code></p>`,
+        a: `<p><strong>Answer: (b) <code>(expr (= a (= b 1)))</code>.</strong> Unlike binary loops, <code>assignment()</code> calls <code>self.assignment()</code> recursively for the right-hand side, making <code>=</code> right-associative so <code>b = 1</code> groups first. Standalone expression statements print wrapped in <code>(expr ...)</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q15 ★ (Parser) — --ast Mixed Precedence (+, ==, and)',
+        marks: 1,
+        q: `<p>What does <code>--ast</code> print for <code>print 1 + 2 == 3 and true;</code>?<br>(a) <code>(print (and (== (+ 1 2) 3) true))</code> · (b) <code>(print (and (== 1 (+ 2 3)) true))</code> · (c) <code>(print (== (+ 1 2) (and 3 true)))</code> · (d) <code>(print (+ 1 (== 2 (and 3 true))))</code></p>`,
+        a: `<p><strong>Answer: (a) <code>(print (and (== (+ 1 2) 3) true))</code>.</strong> Follow Kobo's call chain from loosest to tightest: <code>or → and → equality (==) → comparison → term (+) → factor</code>. Because <code>and</code> is the loosest operator here, it sits at the very <em>top/outside</em>, wrapping <code>(== (+ 1 2) 3)</code> and <code>true</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q16 (Parser) — Error Location for Missing RHS (print 1 +;)',
+        marks: 1,
+        q: `<p>What does the parser report for <code>print 1 +;</code>?<br>(a) <code>[line 1] Error at '+': Expect expression.</code> · (b) <code>[line 1] Error at ';': Expect expression.</code> · (c) <code>[line 1] Error at end: Expect expression.</code> · (d) <code>[line 1] Error at ';': Expect ';' after value.</code></p>`,
+        a: `<p><strong>Answer: (b) <code>[line 1] Error at ';': Expect expression.</code></strong> <code>term()</code> already consumed <code>'+'</code> and descended through <code>factor() → unary() → call() → primary()</code> to read the right operand. At that moment the unconsumed current token is <code>';'</code>, so <code>primary()</code> fails and reports at <code>';'</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q17 (Parser) — Dangling else Resolution in --ast',
+        marks: 1,
+        q: `<p>What does <code>--ast</code> print for <code>if (a) if (b) print 1; else print 2;</code>?<br>(a) <code>(if a (print 1) (print 2))</code> · (b) <code>(if a (if b (print 1) (print 2)))</code> · (c) <code>(if a (if b (print 2) (print 1)))</code> · (d) <code>(if a (if b (print 1)) (print 2))</code></p>`,
+        a: `<p><strong>Answer: (b) <code>(if a (if b (print 1) (print 2)))</code>.</strong> In recursive descent, the inner <code>if_statement()</code> greedily checks <code>if self.matches(&amp;[Else])</code> immediately after parsing its then-branch, so <code>else</code> always attaches to the nearest enclosing <code>if</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q18 (Parser) — Chained Function Calls f(1)(2);',
+        marks: 1,
+        q: `<p>What does <code>--ast</code> print for <code>f(1)(2);</code>?<br>(a) <code>(expr (call f (call 1 2)))</code> · (b) <code>(expr (call (call f 1) 2))</code> · (c) <code>(expr (call f 1 2))</code> · (d) <code>(expr (f (1) (2)))</code></p>`,
+        a: `<p><strong>Answer: (b) <code>(expr (call (call f 1) 2))</code>.</strong> <code>call()</code> parses a primary callee and then loops <code>while self.matches(&amp;[LeftParen])</code>: each finished call node becomes the new <code>callee</code> for the next parenthesised argument list, making calls left-associative.</p>`
+      },
+      {
+        label: 'Kahoot Q19 (Parser) — Precedence of or vs and',
+        marks: 1,
+        q: `<p>What does <code>--ast</code> print for <code>print 1 or 2 and 3;</code>?<br>(a) <code>(print (or 1 2 3))</code> · (b) <code>(print (or 1 (and 2 3)))</code> · (c) <code>(print (or (and 1 2) 3))</code> · (d) <code>(print (and (or 1 2) 3))</code></p>`,
+        a: `<p><strong>Answer: (b) <code>(print (or 1 (and 2 3)))</code>.</strong> <code>or()</code> calls <code>and()</code> for each of its operands, so <code>and</code> binds tighter than <code>or</code> — grouping <code>2 and 3</code> first and placing <code>or</code> on the outside.</p>`
+      },
+      {
+        label: 'Kahoot Q20 ★ (Parser) — Offending Token on Invalid Assignment 1 = 2;',
+        marks: 1,
+        q: `<p>What does the parser report for <code>1 = 2;</code>?<br>(a) <code>[line 1] Error at '1': Cannot assign to this expression.</code> · (b) <code>[line 1] Error at '=': Expect expression.</code> · (c) <code>[line 1] Error at '2': Expect ';' after expression.</code> · (d) <code>[line 1] Error at '=': Cannot assign to this expression.</code></p>`,
+        a: `<p><strong>Answer: (d) <code>[line 1] Error at '=': Cannot assign to this expression.</code></strong> Because Kobo uses 1-token lookahead, <code>assignment()</code> parses the left side via <code>or()</code> first, consumes and saves the <code>'='</code> token, parses the right side, and only then inspects the LHS node — reporting the error at the saved <code>'='</code> token, NOT at <code>'1'</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q21 ★ (Parser) — Braceless if Statement AST (No Synthetic Block)',
+        marks: 1,
+        q: `<p>Does the parser accept <code>if (x) print "y";</code> (no braces)?<br>(a) Yes: <code>(print "y")</code> · (b) Yes: <code>(if x (block (print "y")))</code> · (c) No: <code>Expect '{' after condition.</code> · (d) Yes: <code>(if x (print "y"))</code></p>`,
+        a: `<p><strong>Answer: (d) Yes: <code>(if x (print "y"))</code>.</strong> <code>if_statement()</code> parses its body by calling <code>self.statement()</code>, and a braced <code>{ ... }</code> block is just one kind of statement. Because no braces were written, no <code>Stmt::Block</code> node is created — only <code>(print "y")</code> directly inside <code>(if x ...)</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q22 (Parser) — Deep Nesting Guard (MAX_NESTING = 250)',
+        marks: 1,
+        q: `<p><code>300 (</code> then <code>1</code>, then <code>300 )</code> and <code>;</code> as one program. What does Kobo report, and what is the exit code?<br>(a) <code>Too deeply nested.</code> Exit code 65 · (b) <code>Too deeply nested.</code> Exit code 70 · (c) Nothing: prints 1. Exit code 0 · (d) <code>Stack overflow.</code> Exit code 70</p>`,
+        a: `<p><strong>Answer: (a) <code>Too deeply nested.</code> Exit code <code>65</code>.</strong> <code>parser.rs</code> tracks nesting depth across recursive calls and aborts once depth exceeds <code>MAX_NESTING = 250</code> so the Rust host stack cannot overflow. Because this happens during parsing (before execution), the exit code is <code>65</code> (not <code>70</code>).</p>`
+      },
+      {
+        label: 'Kahoot Q23 ★ (Parser) — Counting Calls to primary()',
+        marks: 1,
+        q: `<p>How many times is <code>primary()</code> called for <code>print (1 + 2) * 3;</code>?<br>(a) 3 · (b) 4 · (c) 2 · (d) 7</p>`,
+        a: `<p><strong>Answer: (b) <code>4</code>.</strong> Count <strong><code>#atoms + #parenthesised groups</code></strong>: (1) once for the <code>(1 + 2)</code> group itself when <code>primary()</code> matches <code>'('</code> and calls <code>expression()</code>; (2) once for <code>1</code>; (3) once for <code>2</code>; and (4) once for <code>3</code> after <code>'*'</code>. Total = <code>4</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q24 ★ (Parser) — Counting Calls to factor()',
+        marks: 1,
+        q: `<p>How many times is <code>factor()</code> called while parsing <code>print 1 + 2 * 3;</code>?<br>(a) 2 · (b) 5 · (c) 1 · (d) 3</p>`,
+        a: `<p><strong>Answer: (a) <code>2</code>.</strong> <code>term()</code> calls <code>factor()</code> once for the left operand of <code>+</code> (<code>1</code>) and once for the right operand (<code>2 * 3</code>). Inside that second call, <code>factor()</code> consumes <code>*</code> and <code>3</code> inside its own <code>while</code> loop by calling <code>unary()</code> — it does <em>not</em> recursively call <code>factor()</code>!</p>`
+      },
+      {
+        label: 'Kahoot Q25 (Parser) — Difference Between check() and matches()',
+        marks: 1,
+        q: `<p>What is the difference between <code>check()</code> and <code>matches()</code> in the parser?<br>(a) <code>matches()</code> compares lexemes, <code>check()</code> compares types · (b) They are the same · (c) <code>check()</code> reports an error when wrong · (d) <code>check()</code> only looks at the token; <code>matches()</code> also consumes it on a match</p>`,
+        a: `<p><strong>Answer: (d) <code>check()</code> only looks at the token; <code>matches()</code> also consumes it on a match.</strong> Parser loops need to inspect upcoming tokens without eating them (e.g., checking for <code>}</code> or <code>)</code>). <code>matches()</code> simply calls <code>check()</code> and increments <code>self.current += 1</code> only when the type matches.</p>`
+      },
+      {
+        label: 'Kahoot Q26 ★ (Resolver) — Shadowing Initialiser var a=a+1;',
+        marks: 1,
+        q: `<p>What is the output of:<br><code>var a=1; { var a=a+1; print a; } print a;</code><br>(a) <code>Error: a is not defined</code> · (b) <code>2</code> then <code>1</code> · (c) <code>2</code> then <code>2</code> · (d) <code>1</code> then <code>1</code></p>`,
+        a: `<p><strong>Answer: (b) <code>2</code> then <code>1</code> (exit code <code>0</code>).</strong> In Kobo's <code>resolver.rs</code>, <code>declare("a")</code> pushes a local with <code>initialised: false</code> before resolving <code>a + 1</code>, and <code>lookup()</code> ignores un-initialised locals. Therefore <code>a + 1</code> resolves to the outer global <code>a</code> (<code>1</code>), binding inner <code>a</code> to <code>2</code>, printing <code>2</code>, popping the block, and printing outer <code>1</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q27 (Interpreter) — Function Arity Check',
+        marks: 1,
+        q: `<p>What does the runtime say for <code>fun f(a,b){} f(1);</code>?<br>(a) <code>This value is not a function.</code> · (b) <code>Expected 2 arguments but got 1.</code> · (c) <code>Variable 'b' is not defined.</code> · (d) <code>Expected 1 arguments but got 2.</code></p>`,
+        a: `<p><strong>Answer: (b) <code>Expected 2 arguments but got 1.</code></strong> Inside <code>interpreter.rs</code>, <code>call()</code> compares the argument vector length against <code>func.params.len()</code> <em>before</em> pushing a new call frame, reporting a runtime error (exit code <code>70</code>) with the exact Section 5.1 wording.</p>`
+      },
+      {
+        label: 'Kahoot Q28 (Interpreter) — Infinite Recursion & MAX_FRAMES',
+        marks: 1,
+        q: `<p>What does the runtime say for <code>fun f(n){ return f(n+1); } f(0);</code>?<br>(a) <code>Operand must be a number.</code> · (b) <code>Division by zero.</code> · (c) <code>Stack overflow.</code> · (d) <code>Out of memory.</code></p>`,
+        a: `<p><strong>Answer: (c) <code>Stack overflow.</code></strong> Before pushing a new frame, <code>call()</code> checks <code>env.frame_depth() &gt;= MAX_FRAMES</code> (<code>500</code>) and cleanly returns <code>RuntimeError("Stack overflow.")</code> with exit code <code>70</code> instead of letting the host Rust call stack crash.</p>`
+      },
+      {
+        label: 'Kahoot Q29 ★ (Resolver/Interpreter) — Lexical Scope vs Dynamic Scope',
+        marks: 1,
+        q: `<p>What is the output of:<br><code>var a="g"; fun s(){ print a; } { var a="l"; s(); }</code><br>(a) <code>l</code> · (b) <code>g</code> · (c) <code>Error: a is not defined</code> · (d) <code>nil</code></p>`,
+        a: `<p><strong>Answer: (b) <code>g</code>.</strong> Kobo uses <strong>lexical (static) scoping</strong>: <code>s()</code> was declared at the top level, so <code>resolve()</code> statically resolves <code>a</code> inside <code>s()</code> to <code>Resolved::Global</code> before execution starts. Even when called from inside a block with local <code>var a = "l"</code>, <code>s()</code> reads global <code>"g"</code>.</p>`
+      },
+      {
+        label: 'Kahoot Q30 ★ (Interpreter) — Return Unwinding Nested Blocks & Loops',
+        marks: 1,
+        q: `<p>What is the output of:<br><code>fun f(){ if(true){ var i=0; while(true){ i=i+1; if(i&gt;2){ return i; } } } } print f();</code><br>(a) <code>2</code> · (b) <code>1 2 3</code> · (c) <code>nil</code> · (d) <code>3</code></p>`,
+        a: `<p><strong>Answer: (d) <code>3</code>.</strong> Nothing is printed inside the loop! Tracing <code>i</code>: <code>0 → 1</code> (<code>1&gt;2</code> false) → <code>2</code> (<code>2&gt;2</code> false) → <code>3</code> (<code>3&gt;2</code> true). Executing <code>return i;</code> yields <code>Err(Flow::Return(3))</code>, unwinding out of the inner <code>if</code>, <code>while</code>, outer <code>if</code>, and <code>f()</code> at once via <code>?</code> so <code>print f();</code> outputs <code>3</code>.</p>`
+      }
+    ]
   }
 ]);

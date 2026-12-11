@@ -30,6 +30,7 @@ setGuide('sen313', `
 <tr><td><strong>C7</strong> Shift-Reduce &amp; Operator Precedence</td><td>Very High (Q2–Q4)</td><td>6–11</td><td>Identify handles (rightmost derivation check), <code>LEADING/TRAILING</code> (1 NT deep!), 5 relation rules, <code>N</code>-equivalence trace</td></tr>
 <tr><td><strong>C8</strong> LR(0), SLR(1), CLR(1) &amp; LALR(1)</td><td>Very High (Q2 / Q6)</td><td>12–15</td><td>Canonical collection (dedup + <code>"reached from"</code>), SLR pointer conflict, CLR <code>FIRST(βa)</code>, LALR merge, <code>GOTO[new_top, LHS]</code></td></tr>
 <tr><td><strong>C9</strong> Scope, Types, Attributes &amp; Kobo CA1–CA3 Code</td><td>High (2026/27 New)</td><td>10–15</td><td>Symbol-table stack, lexical vs dynamic scope, formal type rules, S-attributed vs inherited, Kobo error strings &amp; exit codes</td></tr>
+<tr><td><strong>C10</strong> Kobo Code Knowledge &amp; Kahoot Prep</td><td>Confirmed Format!</td><td>5–15</td><td>Predict <code>--tokens</code>, <code>--ast</code>, opening-line string errors, <code>Error at '='</code>, call counts (<code>primary()</code>/<code>factor()</code>), <code>var a=a+1</code>, lexical scope &amp; <code>return</code> unwinding</td></tr>
 </tbody></table></div>
 
 <h3 class="nb">Recommended 3-Hour (180-Minute) Exam Time Plan</h3>
