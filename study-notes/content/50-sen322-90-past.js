@@ -40,18 +40,18 @@ addPast('sen322', [
   <li><strong>Championing Accountability &amp; Culture of Disciplined Experimentation (1 mk):</strong> Empowering Innovation Champions, enforcing customer-validation gates before coding, and aligning incentives around delivered customer value rather than raw idea counts.</li>
 </ol>
 
-<p><strong>(e) Stages of the Digital Marketing Process + One Action Each [4 Marks — 0.5 stage + 0.5 Brighter Ideas action × 4]:</strong></p>
+<p><strong>(e) Stages of the Digital Marketing Process (Deck 7 Slides 4–5: Think → Create → Engage → Optimise) + One Action Each [4 Marks — 0.5 stage + 0.5 Brighter Ideas action × 4]:</strong></p>
 <ol class="steps">
-  <li><strong>Awareness / Reach (1 mk):</strong> Run geo-targeted Instagram/X ads and place scannable QR posters at major Lagos bus terminals introducing Brighter Ideas' commuter tracker.</li>
-  <li><strong>Interest / Engagement (1 mk):</strong> Share 15-second demo reels on TikTok/Instagram showing live bus arrival countdowns solving Lagos wait-time frustration.</li>
-  <li><strong>Desire &amp; Action / Conversion (1 mk):</strong> Feature verified beta-commuter testimonials on a fast mobile landing page with 1-tap Play Store install and minimal-field onboarding.</li>
-  <li><strong>Retention &amp; Advocacy (1 mk):</strong> Send personalized daily route-delay push notifications and reward users with airtime/data credits for referring 3 fellow commuters.</li>
+  <li><strong>1. Think — Strategise (1 mk):</strong> Study the digital conditions of Lagos commuters (mobile-first, scarce attention, high data costs) and formulate a crisp 4Cs/OVP promise (<em>"Real-time Lagos BRT arrival countdowns using under 50 KB"</em>) before producing content.</li>
+  <li><strong>2. Create — Build Digital Marketing Assets (1 mk):</strong> Design a lightweight mobile landing page, Play Store listing, and 15-second commuter Reels showing live countdowns vs. blind roadside waiting.</li>
+  <li><strong>3. Engage — Activate Digital Channels (1 mk):</strong> Deploy targeted Social Media Channels (Lagos traffic X/Instagram threads), Paid/Owned Promoted Content, and scannable QR posters at BRT bus stops to attract commuters.</li>
+  <li><strong>4. Optimise — Analyse &amp; Measure Conversions via AIDA (1 mk):</strong> Track Owned/Paid/Earned KPIs across AIDA (ad CTR, Play Store conversion rate, onboarding bounce rate, repeat daily visits, and app-store review sentiment) to refine alerts and break past 500 downloads.</li>
 </ol>
 
-<p><strong>(f) Two Digital Marketing Strategies to Boost Customer Engagement [2 Marks — 0.5 strategy + 0.5 Brighter Ideas action × 2]:</strong></p>
+<p><strong>(f) Two Digital Marketing Strategies to Boost Customer Engagement (Deck 7 Slide 30) [2 Marks — 0.5 named strategy + 0.5 Brighter Ideas action × 2]:</strong></p>
 <ol>
-  <li><strong>Community &amp; User-Generated Content (UGC) Marketing (1 mk):</strong> Create route-specific WhatsApp/X commuter groups where users report live traffic delays and earn contributor badges.</li>
-  <li><strong>Gamified Referral &amp; Lifecycle Push-Notification Campaigns (1 mk):</strong> Run weekly commuter streak rewards and personalized departure reminders that keep users opening the app daily.</li>
+  <li><strong>Social Media Channels &amp; Online Reputation Management / UGC (1 mk):</strong> Run route-based WhatsApp/X commuter communities where prosumers share live traffic alerts, earn contributor badges, and receive rapid team responses that build positive Earned sentiment.</li>
+  <li><strong>Mobile Engagement &amp; CRM Lifecycle Notifications (1 mk):</strong> Send personalized peak-hour bus departure reminders and gamified weekly commuter streaks that keep users opening the app every weekday.</li>
 </ol>`
       },
       {
@@ -137,14 +137,14 @@ addPast('sen322', [
   <li><strong>Two Targeted Improvements (2 mks):</strong> (1) <em>Build Credibility:</em> launch verified artisan badges, escrow payment release upon delivery, and photo reviews from the 100 active sellers; (2) <em>Sharpen Clarity &amp; Consistency:</em> standardize listing templates with clear nationwide delivery SLAs, return guarantees, and unified maker storytelling across web and social media.</li>
 </ul>
 
-<p><strong>(b) Converged Media Strategy (Dave Chaffey) [4 Marks]:</strong></p>
-<p>Coordinate all three media pillars rather than running isolated efforts: (1) <strong>Paid Media</strong> (1.3m)—targeted Instagram/TikTok Reels showcasing artisans crafting items, driving warm shoppers to curated product pages; (2) <strong>Owned Media</strong> (1.3m)—story-rich website collections, email/WhatsApp lookbooks, and maker spotlights that capture and convert traffic; (3) <strong>Earned Media</strong> (1.4m)—encouraging buyers to post unboxing shares (<code>#CraftNetworkNG</code>) and partnering with Nigerian lifestyle creators for organic reviews that validate trust and compound reach.</p>
+<p><strong>(b) Converged Media Strategy &amp; Its Overlap Zones (Deck 7 Slides 25–27) [4 Marks]:</strong></p>
+<p>Coordinate all three pillars <em>and their high-leverage overlaps</em>: (1) <strong>Paid Media + Paid/Owned Promoted Content</strong> (1.3m)—targeted Instagram/TikTok paid-feed discovery Reels and Paid Search (SEM) showcasing artisans crafting pieces, driving high-intent shoppers straight to curated collections; (2) <strong>Owned Media</strong> (1.3m)—story-rich website pages, values-driven maker spotlights, and WhatsApp/email lookbooks; (3) <strong>Earned Media + Owned/Earned &amp; Paid/Earned Overlaps</strong> (1.4m)—prompting prosumer buyers to post unboxing shares (<code>#CraftNetworkNG</code>), activating on-site ratings/comments + SEO indexing (Owned+Earned), and partnering with sponsored Nigerian lifestyle bloggers (Paid+Earned) so social proof compounds trust.</p>
 
-<p><strong>(c) Attention Economy Application [4 Marks]:</strong></p>
-<p>Human attention is the scarcest currency amid endless digital competition (1.5 mks). A passive catalogue loses visitors in <strong>2 minutes</strong> before trust builds. To capture and sustain scarce attention (2.5 mks), The Craft Network must hook shoppers within the first 5–10 seconds above the fold using 15-second behind-the-scenes craft videos (high SILST Sensibility), personalized "Gift Finder" curation (high Interactivity), and frictionless 1-click Paystack/escrow checkout so attention converts into orders before visitors bounce.</p>
+<p><strong>(c) Attention Economy &amp; Herbert Simon's Bounded Rationality (Deck 7 Slides 18–19) [4 Marks]:</strong></p>
+<p>In the <strong>Attention Economy</strong>, human attention—not information—is the scarce resource (1.5 mks). Under <strong>Herbert Simon's Bounded Rationality</strong>, shoppers are constrained by limited information, cognitive limits, and finite time—so a passive 1,000-artisan catalogue causes cognitive overload and a <strong>2-minute bounce</strong> (1 mk). To exchange attention for value immediately (1.5 mks), The Craft Network must rank at the top of gift searches (SEO), hook visitors within 5–10 seconds with short behind-the-scenes craft videos (high SILST Sensibility), provide curated "Top Rated / Gift Finder" filters reducing cognitive load, and offer frictionless 1-click Paystack/escrow checkout.</p>
 
-<p><strong>(d) Define OVP + Two Improvements [4 Marks — 2m definition + 1m each improvement]:</strong></p>
-<p><strong>Definition (Chaffey, 2 mks):</strong> An <strong>Online Value Proposition (OVP)</strong> is a clear promise communicating the unique online-specific differential value explaining <em>why</em> customers should buy or engage online with your platform rather than offline channels or competing websites (exploiting digital strengths, not copying offline brochures). <strong>Two Improvements (2 mks):</strong> (1) Feature a bold above-the-fold trust guarantee—<em>"100% Authentic Nigerian Handcrafts · Escrow Buyer Protection · Tracked Nationwide Delivery"</em>; (2) Add digital-only personalization such as verified artisan ratings, custom-order live chat, and curated occasion gift bundles.</p>`
+<p><strong>(d) Define OVP + Two Improvements (Deck 7 Slides 22–24) [4 Marks — 2m definition + 1m each improvement]:</strong></p>
+<p><strong>Definition (SmartInsights / Deck 7 Slides 22–24, 2 mks):</strong> An <strong>Online Value Proposition (OVP)</strong> is a brand-positioning promise answering <em>Who are we? What do we offer? Which markets do we serve? What makes us different?</em>—showing the intrinsic online value (content, products, services, experiences) that determines whether visitors <strong>click, return, register, and buy</strong>. <strong>Two Improvements (2 mks):</strong> (1) Feature an explicit above-the-fold trust guarantee addressing Slide 22's <em>"Help me select and use products"</em>—<em>"100% Authentic Nigerian Handcrafts · Escrow Buyer Protection · 72-Hour Tracked Nationwide Delivery"</em>; (2) Add online-exclusive features offline stalls lack (verified artisan ratings, occasion gift-finders, custom-order live chat) and track Owned <em>bounce rate</em>, <em>repeat visitors</em>, and <em>conversion rate</em> (Slides 38–39) to optimise continuously.</p>`
       },
       {
         label: 'Q5 (Elective) — Ada\'s Tech Venture in Lagos: Spotting vs Seeking & Sustainability',
@@ -299,6 +299,34 @@ addPast('sen322', [
 </ol>
 <p><strong>(b) Goal Priority &amp; Ansoff Matrix Choice [5 Marks — 2.5m each]:</strong></p>
 <p><strong>Priority Goal (2.5 mks):</strong> Prioritize <strong>Market Share Retention</strong> (stopping the 8% churn among 35,000 merchants) over short-term profit squeezing, because POS networks depend on merchant density and Cash-Cow stability (Deck 6 Slide 9)—defending share via superior reliability rather than a margin-destroying zero-fee price war (Deck 4 Slide 7). <strong>Ansoff Quadrant (2.5 mks):</strong> Execute <strong>Market Penetration</strong> first (Existing POS product → Existing 35,000 Lagos merchants — <em>lowest risk</em>) by fixing offline receipts, speeding up disputes, and introducing reliability loyalty tiers before attempting Product Development or Diversification.</p>`
+      },
+      {
+        label: 'Practice P3 (Topic I7 — Deck 7 Deep Dive) — MedLink NG: 7 Customer Conditions, Search Ecosystem, AIDA Metrics & Search vs. AI',
+        marks: 20,
+        q: `<p><em>Practice (not a past exam question — mirrors Deck 7 Slides 1–42):</em> <strong>MedLink NG</strong> is a Lagos tele-pharmacy platform offering verified medicines and pharmacist chat. Despite publishing 80 blog posts and paying for broad Facebook ads, organic search traffic is stagnant, site bounce rate is 78%, and prospective patients increasingly ask ChatGPT about symptoms instead of searching Google.</p>
+<ol type="a">
+  <li>Using four of the <strong>7 Conditions of the Digital Customer</strong> (including <strong>Herbert Simon's Bounded Rationality</strong> and the <strong>3 Dimensions of the Web</strong>), diagnose why MedLink NG's current strategy is underperforming. <strong>[6 Marks]</strong></li>
+  <li>Explain the <strong>Search Ecosystem</strong> (Users, Search Engines, SEOs) and propose how MedLink NG should align its content to rank well. <strong>[4 Marks]</strong></li>
+  <li>Design an <strong>Optimisation Metrics Dashboard</strong> mapping two exact KPIs each for <strong>Paid, Owned, and Earned Media</strong> across AIDA stages. <strong>[6 Marks]</strong></li>
+  <li>Critically theorise on the <strong>"Search Engine vs. AI"</strong> shift (Deck 7 Slide 42) and recommend how MedLink NG should adapt using Digital + Experiential Marketing. <strong>[4 Marks]</strong></li>
+</ol>`,
+        a: `<p><strong>(a) Diagnosing MedLink NG via 4 Conditions of the Digital Customer [6 Marks — 1.5m each]:</strong></p>
+<ol>
+  <li><strong>Three Dimensions of the Web (Slides 13–17) (1.5 mks):</strong> MedLink NG wrote 80 posts for the <em>Web of Knowledge</em> without structuring them for <em>Logistical Media</em> (weak <strong>SEO</strong>), failed to harness the <em>Web of People</em> (weak <strong>SMO</strong>/social presence awareness), and created friction in its <em>Web of Services</em> (XaaS pharmacist consultation).</li>
+  <li><strong>Attention Economy &amp; Herbert Simon's Bounded Rationality (Slides 18–19) (1.5 mks):</strong> Sick patients have finite time and limited cognitive bandwidth; because MedLink NG does not appear among the first search results and overwhelms visitors with uncurated blog walls, boundedly rational visitors bounce immediately (78% bounce rate).</li>
+  <li><strong>Empowered Prosumer &amp; Mobile Condition (Slides 12) (1.5 mks):</strong> Mobile-first Lagos patients act as prosumers expecting fast mobile pages and peer reviews; heavy pages and zero verified patient feedback break trust.</li>
+  <li><strong>Precision Segmentation &amp; Measurability (Slide 20) (1.5 mks):</strong> Running broad untargeted Facebook ads wastes spend instead of using digital precision segmentation (e.g., Lagos parents or chronic-care refill subscribers) and empirical conversion tracking.</li>
+</ol>
+<p><strong>(b) Aligning the Search Ecosystem (Deck 7 Slide 31) [4 Marks]:</strong></p>
+<p>In the Search Ecosystem, <strong>Users</strong> want accurate health info regardless of source, <strong>Search Engines</strong> retain users to sell ads by ranking relevant answers, and <strong>SEOs</strong> supply helpful info to grow audience (2 mks). MedLink NG should audit its 80 posts to answer real Lagos patient queries clearly (pharmacist-reviewed dosage/verification guides with crisp mobile load speed and clear OVP), aligning all three actors instead of chasing vanity keyword counts (2 mks).</p>
+<p><strong>(c) AIDA × Converged Media Optimisation Metrics Dashboard (Deck 7 Slides 33–41) [6 Marks — 2m per media pillar]:</strong></p>
+<ul>
+  <li><strong>Paid Media (2 mks):</strong> Track <em>Reach / Impressions seen / Ad awareness</em> at <strong>Attention</strong>, and <em>CTR &amp; Conversion Rate</em> on targeted Lagos refill ads at <strong>Desire/Action</strong>.</li>
+  <li><strong>Owned Media (2 mks):</strong> Track <em>First vs. Repeat Visitors</em> at <strong>Attention</strong>, cut <em>78% Bounce Rate</em> while raising <em>Avg. Length of Visit &amp; Satisfaction</em> at <strong>Interest/Desire</strong>, and measure <em>On-site Prescription Checkout Conversion</em> at <strong>Action</strong>.</li>
+  <li><strong>Earned Media (2 mks):</strong> Track <em>Brand Mentions on Nigerian health forums / Brand Searches / Fans</em> at <strong>Attention/Interest</strong>, and monitor <em>Sentiment/Tonality (positive, neutral, negative)</em> at <strong>Desire/Action</strong>.</li>
+</ul>
+<p><strong>(d) Theorising on "Search Engine vs. AI" + Digital/Experiential Strategy (Deck 7 Slide 42 + Note 15) [4 Marks]:</strong></p>
+<p>Generative AI shifts discovery from ranked logistical-media links toward synthesized zero-click answers—compressing scarce attention while introducing non-deterministic medical hallucination risks (Deck 6 Slide 6) (2 mks). MedLink NG should publish authoritative, NAFDAC-verified, pharmacist-authored guides that both Google and AI assistants cite accurately, while pairing Digital trust with <strong>Schmitt's Experiential Marketing (5 SEMs)</strong>—e.g., tactile tamper-proof delivery seals + handwritten pharmacist dosage cards (<em>Sense/Feel</em>) and live WhatsApp pharmacist check-ins (<em>Relate/Act</em>) that no AI chatbot can replace (2 mks).</p>`
       }
     ]
   }
