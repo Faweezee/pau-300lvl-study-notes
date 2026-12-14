@@ -1,0 +1,5 @@
+study-notes/harvest/
+__pycache__/
+*.pyc
+.git/
+ethics-textbook-pages/
