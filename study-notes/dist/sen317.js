@@ -2057,7 +2057,7 @@ addPast('sen317', [
       {
         label: 'Q2(a)–(c)',
         marks: '21⅔',
-        q: `<p>(a) Use the (i) mid-point and (ii) end-point three-point formulae to estimate <code>f'(0.900)</code> <em>[paper prints f(0.900)]</em>, where <code>f(x) = sin x</code> and <code>h = 0.050</code>, from the table: <code>0.800 (0.71736), 0.850 (0.75128), 0.900 (0.78333), 0.950 (0.81342), 1.000 (0.84147)</code>. <em>(8 Marks)</em></p>
+        q: `<p>(a) Use the (i) mid-point and (ii) end-point three-point formulae to estimate <code>f'(0.900)</code>, where <code>f(x) = sin x</code> and <code>h = 0.050</code>, from the table: <code>0.800 (0.71736), 0.850 (0.75128), 0.900 (0.78333), 0.950 (0.81342), 1.000 (0.84147)</code>. <em>(8 Marks)</em></p>
 <p>(b)(i) Compute absolute error <code>E<sub>a</sub></code> for each method (exact <code>cos(0.900) = 0.62161</code>). <em>(4 Marks)</em> (ii) State which formula gives a better approximation. <em>(2 Marks)</em></p>
 <p>(c)(i) Compute <code>∫₀² dx / (x + 1)</code> using Trapezoidal rule; (ii) Compute <code>∫₀² sin x dx</code> using Simpson's Rule. <em>(7⅔ Marks)</em></p>`,
         a: `<p><strong>(a)(i) Three-Point Midpoint (<code>h = 0.050, 2h = 0.100</code>):</strong><br>
@@ -2108,7 +2108,7 @@ Midpoint: <code>E<sub>a</sub> = |0.62161 − 0.62140| = <strong>0.00021000</stro
   <li><strong>Step 1 (<code>x₀ = 0, y₀ = −1</code>):</strong> <code>Y₁ = −1 + 0 = −1.0000</code>; <code>Y₂ = f(0.1, −1 − 0.1) = −1.1 + 0.1 = −1.0000</code> ⇒ <code>y₁ = −1 + 0.05(−2) = <strong>−1.1000</strong></code>.</li>
   <li><strong>Step 2 (<code>x₁ = 0.1, y₁ = −1.1</code>):</strong> <code>Y₁ = −1.0000</code>; <code>Y₂ = f(0.2, −1.2) = −1.0000</code> ⇒ <code>y₂ = <strong>−1.2000</strong></code>.</li>
   <li><strong>Step 3 (<code>x₂ = 0.2, y₂ = −1.2</code>):</strong> <code>Y₁ = −1.0000</code>; <code>Y₂ = f(0.3, −1.3) = −1.0000</code> ⇒ <code>y₃ = <strong>−1.3000</strong></code>.</li>
-  <li><em>(Note: exact solution is the straight line <code>y(x) = −x − 1</code>, so for any chosen step size <code>h</code>, Heun's method is exact: <code>y<sub>n</sub> = −1 − nh</code>!)</em></li>
+  <li><em>(Note: exact solution is the straight line <code>y(x) = −x − 1</code>, so for ANY chosen step size <code>h</code>, Heun's method is exact: <code>y<sub>n</sub> = −1 − nh</code>! If you instead choose <code>h = (1 − 0)/3 = 1/3 ≈ 0.33333</code> so 3 steps span <code>[0, 1]</code>, you get <code>y₁ = <strong>−1.3333</strong></code> at <code>x₁ = 1/3</code>, <code>y₂ = <strong>−1.6667</strong></code> at <code>x₂ = 2/3</code>, and <code>y₃ = <strong>−2.0000</strong></code> at <code>x₃ = 1</code>.)</em></li>
 </ul>`
       },
       {
