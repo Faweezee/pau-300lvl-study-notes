@@ -11806,8 +11806,121 @@ registerCourse({
     format: '2 hrs · Answer 3: Q1 Compulsory (25m) + Any 2 of Q2–Q5 · 5 s.f. symmetric rounding'
   },
   lecturers: 'Prof. Kingsley O. Muka',
-  intro: 'Complete, lecture-note-faithful study guide built from Prof. Kingsley O. Muka\'s CSC317 2026 Lecture Note, Numerical Error and Nonlinear Systems slides, 2026/2027 Tutorial Sheet, CA 1/CA 2 papers, and February 2025 & February 2026 past exams. Every topic follows the exact 9-topic taught syllabus (N1–N9), with every single numerical example, iteration table, and past question verified in Python to 5 significant figures using symmetric rounding, and every lecture-note typo explicitly flagged.'
+  intro: 'Formula-first, zero-fluff exam study guide built from Prof. Kingsley O. Muka\'s 2026 Lecture Note, 2026/2027 confirmed exam blueprint, Tutorial Sheet, CA 1/CA 2 papers, and Feb 2025 & Feb 2026 past exams. Start with N0 (★ Exam Recipes) for all 9 pure-math calculator recipes (Q1 Compulsory + Q4, Q5, Q2), then use N1–N9 for exact formulas, step-by-step solving procedures, and Python-verified 5 s.f. symmetric-rounding worked examples—with all analogies and unasked theory removed.'
 });
+
+</script>
+<script>
+/* 70-sen317-05-cheatsheet.js */
+addTopics('sen317', [
+{
+  id:'N0',
+  title:'START HERE — Pure Math Exam Recipes (Zero Fluff, Q1 + Q4 + Q5 + Q2)',
+  short:'★ Exam Recipes',
+  meta:'2026/2027 Confirmed Blueprint · 5 s.f. Symmetric Rounding · Formula-First Cheat Sheet',
+  difficulty:1,
+  exam:'Read THIS first — every mechanical step needed for 55+/65',
+  sections:[
+    {kind:'idea', html:`No stories, no analogies, no extra theory. Below are the <strong>exact formulas and step-by-step calculator recipes</strong> for <strong>Compulsory Q1 (25 marks)</strong> plus the three cleanest optional questions (<strong>Q4, Q5, Q2 — 20 marks each</strong>). Master these 9 recipes and you can safely skip Q3.`},
+
+    {kind:'def', h:'Global Rule — 5 s.f. Symmetric Rounding & Errors (Applies to EVERY Question)', html:`<ul>
+<li><strong>5 significant figures:</strong> Count from the <strong>first non-zero digit</strong> (<code>0.0045612</code> = 5 s.f., <code>0.06700</code> = 4 s.f.).</li>
+<li><strong>Symmetric rounding (round-half-to-even):</strong> If the dropped tail is <em>less than</em> <code>5000…</code> keep the 5th digit; if <em>greater than</em> <code>5000…</code> round up; if <em>EXACTLY</em> <code>5000…</code> → <strong>keep if EVEN, add 1 if ODD</strong> (<code>0.067005 → 0.06700</code>; <code>27.355 → 27.36</code>; <code>27.365 → 27.36</code>).</li>
+<li><strong>Calculator habit:</strong> Keep <strong>7–8 digits</strong> (or use <code>ANS</code>) in intermediate steps; round final reported values to <strong>5 s.f.</strong></li>
+<li><strong>Error formulas:</strong> <code>E<sub>a</sub> = |x − x*|</code> (Absolute Error) · <code>E<sub>r</sub> = |x − x*| / |x|</code> (Relative Error, <code>x ≠ 0</code>).</li>
+</ul>`},
+
+    {h:'Compulsory Q1 (25 Marks) — Recipes #1 & #2', html:`<h4>Recipe #1 — Exponential Curve Fitting <code>y = ab<sup>x</sup></code> (Q1a · Tab N5)</h4>
+<ol class="steps">
+<li>Take <code>log<sub>10</sub></code> of both sides: <code>Y = A + Bx</code> where <code>Y = log<sub>10</sub>(y)</code>, <code>A = log<sub>10</sub>(a)</code>, <code>B = log<sub>10</sub>(b)</code>.</li>
+<li>Build a 5-column table: <code>x</code>, <code>y</code>, <code>Y = log<sub>10</sub>(y)</code>, <code>x²</code>, <code>xY</code>, then sum each column (<code>n</code> = number of points).</li>
+<li>Plug sums into the 2×2 normal equations and solve for <code>A</code> and <code>B</code>:
+  <div class="diagram">n·A + (∑x)·B = ∑Y
+(∑x)·A + (∑x²)·B = ∑xY</div></li>
+<li><strong>DO NOT FORGET TO CONVERT BACK:</strong> <code>a = 10<sup>A</sup></code> and <code>b = 10<sup>B</sup></code> → write <code>y = a · b<sup>x</sup></code>.</li>
+<li>Plug the requested <code>x</code> value into <code>a · b<sup>x</sup></code> and round to <strong>5 s.f.</strong></li>
+</ol>
+
+<h4>Recipe #2 — Newton Divided Difference Degree 2 (Q1b · Tab N6)</h4>
+<ol class="steps">
+<li>List the 3 points <code>(x₀, f₀), (x₁, f₁), (x₂, f₂)</code> (compute <code>f<sub>i</sub> = f(x<sub>i</sub>)</code> if a function is given).</li>
+<li>Compute the 3 divided differences:
+  <div class="diagram">f[x₀, x₁] = (f₁ − f₀) / (x₁ − x₀)
+f[x₁, x₂] = (f₂ − f₁) / (x₂ − x₁)
+f[x₀, x₁, x₂] = (f[x₁, x₂] − f[x₀, x₁]) / (x₂ − x₀)   ← WATCH: (x₂ − x₀), NOT (x₂ − x₁)!</div></li>
+<li>Write the polynomial from the top diagonal:
+  <code>P₂(x) = f₀ + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code>.</li>
+<li>Plug the requested <code>x</code> into <code>P₂(x)</code> directly (no need to expand unless asked!) and round to <strong>5 s.f.</strong></li>
+</ol>`},
+
+    {h:'Optional Q4 (20 Marks) — Recipes #3 & #4', html:`<h4>Recipe #3 — Jacobi &amp; Gauss-Seidel Iterative Schemes (Q4a–b · Tab N4)</h4>
+<ol class="steps">
+<li><strong>Q4(a) — Memorize the 2 exact general formulas:</strong>
+  <div class="diagram">Jacobi (uses ONLY old x^(k) values):
+  x_i^(k+1) = (1 / a_ii) · [ b_i − ∑_{j ≠ i} a_ij · x_j^(k) ]
+
+Gauss-Seidel (uses NEW x^(k+1) values immediately for j &lt; i):
+  x_i^(k+1) = (1 / a_ii) · [ b_i − ∑_{j=1}^{i−1} a_ij · x_j^(k+1) − ∑_{j=i+1}^{n} a_ij · x_j^(k) ]</div></li>
+<li><strong>Diagonal dominance check (1 line):</strong> In each row, check <code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>. Swap rows if needed — <em>unless the question explicitly says do not swap!</em></li>
+<li><strong>Q4(b) — Run Jacobi:</strong> Isolate <code>x₁</code> from Eq 1, <code>x₂</code> from Eq 2, <code>x₃</code> from Eq 3. Plug <code>X<sup>(0)</sup></code> into all 3 equations to get <code>X<sup>(1)</sup></code>; plug <code>X<sup>(1)</sup></code> into all 3 to get <code>X<sup>(2)</sup></code>, etc.</li>
+</ol>
+
+<h4>Recipe #4 — Lagrange Interpolation Degree ≤ 2 (Q4c · Tab N6)</h4>
+<ol class="steps">
+<li>For 3 points <code>(x₀, y₀), (x₁, y₁), (x₂, y₂)</code>, write the three basis polynomials (each skips its own index in numerator &amp; denominator):
+  <div class="diagram">L₀(x) = [(x − x₁)(x − x₂)] / [(x₀ − x₁)(x₀ − x₂)]
+L₁(x) = [(x − x₀)(x − x₂)] / [(x₁ − x₀)(x₁ − x₂)]
+L₂(x) = [(x − x₀)(x − x₁)] / [(x₂ − x₀)(x₂ − x₁)]</div></li>
+<li><strong>10-second self-check:</strong> At any target <code>x</code>, <strong><code>L₀(x) + L₁(x) + L₂(x) MUST equal 1.0000</code></strong>!</li>
+<li>Form <code>P₂(x) = y₀L₀(x) + y₁L₁(x) + y₂L₂(x)</code> and evaluate / simplify as requested.</li>
+</ol>`},
+
+    {h:'Optional Q5 (20 Marks) — Recipes #5, #6 & #7', html:`<h4>Recipe #5 — 3-Point Numerical Differentiation (Q5a · Tab N7)</h4>
+<div class="diagram">Midpoint 3-pt:  f'(x₀) ≈ [ f(x₀ + h) − f(x₀ − h) ] / (2h)            ← Always more accurate!
+Endpoint 3-pt:  f'(x₀) ≈ [ −3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h) ] / (2h)  ← Flip h → −h at right end!</div>
+<p><em>Check:</em> Always divide by <strong><code>2h</code></strong> (NOT <code>h</code>). Midpoint beats Endpoint because error bound is <code>h²/6</code> vs <code>h²/3</code>.</p>
+
+<h4>Recipe #6 — Trapezoidal &amp; Simpson's 1/3 Rule + Relative Error (Q5b · Tab N8)</h4>
+<div class="diagram">Trapezoidal:    I_T = (h/2) · [ f(x₀) + 2·∑_{i=1}^{n−1} f(x_i) + f(x_n) ]   (if n not given: n=1, h=b−a)
+Simpson's 1/3:  I_S = (h/3) · [ f(x₀) + 4·∑_{odd} f(x_i) + 2·∑_{even} f(x_i) + f(x_n) ]  (if n not given: n=2, h=(b−a)/2)</div>
+<p><em>Check:</em> Put calculator in <strong>RAD mode</strong> for <code>sin/cos</code>! Then compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code>.</p>
+
+<h4>Recipe #7 — Regula Falsi Root-Finding (Q5c · Tab N2)</h4>
+<ol class="steps">
+<li>Verify opposite signs: <code>f(a)·f(b) &lt; 0</code>.</li>
+<li>Compute next root estimate using <strong>MINUS signs</strong> (ignore the lecture note's plus-sign typo!):
+  <div class="diagram">x_{n+1} = [ a_n·f(b_n) − b_n·f(a_n) ] / [ f(b_n) − f(a_n) ]</div></li>
+<li><strong>Instant sanity check:</strong> <code>x<sub>n+1</sub></code> MUST lie strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>.</li>
+<li>Evaluate <code>f(x<sub>n+1</sub>)</code>: replace whichever endpoint (<code>a<sub>n</sub></code> or <code>b<sub>n</sub></code>) has the <strong>same sign</strong> as <code>f(x<sub>n+1</sub>)</code>, and repeat.</li>
+</ol>`},
+
+    {h:'Optional Q2 (20 Marks) — Recipes #8 & #9', html:`<h4>Recipe #8 — Euler's Method + Absolute Error (Q2a · Tab N9)</h4>
+<ol class="steps">
+<li>Write <code>y<sub>n+1</sub> = y<sub>n</sub> + h · f(x<sub>n</sub>, y<sub>n</sub>)</code> and <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code>.</li>
+<li>Step forward from <code>(x₀, y₀)</code> to <code>y₁, y₂, …</code> keeping 7–8 digits internally.</li>
+<li>Compute <code>E<sub>a</sub> = |y<sub>exact</sub> − y<sub>approx</sub>|</code> at the requested point.</li>
+</ol>
+
+<h4>Recipe #9 — Runge-Kutta via Compact Butcher's Tableau (Q2b · Tab N9)</h4>
+<ol class="steps">
+<li><strong>Decode Prof. Muka's compact tableau:</strong> Count the weights <code>b<sub>j</sub></code> below the line = number of stages <code>s</code>. If the top row <code>0 | 0 … 0</code> is missing, prepend it — so <strong><code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code> ALWAYS!</strong></li>
+<li>Compute each stage in order: <code>Y<sub>r</sub> = f(x<sub>n</sub> + c<sub>r</sub>h,\; y<sub>n</sub> + h ∑ a<sub>rj</sub>Y<sub>j</sub>)</code>.</li>
+<li>Update: <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub>Y<sub>j</sub></code>.</li>
+<li><em>Common 2-stage tableaux:</em> <strong>Heun</strong> (<code>1|1</code> over <code>1/2, 1/2</code>): <code>Y₂ = f(x<sub>n</sub>+h, y<sub>n</sub>+hY₁)</code>, <code>y<sub>n+1</sub> = y<sub>n</sub> + (h/2)(Y₁+Y₂)</code>. <strong>Midpoint</strong> (<code>1/2|1/2</code> over <code>0, 1</code>): <code>Y₂ = f(x<sub>n</sub>+h/2, y<sub>n</sub>+(h/2)Y₁)</code>, <code>y<sub>n+1</sub> = y<sub>n</sub> + hY₂</code>. <strong>RK4:</strong> <code>(h/6)(Y₁ + 2Y₂ + 2Y₃ + Y₄)</code> (watch note typo: it is <strong>2Y₃</strong>!).</li>
+</ol>`},
+
+    {kind:'exam', h:'In the exam', html:`<p><strong>Your 55+/65 Strategy:</strong> Answer <strong>Compulsory Q1 (25m)</strong> + the <strong>2 cleanest questions from Q4, Q5, Q2 (20m each)</strong>. Switch your calculator to <strong>RAD mode</strong> before starting, keep 7–8 digits internally, box every final answer to <strong>5 s.f. symmetric rounding</strong>, and run the 10-second sanity checks (<code>a = 10<sup>A</sup></code>, <code>∑L<sub>k</sub> = 1</code>, <code>x<sub>n+1</sub> ∈ (a,b)</code>, divide by <code>2h</code>).</p>`}
+  ],
+  qa:[
+    {kind:'Understanding', q:'Round 0.067005 to 4 s.f., 27.355 to 4 s.f., and 27.365 to 4 s.f. using Prof. Muka\'s symmetric rounding rule.', a:`<p>All three are exact half-unit ties (<code>5</code> with nothing after): round to the <strong>even</strong> digit. <code>0.067005 → <strong>0.06700</strong></code> (4th s.f. <code>0</code> is even, stays 0); <code>27.355 → <strong>27.36</strong></code> (<code>5</code> is odd, rounds up to 6); <code>27.365 → <strong>27.36</strong></code> (<code>6</code> is even, stays 6).</p>`},
+    {kind:'Application', q:'In Exponential Curve Fitting y = ab^x, after solving the normal equations you get A = 0.23140 and B = 0.051200. What are a and b to 5 s.f.?', a:`<p>Never stop at <code>A</code> and <code>B</code>! Since <code>A = log<sub>10</sub>(a)</code> and <code>B = log<sub>10</sub>(b)</code>, back-transform using base 10: <code>a = 10<sup>0.23140</sup> = <strong>1.7037</strong></code> and <code>b = 10<sup>0.051200</sup> = <strong>1.1251</strong></code>, so <code>y = 1.7037 (1.1251)<sup>x</sup></code>.</p>`},
+    {kind:'Understanding', q:'What is the #1 denominator mistake students make in Newton\'s 2nd divided difference f[x₀, x₁, x₂]?', a:`<p>Dividing by <code>(x₂ − x₁)</code> instead of <code><strong>(x₂ − x₀)</strong></code>! Always divide by <em>last node minus first node</em>: <code>f[x₀, x₁, x₂] = (f[x₁, x₂] − f[x₀, x₁]) / (x₂ − x₀)</code>.</p>`},
+    {kind:'Understanding', q:'What is the ONLY difference between Jacobi and Gauss-Seidel when updating x₁, x₂, x₃?', a:`<p>In <strong>Jacobi</strong>, you compute all of <code>x₁<sup>(k+1)</sup>, x₂<sup>(k+1)</sup>, x₃<sup>(k+1)</sup></code> using strictly the <em>old</em> iteration's values <code>x<sup>(k)</sup></code>. In <strong>Gauss-Seidel</strong>, as soon as you compute <code>x₁<sup>(k+1)</sup></code>, you immediately plug that <em>new</em> value into the <code>x₂</code> equation, and plug both new <code>x₁<sup>(k+1)</sup>, x₂<sup>(k+1)</sup></code> into the <code>x₃</code> equation.</p>`},
+    {kind:'Tricky', q:'What two quick checks catch 90% of calculator errors in Q4(c) Lagrange and Q5(c) Regula Falsi?', a:`<p>In <strong>Lagrange (Q4c)</strong>, verify <code>L₀(x) + L₁(x) + L₂(x) = 1</code> at your evaluation point. In <strong>Regula Falsi (Q5c)</strong>, verify that (1) your formula uses <strong>MINUS signs</strong> <code>[af(b) − bf(a)] / [f(b) − f(a)]</code> and (2) the resulting <code>x<sub>n+1</sub></code> lies strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>.</p>`},
+    {kind:'Application', q:'Decode Prof. Muka\'s compact Butcher Tableau: row "1 | 1" over "| 1/2  1/2" into explicit RK equations.', a:`<p>Count 2 weights (<code>1/2, 1/2</code>) below the line ⇒ 2-stage method (Heun's RK2). Prepend the omitted Row 1 (<code>0 | 0  0</code>): <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>, <code>Y₂ = f(x<sub>n</sub> + h, y<sub>n</sub> + hY₁)</code>, and <code>y<sub>n+1</sub> = y<sub>n</sub> + (h/2)(Y₁ + Y₂)</code>.</p>`}
+  ]
+}
+]);
 
 </script>
 <script>
@@ -11823,106 +11936,36 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `<strong>Numerical analysis</strong> replaces unsolved continuous calculus and algebra problems with finite, step-by-step arithmetic algorithms — and because every computer or calculator only holds a finite number of digits, <strong>quantifying and controlling error</strong> is not an afterthought; it is half the subject.`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>In engineering, physics, and software engineering, most real-world equations cannot be solved in closed form. You cannot isolate <code>x</code> algebraically in <code>x<sup>x</sup> + 2x − 6 = 0</code> or <code>3x − e<sup>x</sup> = 0</code>; you cannot find an elementary antiderivative for <code>e<sup>−x²</sup></code>; and almost no nonlinear ordinary differential equation has a neat textbook formula. Even when an exact formula exists (like Cramer's rule for a 500×500 linear system), evaluating it exactly would take longer than the age of the universe.</p>
-<p><strong>Numerical methods</strong> solve these continuous problems approximately using only the four basic operations (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) repeated systematically in a finite number of steps. The moment we switch from exact real numbers to finite-precision approximations and truncated infinite processes, errors enter the calculation. If you do not measure those errors — or if you round carelessly mid-way — errors compound silently until your final answer is garbage. In PAU-SEN 317, Prof. Muka enforces a <strong>global precision rule</strong> across the entire exam: <em>all numerical approximations must be given to 5 significant figures (5 s.f.) using symmetric rounding unless stated otherwise</em>, and explicit <strong>Absolute Error (E<sub>a</sub>)</strong> and <strong>Relative Error (E<sub>r</sub>)</strong> calculations carry dedicated marks in Q2 and Q5.</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Imagine measuring a wooden plank with a carpenter's tape marked only in millimetres, then cutting 10 identical shelves from your measurement. Three distinct errors can happen:</p>
-<ul>
-  <li><strong>Inherent error:</strong> the blueprint itself was measured slightly off before you ever picked up the saw (error already present in the input data).</li>
-  <li><strong>Truncation error:</strong> instead of following a smooth curved arch, you approximate the curve with three straight cuts (stopping an infinite/smooth mathematical process after finitely many steps).</li>
-  <li><strong>Round-off error:</strong> your tape only reads to the nearest millimetre, so <code>42.68 mm</code> gets recorded as <code>43 mm</code> (rounding) or <code>42 mm</code> (chopping).</li>
-</ul>
-<p>And when you multiply length by width to get area, the small errors in both measurements combine and grow — that is <strong>error propagation</strong>. Whether a 1 mm mistake is serious depends on scale: being 1 mm off on a 10 m bridge beam is tiny (small <em>relative</em> error), while being 1 mm off on a 2 mm watch gear ruins the watch (huge <em>relative</em> error).</p>`
+      html: `<strong>Global Exam Rule (Q1–Q5) + Q2 &amp; Q5 Errors:</strong> Report every final answer to <strong>5 significant figures (5 s.f.) using symmetric rounding</strong>, and compute Absolute Error (<code>E<sub>a</sub></code>), Relative Error (<code>E<sub>r</sub></code>), Percentage Error (<code>E<sub>p</sub></code>), chopping arithmetic, and multivariable error propagation cleanly.`
     },
     {
       kind: 'def',
-      h: 'Core definitions (Lecture Note Sec. 1.0 – 1.9)',
-      html: `<p><strong>Numerical analysis (Sec. 1.0):</strong> "A branch of Mathematics and Computer Science that creates, analyzes and implements algorithms for solving Mathematical problems numerically."</p>
-<p><strong>Algorithm (Sec. 1.0):</strong> "A step-by-step procedure that produces a desired result in a finite number of steps."</p>
-<p><strong>Numerical method (Sec. 1.0):</strong> "An algorithm for finding one or more numerical values."</p>
-<p><strong>Significant figures (Sec. 1.2):</strong> Any of the digits <code>1, 2, 3, …</code>; zeros <em>between</em> nonzero digits are significant; zeros to the <em>left</em> of the first nonzero digit are NOT significant; trailing zeros to the <em>right of the decimal point</em> ARE significant. Trailing zeros in an integer with no decimal point (e.g. <code>5600 kg</code>) are ambiguous unless written in scientific notation (<code>5.6 × 10³</code> = 2 s.f., <code>5.60 × 10³</code> = 3 s.f., <code>5.600 × 10³</code> = 4 s.f.).</p>
-<p><strong>Absolute Error (Sec. 1.6):</strong> If <code>x</code> is the exact (true) value and <code>x*</code> is its approximation, then <code>E<sub>a</sub> = |x − x*|</code>.</p>
-<p><strong>Relative Error (Sec. 1.7):</strong> <code>E<sub>r</sub> = |x − x*| / |x|</code>, provided <code>x ≠ 0</code> (and <code>x</code> is not close to zero).</p>
-<p><strong>Percentage Relative Error (Sec. 1.7):</strong> <code>E<sub>p</sub> = E<sub>r</sub> × 100% = (|x − x*| / |x|) × 100%</code>.</p>
-<p><strong>Inherent Error (Sec. 1.8):</strong> Error already present in the statement of the problem before its solution, arising from mathematical modelling assumptions or physical measurement errors in the initial data.</p>
-<p><strong>Truncation Error (Sec. 1.9):</strong> Error caused by using an approximate formula that terminates an infinite mathematical process (such as a Taylor series) after a finite number of terms.</p>
-<p><strong>Round-off Error (Sec. 1.4, 1.7):</strong> Error arising because computing devices represent real (and irrational) numbers with only a finite number of digits via chopping or rounding.</p>`
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<div class="callout"><strong>Error Formulas (Sec. 1.6 – 1.7 — exact value <code>x</code>, approximation <code>x*</code>):</strong><br>
+<strong>Absolute Error:</strong> &nbsp; <code>E<sub>a</sub> = |x − x*|</code><br>
+<strong>Relative Error:</strong> &nbsp; <code>E<sub>r</sub> = |x − x*| / |x|</code> &nbsp; (requires <code>x ≠ 0</code>; denominator is ALWAYS exact <code>|x|</code>)<br>
+<strong>Percentage Relative Error:</strong> &nbsp; <code>E<sub>p</sub> = E<sub>r</sub> × 100%</code></div>
+<p><strong>Significant Figures (Sec. 1.2):</strong> Count from the first nonzero digit. Leading zeros are NOT significant (<code>0.00207</code> = 3 s.f.); zeros between nonzero digits and trailing zeros after a decimal point ARE significant (<code>0.00200</code> = 3 s.f.).</p>
+<p><strong>k-Digit Symmetric Rounding (Round-Half-to-Even, Sec. 1.5):</strong> Inspect the tail after the <code>k</code>-th digit <code>d<sub>k</sub></code>: <code>&lt; 5</code> → keep <code>d<sub>k</sub></code>; <code>&gt; 5</code> (or <code>5</code> followed by any nonzero digit) → add 1; <strong>exact <code>5</code> tie</strong> → keep <code>d<sub>k</sub></code> if <strong>EVEN</strong>, add 1 if <strong>ODD</strong> (<code>27.355 → 27.36</code>, <code>27.365 → 27.36</code>, <code>0.067005 → 0.06700</code> to 4 s.f.).</p>
+<p><strong>k-Digit Chopping &amp; Error Bounds (Sec. 1.5):</strong> Drop all digits past <code>d<sub>k</sub></code> (and chop every intermediate arithmetic result: <code>x ⊕ y = fl(fl(x) + fl(y))</code>). Worst-case relative bounds: Chopping <code>E<sub>r</sub> ≤ b<sup>1−k</sup></code> (<code>10<sup>1−k</sup></code>); Rounding <code>E<sub>r</sub> ≤ (1/2) b<sup>1−k</sup></code> (<code>0.5 × 10<sup>1−k</sup></code> — half as big!).</p>
+<p><strong>Error Propagation (Sec. 1.10 – 1.13):</strong></p>
+<ul>
+  <li><strong>Add / Subtract:</strong> <code>E<sub>a</sub>(x* ± y*) ≤ E<sub>a</sub>(x*) + E<sub>a</sub>(y*)</code> (absolute errors add; watch cancellation when <code>x ≈ y</code>).</li>
+  <li><strong>Multiply / Divide:</strong> <code>E<sub>r</sub>(x* · y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code> &nbsp; and &nbsp; <code>E<sub>r</sub>(x* / y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code> (relative errors add).</li>
+  <li><strong>Multivariable <code>W(u, v, y)</code>:</strong> <code>ΔW<sub>max</sub> = |∂W/∂u|Δu + |∂W/∂v|Δv + |∂W/∂y|Δy</code>, &nbsp; <code>E<sub>r</sub> = ΔW<sub>max</sub> / |W|</code>.</li>
+</ul>
+<p><strong>Taylor Truncation Bound (Sec. 1.9):</strong> <code>|E<sub>T</sub>(x)| ≤ M<sub>n</sub> |x − x₀|<sup>n</sup> / n!</code> where <code>M<sub>n</sub> = max |f<sup>(n)</sup>(ξ)|</code> (use <strong>radians</strong> for trig).</p>
+<p><strong>Three Error Sources (Sec. 1.4, 1.8, 1.9):</strong> <strong>Inherent</strong> (in initial input/model data), <strong>Truncation</strong> (stopping an infinite process early), <strong>Round-off</strong> (finite digits via chopping/rounding).</p>`
     },
     {
-      h: 'How it works: computer floating-point numbers, chopping vs symmetric rounding & error bounds',
-      html: `<h4>1. Computer words and IEEE-754 floating-point format (Sec. 1.3)</h4>
-<p>Computers store real numbers in a fixed-size unit called a <strong>computer word</strong> (typical word lengths: 16, 32, or 64 bits). A floating-point word is split into three fields: <strong>sign bit (s)</strong>, <strong>exponent / characteristic (c)</strong>, and <strong>mantissa / fraction (f)</strong>.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>IEEE-754 Format</th><th>Total Bits</th><th>Sign (s)</th><th>Exponent (c)</th><th>Mantissa (f)</th><th>Bias</th><th>Decimal Range &amp; Precision</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Single Precision</strong></td><td>32 bits</td><td>1 bit</td><td>8 bits</td><td>23 bits</td><td>127</td><td>±(2 − 2<sup>−23</sup>) × 2<sup>127</sup> ≈ ±10<sup>38.53</sup> (~7 decimal digits)</td></tr>
-    <tr><td><strong>Double Precision</strong></td><td>64 bits</td><td>1 bit</td><td>11 bits (0..2047)</td><td>52 bits</td><td>1023</td><td>±(2 − 2<sup>−52</sup>) × 2<sup>1023</sup> ≈ ±10<sup>308.25</sup> (16–17 decimal digits)</td></tr>
-  </tbody>
-</table></div>
-<p>Every normalized 64-bit IEEE-754 double-precision machine number evaluates as:</p>
-<div class="callout"><strong>IEEE-754 Double-Precision Formula:</strong> &nbsp; <code>x = (−1)<sup>s</sup> × 2<sup>c − 1023</sup> × (1 + f)</code></div>
-<p>For normalized double precision, the smallest positive normalized number has <code>s = 0, c = 1, f = 0</code> → <code>2<sup>−1022</sup></code>; any smaller magnitude causes <strong>underflow</strong> (normally set to zero and computation continues). The largest finite number has <code>s = 0, c = 2046, f = 1 − 2<sup>−52</sup></code> → <code>2<sup>1023</sup>(2 − 2<sup>−52</sup>)</code>; any larger magnitude causes <strong>overflow</strong> (execution halts!).</p>
-<div class="diagram">64-bit IEEE-754 Double-Precision Word Layout (Sec. 1.3 Example):
-┌─┬───────────┬────────────────────────────────────────────────────┐
-│0│10000000011│1011100100010000000000000000000000000000000000000000│
-└─┴───────────┴────────────────────────────────────────────────────┘
- s   c (11b)                        f (52 bits)
-=0   = 1027       = 2⁻¹ + 2⁻³ + 2⁻⁴ + 2⁻⁵ + 2⁻⁸ + 2⁻¹² = 0.722900390625
-Value = (+1) × 2^(1027 − 1023) × (1 + 0.722900390625) = 16 × 1.722900390625 = 27.56640625</div>
-<p>In general base <code>b</code>, a normalized floating-point number is written <code>x = ±0.d₁d₂…d<sub>k</sub>d<sub>k+1</sub>… × b<sup>e</sup></code> where <code>1/b ≤ mantissa &lt; 1</code> (so <code>d₁ ≠ 0</code>). Notice that in base 10, normalizing moves the decimal point immediately before the first nonzero digit: e.g. <code>27.5664 = 0.275664 × 10²</code>.</p>
-
-<h4>2. Chopping vs Symmetric Rounding — and the exact relative error bounds (Sec. 1.5)</h4>
-<p>To represent <code>x = ±0.d₁d₂…d<sub>k</sub>d<sub>k+1</sub>… × b<sup>e</sup></code> with a <code>k</code>-digit mantissa <code>fl(x)</code>:</p>
-<ol class="steps">
-  <li><strong>k-digit Chopping:</strong> Simply discard all digits <code>d<sub>k+1</sub>d<sub>k+2</sub>…</code> without changing <code>d<sub>k</sub></code>: <code>fl(x) = ±0.d₁d₂…d<sub>k</sub> × b<sup>e</sup></code>.</li>
-  <li><strong>k-digit Symmetric Rounding:</strong> Choose the nearest <code>k</code>-digit normalized floating-point number to <code>x</code>:
-    <ul>
-      <li>If the discarded tail is <em>less than</em> half a unit in the <code>k</code>-th place (<code>d<sub>k+1</sub> &lt; 5</code>), leave <code>d<sub>k</sub></code> unchanged.</li>
-      <li>If the discarded tail is <em>greater than</em> half a unit in the <code>k</code>-th place (<code>d<sub>k+1</sub> &gt; 5</code>, or <code>d<sub>k+1</sub> = 5</code> followed by any nonzero digit), increase <code>d<sub>k</sub></code> by 1.</li>
-      <li><strong>Exact-half tie rule (Lecture Note Sec. 1.5 — "round-half-to-even"):</strong> If the discarded part is <em>exactly</em> half a unit in the <code>k</code>-th place (<code>d<sub>k+1</sub> = 5</code> and all following digits are zero), <em>leave <code>d<sub>k</sub></code> unaltered if it is EVEN, and increase <code>d<sub>k</sub></code> by 1 if it is ODD</em>. Example from Sec. 1.5 (to 4 s.f.): <code>27.355 → 27.36</code> (5 is odd, round up), whereas <code>27.365 → 27.36</code> (6 is even, leave unchanged)!</li>
-    </ul>
-  </li>
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Round to 5 s.f. (symmetric rounding):</strong> Start at the first nonzero digit; if the discarded tail is <code>&lt; 5</code> keep, <code>&gt; 5</code> round up, <strong>exact <code>5</code></strong> round to the nearest <strong>even</strong> digit (<code>0.067005 → 0.06700</code> to 4 s.f. — CA1 Q11!).</li>
+  <li><strong><code>k</code>-digit chopping arithmetic:</strong> Chop each operand to <code>k</code> s.f., compute, then <strong>chop the result back to <code>k</code> s.f.</strong> (<code>0.71428 + 0.33333 = 1.04761 → 1.0476</code>).</li>
+  <li><strong>Compute <code>E<sub>a</sub>, E<sub>r</sub>, E<sub>p</sub></code>:</strong> Keep exact <code>x</code> in calculator <code>ANS</code>; compute <code>E<sub>a</sub> = |x − x*|</code>, divide by <code>|x|</code> for <code>E<sub>r</sub></code>, multiply by <code>100</code> for <code>E<sub>p</sub></code>.</li>
+  <li><strong>Multivariable error propagation <code>W(u, v, y)</code>:</strong> Evaluate nominal <code>W</code> and all first partials at the point, take <strong>absolute values</strong> of every partial, sum <code>ΔW<sub>max</sub> = ∑|∂W/∂x<sub>i</sub>|Δx<sub>i</sub></code>, and divide by <code>|W|</code> for <code>E<sub>r</sub></code>.</li>
 </ol>
-<div class="warn"><span class="tag w">Exam &amp; CA1 Proof!</span> Students often assume "5 always rounds up" (round-half-up). In Prof. Muka's <strong>Lecture Note Sec. 1.5</strong> and <strong>2025/2026 CA 1 Q11</strong> ("Round off <code>0.067005</code> to four significant figures"), a student who selected <code>(c) 0.06701</code> was marked <strong>WRONG</strong>! Because the 4th significant digit of <code>0.067005</code> is <code>0</code> (which is <strong>even</strong>) and the discarded tail is an exact <code>5</code>, Prof. Muka's symmetric rounding (round-half-to-even) rule gives <strong><code>0.06700</code></strong> (option a). Note that whenever the discarded tail is strictly above <code>5</code> (e.g. <code>0.067006 → 0.06701</code> or <code>π = 3.1415926… → 3.1416</code>), both round-half-up and round-half-to-even produce the exact same result!</div>
-<p><strong>Why computers prefer rounding over chopping (Sec. 1.5 Eq. 1.3):</strong> For a <code>k</code>-digit normalized base-<code>b</code> representation, the worst-case relative representation error is:</p>
-<div class="callout"><strong>Machine Representation Relative Error Bounds (Eq. 1.3):</strong><br>
-Chopping: &nbsp; <code>|x − fl(x)| / |x| ≤ b<sup>1 − k</sup></code> &nbsp; (in base 10: <code>10<sup>1 − k</sup></code>)<br>
-Rounding: &nbsp; <code>|x − fl(x)| / |x| ≤ (1/2) b<sup>1 − k</sup></code> &nbsp; (in base 10: <code>0.5 × 10<sup>1 − k</sup></code>)<br>
-Rounding cuts the worst-case relative error bound exactly in <strong>half</strong>!</div>
-<p><strong>Accuracy definitions (Sec. 1.7 Eq. 1.5–1.6):</strong></p>
-<ul>
-  <li>Correct to <code>k</code> <strong>decimal places</strong>: <code>|x − x<sup>(k)</sup>| ≤ (1/2) × 10<sup>−k</sup></code>.</li>
-  <li>Correct to <code>k</code> <strong>significant figures</strong>: <code>|x − x<sup>(k)</sup>| / |x| ≤ (1/2) × 10<sup>1 − k</sup></code> (note: Lecture Note Eq. 1.6 prints <code>(1/2) × 10<sup>−k</sup></code>, which is the stricter Burden &amp; Faires threshold used when saying <code>k</code> significant digits are guaranteed; know the lecture note wording!).</li>
-</ul>
-
-<h4>3. Truncation Error &amp; Taylor's Theorem (Sec. 1.9)</h4>
-<p>Expanding a smooth function <code>f(x)</code> about <code>x₀</code> and stopping after <code>n</code> terms gives the degree-<code>(n − 1)</code> Taylor polynomial <code>p<sub>n−1</sub>(x)</code> plus the <strong>Lagrange remainder (truncation error)</strong>:</p>
-<div class="callout"><code>f(x) = f(x₀) + (x − x₀)f'(x₀) + ((x − x₀)² / 2!) f''(x₀) + … + ((x − x₀)<sup>n−1</sup> / (n − 1)!) f<sup>(n−1)</sup>(x₀) + E<sub>T</sub>(x)</code><br>
-<code>E<sub>T</sub>(x) = ((x − x₀)<sup>n</sup> / n!) f<sup>(n)</sup>(ξ)</code>, &nbsp; <code>|E<sub>T</sub>(x)| ≤ M<sub>n</sub> |x − x₀|<sup>n</sup> / n!</code> where <code>M<sub>n</sub> = max<sub>a ≤ ξ ≤ x</sub> |f<sup>(n)</sup>(ξ)|</code>.</div>
-<p>If <code>h = x − x₀</code>, then <code>E<sub>T</sub>(x) = O(h<sup>n</sup>)</code> ("order <code>h<sup>n</sup></code>"). Halving the step size <code>h</code> cuts an <code>O(h)</code> error by 2, an <code>O(h²)</code> error by 4, and an <code>O(h⁴)</code> error by 16!</p>
-
-<h4>4. Error Propagation in Arithmetic Operations (Sec. 1.10 – 1.13)</h4>
-<p>Let <code>x = x* + ε<sub>x</sub></code> and <code>y = y* + ε<sub>y</sub></code>. Substituting into the four operations yields the three golden propagation rules:</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Operation</th><th>Error Bound Rule (Sec. 1.10–1.13)</th><th>Key Condition / Danger</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Addition / Subtraction</strong> <code>x* ± y*</code></td><td><code>E<sub>a</sub>(x* ± y*) ≤ E<sub>a</sub>(x*) + E<sub>a</sub>(y*)</code></td><td>Absolute errors add. <strong>Catastrophic cancellation:</strong> subtracting two nearly equal numbers (<code>x ≈ y</code>) keeps <code>E<sub>a</sub></code> the same while shrinking <code>|x − y|</code>, blowing up <code>E<sub>r</sub></code>!</td></tr>
-    <tr><td><strong>Multiplication</strong> <code>x* · y*</code></td><td><code>E<sub>r</sub>(x* · y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code></td><td>Provided <code>E<sub>r</sub>(x*)E<sub>r</sub>(y*) ≪ 1</code> (second-order term negligible). Relative errors add!</td></tr>
-    <tr><td><strong>Division</strong> <code>x* / y*</code></td><td><code>E<sub>r</sub>(x* / y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code></td><td>Relative errors add; blows up if divisor <code>y ≈ 0</code>.</td></tr>
-    <tr><td><strong>General multivariable</strong> <code>W(u, v, y)</code></td><td><code>ΔW<sub>max</sub> ≈ |∂W/∂u|Δu + |∂W/∂v|Δv + |∂W/∂y|Δy</code></td><td>From total differential (Sec. 1.13 Ex. 5); relative error <code>E<sub>r</sub> = ΔW<sub>max</sub> / |W|</code>.</td></tr>
-  </tbody>
-</table></div>
-<div class="warn"><span class="tag w">Slide issues in Sec. 1.4 &amp; Sec. 1.13</span>
-<ul>
-  <li><strong>Sec. 1.4:</strong> The lecture note prints <code>π = 3.142857142857…</code> — that is the fraction <code>22/7</code>, NOT <code>π = 3.1415926535…</code>! Always use the calculator's <code>π</code> key (<code>3.14159…</code>), as Sec. 1.13's own example correctly does (<code>3.1415</code> chopped, <code>3.1416</code> rounded).</li>
-  <li><strong>Sec. 1.13 (1/6 + 1/13 example):</strong> The note prints the max error for 4 decimal places as <code>(1/2)×10<sup>1−4</sup> = 5×10<sup>−4</sup></code>, but 4 decimal places has max error <code>(1/2)×10<sup>−4</sup> = 0.00005</code> (which the note then actually uses on the very next line!). It also divides each <code>0.00005</code> by <code>0.1667</code> and <code>0.0769</code> individually (giving <code>0.00095014</code>) instead of dividing the combined bound <code>0.00010</code> by <code>0.2436</code> (true max bound <code>0.00041051</code>).</li>
-</ul></div>`
+<div class="warn"><span class="tag w">Slide Typos (Sec. 1.4 &amp; 1.13)</span> <strong>Sec. 1.4</strong> prints <code>π = 3.142857…</code> (that is <code>22/7</code>!) — always use calculator <code>π = 3.14159…</code> (<code>3.1415</code> chopped, <code>3.1416</code> rounded). <strong>Sec. 1.13</strong> misprints 4 d.p. max error as <code>5×10<sup>−4</sup></code> (true: <code>0.00005</code>) and divides bounds individually instead of <code>0.00010 / 0.2436 = 0.00041051</code>.</div>`
     },
     {
       h: 'Worked example 1 (simple): 5-digit chopping vs symmetric rounding of π, plus 5-digit floating-point addition (CA1 Trap!)',
@@ -11994,22 +12037,21 @@ Rounding cuts the worst-case relative error bound exactly in <strong>half</stron
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Counting leading zeros as significant figures.</strong> In <code>0.00207</code>, the three zeros on the left only locate the decimal point; it has <strong>3 s.f.</strong> (<code>2, 0, 7</code>), NOT 5 or 6. Meanwhile, <code>0.00200</code> ALSO has <strong>3 s.f.</strong> (trailing zeros after a decimal point ARE significant).</li>
-  <li><strong>Confusing 5 significant figures (5 s.f.) with 5 decimal places (5 d.p.).</strong> <code>0.0045612</code> is 5 s.f. (7 d.p.); <code>123.46</code> is 5 s.f. (2 d.p.). Always check which one the exam asks — PAU-SEN 317's 2026 global rule is <strong>5 significant figures</strong>!</li>
-  <li><strong>Dividing by <code>x*</code> instead of <code>|x|</code> in Relative Error.</strong> <code>E<sub>r</sub> = |x − x*| / |x|</code> — the exact value <code>|x|</code> goes in the denominator, NOT the approximation <code>x*</code> (tested directly in CA1 Q13!).</li>
-  <li><strong>Forgetting absolute value bars in <code>ΔW<sub>max</sub></code>.</strong> When <code>∂W/∂y = −21</code>, you MUST take <code>|−21| = +21</code> so errors add up to the worst case rather than cancelling!</li>
-  <li><strong>Using degree mode in Taylor series or trig functions.</strong> Taylor expansions like <code>sin x = x − x³/6 + …</code> ONLY hold when <code>x</code> is in <strong>radians</strong>.</li>
-  <li><strong>Forgetting to chop the result of an arithmetic operation</strong> in <code>k</code>-digit floating-point arithmetic (<code>0.71428 + 0.33333 = 1.04761 → 1.0476</code>).</li>
+  <li><strong>Counting leading zeros as significant figures:</strong> <code>0.00207</code> has <strong>3 s.f.</strong> (<code>2, 0, 7</code>); <code>0.00200</code> also has <strong>3 s.f.</strong> (trailing zeros after a decimal point count).</li>
+  <li><strong>Confusing 5 s.f. with 5 d.p.:</strong> <code>0.0045612</code> is 5 s.f. (7 d.p.); <code>123.46</code> is 5 s.f. (2 d.p.).</li>
+  <li><strong>Dividing by <code>x*</code> instead of <code>|x|</code> in <code>E<sub>r</sub></code>:</strong> Always divide by the exact magnitude <code>|x|</code> (never <code>x*</code>, and never negative!).</li>
+  <li><strong>Forgetting absolute value bars in <code>ΔW<sub>max</sub></code>:</strong> Take <code>|−21| = +21</code> so partial errors add up to the worst case instead of cancelling.</li>
+  <li><strong>Forgetting to chop intermediate results or use radians:</strong> In <code>k</code>-digit chopping, chop the sum too (<code>1.04761 → 1.0476</code>); in Taylor trig series, always convert degrees to <strong>radians</strong>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Topic N1 is the foundation beneath every other topic in PAU-SEN 317. The <strong>5 s.f. symmetric rounding rule</strong> governs every final answer in Q1–Q5. <strong>Absolute error <code>E<sub>a</sub></code></strong> is explicitly examined in <strong>Q2(a)(ii)</strong> (Euler's method in N9) and <strong>Q5(a)</strong> (3-point differentiation in N7). <strong>Relative error <code>E<sub>r</sub></code></strong> is explicitly examined in <strong>Q5(b)(ii)</strong> (Trapezoidal/Simpson's integration in N8) and Gauss-Seidel (N4). <strong>Taylor series truncation error <code>O(h<sup>n</sup>)</code></strong> directly derives Newton-Raphson (N2), 3-point differentiation (N7), Simpson's rule (N8), and Euler/Runge-Kutta methods (N9).</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p>Expect <strong>definitions</strong> of Absolute Error and Relative Error (as in Feb 2025 Q3a — write both the verbal sentence AND the exact symbolic formula including the condition <code>x ≠ 0</code> for <code>E<sub>r</sub></code>). In every computational question (Q1–Q5), keep <strong>7–8 digits internally</strong> on your calculator (or use the calculator's <code>ANS</code>/memory keys) and round cleanly to <strong>5 s.f. using symmetric rounding</strong> when reporting final values so intermediate round-off does not drift your 5th digit. Whenever computing <code>E<sub>a</sub></code> or <code>E<sub>r</sub></code> in Q2 or Q5, write the formula first, substitute exact and approximate values, and state the final error to 5 s.f.</p>`
+      html: `<ul>
+  <li><strong>Where tested:</strong> Global precision rule across <strong>Q1–Q5</strong>, explicit <code>E<sub>a</sub></code> in <strong>Q2(a)(ii)</strong> &amp; <strong>Q5(a)</strong>, explicit <code>E<sub>r</sub></code> in <strong>Q5(b)(ii)</strong>, and exact definitions of <code>E<sub>a</sub>, E<sub>r</sub></code> (state <code>x ≠ 0</code>!).</li>
+  <li><strong>Calculator sanity check:</strong> Keep 7–8 digits or use <code>ANS</code> internally so intermediate rounding never drifts your 5th digit; check <code>E<sub>a</sub>, E<sub>r</sub> ≥ 0</code>.</li>
+  <li><strong>5 s.f. rule:</strong> Report every final numerical value to <strong>5 significant figures using symmetric rounding</strong> (exact <code>5</code> rounds to even).</li>
+</ul>`
     }
   ],
   qa: [
@@ -12070,85 +12112,35 @@ Rounding cuts the worst-case relative error bound exactly in <strong>half</stron
   sections: [
     {
       kind: 'idea',
-      html: `To solve <code>f(x) = 0</code> when algebra fails, you either <strong>trap the root inside a shrinking bracket</strong> using sign changes (<strong>Bisection</strong> and <strong>Regula-Falsi</strong> — guaranteed never to lose the root) or <strong>shoot along the tangent line</strong> from a good starting guess (<strong>Newton-Raphson</strong> — blazingly fast quadratic convergence, but can fail if <code>f'(x<sub>n</sub>) = 0</code>).`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>High-school algebra gives you the quadratic formula for degree-2 polynomials, and messy radicals for degrees 3 and 4. By the Abel–Ruffini theorem, <em>no general algebraic formula exists</em> for polynomials of degree 5 or higher (like Feb 2025 Q1b: <code>x⁵ − 4.5x⁴ + 4.55x³ + 2.675x² − 3.3x − 1.4375 = 0</code>), nor for transcendental equations mixing powers, exponentials, logarithms, and trig functions (like Feb 2026 Q3a: <code>x<sup>x</sup> + 2x − 6 = 0</code>, or CA1: <code>3x − e<sup>x</sup> = 0</code> and <code>10<sup>x</sup> + x − 4 = 0</code>).</p>
-<p>Numerical root-finders replace algebraic rearrangement with an <strong>iterative sequence</strong> <code>{x<sub>n</sub>}</code> that starts from an initial bracket <code>[a, b]</code> or initial guess <code>x₀</code> and converges to the true root <code>α</code> (<code>lim<sub>n→∞</sub> x<sub>n</sub> = α</code>). In PAU-SEN 317, <strong>Regula-Falsi is explicitly mapped to Exam Q5(c)</strong>, while Bisection algorithms and Newton-Raphson appear heavily in CAs, tutorials, and Feb 2025 Q1(a)–(b).</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose a buried pipe leaks somewhere along a 100 m straight road, and the soil is dry at the left end (negative sign) and wet at the right end (positive sign). You want the exact transition point where wetness hits zero:</p>
-<ul>
-  <li><strong>Bisection:</strong> Always dig at the exact midpoint (50 m). If it's dry, the leak is in [50, 100]; if wet, in [0, 50]. Slow and unimaginative, but 100% guaranteed to trap the leak!</li>
-  <li><strong>Regula-Falsi (False Position):</strong> Notice the left end is slightly dry (−1) while the right end is flooded (+9). Instead of blindly checking the midpoint, draw a straight string from (0, −1) to (100, +9) and dig where the string crosses zero (at 10 m — much closer to the smaller value!). Keep whichever side still brackets a sign change.</li>
-  <li><strong>Newton-Raphson:</strong> Stand at one spot, measure the soil moisture <em>and</em> the slope of moisture right under your feet, assume the slope continues in a straight tangent line, and jump directly to where that tangent hits zero. Usually lands right on the leak in 2–3 jumps — unless you accidentally stand on a flat hilltop (slope = 0), which fires you off to infinity!</li>
-</ul>`
+      html: `<strong>Exam Q5(c) Focus (Regula-Falsi) + Bisection &amp; Newton-Raphson:</strong> Solve <code>f(x) = 0</code> iteratively to 5 s.f. — master <strong>Regula-Falsi</strong> first for <strong>Q5(c)</strong>, plus compact recipes for Bisection and Newton-Raphson.`
     },
     {
       kind: 'def',
-      h: 'Core definitions & theorems (Lecture Note Sec. 2.1 – 2.12)',
-      html: `<p><strong>Iteration Error (Sec. 2.2 Eq. 2.2):</strong> If <code>{x<sub>n</sub>}</code> approximates root <code>α</code> of <code>f(x) = 0</code>, the error at the <code>n</code>-th iteration is <code>E<sub>n</sub> = α − x<sub>n</sub></code>, and <code>h<sub>n</sub> = x<sub>n+1</sub> − x<sub>n</sub> = ε<sub>n</sub> − ε<sub>n+1</sub></code> approximates <code>E<sub>n</sub></code>.</p>
-<p><strong>Convergence (Sec. 2.3 Eq. 2.4):</strong> An iterative process converges iff <code>lim<sub>n→∞</sub> |E<sub>n</sub>| = 0</code>.</p>
-<p><strong>Order of Convergence (Sec. 2.4 Eq. 2.5–2.6):</strong> A convergent sequence has order of convergence <code>p ≥ 1</code> with asymptotic error constant <code>C &gt; 0</code> if <code>lim<sub>n→∞</sub> |E<sub>n+1</sub>| / |E<sub>n</sub>|<sup>p</sup> = C</code> (or <code>|E<sub>n+1</sub>| ≤ k|E<sub>n</sub>|<sup>p</sup></code>). When <code>p = 1</code>, convergence is <strong>linear</strong> (e.g. Bisection, with <code>C = 1/2</code>). When <code>p = 2</code>, convergence is <strong>quadratic</strong> (e.g. Newton-Raphson near a simple root — correct digits roughly double every iteration!).</p>
-<p><strong>Bolzano's Theorem / Intermediate Value Theorem (Sec. 2.5.1):</strong> If <code>f(x)</code> is continuous on the closed interval <code>[a, b]</code> and <code>f(a)</code> and <code>f(b)</code> have opposite signs (i.e., <code>f(a)·f(b) &lt; 0</code>), then there exists at least one real root <code>α ∈ (a, b)</code> such that <code>f(α) = 0</code>.</p>`
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<p><strong>Bolzano's Theorem / IVT (Sec. 2.5.1):</strong> If <code>f(x)</code> is continuous on <code>[a, b]</code> and <code>f(a)·f(b) &lt; 0</code> (opposite signs), at least one real root <code>α ∈ (a, b)</code> exists.</p>
+<div class="callout"><strong>1. Regula-Falsi (Exam Q5c — MEMORIZE EXACT MINUS SIGNS!):</strong><br>
+<code>x<sub>n+1</sub> = [ a<sub>n</sub>·f(b<sub>n</sub>) − b<sub>n</sub>·f(a<sub>n</sub>) ] / [ f(b<sub>n</sub>) − f(a<sub>n</sub>) ]</code><br>
+<em>Bracket update (same as Bisection):</em> if <code>f(a<sub>n</sub>)·f(x<sub>n+1</sub>) &lt; 0</code> → <code>[a<sub>n</sub>, x<sub>n+1</sub>]</code>; else if <code>f(x<sub>n+1</sub>)·f(b<sub>n</sub>) &lt; 0</code> → <code>[x<sub>n+1</sub>, b<sub>n</sub>]</code>.<br><br>
+<strong>2. Bisection Method (Sec. 2.7):</strong> &nbsp; <code>m<sub>i+1</sub> = (a<sub>i</sub> + b<sub>i</sub>) / 2</code> &nbsp; | &nbsp; Error bound: <code>|E<sub>n</sub>| ≤ (b₀ − a₀) / 2<sup>n</sup></code> (linear, <code>p = 1, C = 1/2</code>).<br><br>
+<strong>3. Newton-Raphson (Sec. 2.12):</strong> &nbsp; <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)</code>, &nbsp; <code>f'(x<sub>n</sub>) ≠ 0</code> (quadratic <code>p = 2</code> at simple roots; linear at multiple roots).</div>
+<p><strong>Symbols:</strong> <code>[a<sub>n</sub>, b<sub>n</sub>]</code> = bracket with opposite signs; <code>x<sub>n+1</sub></code> = new iterate; <code>E<sub>n</sub> = α − x<sub>n</sub></code> = error. <strong>Key derivatives:</strong> <code>d/dx(10<sup>x</sup>) = 10<sup>x</sup> ln(10)</code>; <code>d/dx(log<sub>10</sub> x) = 1 / (x ln 10)</code>.</p>`
     },
     {
-      h: 'How it works: the three methods, derivations, algorithms & convergence comparison',
-      html: `<h4>1. Bisection Method (Sec. 2.7 – 2.9)</h4>
-<p><strong>Precondition:</strong> <code>f</code> continuous on <code>[a₀, b₀]</code> and <code>f(a₀)·f(b₀) &lt; 0</code>.</p>
-<p>At each iteration <code>i = 0, 1, 2, …</code>, compute the midpoint:</p>
-<div class="callout"><strong>Bisection Formula:</strong> &nbsp; <code>m<sub>i+1</sub> = (a<sub>i</sub> + b<sub>i</sub>) / 2</code><br>
-If <code>f(a<sub>i</sub>)·f(m<sub>i+1</sub>) &lt; 0</code>, set <code>b<sub>i+1</sub> = m<sub>i+1</sub></code> (keep left half <code>[a<sub>i</sub>, m<sub>i+1</sub>]</code>).<br>
-Else if <code>f(m<sub>i+1</sub>)·f(b<sub>i</sub>) &lt; 0</code>, set <code>a<sub>i+1</sub> = m<sub>i+1</sub></code> (keep right half <code>[m<sub>i+1</sub>, b<sub>i</sub>]</code>).<br>
-If <code>f(m<sub>i+1</sub>) = 0</code>, stop — exact root found!</div>
-<p><strong>Convergence proof (Sec. 2.8):</strong> Because the interval halves every step, <code>|E<sub>n</sub>| ≤ b<sub>n</sub> − a<sub>n</sub> = (b₀ − a₀) / 2<sup>n</sup></code>, so <code>lim<sub>n→∞</sub> |E<sub>n+1</sub>| / |E<sub>n</sub>| = 1/2</code> → <strong>linear convergence (p = 1, C = 1/2)</strong>. Advantages: guaranteed convergence, no derivatives needed, simple to program. Limitations: slow, cannot find complex roots or even-multiplicity roots that merely touch the x-axis without crossing, and fails at discontinuities (like <code>tan x</code> at <code>π/2</code>).</p>
-<p><strong>Prof. Muka's Executable Bisection Algorithm (Sec. 2.9 — asked verbatim in Feb 2025 Q1a!):</strong></p>
-<pre><code>Step 1: Start the program
-Step 2: Define the function f(x)
-Step 3: Enter the interval [a, b] in which the root lies (and tolerance ε)
-Step 4: If f(a) * f(b) &lt; 0 then go to Step 5, else output error and go to Step 9
-Step 5: Calculate x = (a + b) / 2
-Step 6: If f(a) * f(x) &lt; 0, set b = x; otherwise if f(x) * f(b) &lt; 0, set a = x
-Step 7: If |a - b| &lt; ε (or |f(x)| = 0), go to Step 8, else go to Step 5
-Step 8: Print the value of x (the required root)
-Step 9: Stop the program</code></pre>
-
-<h4>2. Regula-Falsi / Method of False Position (Sec. 2.10 – 2.11 — Exam Q5c Star!)</h4>
-<p><strong>Derivation (straight secant chord through <code>(a<sub>n</sub>, f(a<sub>n</sub>))</code> and <code>(b<sub>n</sub>, f(b<sub>n</sub>))</code>):</strong></p>
-<p>The line joining <code>(a<sub>n</sub>, f(a<sub>n</sub>))</code> and <code>(b<sub>n</sub>, f(b<sub>n</sub>))</code> has equation <code>(y − f(a<sub>n</sub>)) / (x − a<sub>n</sub>) = (f(b<sub>n</sub>) − f(a<sub>n</sub>)) / (b<sub>n</sub> − a<sub>n</sub>)</code>. Setting <code>y = 0</code> and solving for <code>x = x<sub>n+1</sub></code> yields:</p>
-<div class="callout"><strong>Regula-Falsi Subdivision Formula (MEMORIZE EXACT SIGNS!):</strong><br>
-<code>x<sub>n+1</sub> = [ a<sub>n</sub>·f(b<sub>n</sub>) − b<sub>n</sub>·f(a<sub>n</sub>) ] / [ f(b<sub>n</sub>) − f(a<sub>n</sub>) ]</code> &nbsp; (equivalently <code>a<sub>n</sub> − f(a<sub>n</sub>)(b<sub>n</sub> − a<sub>n</sub>)/(f(b<sub>n</sub>) − f(a<sub>n</sub>))</code>)<br>
-<strong>Bracket update (identical to Bisection!):</strong> If <code>f(a<sub>n</sub>)·f(x<sub>n+1</sub>) &lt; 0</code> → new bracket <code>[a<sub>n</sub>, x<sub>n+1</sub>]</code>; else if <code>f(x<sub>n+1</sub>)·f(b<sub>n</sub>) &lt; 0</code> → new bracket <code>[x<sub>n+1</sub>, b<sub>n</sub>]</code>.</div>
-<div class="diagram">Regula-Falsi Geometry (f(a) &lt; 0, f(b) &gt; 0):
-      y
-      │                  • (b, f(b))
-      │                 /
-      │                /  secant chord
-──────┼───────×───────*──────────────── x
-      │      α       x₁  (where chord hits y = 0)
-      │      /
-      │   • (a, f(a))
-      Notice: x₁ is weighted closer to whichever endpoint has smaller |f|!</div>
-<div class="warn"><span class="tag w">Critical Slide Typo in Sec. 2.11!</span> Prof. Muka's Lecture Note Sec. 2.11 accidentally titles the Regula-Falsi algorithm "2.11 Algorithm for the Bisection Method", and Step 5 misprints PLUS signs: <code>x = (a f(b) + b f(a)) / (f(a) + f(b))</code>! Using PLUS signs with signed <code>f(a), f(b)</code> gives completely wrong numbers (it only works if you wrap both in absolute values: <code>(a|f(b)| + b|f(a)|) / (|f(a)| + |f(b)|)</code>). In CA 1 Q9 &amp; Option B Q12, Prof. Muka confirmed the true formula is <strong><code>(a<sub>n</sub>f(b<sub>n</sub>) − b<sub>n</sub>f(a<sub>n</sub>)) / (f(b<sub>n</sub>) − f(a<sub>n</sub>))</code></strong> with MINUS signs!</div>
-
-<h4>3. Newton-Raphson Method (Sec. 2.12)</h4>
-<p><strong>Derivation from Taylor's Theorem:</strong> Expand <code>f(x<sub>n+1</sub>)</code> around <code>x<sub>n</sub></code> and drop second- and higher-order terms:</p>
-<p><code>0 = f(x<sub>n+1</sub>) ≈ f(x<sub>n</sub>) + (x<sub>n+1</sub> − x<sub>n</sub>) f'(x<sub>n</sub>)</code>. Rearranging for <code>x<sub>n+1</sub></code> gives:</p>
-<div class="callout"><strong>Newton-Raphson Formula (Eq. 2.8):</strong> &nbsp; <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)</code>, &nbsp; <code>n = 0, 1, 2, …</code> &nbsp; (requires <code>f'(x<sub>n</sub>) ≠ 0</code>)</div>
-<p><strong>When Newton-Raphson slows down or fails:</strong> (1) <code>f'(x<sub>n</sub>) = 0</code> (horizontal tangent — division by zero); (2) near a <strong>multiple root</strong> where <code>f(α) = f'(α) = 0</code>, convergence drops from quadratic (<code>p = 2</code>) down to linear (<code>p = 1</code>) — you will see this exact phenomenon in Feb 2025 Q1b!; (3) poor initial guess <code>x₀</code> can diverge or jump to a different root.</p>
-<div class="ext"><span class="tag">Outside slides</span> <strong>Fixed-Point Iteration (<code>x = g(x)</code>):</strong> Rewriting <code>f(x) = 0</code> as <code>x = g(x)</code> and iterating <code>x<sub>n+1</sub> = g(x<sub>n</sub>)</code> converges locally when <code>|g'(α)| &lt; 1</code>. Both Newton-Raphson (<code>g(x) = x − f(x)/f'(x)</code>, where <code>g'(α) = 0</code> for simple roots!) and Jacobi/Gauss-Seidel (Topic N4, Eq. 3.41) are special cases of fixed-point iteration.</div>
-
-<h4>Method Comparison Summary</h4>
-<div class="tablewrap"><table>
-  <thead><tr><th>Method</th><th>Type</th><th>Formula</th><th>Needs <code>f'(x)</code>?</th><th>Convergence</th><th>Guaranteed?</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Bisection</strong></td><td>Bracketing</td><td><code>m = (a + b) / 2</code></td><td>No</td><td>Linear (<code>p = 1, C = 0.5</code>)</td><td>Yes (if <code>f(a)f(b) &lt; 0</code>)</td></tr>
-    <tr><td><strong>Regula-Falsi</strong></td><td>Bracketing</td><td><code>(a f(b) − b f(a)) / (f(b) − f(a))</code></td><td>No</td><td>Usually faster than Bisection (can stall on one side if curved)</td><td>Yes (if <code>f(a)f(b) &lt; 0</code>)</td></tr>
-    <tr><td><strong>Newton-Raphson</strong></td><td>Open</td><td><code>x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)</code></td><td>Yes</td><td>Quadratic (<code>p = 2</code>) at simple roots</td><td>No (fails if <code>f'(x<sub>n</sub>) = 0</code> or bad <code>x₀</code>)</td></tr>
-  </tbody>
-</table></div>`
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<h4>Primary Recipe: Regula-Falsi (Exam Q5c)</h4>
+<ol class="steps">
+  <li><strong>Rewrite as <code>f(x) = 0</code>:</strong> Move every RHS term to the left (e.g. <code>2x − log<sub>10</sub>x = 7</code> → <code>f(x) = 2x − log<sub>10</sub>x − 7 = 0</code>). Put calculator in <strong>RAD</strong> mode if trig appears.</li>
+  <li><strong>Verify Bolzano / IVT on <code>[a₀, b₀]</code>:</strong> Evaluate <code>f(a₀)</code> and <code>f(b₀)</code>; explicitly write <code>f(a₀)·f(b₀) &lt; 0 ⇒ root ∈ (a₀, b₀)</code>.</li>
+  <li><strong>Compute <code>x<sub>n+1</sub></code> with MINUS signs:</strong> <code>x<sub>n+1</sub> = [a<sub>n</sub>·f(b<sub>n</sub>) − b<sub>n</sub>·f(a<sub>n</sub>)] / [f(b<sub>n</sub>) − f(a<sub>n</sub>)]</code>. Sanity check: <code>x<sub>n+1</sub></code> MUST lie strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>!</li>
+  <li><strong>Evaluate <code>f(x<sub>n+1</sub>)</code> and update the bracket:</strong> Replace whichever endpoint (<code>a<sub>n</sub></code> or <code>b<sub>n</sub></code>) has the <strong>same sign</strong> as <code>f(x<sub>n+1</sub>)</code> so the new endpoints keep opposite signs.</li>
+  <li><strong>Repeat in a neat table</strong> (<code>n, a<sub>n</sub>, b<sub>n</sub>, f(a<sub>n</sub>), f(b<sub>n</sub>), x<sub>n+1</sub>, f(x<sub>n+1</sub>), Next Bracket</code>) for the requested iterations; keep full digits internally and report to <strong>5 s.f.</strong></li>
+</ol>
+<div class="warn"><span class="tag w">Critical Slide Typo in Sec. 2.11!</span> Prof. Muka's Lecture Note Sec. 2.11 mislabels the Regula-Falsi algorithm as "Bisection" AND misprints PLUS signs: <code>(a f(b) + b f(a)) / (f(a) + f(b))</code>! Using PLUS signs with signed <code>f(a), f(b)</code> is WRONG. Always use MINUS signs: <strong><code>(a<sub>n</sub>f(b<sub>n</sub>) − b<sub>n</sub>f(a<sub>n</sub>)) / (f(b<sub>n</sub>) − f(a<sub>n</sub>))</code></strong> (confirmed in CA1 Q9 &amp; Q12)!</div>
+<h4>Quick Recipes: Bisection &amp; Newton-Raphson</h4>
+<ul>
+  <li><strong>Bisection:</strong> Same Steps 1, 2, 4 as Regula-Falsi, except Step 3 is simply <code>m = (a + b) / 2</code>. (If asked for the 9-step executable algorithm from Feb 2025 Q1a: 1. Start → 2. Define <code>f(x)</code> → 3. Enter <code>[a, b]</code> &amp; <code>ε</code> → 4. If <code>f(a)f(b) &lt; 0</code> go to 5 else error &amp; stop → 5. <code>x = (a+b)/2</code> → 6. If <code>f(a)f(x) &lt; 0</code> set <code>b = x</code> else set <code>a = x</code> → 7. If <code>|a − b| &lt; ε</code> go to 8 else go to 5 → 8. Print <code>x</code> → 9. Stop.)</li>
+  <li><strong>Newton-Raphson:</strong> Rewrite <code>f(x) = 0</code> → differentiate <code>f'(x)</code> → starting from <code>x₀</code>, compute <code>f(x<sub>n</sub>)</code>, <code>f'(x<sub>n</sub>)</code>, and <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code> in a table (fails if <code>f'(x<sub>n</sub>) = 0</code>).</li>
+</ul>`
     },
     {
       h: 'Worked example 1 (exam Q5c prototype — Feb 2026 Q3a): Regula-Falsi on x^x + 2x − 6 = 0 in [1, 2]',
@@ -12210,21 +12202,21 @@ Step 9: Stop the program</code></pre>
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Forgetting <code>ln(10)</code> when differentiating <code>10<sup>x</sup></code> or <code>log<sub>10</sub>(x)</code>.</strong> <code>d/dx(10<sup>x</sup>) = 10<sup>x</sup> ln(10)</code> (NOT <code>10<sup>x</sup></code>!), and <code>d/dx(log<sub>10</sub> x) = 1 / (x ln 10)</code> (NOT <code>1/x</code>!). This single mistake ruins Tutorial Q2(c), Q2(d), Q2(f) and CA1 Q10/Q14/Q19.</li>
-  <li><strong>Sign error in Regula-Falsi.</strong> Always write <code>(a·f(b) − b·f(a)) / (f(b) − f(a))</code> with MINUS signs, and immediately sanity-check that your computed <code>x<sub>n+1</sub></code> lies strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>! If <code>x<sub>n+1</sub></code> lands outside <code>[a<sub>n</sub>, b<sub>n</sub>]</code>, you flipped a sign!</li>
-  <li><strong>Replacing the wrong endpoint.</strong> Keep the two endpoints whose <code>f</code> values have <strong>opposite signs</strong>! Never replace <code>a</code> if <code>f(a)</code> and <code>f(x<sub>n+1</sub>)</code> have opposite signs.</li>
-  <li><strong>Calculator in DEGREE mode for <code>sin x</code>, <code>cos x</code>, <code>tan x</code>.</strong> Equations like <code>x tan x + 1 = 0</code> or <code>x² − 4 sin x = 0</code> are ALWAYS in <strong>radians</strong>.</li>
-  <li><strong>Not rewriting the equation into <code>f(x) = 0</code> form first.</strong> For <code>2x − log<sub>10</sub> x = 7</code>, you MUST move <code>7</code> to the left so <code>f(x) = 2x − log<sub>10</sub> x − 7 = 0</code> before evaluating <code>f(a)</code> and <code>f(b)</code>.</li>
+  <li><strong>Sec. 2.11 Regula-Falsi PLUS-sign typo:</strong> NEVER use <code>+</code> signs! Always write <code>(a·f(b) − b·f(a)) / (f(b) − f(a))</code> and check <code>a<sub>n</sub> &lt; x<sub>n+1</sub> &lt; b<sub>n</sub></code>.</li>
+  <li><strong>Replacing the wrong endpoint:</strong> Keep the two endpoints whose <code>f</code> values have <strong>opposite signs</strong>!</li>
+  <li><strong>Forgetting <code>ln(10)</code> in derivatives:</strong> <code>d/dx(10<sup>x</sup>) = 10<sup>x</sup> ln(10)</code> and <code>d/dx(log<sub>10</sub> x) = 1 / (x ln 10)</code>.</li>
+  <li><strong>Not rewriting as <code>f(x) = 0</code> first:</strong> Move RHS constants to LHS before evaluating <code>f(a), f(b)</code>.</li>
+  <li><strong>DEG mode on calculator:</strong> Trig root problems (<code>sin x, cos x, tan x</code>) are ALWAYS in <strong>radians</strong>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>1D Newton-Raphson (<code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code>) generalizes directly into <strong>Topic N3</strong> (Newton's method for <em>systems</em> of nonlinear equations), where <code>f'(x)</code> becomes the Jacobian matrix <code>J(X)</code> and dividing by <code>f'(x)</code> becomes multiplying by <code>J<sup>−1</sup>(X)</code>. The fixed-point perspective connects directly to <strong>Topic N4</strong> (Jacobi and Gauss-Seidel iterative linear solvers). And in Feb 2026 Q1(b), Prof. Muka even chained <strong>Topic N5</strong> (fitted polynomial <code>P₂(x)</code>) straight into <strong>Bisection</strong>!</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q5(c) specifically targets Regula-Falsi.</strong> A full-mark Q5(c) solution MUST: (1) rewrite the equation in <code>f(x) = 0</code> form; (2) explicitly compute <code>f(a)</code> and <code>f(b)</code> and state <code>f(a)·f(b) &lt; 0</code> by Bolzano's/IVT theorem; (3) state the exact formula <code>x<sub>n+1</sub> = (a<sub>n</sub>f(b<sub>n</sub>) − b<sub>n</sub>f(a<sub>n</sub>)) / (f(b<sub>n</sub>) − f(a<sub>n</sub>))</code>; (4) show every iteration clearly in a neat table with <code>a<sub>n</sub>, b<sub>n</sub>, f(a<sub>n</sub>), f(b<sub>n</sub>), x<sub>n+1</sub>, f(x<sub>n+1</sub>)</code> and the sign decision; and (5) report final values to <strong>5 s.f. symmetric rounding</strong>. Also be ready to write the 9-step executable Bisection algorithm from memory if asked.</p>`
+      html: `<ul>
+  <li><strong>Exam Q5(c) = Regula-Falsi:</strong> Rewrite as <code>f(x) = 0</code>, show <code>f(a)·f(b) &lt; 0</code> (Bolzano/IVT), state the minus-sign formula, and present iterations in a clean table.</li>
+  <li><strong>Calculator sanity check:</strong> Verify every <code>x<sub>n+1</sub></code> stays strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>, check <code>|f(x<sub>n+1</sub>)|</code> shrinks, and keep calculator in <strong>RAD</strong> mode for trig.</li>
+  <li><strong>5 s.f. rule:</strong> Keep full precision internally (<code>ANS</code>) and report every final iterate to <strong>5 s.f. symmetric rounding</strong>.</li>
+</ul>`
     }
   ],
   qa: [
@@ -12290,67 +12282,35 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `To solve a system of coupled nonlinear equations <code>F(X) = 0</code>, Newton's method replaces every curved equation with its <strong>tangent plane</strong> using the <strong>Jacobian matrix <code>J(X)</code></strong> of first-order partial derivatives, solves the resulting <em>linear</em> system <code>J(X<sub>n</sub>)Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> for the correction vector <code>Y(X<sub>n</sub>)</code>, and updates <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>.`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>In single-variable problems (Topic N2), we solved one equation <code>f(x) = 0</code> for one unknown <code>x</code>. Real engineering and scientific models almost always couple multiple variables nonlinearly: finding where a circle intersects a parabola, balancing nonlinear chemical equilibrium concentrations, solving robotics inverse kinematics, or computing steady-state voltages in a nonlinear circuit.</p>
-<p>You cannot simply "solve the first equation for <code>x₂</code> and substitute" when equations involve products like <code>(1/2)x₁x₂²</code> or transcendental couplings like <code>sin(πx₁x₂) − 2x₂ − x₁ = 0</code>. Multivariate Newton's method generalizes 1D Newton-Raphson (<code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code>) to any dimension <code>d</code>, preserving <strong>quadratic convergence</strong> near simple roots. In PAU-SEN 317, this single topic is the entire <strong>Optional Exam Q3</strong> (computing <code>X₁, X₂</code> and evaluating <code>J(X)</code> at a given point), and it was heavily tested in Feb 2026 Q5, CA 2 (Q3, Q14, Q15), and CA 1 Option B (Q4, Q6).</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Picture standing on a foggy mountain landscape trying to find the exact spot <code>(x₁, x₂)</code> where two winding ground-level contours cross simultaneously: elevation <code>f₁(x₁, x₂) = 0</code> (sea level) AND temperature <code>f₂(x₁, x₂) = 0</code> (freezing point). You cannot see the whole map from where you stand at <code>X₀</code>, so you measure:</p>
-<ul>
-  <li>How far off zero you currently are in both readings: the residual vector <code>F(X₀) = [f₁(X₀), f₂(X₀)]<sup>T</sup></code>.</li>
-  <li>How steeply each reading changes if you step East (<code>∂/∂x₁</code>) or North (<code>∂/∂x₂</code>): that 2×2 slope grid is the <strong>Jacobian matrix <code>J(X₀)</code></strong>.</li>
-</ul>
-<p>Assuming both surfaces stay locally flat planes, you compute the exact step <code>−Y(X₀)</code> where both flat planes hit zero simultaneously, walk to <code>X₁ = X₀ − Y(X₀)</code>, re-measure the true slopes, and repeat. Because smooth curved surfaces look very flat near the intersection, two or three steps usually put you right on top of the root!</p>`
+      html: `<strong>Optional Exam Q3 (Full Question) — safe to skip if focusing on Q1, Q2, Q4, Q5!</strong> Compute the 2×2 Jacobian matrix <code>J(X)</code> and two Newton-Raphson iterations (<code>X₁, X₂</code>) for a 2×2 nonlinear system to 5 s.f.`
     },
     {
       kind: 'def',
-      h: 'Core definitions & equations (Lecture Note Sec. 10.0, Eq. 10.1 – 10.3)',
-      html: `<p><strong>System of Nonlinear Equations (Eq. 10.1):</strong> <code>F(X) = 0</code>, where <code>X = [x₁, x₂, …, x<sub>d</sub>]<sup>T</sup> ∈ ℝ<sup>d</sup></code> and <code>F(X) = [f₁(X), f₂(X), …, f<sub>d</sub>(X)]<sup>T</sup> ∈ ℝ<sup>d</sup></code>. When <code>d = 1</code>, this reduces to <code>f(x) = 0</code>.</p>
-<p><strong>Jacobian Matrix <code>J(X)</code> (Eq. 10.3):</strong> The <code>d × d</code> matrix of all first-order partial derivatives whose <code>(i, j)</code> entry is <code>∂f<sub>i</sub> / ∂x<sub>j</sub></code> (Row <code>i</code> differentiates function <code>f<sub>i</sub></code> across all variables; Column <code>j</code> differentiates all functions with respect to <code>x<sub>j</sub></code>):</p>
-<div class="diagram">          ┌ ∂f₁/∂x₁   ∂f₁/∂x₂  …  ∂f₁/∂x_d ┐
-J(X)  =   │ ∂f₂/∂x₁   ∂f₂/∂x₂  …  ∂f₂/∂x_d │
-          │    ⋮         ⋮      ⋱     ⋮    │
-          └ ∂f_d/∂x₁  ∂f_d/∂x₂ …  ∂f_d/∂x_d ┘</div>
-<p><strong>Modified Newton-Raphson Method for Systems (Eq. 10.2):</strong></p>
-<p><code>X<sub>n+1</sub> = X<sub>n</sub> − J<sup>−1</sup>(X<sub>n</sub>) F(X<sub>n</sub>)</code>, &nbsp; <code>n = 0, 1, 2, …</code> (requires <code>J(X<sub>n</sub>)</code> to be nonsingular, i.e., <code>det(J(X<sub>n</sub>)) ≠ 0</code>).</p>`
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<p><strong>Homogeneous System (Sec. 10.0 Eq. 10.1):</strong> Rewrite as <code>F(X) = [f₁(x₁, x₂), f₂(x₁, x₂)]<sup>T</sup> = 0</code> (move ALL RHS constants/terms to the LHS).</p>
+<div class="callout"><strong>1. 2×2 Jacobian Matrix <code>J(X)</code> (Eq. 10.3 — Row = function, Column = variable):</strong><br>
+<code>J(x₁, x₂) = [[ ∂f₁/∂x₁, &nbsp; ∂f₁/∂x₂ ], &nbsp; [ ∂f₂/∂x₁, &nbsp; ∂f₂/∂x₂ ]]</code> &nbsp; (requires <code>det(J) ≠ 0</code>)<br><br>
+<strong>2. Prof. Muka's Canonical Iteration (Sec. 10.0):</strong><br>
+Step A — Solve linear system: &nbsp; <code>J(X<sub>n</sub>) Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code><br>
+Step B — Update iterate: &nbsp; <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code> &nbsp; (equivalently <code>X<sub>n</sub> − J<sup>−1</sup>(X<sub>n</sub>)F(X<sub>n</sub>)</code>)<br><br>
+<strong>3. 2×2 Linear Solver Shortcut (<code>J = [[a, b], [c, d]]</code>, <code>F = [f₁, f₂]<sup>T</sup></code>, <code>det = ad − bc</code>):</strong><br>
+<code>y₁ = (d·f₁ − b·f₂) / det</code>, &nbsp;&nbsp; <code>y₂ = (−c·f₁ + a·f₂) / det</code></div>
+<p><strong>Symbols:</strong> <code>X<sub>n</sub> = [x₁<sup>(n)</sup>, x₂<sup>(n)</sup>]<sup>T</sup></code> = current iterate; <code>F(X<sub>n</sub>)</code> = residual vector; <code>Y(X<sub>n</sub>) = [y₁, y₂]<sup>T</sup></code> = correction vector subtracted from <code>X<sub>n</sub></code>.</p>`
     },
     {
-      h: 'How it works: Prof. Muka\'s 3-step solve-without-inverting procedure & 2×2 shortcut',
-      html: `<p>Notice how Prof. Muka avoids explicitly inverting <code>J(X<sub>n</sub>)</code> in Lecture Note Sec. 10.0 (equations (a), (b), (c)):</p>
-<div class="callout"><strong>Prof. Muka's Canonical Iteration Form (Sec. 10.0):</strong><br>
-Define the correction vector &nbsp; <code>Y(X<sub>n</sub>) = J<sup>−1</sup>(X<sub>n</sub>) F(X<sub>n</sub>)</code> &nbsp; (a)<br>
-1. <strong>Solve the linear system:</strong> &nbsp; <code>J(X<sub>n</sub>) Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> &nbsp; (c)<br>
-2. <strong>Update the iterate:</strong> &nbsp; <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code> &nbsp; (b)</div>
-<p><strong>Why solve <code>J(X<sub>n</sub>)Y = F(X<sub>n</sub>)</code> instead of inverting <code>J</code>?</strong> For large systems (<code>d ≥ 3</code>), solving a linear system is far cheaper and numerically more accurate than computing <code>J<sup>−1</sup></code>. For the <strong>2×2 exam case</strong> (<code>d = 2</code>), solving directly by elimination/substitution OR using the 2×2 inverse formula takes under 30 seconds!</p>
-<h4>Step-by-step recipe for Exam Q3 (2×2 Nonlinear System)</h4>
-<ol class="steps">
-  <li><strong>Rewrite BOTH equations in homogeneous form <code>f₁(x₁, x₂) = 0</code> and <code>f₂(x₁, x₂) = 0</code>:</strong> Move every constant or right-hand-side term to the left! For example, <code>x₁(1 − x₁) + 4x₂ = 12</code> MUST become <code>f₁ = x₁ − x₁² + 4x₂ − 12 = 0</code> (otherwise <code>F(X)</code> will have the wrong sign!).</li>
-  <li><strong>Derive the symbolic 2×2 Jacobian <code>J(X)</code>:</strong>
-    <div class="diagram">J(x₁, x₂) = ┌ ∂f₁/∂x₁   ∂f₁/∂x₂ ┐   ← Row 1 is ALWAYS f₁!
-            └ ∂f₂/∂x₁   ∂f₂/∂x₂ ┘   ← Row 2 is ALWAYS f₂!</div>
-    Double-check that you did NOT transpose rows and columns (Prof. Muka specifically puts the transposed matrix as a trap distractor in MCQs like CA1 Option B Q6 and CA2 Q3!).</li>
-  <li><strong>At iteration <code>n = 0</code> (using <code>X₀</code>):</strong>
-    <ul>
-      <li>Evaluate <code>F(X₀) = [f₁(X₀), f₂(X₀)]<sup>T</sup></code>.</li>
-      <li>Evaluate <code>J(X₀) = [[a, b], [c, d]]</code> and check <code>det = ad − bc ≠ 0</code>.</li>
-      <li>Solve <code>J(X₀) Y(X₀) = F(X₀)</code> using either direct substitution (super fast when an entry is 0!) or the 2×2 inverse shortcut:
-        <div class="callout">If <code>J = [[a, b], [c, d]]</code> and <code>F = [f₁, f₂]<sup>T</sup></code>, then <code>det = ad − bc</code> and:<br>
-        <code>y₁ = (d·f₁ − b·f₂) / (ad − bc)</code>, &nbsp;&nbsp; <code>y₂ = (−c·f₁ + a·f₂) / (ad − bc)</code>.</div>
-      </li>
-      <li>Update: <code>X₁ = X₀ − Y(X₀)</code> (SUBTRACT <code>Y</code>! Watch the sign!).</li>
-    </ul>
-  </li>
-  <li><strong>At iteration <code>n = 1</code> (using <code>X₁</code>):</strong> Re-evaluate BOTH <code>F(X₁)</code> and <code>J(X₁)</code> at the new point <code>X₁</code>, solve <code>J(X₁) Y(X₁) = F(X₁)</code>, and update <code>X₂ = X₁ − Y(X₁)</code>. Report to <strong>5 s.f. symmetric rounding</strong>.</li>
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Rewrite BOTH equations as <code>f₁ = 0</code> and <code>f₂ = 0</code>:</strong> Move every RHS constant to the left (e.g. <code>= 12</code> → <code>− 12 = 0</code>). Set calculator to <strong>RAD</strong> mode if trig appears.</li>
+  <li><strong>Compute all 4 partial derivatives and assemble <code>J(X)</code>:</strong> Row 1 = partials of <code>f₁</code> w.r.t. <code>x₁, x₂</code>; Row 2 = partials of <code>f₂</code> w.r.t. <code>x₁, x₂</code>. Never transpose!</li>
+  <li><strong>Iteration 1 (<code>n = 0</code> at <code>X₀</code>):</strong> Evaluate <code>F(X₀)</code> and <code>J(X₀)</code>. Check <code>det = ad − bc ≠ 0</code>. Solve <code>J(X₀)Y(X₀) = F(X₀)</code> by direct substitution (if a 0 entry appears) or the 2×2 shortcut.</li>
+  <li><strong>Subtract to get <code>X₁</code>:</strong> <code>X₁ = X₀ − Y(X₀)</code> (watch double negatives!).</li>
+  <li><strong>Iteration 2 (<code>n = 1</code> at <code>X₁</code>):</strong> Re-evaluate BOTH <code>F(X₁)</code> and <code>J(X₁)</code> at <code>X₁</code>, solve <code>J(X₁)Y(X₁) = F(X₁)</code>, compute <code>X₂ = X₁ − Y(X₁)</code>, and report to <strong>5 s.f. symmetric rounding</strong>.</li>
 </ol>
 <div class="warn"><span class="tag w">Three Slide/Note Typos in Sec. 10.0 &amp; 3 - System of Nonlinear Equation.pdf</span>
 <ul>
-  <li><strong>Lecture Note Sec. 10.0 problem statement:</strong> Prints <code>(1/2)x₁x₂² + 2x₁ − 5x₂² + 8 = 0</code> (with an accidental square on <code>5x₂²</code>), whereas the very next line in the solution AND Feb 2026 Exam Q5 correctly use <code>− 5x₂</code>.</li>
-  <li><strong>Slide p. 5:</strong> Prints the bottom-right entry of <code>J(x)</code> as <code>df₂/dx₁</code> instead of <code>df₂/dx₂</code> (the actual partial derivatives on p. 6 correctly use <code>df₂/dx₂ = x₁x₂ − 5</code>).</li>
-  <li><strong>Slide p. 9–10:</strong> In <code>F(X₁)</code>, prints <code>4(44/25)²</code> instead of <code>4(2/5)²</code> (though the evaluated fraction <code>884/625</code> is computed from the correct <code>2/5</code>!), and on p. 10 writes <code>X₂ = (−2/5, −44/25) − Y₁</code> with stray minus signs on <code>X₁</code> (though the final sum <code>(0.49589, 1.9834)</code> correctly uses <code>+2/5, +44/25</code>!).</li>
+  <li><strong>Sec. 10.0 problem statement:</strong> Prints <code>− 5x₂²</code> (accidental square), whereas the solution AND Feb 2026 Q5 use <code>− 5x₂</code>.</li>
+  <li><strong>Slide p. 5:</strong> Misprints bottom-right entry of <code>J(x)</code> as <code>df₂/dx₁</code> instead of <code>df₂/dx₂</code> (p. 6 correctly uses <code>df₂/dx₂ = x₁x₂ − 5</code>).</li>
+  <li><strong>Slide p. 9–10:</strong> Prints <code>4(44/25)²</code> instead of <code>4(2/5)²</code> in <code>F(X₁)</code> and stray minus signs on <code>X₁ = (−2/5, −44/25)</code>, though the actual evaluated numbers <code>884/625</code> and <code>(0.49589, 1.9834)</code> use the correct positive values!</li>
 </ul></div>`
     },
     {
@@ -12428,21 +12388,21 @@ Define the correction vector &nbsp; <code>Y(X<sub>n</sub>) = J<sup>−1</sup>(X<
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Transposing the Jacobian matrix!</strong> Row 1 MUST contain the partial derivatives of <code>f₁</code> (<code>∂f₁/∂x₁, ∂f₁/∂x₂</code>), and Row 2 those of <code>f₂</code> (<code>∂f₂/∂x₁, ∂f₂/∂x₂</code>). Putting <code>∂f₂/∂x₁</code> in Row 1 Column 2 is the #1 MCQ trap in Prof. Muka's CAs!</li>
-  <li><strong>Forgetting to move RHS constants to the LHS before evaluating <code>F(X)</code>.</strong> In <code>x₁(1 − x₁) + 4x₂ = 12</code>, <code>f₁(0, 0) = −12</code> (NOT <code>+12</code>!).</li>
-  <li><strong>Sign error between <code>J·Y = F</code> vs <code>J·ΔX = −F</code>.</strong> Prof. Muka defines <code>J(X<sub>n</sub>) Y(X<sub>n</sub>) = +F(X<sub>n</sub>)</code> and then <strong>subtracts</strong> <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>. If you prefer solving <code>J·ΔX = −F</code>, you MUST <strong>add</strong> <code>X<sub>n+1</sub> = X<sub>n</sub> + ΔX</code>. Never mix the two!</li>
-  <li><strong>Forgetting to recompute <code>J(X₁)</code> at iteration 2.</strong> Standard Newton's method updates <em>both</em> <code>F(X<sub>n</sub>)</code> and <code>J(X<sub>n</sub>)</code> at every step — do not reuse <code>J(X₀)</code> at <code>n = 1</code>!</li>
-  <li><strong>Missing the chain rule / product rule in partial derivatives.</strong> When differentiating <code>sin(πx₁x₂)</code> with respect to <code>x₁</code>, treat <code>πx₂</code> as a constant factor: derivative is <code>πx₂ cos(πx₁x₂)</code>. When differentiating <code>(1/2)x₁x₂²</code> w.r.t. <code>x₂</code>, the <code>2</code> cancels <code>1/2</code> leaving <code>x₁x₂</code>.</li>
+  <li><strong>Transposing <code>J(X)</code>:</strong> Row 1 MUST be partials of <code>f₁</code> (<code>∂f₁/∂x₁, ∂f₁/∂x₂</code>); Row 2 MUST be partials of <code>f₂</code>.</li>
+  <li><strong>Forgetting to move RHS constants to LHS:</strong> For <code>x₁(1 − x₁) + 4x₂ = 12</code>, <code>f₁(0, 0) = −12</code> (NOT <code>+12</code>!).</li>
+  <li><strong>Sign error on update:</strong> Solving <code>J·Y = +F</code> requires <strong>subtracting</strong> <code>X<sub>n+1</sub> = X<sub>n</sub> − Y</code> (watch double negatives!).</li>
+  <li><strong>Reusing <code>J(X₀)</code> at iteration 2:</strong> You MUST recompute BOTH <code>F(X₁)</code> and <code>J(X₁)</code> at <code>X₁</code>.</li>
+  <li><strong>Chain/product rule slips:</strong> <code>∂/∂x₁[sin(πx₁x₂)] = πx₂ cos(πx₁x₂)</code> (in <strong>RAD</strong> mode!); <code>∂/∂x₂[(1/2)x₁x₂²] = x₁x₂</code>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Multivariate Newton's method is the direct <code>d</code>-dimensional generalization of 1D Newton-Raphson (<strong>Topic N2</strong>): when <code>d = 1</code>, <code>J(X)</code> is the 1×1 scalar <code>[f'(x)]</code> and <code>X<sub>n+1</sub> = X<sub>n</sub> − J<sup>−1</sup>F</code> collapses straight back to <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code>. Every iteration of Newton's method produces a linear system <code>J(X<sub>n</sub>) Y = F(X<sub>n</sub>)</code>, linking to linear system solvers (<strong>Topic N4</strong>). The Jacobian matrix <code>∂f/∂y</code> also reappears in <strong>Topic N9</strong> when linearizing nonlinear ODE systems (Eq. 7.2) to analyze stability!</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q3 is dedicated exclusively to 2×2 Nonlinear Systems:</strong> (a) compute <code>X₁</code> and <code>X₂</code> using Newton's method from a given <code>X₀</code>, and (b) compute the Jacobian matrix <code>J(X)</code> at a specified point. To guarantee full marks: (1) rewrite both equations as <code>f₁ = 0, f₂ = 0</code>; (2) write out each of the four partial derivatives individually before assembling <code>J(X)</code>; (3) explicitly state Prof. Muka's scheme <code>J(X<sub>n</sub>)Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> and <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>; (4) show the numerical entries of <code>F(X₀), J(X₀), Y(X₀), X₁, F(X₁), J(X₁), Y(X₁), X₂</code> clearly; and (5) round final components cleanly to <strong>5 s.f. symmetric rounding</strong>. Note: if you are fast and accurate with partial derivatives and the 2×2 inverse shortcut, Q3 is one of the fastest optional questions on the entire paper!</p>`
+      html: `<ul>
+  <li><strong>Optional Exam Q3 (skip if doing Q1, Q2, Q4, Q5):</strong> Compute <code>X₁, X₂</code> from <code>X₀</code> and evaluate <code>J(X)</code> at a given point.</li>
+  <li><strong>Full-mark layout:</strong> Rewrite as <code>f₁ = 0, f₂ = 0</code>, list all 4 partials, state <code>J(X<sub>n</sub>)Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> and <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>, and show every numerical vector/matrix clearly.</li>
+  <li><strong>Calculator sanity check &amp; 5 s.f.:</strong> Verify <code>det(J) ≠ 0</code> and check that <code>|F(X₂)|</code> shrinks toward zero; report final components to <strong>5 s.f. symmetric rounding</strong>.</li>
+</ul>`
     }
   ],
   qa: [
@@ -12506,65 +12466,38 @@ Define the correction vector &nbsp; <code>Y(X<sub>n</sub>) = J<sup>−1</sup>(X<
   sections: [
     {
       kind: 'idea',
-      html: `Instead of doing expensive direct elimination on a large linear system <code>Ax = B</code>, <strong>Jacobi</strong> and <strong>Gauss-Seidel</strong> isolate each diagonal variable <code>x<sub>i</sub></code> in its own equation and iterate from an initial guess <code>X<sup>(0)</sup></code>: <strong>Jacobi</strong> computes the entire new vector from old values only, while <strong>Gauss-Seidel</strong> plugs in every newly computed component immediately (usually converging twice as fast!).`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Direct linear solvers like Gaussian elimination take <code>O(n³)</code> operations and fill sparse matrices with non-zeros, consuming massive memory when <code>n</code> reaches tens of thousands (e.g., finite-difference grids, power-grid flows, or Google PageRank). <strong>Iterative methods</strong> start from an initial approximation <code>X<sup>(0)</sup></code> (often the zero vector <code>(0, 0, …, 0)<sup>T</sup></code>) and refine it step by step using only matrix-vector arithmetic, which preserves sparsity and requires far less memory per step. They can also polish an inaccurate solution obtained from a direct method.</p>
-<p>In PAU-SEN 317 (2026/2027 syllabus), Prof. Muka <strong>skipped all direct methods</strong> (Sec. 3.1–3.2: Gaussian elimination, Cramer's rule, matrix inversion) and focused exclusively on <strong>Jacobi and Gauss-Seidel</strong> (Sec. 3.3–3.4). In the confirmed exam blueprint, <strong>Exam Q4(a)</strong> asks you to write down the exact general formulas/structures of Jacobi and Gauss-Seidel, and <strong>Exam Q4(b)</strong> asks you to solve a 3×3 linear system iteratively using Jacobi's method!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose three friends — Ada (<code>x₁</code>), Bola (<code>x₂</code>), and Chidi (<code>x₃</code>) — each have a rule for adjusting their thermostat based on the other two rooms' temperatures:</p>
-<ul>
-  <li><strong>Jacobi (synchronized snapshot):</strong> At the top of every minute, all three read the <em>old</em> temperatures posted on the hallway board, compute their new settings independently in parallel, and only update the board together once all three are done.</li>
-  <li><strong>Gauss-Seidel (live update):</strong> Ada computes her new temperature and writes it on the board immediately. Bola reads Ada's <em>brand-new</em> value (plus Chidi's old value) and updates immediately. Chidi reads both Ada's and Bola's <em>brand-new</em> values! Because fresh information propagates immediately, Gauss-Seidel usually reaches equilibrium in roughly half the rounds.</li>
-</ul>
-<p>And what is <strong>strict diagonal dominance</strong>? It means each person's own room setting carries more weight than the combined influence of their neighbours — guaranteeing the adjustments dampen down smoothly to a unique answer rather than oscillating wildly out of control!</p>`
+      html: `<strong>Exam Q4(a) &amp; Q4(b) Focus:</strong> Memorize the exact general formulas for <strong>Jacobi</strong> and <strong>Gauss-Seidel</strong> (<code>Q4a</code>), then solve a 3×3 linear system iteratively using <strong>Jacobi's method</strong> (<code>Q4b</code>) to 5 s.f.`
     },
     {
       kind: 'def',
-      h: 'Exact Prof. Muka formulas & convergence definitions (Lecture Note Sec. 3.3 – 3.4)',
-      html: `<p>Consider the <code>n × n</code> linear system <code>Ax = B</code> with nonzero diagonal entries <code>a<sub>ii</sub> ≠ 0</code> for all <code>i = 1, 2, …, n</code>. Solving the <code>i</code>-th equation for <code>x<sub>i</sub></code> yields the fixed-point form <code>x<sub>i</sub> = (1/a<sub>ii</sub>)(b<sub>i</sub> − ∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub>)</code> (Eq. 3.41).</p>
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<p>For the <code>n × n</code> linear system <code>Ax = B</code> with nonzero diagonals <code>a<sub>ii</sub> ≠ 0</code> (<code>i = 1, 2, …, n</code>; iteration index <code>k = 0, 1, 2, …</code>):</p>
 <div class="callout"><strong>1. Jacobi's Iterative Formula (Eq. 3.42 — MEMORIZE VERBATIM FOR Q4a!):</strong><br>
-<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code><br><br>
+<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code><br>
+<em>Uses ONLY old values <code>x<sub>j</sub><sup>(k)</sup></code> from the previous iteration.</em><br><br>
 <strong>2. Gauss-Seidel's Iterative Formula (Eq. 3.46 — MEMORIZE VERBATIM FOR Q4a!):</strong><br>
-<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1</sub><sup>i−1</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k+1)</sup> − ∑<sub>j=i+1</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code></div>
-<p><strong>Matrix Splitting <code>A = D + L + U</code>:</strong> Split coefficient matrix <code>A</code> into its diagonal matrix <code>D</code>, strictly lower-triangular matrix <code>L</code>, and strictly upper-triangular matrix <code>U</code>:</p>
-<ul>
-  <li><strong>Jacobi matrix form (Eq. 3.45):</strong> <code>X<sup>(k+1)</sup> = −D<sup>−1</sup>(L + U) X<sup>(k)</sup> + D<sup>−1</sup> B = Q<sub>J</sub> X<sup>(k)</sup> + C<sub>J</sub></code>.</li>
-  <li><strong>Gauss-Seidel matrix form (Eq. 3.50):</strong> <code>X<sup>(k+1)</sup> = −(D + L)<sup>−1</sup> U X<sup>(k)</sup> + (D + L)<sup>−1</sup> B = Q<sub>GS</sub> X<sup>(k)</sup> + C<sub>GS</sub></code>.</li>
-</ul>
-<p><strong>Stationary Iterative Convergence Theorem (Sec. 3.4 Theorem 1):</strong> A stationary iterative method <code>X<sup>(k+1)</sup> = Q X<sup>(k)</sup> + C</code> converges for an arbitrary initial guess <code>X<sup>(0)</sup></code> <strong>if and only if</strong> the spectral radius <code>ρ(Q) &lt; 1</code> (where <code>ρ(Q) = max<sub>i</sub> |λ<sub>i</sub>(Q)|</code>). A practical sufficient condition is <code>‖Q‖ &lt; 1</code> for any consistent matrix norm.</p>
-<p><strong>Strict Diagonal Dominance (Sec. 3.4 Eq. 3.61):</strong> Matrix <code>A = (a<sub>ij</sub>)</code> is <strong>strictly diagonally dominant</strong> if for every row <code>i = 1, 2, …, n</code>:</p>
-<div class="callout"><code>|a<sub>ii</sub>| &gt; ∑<sub>j=1, j≠i</sub><sup>n</sup> |a<sub>ij</sub>|</code> &nbsp; (i.e., magnitude of diagonal entry strictly exceeds the sum of magnitudes of all other entries in that row).</div>
-<p>Strict diagonal dominance implies <code>‖Q<sub>J</sub>‖<sub>∞</sub> = max<sub>i</sub> (∑<sub>j≠i</sub> |a<sub>ij</sub>| / |a<sub>ii</sub>|) &lt; 1</code>, which <strong>guarantees convergence of BOTH Jacobi and Gauss-Seidel</strong> for any starting vector <code>X<sup>(0)</sup></code>!</p>`
+<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1</sub><sup>i−1</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k+1)</sup> − ∑<sub>j=i+1</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code><br>
+<em>Plugs in brand-new values <code>x₁<sup>(k+1)</sup>, …, x<sub>i−1</sub><sup>(k+1)</sup></code> immediately within the same iteration.</em></div>
+<p><strong>Strict Diagonal Dominance (<code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>):</strong> Guarantees Jacobi/GS settles to the answer. If a question says <em>"do not swap rows"</em>, just plug and chug!</p>`
     },
     {
-      h: 'How it works: checking diagonal dominance, row rearrangement & comparing Jacobi vs Gauss-Seidel',
-      html: `<h4>1. The Row Rearrangement Rule (and when NOT to swap!)</h4>
-<p>Before iterating, check every row for strict diagonal dominance <code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>:</p>
-<ul>
-  <li><strong>If the system is NOT diagonally dominant, can you reorder the equations?</strong> Swapping two entire rows (equations) does NOT change the solution of <code>Ax = B</code>, and often turns a diverging system into a strictly diagonally dominant one! Example from Lecture Note Sec. 3.3.2 Ex. 1:
-    <br>Original: <code>x₁ + 9x₂ − 2x₃ = 36</code>; <code>2x₁ − x₂ + 8x₃ = 121</code>; <code>6x₁ + x₂ + x₃ = 107</code> (diagonals 1, −1, 1 — diverges!).
-    <br>Rearranged (put Row 3 first, Row 1 second, Row 2 third):
-    <br>Row 1: <code><strong>6</strong>x₁ + x₂ + x₃ = 107</code> (<code>|6| &gt; |1| + |1| = 2</code> ✓)
-    <br>Row 2: <code>x₁ + <strong>9</strong>x₂ − 2x₃ = 36</code> (<code>|9| &gt; |1| + |−2| = 3</code> ✓)
-    <br>Row 3: <code>2x₁ − x₂ + <strong>8</strong>x₃ = 121</code> (<code>|8| &gt; |2| + |−1| = 3</code> ✓) → converges rapidly to <code>(15, 5, 12)</code>!</li>
-  <li><strong>CRITICAL EXAM EXCEPTION:</strong> If the exam or CA explicitly writes <em>"Do not swap any of the rows"</em> (like <strong>CA 1 2025/2026</strong> and <strong>Tutorial Q3–Q4</strong>!), OBEY THE INSTRUCTION! Perform the exact requested iterations on the equations in their given order even if the numbers diverge!</li>
-</ul>
-
-<h4>2. Visual Data-Flow Difference: Jacobi vs Gauss-Seidel (3×3 System)</h4>
-<div class="diagram">Given isolated equations:
-  x₁ = (b₁ − a₁₂ x₂ − a₁₃ x₃) / a₁₁
-  x₂ = (b₂ − a₂₁ x₁ − a₂₃ x₃) / a₂₂
-  x₃ = (b₃ − a₃₁ x₁ − a₃₂ x₂) / a₃₃
-
-JACOBI (Iteration k+1):                   GAUSS-SEIDEL (Iteration k+1):
-  x₁^(k+1) uses (x₂^(k),  x₃^(k))           x₁^(k+1) uses (x₂^(k),   x₃^(k))
-  x₂^(k+1) uses (x₁^(k),  x₃^(k))           x₂^(k+1) uses (x₁^(k+1), x₃^(k))   ← NEW x₁!
-  x₃^(k+1) uses (x₁^(k),  x₂^(k))           x₃^(k+1) uses (x₁^(k+1), x₂^(k+1)) ← NEW x₁, x₂!</div>
-<p><strong>Speed comparison (Sec. 3.3.2):</strong> When Gauss-Seidel converges, it typically converges roughly <strong>twice as fast</strong> as Jacobi. However, as Prof. Muka explicitly warns in Sec. 3.3.2, <em>"occasions arise where Gauss-Seidel diverges while Jacobi converges"</em> (and vice versa) when a matrix is NOT strictly diagonally dominant — so strict diagonal dominance is a <em>sufficient</em> condition, not a necessary one.</p>`
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Check Strict Diagonal Dominance (<code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>):</strong> If a row fails AND swapping is NOT forbidden, reorder the rows so the largest-magnitude coefficient in each equation sits on the diagonal. If told <em>"do not swap rows"</em>, keep the given order and iterate anyway!</li>
+  <li><strong>Isolate each diagonal variable (<code>x₁, x₂, x₃</code>):</strong> Move the other terms to the RHS and divide every term by <code>a<sub>ii</sub></code> (watch negative diagonals: <code>−3x₃ = 6 − x₁ + 2x₂ ⇒ x₃ = (x₁ − 2x₂ − 6) / 3</code>).</li>
+  <li><strong>Write Row <code>k = 0</code> = <code>X<sup>(0)</sup></code></strong> (usually <code>(0, 0, 0)<sup>T</sup></code> unless another starting vector is given).</li>
+  <li><strong>Fill each iteration row <code>k + 1</code> carefully:</strong>
+    <ul>
+      <li><strong>Jacobi (<code>Q4b</code>):</strong> Plug ONLY numbers from the <strong>previous row <code>k</code></strong> into all three equations — never plug a freshly computed <code>x₁<sup>(k+1)</sup></code> into <code>x₂<sup>(k+1)</sup></code>!</li>
+      <li><strong>Gauss-Seidel:</strong> Compute <code>x₁<sup>(k+1)</sup></code> from row <code>k</code>; plug the NEW <code>x₁<sup>(k+1)</sup></code> into <code>x₂<sup>(k+1)</sup></code>; plug BOTH NEW <code>x₁<sup>(k+1)</sup>, x₂<sup>(k+1)</sup></code> into <code>x₃<sup>(k+1)</sup></code>.</li>
+    </ul>
+  </li>
+  <li><strong>Keep full digits internally on your calculator</strong>, report every table entry to <strong>5 s.f. symmetric rounding</strong>, and if asked for relative error compute <code>E<sub>r</sub>(x<sub>i</sub>) = |x<sub>i</sub> − x<sub>i</sub>*| / |x<sub>i</sub>|</code>.</li>
+</ol>
+<div class="diagram">JACOBI (Iter k+1):                     GAUSS-SEIDEL (Iter k+1):
+  x₁^(k+1) uses (x₂^(k),  x₃^(k))       x₁^(k+1) uses (x₂^(k),   x₃^(k))
+  x₂^(k+1) uses (x₁^(k),  x₃^(k))       x₂^(k+1) uses (x₁^(k+1), x₃^(k))   ← NEW x₁!
+  x₃^(k+1) uses (x₁^(k),  x₂^(k))       x₃^(k+1) uses (x₁^(k+1), x₂^(k+1)) ← NEW x₁, x₂!</div>`
     },
     {
       h: 'Worked example 1 (convergent SDD system — Lecture Note Sec. 3.3.2 Ex. 2): Jacobi vs Gauss-Seidel side-by-side',
@@ -12637,24 +12570,20 @@ JACOBI (Iteration k+1):                   GAUSS-SEIDEL (Iteration k+1):
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Mixing up the summation indices in Q4(a) formulas!</strong> In <strong>Jacobi</strong>, there is ONE sum: <code>∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup></code> (do NOT omit <code>j ≠ i</code>!). In <strong>Gauss-Seidel</strong>, there are TWO sums: <code>∑<sub>j=1</sub><sup>i−1</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k+1)</sup></code> (new iterate!) and <code>∑<sub>j=i+1</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup></code> (old iterate!). CA1 Q14 literally tests whether you notice the superscripts <code>(k+1)</code> vs <code>(k)</code> being swapped in option (c)!</li>
-  <li><strong>Accidentally doing Gauss-Seidel when Q4(b) asks for Jacobi!</strong> Under exam stress it is very easy to plug your freshly computed <code>x₁<sup>(1)</sup></code> into <code>x₂<sup>(1)</sup></code>. For Jacobi, draw a bold horizontal line between iterations and ONLY read inputs from the row ABOVE the line!</li>
-  <li><strong>Sign flip when moving terms to the RHS or dividing by a negative diagonal <code>a<sub>ii</sub></code>.</strong> For <code>x₁ − 2x₂ − 3x₃ = 6</code>, write <code>−3x₃ = 6 − x₁ + 2x₂</code> first, then divide every term by <code>−3</code> to get <code>x₃ = (−6 + x₁ − 2x₂)/3</code>.</li>
-  <li><strong>Swapping rows when told "Do not swap rows", OR forgetting to swap rows when diagonal dominance fails and no restriction is given.</strong> Always read the prompt carefully!</li>
-  <li><strong>Forgetting the absolute value on negative exact solutions in <code>E<sub>r</sub></code>.</strong> In Feb 2025 Q3(c), <code>x₃ = −5</code>, so <code>|x₃| = +5</code> — relative error is ALWAYS non-negative!</li>
+  <li><strong>Mixing up Q4(a) indices &amp; superscripts:</strong> Jacobi has ONE sum with <code>j ≠ i</code> and <code>x<sub>j</sub><sup>(k)</sup></code>; Gauss-Seidel has TWO sums — <code>j = 1..i−1</code> uses <code>(k+1)</code>, <code>j = i+1..n</code> uses <code>(k)</code>!</li>
+  <li><strong>Accidentally doing Gauss-Seidel when Q4(b) asks for Jacobi:</strong> Draw a line between rows in your table and ONLY read inputs from row <code>k</code> above the line!</li>
+  <li><strong>Sign flip on negative diagonal <code>a<sub>ii</sub></code>:</strong> For <code>x₁ − 2x₂ − 3x₃ = 6</code>, write <code>−3x₃ = 6 − x₁ + 2x₂</code> first, then divide by <code>−3</code> → <code>(x₁ − 2x₂ − 6) / 3</code>.</li>
+  <li><strong>Ignoring "Do not swap rows":</strong> Always follow the prompt — only reorder rows if diagonal dominance fails AND swapping is allowed.</li>
+  <li><strong>Dropping absolute value in <code>E<sub>r</sub></code>:</strong> When exact <code>x₃ = −5</code>, divide by <code>|−5| = +5</code> so <code>E<sub>r</sub> ≥ 0</code>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Jacobi and Gauss-Seidel are multivariate <strong>fixed-point iterations</strong> (linking back to Topic N2). Computing component-wise <code>E<sub>a</sub></code> and <code>E<sub>r</sub></code> directly reinforces <strong>Topic N1</strong>. Together with <strong>Lagrange Interpolation (Topic N6)</strong>, Jacobi and Gauss-Seidel form <strong>Optional Exam Q4</strong> — one of the most mechanical, high-scoring optional questions on the exam paper.</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q4(a) &amp; Q4(b) blueprint:</strong></p>
-<ul>
-  <li><strong>Q4(a):</strong> Write the exact component-wise summation formulas for BOTH Jacobi and Gauss-Seidel (include the index ranges <code>i = 1, 2, …, n</code>, <code>k = 0, 1, 2, …</code>, and state <code>a<sub>ii</sub> ≠ 0</code>). Bonus safety: also note the matrix forms <code>X<sup>(k+1)</sup> = −D<sup>−1</sup>(L+U)X<sup>(k)</sup> + D<sup>−1</sup>B</code> and <code>X<sup>(k+1)</sup> = −(D+L)<sup>−1</sup>UX<sup>(k)</sup> + (D+L)<sup>−1</sup>B</code>.</li>
-  <li><strong>Q4(b):</strong> Solve the given 3×3 system using Jacobi's method for the requested number of iterations. Check strict diagonal dominance first (rearrange rows only if needed AND not forbidden), write the three isolated equations clearly, show every substitution in a clean table, and round all reported values to <strong>5 s.f. symmetric rounding</strong>.</li>
+      html: `<ul>
+  <li><strong>Exam Q4(a):</strong> Write the exact component-wise formulas for BOTH Jacobi and Gauss-Seidel (include <code>a<sub>ii</sub> ≠ 0</code>, <code>i = 1, 2, …, n</code>, <code>k = 0, 1, 2, …</code>).</li>
+  <li><strong>Exam Q4(b):</strong> Solve the 3×3 system via <strong>Jacobi's method</strong> — check diagonal dominance (obey any "do not swap" note), isolate <code>x₁, x₂, x₃</code>, and show every substitution cleanly in a table.</li>
+  <li><strong>Calculator sanity check &amp; 5 s.f.:</strong> Plug your final vector back into <code>Ax</code> to verify it approaches <code>B</code> (if SDD); report all values to <strong>5 s.f. symmetric rounding</strong>.</li>
 </ul>`
     }
   ],
@@ -12728,77 +12657,36 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `Real experimental data contains noise, so forcing a curve to hit every noisy dot creates wild wiggles; instead, the <strong>Method of Least Squares</strong> finds the unique smooth model minimizing the sum of squared vertical residuals <code>E = ∑(y<sub>i</sub> − ŷ<sub>i</sub>)²</code>, and for an <strong>exponential curve <code>y = ab<sup>x</sup></code></strong> you linearize first via <code>log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b</code>, solve the 2×2 normal equations for <code>A, B</code>, and back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>When engineers or scientists measure paired data <code>(x<sub>i</sub>, y<sub>i</sub>)</code> — such as heights vs weights, radioactive decay over time, or software latency vs load — plotting the points on graph paper reveals an overall trend rather than an exact mathematical curve. Many smooth hand-drawn curves could pass near the dots, so the graphical fit is subjective and non-unique.</p>
-<p>The <strong>Method of Least Squares</strong> produces the <em>unique</em> parameter values that minimize the total squared vertical distance between observed values <code>y<sub>i</sub></code> and model predictions <code>P(x<sub>i</sub>)</code>. Even better, nonlinear laws like <strong>exponential growth/decay <code>y = ab<sup>x</sup></code></strong> and <strong>power laws <code>y = ax<sup>b</sup></code></strong> can be converted into straight lines using base-10 logarithms, letting us solve simple 2×2 linear normal equations!</p>
-<div class="ok"><strong>COMPULSORY EXAM ALERT (25 Marks):</strong> In Prof. Muka's confirmed 2026/2027 exam blueprint, <strong>Compulsory Question 1(a)</strong> tests <strong>fitting an exponential curve <code>y = ab<sup>x</sup></code></strong> by least squares (linearize via <code>log<sub>10</sub></code>, estimate <code>a</code> and <code>b</code>) and <strong>estimating <code>y</code> at a given <code>x</code></strong>! Mastering this topic guarantees half of your compulsory 25-mark question on exam day.</div>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Imagine stretching a rigid wooden ruler across a scatter of nails hammered into a wall, with a tiny elastic rubber band connecting each nail vertically to the ruler. The ruler naturally settles at the exact height and tilt that minimizes the total stored elastic energy — and by Hooke's law, elastic energy is proportional to <strong>distance squared</strong>! Squaring the vertical gaps serves two purposes: positive and negative errors never cancel each other out, and large outliers pull much harder than tiny noise. For an exponential curve <code>y = ab<sup>x</sup></code>, taking <code>log<sub>10</sub> y</code> is like printing the graph on semi-log paper so the exponential curve straightens into a line that the ruler can fit cleanly!</p>`
+      html: `<strong>Solves Compulsory Exam Q1(a) (~12–13 marks):</strong> fit an <strong>exponential curve <code>y = ab<sup>x</sup></code></strong> to data by least squares (linearize with <code>log<sub>10</sub></code>, solve the 2×2 normal equations, back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>) and estimate <code>y</code> at a given <code>x*</code>.`
     },
     {
       kind: 'def',
-      h: 'Core definitions & normal equations (Lecture Note Sec. 4.1 – 4.5)',
-      html: `<p><strong>Approximation Theory (Sec. 4.1):</strong> Encompasses two problems: (1) approximating a known complicated function by a simpler one (like a polynomial), and (2) fitting the best function in a chosen class to discrete experimental data.</p>
-<p><strong>Empirical Equation (Sec. 4.2):</strong> An equation <code>y = f(x)</code> expressing the mathematical relationship connecting measured experimental quantities <code>(x<sub>i</sub>, y<sub>i</sub>)</code>.</p>
-<p><strong>Three Methods of Curve Fitting (Sec. 4.2 — tested in CA1 2024 Q11!):</strong> (1) The Graphical Method, (2) The Method of Group Averages, and (3) <strong>The Method of Least Squares</strong> (the only one giving a unique set of constants).</p>
-<p><strong>Discrete Least Squares Criterion (Sec. 4.3 Eq. 4.1):</strong> Choose parameters <code>a₀, a₁, …, a<sub>n</sub></code> (with <code>n &lt; m − 1</code>) to minimize the total squared residual error <code>E = ∑<sub>i=1</sub><sup>m</sup> [y<sub>i</sub> − P<sub>n</sub>(x<sub>i</sub>)]²</code> by setting <code>∂E/∂a<sub>j</sub> = 0</code> for every <code>j = 0, 1, …, n</code>. This generates <code>n + 1</code> linear <strong>Normal Equations</strong>, which have a unique solution whenever the <code>x<sub>i</sub></code> are distinct.</p>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>PRIMARY — Exponential Fit <code>y = ab<sup>x</sup></code> (Compulsory Q1a):</strong><br>
+Linearize: <code>log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b</code> &nbsp;⇒&nbsp; <code>Y = A + Bx</code><br>
+Symbols: <code>Y = log<sub>10</sub> y</code> (log <code>y</code> ONLY, NOT <code>x</code>), <code>A = log<sub>10</sub> a</code>, <code>B = log<sub>10</sub> b</code>, <code>n</code> = number of data pairs.<br>
+<strong>2×2 Normal Equations:</strong><br>
+<code>n A + (∑ x) B = ∑ Y</code><br>
+<code>(∑ x) A + (∑ x²) B = ∑ xY</code><br>
+<strong>Closed Form:</strong> <code>B = [n(∑ xY) − (∑ x)(∑ Y)] / [n(∑ x²) − (∑ x)²]</code>, &nbsp; <code>A = [∑ Y − B(∑ x)] / n</code><br>
+<strong>Back-Transform:</strong> <code>a = 10<sup>A</sup></code>, &nbsp; <code>b = 10<sup>B</sup></code> &nbsp;⇒&nbsp; <code>y = a · b<sup>x</sup></code></div>
+<p><strong>Reference (other least-squares forms):</strong></p>
+<ul>
+  <li><strong>Linear <code>y = a₀ + a₁x</code>:</strong> <code>m a₀ + (∑x)a₁ = ∑y</code>; <code>(∑x)a₀ + (∑x²)a₁ = ∑xy</code> → <code>a₁ = [m∑xy − (∑x)(∑y)] / [m∑x² − (∑x)²]</code>, <code>a₀ = [∑y − a₁∑x]/m</code>.</li>
+  <li><strong>Quadratic <code>P₂(x) = a₀ + a₁x + a₂x²</code>:</strong> 3×3 normal eqs with rows <code>[m, ∑x, ∑x² | ∑y]</code>, <code>[∑x, ∑x², ∑x³ | ∑xy]</code>, <code>[∑x², ∑x³, ∑x⁴ | ∑x²y]</code>.</li>
+  <li><strong>Power <code>y = ax<sup>b</sup></code>:</strong> log BOTH sides → <code>Y = A + bX</code> (<code>X = log<sub>10</sub> x, Y = log<sub>10</sub> y, A = log<sub>10</sub> a</code>); solve 2×2 for <code>A, b</code>; back-transform ONLY <code>a = 10<sup>A</sup></code> (<code>b</code> stays as-is).</li>
+</ul>`
     },
     {
-      h: 'How it works: all four discrete least-squares models & exact exam recipes',
-      html: `<h4>1. Straight Line <code>P₁(x) = a₀ + a₁x</code> (Sec. 4.3 — Feb 2025 Q1c &amp; CA1 2024 Q1, Q6)</h4>
-<p>Setting <code>∂E/∂a₀ = 0</code> and <code>∂E/∂a₁ = 0</code> yields the 2×2 normal equations (for <code>m</code> data points):</p>
-<div class="callout"><code>m a₀ + (∑ x<sub>i</sub>) a₁ = ∑ y<sub>i</sub></code><br>
-<code>(∑ x<sub>i</sub>) a₀ + (∑ x<sub>i</sub>²) a₁ = ∑ x<sub>i</sub>y<sub>i</sub></code><br><br>
-<strong>Closed-Form Formulas (MEMORIZE FOR MCQs!):</strong><br>
-<code>a₀ = [ (∑ x<sub>i</sub>²)(∑ y<sub>i</sub>) − (∑ x<sub>i</sub>y<sub>i</sub>)(∑ x<sub>i</sub>) ] / [ m(∑ x<sub>i</sub>²) − (∑ x<sub>i</sub>)² ]</code><br>
-<code>a₁ = [ m(∑ x<sub>i</sub>y<sub>i</sub>) − (∑ x<sub>i</sub>)(∑ y<sub>i</sub>) ] / [ m(∑ x<sub>i</sub>²) − (∑ x<sub>i</sub>)² ]</code></div>
-
-<h4>2. Degree-2 Parabola <code>P₂(x) = a₀ + a₁x + a₂x²</code> (Sec. 4.3 — Feb 2026 Q1a &amp; CA2 Table 1)</h4>
-<p>Setting <code>∂E/∂a₀ = ∂E/∂a₁ = ∂E/∂a₂ = 0</code> yields the 3×3 normal equations:</p>
-<div class="callout"><code>m a₀ + (∑ x<sub>i</sub>) a₁ + (∑ x<sub>i</sub>²) a₂ = ∑ y<sub>i</sub></code><br>
-<code>(∑ x<sub>i</sub>) a₀ + (∑ x<sub>i</sub>²) a₁ + (∑ x<sub>i</sub>³) a₂ = ∑ y<sub>i</sub>x<sub>i</sub></code><br>
-<code>(∑ x<sub>i</sub>²) a₀ + (∑ x<sub>i</sub>³) a₁ + (∑ x<sub>i</sub>⁴) a₂ = ∑ y<sub>i</sub>x<sub>i</sub>²</code></div>
-
-<h4>3. Exponential Curve <code>y = a b<sup>x</sup></code> (Sec. 4.4 — COMPULSORY EXAM Q1a STAR!)</h4>
-<p>This is the exact 6-step blueprint you MUST execute cleanly in Exam Q1(a):</p>
-<ol class="steps">
-  <li><strong>Take base-10 logarithm of both sides (Prof. Muka uses <code>log<sub>10</sub></code>!):</strong>
-    <br><code>log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b</code>.</li>
-  <li><strong>Define linearized variables and parameters:</strong>
-    <br>Let <code>Y = log<sub>10</sub> y</code>, <code>A = log<sub>10</sub> a</code>, and <code>B = log<sub>10</sub> b</code> → linear model <code>Y = A + Bx</code>!
-    <br><em>(Note: <code>x</code> is NOT logged! Only <code>y</code> is logged!)</em></li>
-  <li><strong>Build the 5-column summation table:</strong> columns <code>x</code>, <code>y</code>, <code>Y = log<sub>10</sub> y</code>, <code>x²</code>, and <code>xY</code>, plus the bottom <strong>Total (<code>∑</code>)</strong> row for <code>∑x</code>, <code>∑Y</code>, <code>∑x²</code>, <code>∑xY</code>. (Keep at least 5–6 s.f. in every table cell!)</li>
-  <li><strong>Substitute into the 2×2 normal equations:</strong>
-    <div class="callout"><code>n A + (∑ x) B = ∑ Y</code><br>
-    <code>(∑ x) A + (∑ x²) B = ∑ xY</code></div>
-    Solve simultaneously for <code>B</code> and <code>A</code> (via elimination or Cramer's rule).</li>
-  <li><strong>Back-transform to recover <code>a</code> and <code>b</code> (DO NOT STOP AT A AND B!):</strong>
-    <div class="callout"><code>a = 10<sup>A</sup></code>, &nbsp;&nbsp; <code>b = 10<sup>B</sup></code> &nbsp;&nbsp; ⇒ &nbsp;&nbsp; <code>y = a · b<sup>x</sup></code></div>
-    <em>(Side note: if you used natural log <code>ln</code> instead, you would back-transform with <code>e<sup>A</sup>, e<sup>B</sup></code> and get the identical <code>a, b</code> — but use <code>log<sub>10</sub></code> to match Prof. Muka's marking scheme table verbatim!)</em></li>
-  <li><strong>Predict <code>y(x*)</code> at the requested value <code>x*</code>:</strong> Compute <code>y(x*) = a · (b)<sup>x*</sup></code> and round to <strong>5 s.f. symmetric rounding</strong>.</li>
-</ol>
-
-<h4>4. Power Curve <code>y = a x<sup>b</sup></code> (Sec. 4.5 — e.g. <code>ρ v<sup>γ</sup> = k ⇒ ρ = k v<sup>−γ</sup></code>)</h4>
-<p>Take <code>log<sub>10</sub></code> of both sides: <code>log<sub>10</sub> y = log<sub>10</sub> a + b log<sub>10</sub> x</code> → <code>Y = A + bX</code> where <strong>BOTH</strong> <code>X = log<sub>10</sub> x</code> and <code>Y = log<sub>10</sub> y</code> are logged, <code>A = log<sub>10</sub> a</code>, and slope <code>b</code> needs NO back-transformation! Only back-transform <code>a = 10<sup>A</sup></code>.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Model</th><th>Linearized Form</th><th>Transformed Variables</th><th>Back-Transformation</th></tr></thead>
-  <tbody>
-    <tr><td>Straight line <code>y = a₀ + a₁x</code></td><td>Already linear</td><td><code>x, y</code></td><td>None</td></tr>
-    <tr><td><strong>Exponential <code>y = ab<sup>x</sup></code> (Q1a!)</strong></td><td><code>Y = A + Bx</code></td><td><code>x</code> (raw), <code>Y = log<sub>10</sub> y</code></td><td><code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code></td></tr>
-    <tr><td>Power law <code>y = ax<sup>b</sup></code></td><td><code>Y = A + bX</code></td><td><code>X = log<sub>10</sub> x</code>, <code>Y = log<sub>10</sub> y</code></td><td><code>a = 10<sup>A</sup></code> (<code>b</code> directly!)</td></tr>
-  </tbody>
-</table></div>
-<div class="warn"><span class="tag w">Three Major Lecture Note Typos in Sec. 4.3 &amp; 4.5!</span>
-<ul>
-  <li><strong>Sec. 4.5 Exponential Example (<code>y = ab<sup>x</sup></code>, Tutorial Q5):</strong> For <code>y = 2.0</code>, the note misprints <code>log<sub>10</sub>(2.0) = 0.310</code> instead of <code>0.30103</code> (transposed digits <code>01 → 10</code>!), producing <code>a = 3.2814, b = 0.9499</code> instead of the exact 5 s.f. <strong><code>a = 3.2514, b = 0.95042</code></strong>!</li>
-  <li><strong>Sec. 4.3 Quadratic Example (Feb 2026 Q1a &amp; CA2 Table 1):</strong> In row <code>x = 0.15, y = 1.004</code>, the note misprints <code>y<sub>i</sub>x<sub>i</sub> = 1.1506</code> instead of <code>0.1506</code> (+1.0 error!), then prints the column total as <code>3.28901</code>, and then plugs <code>3.82901</code> into equation (2)! That +1.0 error produces <code>P₂(x) = −40.3242x² + 33.025x − 2.90469</code> (used in CA2 MCQs!) instead of the true <strong><code>P₂(x) = 1.0113 − 0.32570x + 1.1473x²</code></strong>.</li>
-  <li><strong>Sec. 4.3 Straight Line Example (<code>x = 1..10</code>):</strong> Row <code>x = 7, y = 10.1</code> prints <code>x<sub>i</sub>y<sub>i</sub> = 70.1</code> instead of <code>70.7</code>, though the column sum <code>572.4</code> uses the correct <code>70.7</code>!</li>
-</ul></div>`
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Write the linearization:</strong> State <code>y = ab<sup>x</sup> ⇒ log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b ⇒ Y = A + Bx</code>, with <code>Y = log<sub>10</sub> y</code>, <code>A = log<sub>10</sub> a</code>, <code>B = log<sub>10</sub> b</code>.</li>
+  <li><strong>Build the 5-column table:</strong> Columns <code>x | y | Y = log<sub>10</sub> y | x² | xY</code>. Keep 5–6 s.f. per cell (watch negative <code>Y</code> when <code>0 &lt; y &lt; 1</code>), then sum bottom row for <code>∑x, ∑Y, ∑x², ∑xY</code>.</li>
+  <li><strong>Plug sums into the 2×2 normal equations:</strong> Write <code>nA + (∑x)B = ∑Y</code> and <code>(∑x)A + (∑x²)B = ∑xY</code>.</li>
+  <li><strong>Solve for <code>B</code> then <code>A</code>:</strong> Punch <code>D = n(∑x²) − (∑x)²</code>, then <code>B = [n(∑xY) − (∑x)(∑Y)] / D</code>, then <code>A = [∑Y − B(∑x)] / n</code>.</li>
+  <li><strong>Back-transform to <code>a</code> and <code>b</code>:</strong> Punch <code>a = 10<sup>A</sup></code> and <code>b = 10<sup>B</sup></code> (5 s.f. symmetric rounding) and write <code>y = a · b<sup>x</sup></code>.</li>
+  <li><strong>Predict <code>y(x*)</code>:</strong> Punch <code>a × (b)<sup>x*</sup></code> and round final answer to <strong>5 s.f.</strong></li>
+</ol>`
     },
     {
       h: 'Worked example 1 (COMPULSORY EXAM Q1a Prototype #1 — Tutorial Q5 / Sec. 4.5): fit y = ab^x and predict y(8)',
@@ -12866,29 +12754,24 @@ addTopics('sen317', [
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Stopping at <code>A</code> and <code>B</code> and forgetting to compute <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>!</strong> You lose the final accuracy &amp; model marks immediately if you report <code>y = 0.51206 (0.022086)<sup>x</sup></code> instead of back-transforming!</li>
-  <li><strong>Mixing up <code>log<sub>10</sub></code> and <code>ln</code>!</strong> If you take <code>ln y</code> in the table, you MUST back-transform with <code>e<sup>A</sup></code> and <code>e<sup>B</sup></code> — NEVER mix <code>ln</code> with <code>10<sup>A</sup></code> or <code>log<sub>10</sub></code> with <code>e<sup>A</sup></code>! Stick to <code>log<sub>10</sub></code> and <code>10<sup>(·)</sup></code> throughout so your table matches Prof. Muka's.</li>
-  <li><strong>Taking the log of <code>x</code> for an exponential curve <code>y = ab<sup>x</sup></code>!</strong> Only take <code>log<sub>10</sub> x</code> for a <em>power</em> curve <code>y = ax<sup>b</sup></code>. For <code>y = ab<sup>x</sup></code>, <code>x</code> stays untouched!</li>
-  <li><strong>Dropping a negative sign on <code>log<sub>10</sub>(y)</code> when <code>0 &lt; y &lt; 1</code>.</strong> In Tutorial Q5, <code>y = 0.97 &lt; 1</code> gives <code>Y = −0.013228</code> (NEGATIVE!), so <code>xY = −0.26457</code> MUST be subtracted from the sum!</li>
-  <li><strong>Confusing <code>∑(x<sub>i</sub>²)</code> with <code>(∑x<sub>i</sub>)²</code>.</strong> In Tutorial Q5, <code>∑x² = 725</code> while <code>(∑x)² = 51² = 2601</code> — totally different numbers!</li>
-  <li><strong>Arithmetic slips in the summation table.</strong> Check every product twice (remember Prof. Muka's own <code>0.15 × 1.004 = 1.1506</code> typo in Sec. 4.3!).</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Curve fitting (<strong>Topic N5</strong>) and polynomial interpolation (<strong>Topic N6</strong>) are the two halves of Approximation Theory (Sec. 4.0) — and together they form <strong>Compulsory Exam Q1 (25 Marks)</strong>! The critical contrast: <em>Least Squares</em> fits a low-degree or exponential trend through many noisy points without necessarily touching any point, whereas <em>Interpolation</em> forces a polynomial to pass <strong>exactly</strong> through every given point. Solving the 2×2 or 3×3 normal equations also uses basic linear system skills connected to <strong>Topic N4</strong>.</p>`
+  <li><strong>Stopping at <code>A, B</code>:</strong> You MUST back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code> before reporting <code>y = ab<sup>x</sup></code>.</li>
+  <li><strong>Mixing <code>log<sub>10</sub></code> and <code>ln</code>:</strong> Stick to <code>log<sub>10</sub></code> and <code>10<sup>(·)</sup></code> throughout to match Prof. Muka's rubric.</li>
+  <li><strong>Logging <code>x</code> in <code>y = ab<sup>x</sup></code>:</strong> Only log <code>y</code>! (Logging both <code>x</code> and <code>y</code> is ONLY for power curve <code>y = ax<sup>b</sup></code>.)</li>
+  <li><strong>Sign &amp; sum errors:</strong> Watch negative <code>Y = log<sub>10</sub> y</code> when <code>0 &lt; y &lt; 1</code>, and never confuse <code>∑(x²)</code> with <code>(∑x)²</code>.</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 4.3 &amp; 4.5)</span>
+<ul>
+  <li><strong>Sec. 4.5 Ex. (Tut Q5):</strong> Misprints <code>log<sub>10</sub>(2.0) = 0.310</code> instead of <code>0.30103</code> → gives <code>a = 3.2814, b = 0.9499</code> instead of true <strong><code>a = 3.2514, b = 0.95042</code></strong>.</li>
+  <li><strong>Sec. 4.3 Quadratic (Feb 2026 Q1a / CA2 Table 1):</strong> Misprints <code>0.15 × 1.004 = 1.1506</code> instead of <code>0.1506</code> (+1.0 error), yielding <code>−40.3242x² + 33.025x − 2.90469</code> instead of true <strong><code>1.0113 − 0.32570x + 1.1473x²</code></strong>.</li>
+  <li><strong>Sec. 4.3 Straight Line:</strong> Row <code>x = 7, y = 10.1</code> prints <code>xy = 70.1</code> instead of <code>70.7</code> (sum <code>572.4</code> used the correct <code>70.7</code>).</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Compulsory Exam Q1(a) Checklist (~12–13 Marks):</strong></p>
-<ol class="steps">
-  <li>Write the exact linearization derivation: <code>y = ab<sup>x</sup> ⇒ log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b ⇒ Y = A + Bx</code>, defining <code>Y, A, B</code> clearly.</li>
-  <li>State the 2×2 normal equations <code>nA + B∑x = ∑Y</code> and <code>A∑x + B∑x² = ∑xY</code>.</li>
-  <li>Present a clean 5-column table (<code>x, y, Y, x², xY</code>) with a bold bottom Total row.</li>
-  <li>Show the algebraic elimination to find <code>A</code> and <code>B</code>, then explicitly write <code>a = 10<sup>A</sup></code> and <code>b = 10<sup>B</sup></code> to <strong>5 s.f. symmetric rounding</strong>, and box the final equation <code>y = a·b<sup>x</sup></code>.</li>
-  <li>For Q1(a)(ii), substitute the requested <code>x</code> value into <code>y = a·b<sup>x</sup></code>, sanity-check that the predicted <code>y</code> looks reasonable compared to neighboring table values, and report to <strong>5 s.f.</strong>!</li>
-</ol>`
+      html: `<p><strong>Compulsory Q1(a) (~12–13 marks):</strong> Show linearization <code>Y = A + Bx</code>, state the 2×2 normal equations, draw the 5-column table (<code>x, y, Y, x², xY</code>) with totals, solve for <code>A, B</code>, back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>, and compute <code>y(x*)</code>.<br>
+<strong>Calculator sanity check:</strong> Plug one table <code>x</code> back into <code>a·b<sup>x</sup></code> — it should land near that row's <code>y</code>, and <code>y(x*)</code> should sit sensibly between neighboring table values.<br>
+<strong>Rounding rule:</strong> Keep 6+ digits in intermediate sums and round <code>a, b, y(x*)</code> to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -12943,71 +12826,40 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `Through any <code>n + 1</code> distinct data points <code>(x₀, y₀), …, (x<sub>n</sub>, y<sub>n</sub>)</code> passes <strong>one unique polynomial <code>P<sub>n</sub>(x)</code> of degree at most <code>n</code></strong> — <strong>Newton's Divided Difference</strong> builds it progressively from a triangular difference table (ideal for adding points), while <strong>Lagrange Interpolation</strong> builds it directly from <code>0/1</code> switch polynomials <code>L<sub>k</sub>(x)</code> (ideal for evaluating at one target <code>x</code>), and BOTH algebraically produce the <em>exact same polynomial</em>!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Suppose you only know a function's values at a few tabulated points — say <code>f(0), f(0.6), f(0.9)</code> — and need to estimate <code>f(0.45)</code> or <code>f(0.045)</code> in between, OR you need a simple polynomial surrogate that you can easily differentiate and integrate (which is literally how Topics N7 and N8 derive their differentiation and integration formulas!). By the <strong>Weierstrass Approximation Theorem</strong>, any continuous function on a closed interval <code>[a, b]</code> can be approximated arbitrarily closely by a polynomial.</p>
-<div class="ok"><strong>DOUBLE EXAM VALUE:</strong> This topic appears in TWO places on the 2026/2027 exam blueprint:
-<ul>
-  <li><strong>Compulsory Question 1(b) (~12 Marks):</strong> Construct <strong>Newton's Divided Difference interpolating polynomial <code>P₂(x)</code></strong> of degree 2 and evaluate <code>P₂(x*)</code>!</li>
-  <li><strong>Optional Question 4(c):</strong> Construct a <strong>Lagrange interpolating polynomial</strong> of degree ≤ 2!</li>
-</ul></div>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose three friends at different street addresses (<code>x₀, x₁, x₂</code>) report three exact heights (<code>y₀, y₁, y₂</code>), and you want the unique smooth parabolic roof passing straight through all three heights:</p>
-<ul>
-  <li><strong>Lagrange Interpolation (three dimmer switches):</strong> Build three special basis curves <code>L₀(x), L₁(x), L₂(x)</code>. Curve <code>L₀</code> equals <code>1</code> at house 0 and <code>0</code> at houses 1 and 2; <code>L₁</code> equals <code>1</code> at house 1 and <code>0</code> at the others; <code>L₂</code> equals <code>1</code> at house 2 and <code>0</code> at the others. Multiply each switch by its house height and add them up: <code>P₂(x) = y₀L₀(x) + y₁L₁(x) + y₂L₂(x)</code>!</li>
-  <li><strong>Newton's Divided Difference (telescoping corrections):</strong> Start with a flat roof at height <code>y₀</code>. Add a tilted line term <code>f[x₀, x₁](x − x₀)</code> so it hits house 1 without disturbing house 0 (since <code>x − x₀ = 0</code> at <code>x₀</code>!). Then add a curved parabola term <code>f[x₀, x₁, x₂](x − x₀)(x − x₁)</code> so it hits house 2 without disturbing houses 0 or 1!</li>
-</ul>`
+      html: `<strong>Solves Compulsory Exam Q1(b) (~12 marks) &amp; Optional Q4(c):</strong> construct the unique degree-2 interpolating polynomial <code>P₂(x)</code> through 3 nodes using <strong>Newton's Divided Difference</strong> (Q1b) or <strong>Lagrange Interpolation</strong> (Q4c), and evaluate <code>P₂(x*)</code>.`
     },
     {
       kind: 'def',
-      h: 'Core theorems & formulas (Lecture Note Sec. 4.6.1 – 4.6.4)',
-      html: `<p><strong>Weierstrass Approximation Theorem (Sec. 4.6.1):</strong> Suppose <code>f</code> is defined and continuous on <code>[a, b]</code>. For every <code>ε &gt; 0</code>, there exists a polynomial <code>P(x)</code> defined on <code>[a, b]</code> such that <code>|f(x) − P(x)| &lt; ε</code> for all <code>x ∈ [a, b]</code>.</p>
-<p><strong>Uniqueness Theorem (Sec. 4.6.2):</strong> If <code>x₀, x₁, …, x<sub>n</sub></code> are <code>n + 1</code> distinct numbers and <code>f</code> is given at these nodes, there exists a <strong>unique</strong> polynomial <code>P<sub>n</sub>(x)</code> of degree at most <code>n</code> such that <code>P<sub>n</sub>(x<sub>k</sub>) = f(x<sub>k</sub>)</code> for all <code>k = 0, 1, …, n</code>.</p>
-<p><strong>Lagrange Interpolating Polynomial (Sec. 4.6.2):</strong></p>
-<div class="callout"><code>P<sub>n</sub>(x) = ∑<sub>k=0</sub><sup>n</sup> f(x<sub>k</sub>) L<sub>n,k</sub>(x)</code>, &nbsp; where &nbsp; <code>L<sub>n,k</sub>(x) = ∏<sub>j=0, j≠k</sub><sup>n</sup> (x − x<sub>j</sub>) / (x<sub>k</sub> − x<sub>j</sub>)</code><br>
-<strong>Degree 2 (3 nodes <code>x₀, x₁, x₂</code> — Exam Q4c!):</strong><br>
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Newton's Divided Difference <code>P₂(x)</code> (Compulsory Q1b — works for equal OR unequal spacing!):</strong><br>
+<code>f[x<sub>i</sub>] = f(x<sub>i</sub>)</code> &nbsp; (zeroth DD = raw function value)<br>
+<code>f[x<sub>i</sub>, x<sub>i+1</sub>] = ( f[x<sub>i+1</sub>] − f[x<sub>i</sub>] ) / ( x<sub>i+1</sub> − x<sub>i</sub> )</code> &nbsp; (1st DD)<br>
+<code>f[x₀, x₁, x₂] = ( f[x₁, x₂] − f[x₀, x₁] ) / ( x₂ − x₀ )</code> &nbsp; (2nd DD — divide by OUTERMOST <code>x₂ − x₀</code>!)<br>
+<code><strong>P₂(x) = f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</strong></code></div>
+<div class="callout"><strong>2. Lagrange Degree-2 Polynomial <code>P₂(x)</code> (Optional Q4c):</strong><br>
 <code>L₀(x) = (x − x₁)(x − x₂) / [(x₀ − x₁)(x₀ − x₂)]</code><br>
 <code>L₁(x) = (x − x₀)(x − x₂) / [(x₁ − x₀)(x₁ − x₂)]</code><br>
 <code>L₂(x) = (x − x₀)(x − x₁) / [(x₂ − x₀)(x₂ − x₁)]</code><br>
-<code>P₂(x) = f(x₀)L₀(x) + f(x₁)L₁(x) + f(x₂)L₂(x)</code> &nbsp; (Sanity check: <code>L₀(x) + L₁(x) + L₂(x) ≡ 1</code> ALWAYS!)</div>
-<p><strong>Newton's Divided Difference Interpolating Polynomial (Sec. 4.6.4 Eq. 4.3 — COMPULSORY Q1b!):</strong></p>
-<div class="callout">Zeroth: &nbsp; <code>f[x<sub>i</sub>] = f(x<sub>i</sub>)</code><br>
-First: &nbsp; <code>f[x<sub>i</sub>, x<sub>i+1</sub>] = ( f[x<sub>i+1</sub>] − f[x<sub>i</sub>] ) / ( x<sub>i+1</sub> − x<sub>i</sub> )</code><br>
-k-th: &nbsp; <code>f[x<sub>i</sub>, …, x<sub>i+k</sub>] = ( f[x<sub>i+1</sub>, …, x<sub>i+k</sub>] − f[x<sub>i</sub>, …, x<sub>i+k−1</sub>] ) / ( x<sub>i+k</sub> − x<sub>i</sub> )</code><br><br>
-<strong>Degree-2 Newton Polynomial (COMPULSORY Q1b!):</strong><br>
-<code>P₂(x) = f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code></div>
-<p><strong>Interpolation Error Formula (Sec. 4.6.3):</strong> <code>f(x) − P<sub>n</sub>(x) = [ f<sup>(n+1)</sup>(ξ(x)) / (n + 1)! ] · (x − x₀)(x − x₁)…(x − x<sub>n</sub>)</code> for some <code>ξ(x)</code> in the smallest interval containing <code>x₀, …, x<sub>n</sub></code> and <code>x</code>.</p>`
+<code><strong>P₂(x) = f(x₀)L₀(x) + f(x₁)L₁(x) + f(x₂)L₂(x)</strong></code> &nbsp; (Mandatory check: <code>L₀ + L₁ + L₂ = 1</code>)</div>
+<p><strong>Interpolation Error Formula (if asked):</strong> <code>f(x) − P<sub>n</sub>(x) = [f<sup>(n+1)</sup>(ξ) / (n + 1)!] · (x − x₀)(x − x₁)…(x − x<sub>n</sub>)</code>. For trig functions (<code>sin, cos, tan</code>), set calculator to <strong>RAD</strong> mode!</p>`
     },
     {
-      h: 'How it works: divided difference table layout, equal-spacing Newton Forward form & Lagrange tricks',
-      html: `<h4>1. Reading the Divided Difference Table (COMPULSORY Q1b!)</h4>
-<p>Always draw the table with columns <code>x<sub>i</sub></code>, <code>f[x<sub>i</sub>]</code>, <code>1st DD</code>, <code>2nd DD</code>. The coefficients of <code>P₂(x)</code> are the <strong>TOP DIAGONAL</strong> (starred below):</p>
-<div class="diagram">  x_i     f[x_i]           1st Divided Diff                      2nd Divided Diff
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<div class="diagram">  x_i     f[x_i]           1st Divided Diff                      2nd Divided Diff
 ─────────────────────────────────────────────────────────────────────────────────────────────────────
   x₀      f[x₀] ★
                            f[x₀,x₁] = (f[x₁]−f[x₀])/(x₁−x₀) ★
   x₁      f[x₁]                                                  f[x₀,x₁,x₂] = (f[x₁,x₂]−f[x₀,x₁])/(x₂−x₀) ★
                            f[x₁,x₂] = (f[x₂]−f[x₁])/(x₂−x₁)
   x₂      f[x₂]
-
-WATCH THE DENOMINATOR IN COLUMN 2: it is (x₂ − x₀), NOT (x₂ − x₁) and NOT (x₁ − x₀)!</div>
-<p><strong>Why is the 2nd divided difference denominator <code>(x₂ − x₀)</code>?</strong> In general, for <code>f[x<sub>i</sub>, …, x<sub>i+k</sub>]</code>, you ALWAYS subtract the <strong>outermost nodes</strong> — the LAST node minus the FIRST node inside the bracket: <code>x<sub>i+k</sub> − x<sub>i</sub></code>!</p>
-
-<h4>2. Special Case: Equally Spaced Nodes — Newton Forward Difference Formula (Sec. 4.6.4 Eq. 4.4–4.6)</h4>
-<p>When nodes have constant spacing <code>h = x<sub>i+1</sub> − x<sub>i</sub></code>, define <code>s = (x − x₀) / h</code> (so <code>x = x₀ + sh</code>). Then <code>f[x₀, …, x<sub>k</sub>] = Δ<sup>k</sup>f(x₀) / (k! h<sup>k</sup>)</code> (Eq. 4.5), and Newton's formula simplifies to:</p>
-<div class="callout"><code>P<sub>n</sub>(x₀ + sh) = f(x₀) + ∑<sub>k=1</sub><sup>n</sup> C(s, k) Δ<sup>k</sup>f(x₀)</code> &nbsp; where &nbsp; <code>C(s, k) = s(s − 1)…(s − k + 1) / k!</code></div>
-<p>In exam Q1(b), the general Divided Difference table works for <strong>BOTH equally spaced AND unequally spaced nodes</strong> — so always use Divided Differences unless asked specifically for forward differences!</p>
-
-<h4>3. Two Essential Slide Typos to Watch in Sec. 4.6.2 – 4.6.3</h4>
-<div class="warn"><span class="tag w">Slide issues in Sec. 4.6.2 &amp; 4.6.3</span>
-<ul>
-  <li><strong>Sec. 4.6.3 Error Formula:</strong> Misprints a PLUS sign <code>+ (x − x₀)…(x − x<sub>n</sub>)</code> instead of MULTIPLICATION <code>× (x − x₀)…(x − x<sub>n</sub>)</code>! Remember: at every node <code>x = x<sub>k</sub></code>, the error MUST vanish to zero, which only happens because it is a product!</li>
-  <li><strong>Sec. 4.6.2 Worked Example (<code>f(x) = 1/x</code> at <code>2, 2.5, 4</code>):</strong> The printed algebra drops the exponent <code>²</code> on <code>x²</code> in all three basis polynomials (printing <code>x − 6.5x + 10</code> instead of <code>x² − 6.5x + 10</code>, etc.), though the final simplified polynomial <code>P₂(x) = 0.05x² − 0.425x + 1.15</code> IS completely correct!</li>
-</ul></div>`
+★ = Top diagonal goes straight into P₂(x). Denominator of 2nd DD is ALWAYS (x₂ − x₀)!</div>
+<ol class="steps">
+  <li><strong>Evaluate <code>f(x₀), f(x₁), f(x₂)</code>:</strong> Switch to <strong>RAD</strong> if trig appears; keep 6–7 digits internally.</li>
+  <li><strong>For Newton (Q1b) — fill the 4-column table:</strong> Compute <code>f[x₀, x₁]</code> and <code>f[x₁, x₂]</code> (bottom minus top), then <code>f[x₀, x₁, x₂] = (f[x₁, x₂] − f[x₀, x₁]) / (x₂ − x₀)</code>.</li>
+  <li><strong>Assemble Newton <code>P₂(x)</code> from the top diagonal (★):</strong> Write <code>f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code> (no need to expand unless asked!).</li>
+  <li><strong>For Lagrange (Q4c) — compute <code>L₀, L₁, L₂</code>:</strong> In each <code>L<sub>k</sub></code>, numerator omits <code>(x − x<sub>k</sub>)</code> and denominator replaces <code>x</code> with <code>x<sub>k</sub></code>. Check <code>L₀(x*) + L₁(x*) + L₂(x*) = 1</code> BEFORE multiplying by <code>f(x<sub>k</sub>)</code>!</li>
+  <li><strong>Evaluate <code>P₂(x*)</code>:</strong> Substitute <code>x = x*</code> and round to <strong>5 s.f. symmetric rounding</strong>.</li>
+</ol>`
     },
     {
       h: 'Worked example 1 (COMPULSORY EXAM Q1b Prototype — Feb 2026 Q3b): Newton Divided Difference P₂(x) for f(x) = √(1 + x)',
@@ -13065,21 +12917,24 @@ WATCH THE DENOMINATOR IN COLUMN 2: it is (x₂ − x₀), NOT (x₂ − x₁) an
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Using the wrong denominator in the 2nd divided difference!</strong> <code>f[x₀, x₁, x₂]</code> MUST divide by <code>(x₂ − x₀)</code> — NOT <code>(x₂ − x₁)</code>! For <code>0, 0.6, 0.9</code>, divide by <code>0.9 − 0 = 0.9</code>!</li>
-  <li><strong>Reading the wrong column or diagonal in Newton's table.</strong> Multiply <code>f[x₀, x₁]</code> by <code>(x − x₀)</code> and <code>f[x₀, x₁, x₂]</code> by <code>(x − x₀)(x − x₁)</code> — NEVER include <code>(x − x₂)</code> in a degree-2 polynomial!</li>
-  <li><strong>Skipping the <code>L₀ + L₁ + L₂ = 1</code> check in Lagrange!</strong> This 2-second addition catches 99% of sign/denominator errors in Lagrange basis polynomials before you ever touch <code>f(x<sub>k</sub>)</code>.</li>
-  <li><strong>Using DEGREE mode for <code>cos x</code>, <code>sin x</code>, or <code>tan x</code>!</strong> Always switch calculator to <strong>RAD</strong> mode first.</li>
-  <li><strong>Order of subtraction mismatch in Divided Differences:</strong> Always do <em>bottom minus top</em> in BOTH numerator and denominator: <code>(f[x<sub>i+1</sub>] − f[x<sub>i</sub>]) / (x<sub>i+1</sub> − x<sub>i</sub>)</code>.</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Lagrange interpolating polynomials are the exact mathematical engine behind the next two topics! Differentiating the 2nd-degree Lagrange polynomial at <code>x₀</code> derives the <strong>3-Point Endpoint &amp; Midpoint Differentiation Formulas (Topic N7)</strong> verbatim (Sec. 5.0 Eq. 5.2–5.8). Integrating the 1st- and 2nd-degree Lagrange polynomials over <code>[a, b]</code> derives the <strong>Trapezoidal Rule and Simpson's 1/3 Rule (Topic N8)</strong> verbatim (Sec. 6.0 Eq. 6.1–6.4)!</p>`
+  <li><strong>Wrong 2nd DD denominator:</strong> <code>f[x₀, x₁, x₂]</code> MUST divide by <code>(x₂ − x₀)</code> — NOT <code>(x₂ − x₁)</code>!</li>
+  <li><strong>Extra factor in Newton <code>P₂(x)</code>:</strong> Multiply <code>f[x₀, x₁, x₂]</code> by <code>(x − x₀)(x − x₁)</code> only — NEVER include <code>(x − x₂)</code>.</li>
+  <li><strong>Skipping <code>L₀ + L₁ + L₂ = 1</code> in Lagrange:</strong> Always sum your basis values first — catches sign/denominator errors instantly.</li>
+  <li><strong>DEG mode on trig:</strong> Switch calculator to <strong>RAD</strong> before evaluating <code>cos x</code>, <code>sin x</code>, or <code>tan x</code>.</li>
+  <li><strong>Subtraction order mismatch:</strong> Always do <em>bottom minus top</em> in both numerator and denominator of every divided difference.</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 4.6.2 &amp; 4.6.3)</span>
+<ul>
+  <li><strong>Sec. 4.6.3 Error Formula:</strong> Misprints <code>+ (x − x₀)…(x − x<sub>n</sub>)</code> instead of multiplication <code>× (x − x₀)…(x − x<sub>n</sub>)</code>.</li>
+  <li><strong>Sec. 4.6.2 <code>f(x) = 1/x</code> Ex.:</strong> Drops exponent <code>²</code> in intermediate lines (<code>x − 6.5x + 10</code> instead of <code>x² − 6.5x + 10</code>); final <code>P₂(x) = 0.05x² − 0.425x + 1.15</code> is correct.</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Compulsory Q1(b) (Newton <code>P₂(x)</code>):</strong> Draw the full divided difference table cleanly with column headers, circle or label the top diagonal <code>f[x₀], f[x₀, x₁], f[x₀, x₁, x₂]</code>, write the formula <code>P₂(x) = f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code>, substitute the numbers, and then evaluate <code>P₂(x*)</code> to <strong>5 s.f. symmetric rounding</strong>. <strong>Optional Q4(c) (Lagrange deg ≤ 2):</strong> Write the symbolic formulas for <code>L₀(x), L₁(x), L₂(x)</code>, simplify or evaluate them, explicitly check <code>L₀ + L₁ + L₂ = 1</code>, and assemble <code>P₂(x) = ∑ f(x<sub>k</sub>)L<sub>k</sub>(x)</code>.</p>`
+      html: `<p><strong>Compulsory Q1(b) (Newton <code>P₂</code>) &amp; Optional Q4(c) (Lagrange <code>P₂</code>):</strong> Draw the divided difference table with starred top diagonal for Q1(b); write symbolic <code>L₀, L₁, L₂</code> and verify <code>L₀ + L₁ + L₂ = 1</code> for Q4(c).<br>
+<strong>Calculator sanity check:</strong> Plug <code>x = x₀, x₁, x₂</code> into your <code>P₂(x)</code> — it MUST reproduce <code>f(x₀), f(x₁), f(x₂)</code> exactly!<br>
+<strong>Rounding rule:</strong> Keep 6–7 digits inside the table and report final <code>P₂(x*)</code> to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -13149,61 +13004,35 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `When you only have a discrete table of <code>(x<sub>i</sub>, f(x<sub>i</sub>))</code> values (or a complicated formula), you estimate <code>f'(x₀)</code> by differentiating an interpolating polynomial through nearby points: the <strong>3-Point Midpoint Formula</strong> <code>[f(x₀+h) − f(x₀−h)] / (2h)</code> has error <code>−(h²/6)f'''(ξ)</code>, making it <strong>twice as accurate</strong> as the <strong>3-Point Endpoint Formula</strong> <code>[−3f(x₀) + 4f(x₀+h) − f(x₀+2h)] / (2h)</code> whose error is <code>+(h²/3)f'''(ξ)</code>!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Calculus defines the derivative as the limit <code>f'(x₀) = lim<sub>h→0</sub> [f(x₀ + h) − f(x₀)] / h</code>. In real engineering and computing, however, you frequently do NOT have a closed-form formula for <code>f(x)</code> — you only have sensor readings sampled at discrete steps <code>x₀, x₀ + h, x₀ + 2h, …</code> (for instance, GPS position every 0.05 s from which you need instantaneous velocity, or tabulated temperature readings from which you need heat flux). Even when <code>f(x)</code> is known symbolically, evaluating finite-difference formulas lets computer programs compute derivatives automatically.</p>
-<p>In PAU-SEN 317, <strong>Numerical Differentiation is Exam Q5(a)</strong> (and was tested in Feb 2026 Q2a–b, Feb 2025 Q1d, and CA 2 Q8–Q9). Prof. Muka consistently tests BOTH 3-point formulas on a 5-point table, asks for the absolute error <code>E<sub>a</sub></code> (or relative error <code>E<sub>r</sub></code>) against the exact derivative, and asks you to <strong>state and justify which formula gives the better approximation</strong>!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose you want to estimate a car's exact speedometer reading at 12:00:00 from distance markers logged every second:</p>
-<ul>
-  <li><strong>2-Point Forward Difference:</strong> Only look at 12:00:00 and 12:00:01. If the car is accelerating, the average speed over the <em>next</em> second is skewed slightly high (<code>O(h)</code> error).</li>
-  <li><strong>3-Point Midpoint Formula:</strong> Look symmetrically 1 second <em>before</em> (11:59:59) and 1 second <em>after</em> (12:00:01) and divide by 2 seconds! Because the car was slightly slower before noon and slightly faster after noon, the linear acceleration bias cancels out symmetrically — giving a sharp <code>O(h²)</code> estimate!</li>
-  <li><strong>3-Point Endpoint Formula:</strong> What if the car just started at 12:00:00 so you have NO data before noon? Then you must look purely forward at 12:00:00, 12:00:01, and 12:00:02, fitting a curved parabola through those three points to extrapolate the curvature back to the edge. It also achieves <code>O(h²)</code>, but because it leans entirely to one side, its error constant is <strong>twice as large</strong> (<code>h²/3</code> vs <code>h²/6</code>)!</li>
-</ul>`
+      html: `<strong>Solves Optional Exam Q5(a):</strong> estimate <code>f'(x₀)</code> from a discrete table using the <strong>3-Point Midpoint</strong> and <strong>3-Point Endpoint</strong> formulas, compute <code>E<sub>a</sub></code> / <code>E<sub>r</sub></code> against exact <code>f'(x₀)</code>, and state why Midpoint is better.`
     },
     {
       kind: 'def',
-      h: 'Exact differentiation formulas & truncation errors (Lecture Note Sec. 5.0 Eq. 5.1 – 5.8)',
-      html: `<div class="callout"><strong>1. Two-Point Forward / Backward Difference (Order <code>O(h)</code>):</strong><br>
-<code>f'(x₀) = [ f(x₀ + h) − f(x₀) ] / h − (h / 2) f''(ξ)</code><br>
-(Forward difference when <code>h &gt; 0</code>; backward difference when <code>h &lt; 0</code>.)<br><br>
-<strong>2. Three-Point Endpoint Formula (Eq. 5.1 &amp; 5.7 — Order <code>O(h²)</code> — EXAM Q5a!):</strong><br>
-<em>Forward (left edge, <code>h &gt; 0</code>):</em> &nbsp; <code>f'(x₀) = [ −3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br>
-<em>Backward (right edge, replace <code>h</code> with <code>−h</code>):</em> &nbsp; <code>f'(x₀) = [ 3f(x₀) − 4f(x₀ − h) + f(x₀ − 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br><br>
-<strong>3. Three-Point Midpoint Formula (Eq. 5.8 — Order <code>O(h²)</code> — EXAM Q5a!):</strong><br>
-<code>f'(x₀) = [ f(x₀ + h) − f(x₀ − h) ] / (2h) − (h² / 6) f'''(ξ)</code></div>
-<p><strong>Key structural insight:</strong> Notice that the Three-Point Midpoint formula is derived from the 3-node Lagrange polynomial at <code>(x₀ − h, x₀, x₀ + h)</code>, yet the center point <code>f(x₀)</code> has weight <code>0</code> and drops out completely! Because <code>|−h²/6| = (1/2) · |h²/3|</code>, the <strong>midpoint formula requires fewer function evaluations AND has half the truncation error bound</strong> of the endpoint formula whenever interior neighbors on both sides are available.</p>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Three-Point Midpoint Formula (BEST — Order <code>O(h²)</code> — Q5a!):</strong><br>
+<code>f'(x₀) = [ f(x₀ + h) − f(x₀ − h) ] / (2h) − (h² / 6) f'''(ξ)</code><br><br>
+<strong>2. Three-Point Endpoint Formula (Order <code>O(h²)</code> — Q5a!):</strong><br>
+<em>Forward (<code>h &gt; 0</code>, left edge):</em> &nbsp; <code>f'(x₀) = [ −3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br>
+<em>Backward (<code>h &lt; 0</code>, right edge):</em> &nbsp; <code>f'(x₀) = [ 3f(x₀) − 4f(x₀ − h) + f(x₀ − 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br><br>
+<strong>3. Two-Point Forward / Backward (Order <code>O(h)</code>):</strong><br>
+<code>f'(x₀) = [ f(x₀ + h) − f(x₀) ] / h − (h / 2) f''(ξ)</code> &nbsp; (<code>h &gt; 0</code> forward, <code>h &lt; 0</code> backward)</div>
+<p><strong>Symbols &amp; Rules:</strong> <code>h</code> = step spacing between adjacent table <code>x</code> values (denominator is <strong><code>2h</code></strong> for BOTH 3-point formulas!); <code>E<sub>a</sub> = |exact − approx|</code>, <code>E<sub>r</sub> = E<sub>a</sub> / |exact|</code>. <strong>Why Midpoint wins:</strong> error <code>|−h²/6|</code> is <strong>half</strong> of Endpoint error <code>|h²/3|</code>. <strong>RAD-MODE RULE:</strong> Always switch calculator to <strong>RAD</strong> when computing exact trig derivatives like <code>cos(0.900)</code> or <code>−sin(0.900)</code>!</p>`
     },
     {
-      h: 'How it works: derivation from Lagrange polynomials, choosing the right formula & step-size trade-off',
-      html: `<h4>1. Where the formulas come from (Sec. 5.0 Derivation)</h4>
-<p>Given <code>n + 1</code> nodes <code>x₀, …, x<sub>n</sub></code>, write the Lagrange interpolating polynomial plus its error term:</p>
-<p><code>f(x) = ∑<sub>j=0</sub><sup>n</sup> f(x<sub>j</sub>) L<sub>j</sub>(x) + [ (x − x₀)…(x − x<sub>n</sub>) / (n + 1)! ] f<sup>(n+1)</sup>(ξ(x))</code>.</p>
-<p>When you differentiate both sides with respect to <code>x</code>, the product rule creates a nasty term containing the unknown derivative <code>D<sub>x</sub>[f<sup>(n+1)</sup>(ξ(x))]</code> multiplied by <code>(x − x₀)…(x − x<sub>n</sub>)</code>. <strong>Why do we evaluate strictly at one of the nodes <code>x = x<sub>k</sub></code>?</strong> Because at <code>x = x<sub>k</sub></code>, the factor <code>(x<sub>k</sub> − x<sub>k</sub>) = 0</code> kills that uncomputable derivative term completely! Evaluating <code>P'₂(x)</code> at <code>x₀</code> for nodes <code>(x₀, x₀ + h, x₀ + 2h)</code> directly produces weights <code>(−3, +4, −1) / (2h)</code> and remainder <code>+(h²/3) f'''(ξ)</code>; evaluating at the center node <code>x₀</code> for nodes <code>(x₀ − h, x₀, x₀ + h)</code> produces weights <code>(−1, 0, +1) / (2h)</code> and remainder <code>−(h²/6) f'''(ξ)</code>.</p>
-
-<h4>2. Which formula to pick at every point in a table</h4>
-<div class="diagram">Table nodes:   x₀        x₁        x₂        x₃        x₄
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<div class="diagram">Table nodes:   x₀        x₁        x₂        x₃        x₄
                ▲         ▲         ▲         ▲         ▲
                │         └─────────┴─────────┘         │
      Left edge ONLY:        Interior points:       Right edge ONLY:
      Forward 3-pt      Midpoint 3-pt is BEST!      Backward 3-pt
-     (-3,+4,-1)/(2h)   (use x_i+h and x_i-h)       (+3,-4,+1)/(2h)
-                       (Endpoint also works if     (same formula with -h)
-                        2 steps exist on 1 side)</div>
-
-<h4>3. Why can you NOT just make <code>h</code> arbitrarily tiny (e.g., <code>h = 10<sup>−12</sup></code>)?</h4>
-<p>Truncation error shrinks like <code>O(h²)</code> as <code>h → 0</code>, <strong>but</strong> round-off error in <code>f(x₀ + h) − f(x₀ − h)</code> gets divided by <code>2h</code>, so round-off error grows like <code>ε / h</code>! As <code>h</code> becomes too small, catastrophic cancellation between nearly equal function values destroys accuracy — making numerical differentiation an inherently <em>unstable</em> (ill-conditioned) operation compared to integration.</p>
-<div class="warn"><span class="tag w">Four Lecture Note Typos in Sec. 5.0!</span>
-<ul>
-  <li><strong>Eq. 5.7 (Endpoint error term):</strong> Prints <code>+ (h/3) f'''(ξ)</code> (missing the square!), whereas Eq. 5.1 right above it has the true <code>+ (h²/3) f'''(ξ)</code>.</li>
-  <li><strong><code>ln x</code> Example (Table 1):</strong> Prints "the exact value of <code>f'(1.8)</code> is <code>1/1.8 = 0.5</code>" — should be <code>1/1.8 = 0.55556</code>!</li>
-  <li><strong><code>x e<sup>x</sup></code> Example (at <code>x = 2.0</code>):</strong> Table misprints <code>f(2.2) = 19.885030</code> instead of the true <code>2.2 e<sup>2.2</sup> = 19.855030</code> (+0.03 typo!), even though the worked calculations <code>22.032310</code> and <code>22.414163</code> below it actually used the TRUE <code>19.855030</code>!</li>
-  <li><strong>Exercises 1 &amp; 3:</strong> Exercise 1 misprints the last <code>x</code> value as <code>10</code> instead of <code>1.0</code>, and Exercise 3 (for <code>cos x</code>) mislabels the second column header as <code>sin x</code> instead of <code>cos x</code>!</li>
-</ul></div>`
+     (-3,+4,-1)/(2h)   (use x_i+h and x_i-h)       (+3,-4,+1)/(2h)</div>
+<ol class="steps">
+  <li><strong>Read <code>x₀, h, 2h</code> from the table:</strong> Subtract two consecutive <code>x</code> values to get <code>h</code>, then compute <code>2h</code> immediately (e.g. <code>h = 0.050 ⇒ 2h = 0.100</code>).</li>
+  <li><strong>Check calculator mode:</strong> Put calculator in <strong>RAD</strong> if <code>sin, cos, tan</code> appear.</li>
+  <li><strong>Compute 3-Point Midpoint:</strong> Punch <code>(f(x₀ + h) − f(x₀ − h)) / (2h)</code>. (Center value <code>f(x₀)</code> is NOT used!)</li>
+  <li><strong>Compute 3-Point Endpoint:</strong> Punch <code>(−3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h)) / (2h)</code> (forward) — or <code>(+3f(x₀) − 4f(x₀ − h) + f(x₀ − 2h)) / (2h)</code> if at the right edge.</li>
+  <li><strong>Compute errors &amp; conclude:</strong> Calculate <code>E<sub>a</sub> = |exact − approx|</code> (and <code>E<sub>r</sub> = E<sub>a</sub> / |exact|</code> if asked) to <strong>5 s.f.</strong>, then write 1 sentence concluding <strong>Midpoint is better</strong> because its error is smaller and theoretical bound <code>|−h²/6|</code> is half of <code>|h²/3|</code>.</li>
+</ol>`
     },
     {
       h: 'Worked example 1 (EXAM Q5a / Feb 2026 Q2a–b / Feb 2025 Q1d / CA2 Q8–9): f(x) = sin x at x₀ = 0.900',
@@ -13257,20 +13086,25 @@ addTopics('sen317', [
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Dividing by <code>h</code> instead of <code>2h</code>!</strong> BOTH the 3-point midpoint and 3-point endpoint formulas have <strong><code>2h</code></strong> in the denominator! Dividing by <code>h</code> doubles your answer (a classic distractor in CA2 Q8 &amp; Q9: <code>1.2428 = 2 × 0.6214</code>!).</li>
-  <li><strong>Sign errors in the endpoint weights <code>(−3, +4, −1)</code> vs <code>(+3, −4, +1)</code>.</strong> Sanity check: the sum of weights MUST equal <strong>zero</strong> (<code>−3 + 4 − 1 = 0</code>), because the derivative of a constant function is zero! And when moving backward (<code>h &lt; 0</code>), dividing by <code>2(−h) = −2h</code> flips all three signs to <code>(+3, −4, +1) / (2|h|)</code>.</li>
-  <li><strong>Reading the wrong <code>h</code> from the table.</strong> Check consecutive <code>x</code> spacing! In the <code>sin x</code> table, spacing is <code>0.050</code>, so <code>2h = 0.100</code> (not <code>0.050</code>!).</li>
-  <li><strong>Forgetting to include the minus sign on decreasing functions</strong> like <code>cos x</code> on <code>[0.8, 1.0]</code> (where <code>f'(x) = −sin x &lt; 0</code>).</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Every formula in Topic N7 is derived directly by differentiating a <strong>Lagrange interpolating polynomial (Topic N6)</strong>. Evaluating <code>E<sub>a</sub></code> and <code>E<sub>r</sub></code> applies <strong>Topic N1</strong>. Together with Numerical Integration (<strong>Topic N8</strong>) and Regula-Falsi (<strong>Topic N2</strong>), this topic makes up <strong>Optional Exam Q5</strong> — one of the fastest, lowest-risk optional questions on the entire paper!</p>`
+  <li><strong>Dividing by <code>h</code> instead of <code>2h</code>:</strong> BOTH 3-point formulas divide by <strong><code>2h</code></strong>! Dividing by <code>h</code> doubles your answer.</li>
+  <li><strong>Endpoint weight sign errors:</strong> Weights MUST sum to zero: forward <code>(−3, +4, −1)/(2h)</code>, backward <code>(+3, −4, +1)/(2h)</code>.</li>
+  <li><strong>Wrong <code>h</code> from table:</strong> Check consecutive <code>x</code> spacing (e.g. <code>0.850 − 0.800 = 0.050 ⇒ 2h = 0.100</code>).</li>
+  <li><strong>Dropped minus sign on decreasing functions</strong> (e.g. <code>cos x</code> has <code>f'(x) = −sin x &lt; 0</code>).</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 5.0)</span>
+<ul>
+  <li><strong>Eq. 5.7:</strong> Prints <code>+(h/3)f'''(ξ)</code> (missing square) — true term is <code>+(h²/3)f'''(ξ)</code> (as in Eq. 5.1).</li>
+  <li><strong><code>ln x</code> Table 1:</strong> Prints <code>1/1.8 = 0.5</code> instead of <code>0.55556</code>.</li>
+  <li><strong><code>x e<sup>x</sup></code> Table:</strong> Misprints <code>f(2.2) = 19.885030</code> instead of true <code>19.855030</code> (worked answers <code>22.032310</code>, <code>22.414163</code> used true <code>19.855030</code>).</li>
+  <li><strong>Ex. 1 &amp; Ex. 3:</strong> Ex. 1 misprints last <code>x</code> as <code>10</code> instead of <code>1.0</code>; Ex. 3 (<code>cos x</code>) mislabels column header as <code>sin x</code>.</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q5(a) Full-Mark Checklist:</strong> (1) Identify <code>x₀</code> and <code>h</code> clearly from the table; (2) write the exact formula for BOTH 3-point midpoint and 3-point endpoint before substituting; (3) show the exact numerator arithmetic and division by <code>2h</code>; (4) compute <code>E<sub>a</sub> = |exact − approx|</code> (and <code>E<sub>r</sub></code> if asked) to <strong>5 s.f. symmetric rounding</strong>; and (5) always write a clear concluding sentence stating that the <strong>midpoint formula gives the better approximation</strong> because its error term <code>−(h²/6)f'''(ξ)</code> is half that of the endpoint formula <code>+(h²/3)f'''(ξ)</code>.</p>`
+      html: `<p><strong>Optional Q5(a):</strong> State <code>x₀, h, 2h</code>, write both 3-point formulas before plugging in, compute <code>E<sub>a</sub></code> (and <code>E<sub>r</sub></code> if asked), and conclude that <strong>Midpoint is better</strong> (<code>|−h²/6|</code> vs <code>|h²/3|</code>).<br>
+<strong>Calculator sanity check:</strong> Confirm weights sum to <code>0</code>, check <strong>RAD</strong> mode for exact trig derivatives, and verify the sign of <code>f'(x₀)</code> matches whether <code>f(x)</code> is rising or falling.<br>
+<strong>Rounding rule:</strong> Report all derivatives and errors to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -13331,58 +13165,33 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `To approximate a definite integral <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code> without finding an antiderivative, <strong>Newton-Cotes quadrature</strong> integrates a Lagrange polynomial through equally spaced nodes: the <strong>Trapezoidal Rule</strong> connects endpoints with straight lines (<code>O(h³)</code> single / <code>O(h²)</code> composite; exact for degree ≤ 1), while <strong>Simpson's 1/3 Rule</strong> fits parabolas across pairs of subintervals (requires <strong>even <code>n</code></strong>; <code>O(h⁵)</code> single / <code>O(h⁴)</code> composite; exact for degree ≤ 3 — a free extra order of precision!).`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>The Fundamental Theorem of Calculus lets you evaluate <code>∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</code> <em>only</em> when you can find an elementary antiderivative <code>F(x)</code>. Many crucial integrals in probability, physics, and engineering — like the Gaussian bell curve <code>∫ e<sup>−x²</sup> dx</code> or elliptic integrals — have <strong>no closed-form elementary antiderivative</strong>, and experimental datasets only supply tabulated values <code>(x<sub>i</sub>, f(x<sub>i</sub>))</code> without any formula at all!</p>
-<p><strong>Numerical quadrature</strong> approximates any definite integral as a weighted sum <code>∑<sub>i=0</sub><sup>n</sup> a<sub>i</sub> f(x<sub>i</sub>)</code>. Unlike numerical differentiation (which amplifies noise), integration <em>smooths out</em> errors and is remarkably stable. In PAU-SEN 317, <strong>Exam Q5(b)</strong> directly tests evaluating an integral using the <strong>Trapezoidal rule and/or Simpson's 1/3 rule</strong> and computing the <strong>Relative Error <code>E<sub>r</sub></code></strong> (or Absolute Error <code>E<sub>a</sub></code>), exactly as seen in Feb 2026 Q2(c), Feb 2025 Q3(b), and CA 2 Q10 &amp; Q12!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose you want to measure the area of a curved garden plot bounded by a winding fence between <code>x = a</code> and <code>x = b</code>:</p>
-<ul>
-  <li><strong>Trapezoidal Rule:</strong> Hammer fence posts along the curve and stretch straight ropes between adjacent posts, slicing the garden into flat-topped trapezoids. Easy for any number of strips <code>n</code>, but straight ropes cut corners on curved arcs (leaving noticeable gaps on humps and dips).</li>
-  <li><strong>Simpson's 1/3 Rule:</strong> Take posts in threes (pairs of strips, so total strips <code>n</code> MUST be even!) and bend a flexible parabolic arch over each trio of posts. The smooth parabolic roof hugs the curved fence so tightly that even a cubic S-curve's overshoot on one half cancels its undershoot on the other half — giving exact area for all polynomials up to degree 3!</li>
-</ul>`
+      html: `<strong>Solves Optional Exam Q5(b):</strong> evaluate a definite integral <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code> using the <strong>Trapezoidal Rule</strong> and/or <strong>Simpson's 1/3 Rule</strong>, compute the exact integral analytically, and find the <strong>Relative Error <code>E<sub>r</sub></code></strong> (and <code>E<sub>a</sub></code>).`
     },
     {
       kind: 'def',
-      h: 'Exact quadrature formulas & error terms (Lecture Note Sec. 6.0 Eq. 6.1 – 6.7)',
-      html: `<p><strong>General Interpolatory Quadrature (Sec. 6.0):</strong> Integrating the Lagrange polynomial <code>P<sub>n</sub>(x) = ∑<sub>i=0</sub><sup>n</sup> f(x<sub>i</sub>) L<sub>i</sub>(x)</code> over <code>[a, b]</code> yields <code>∫<sub>a</sub><sup>b</sup> f(x) dx ≈ ∑<sub>i=0</sub><sup>n</sup> a<sub>i</sub> f(x<sub>i</sub>)</code> where weights <code>a<sub>i</sub> = ∫<sub>a</sub><sup>b</sup> L<sub>i</sub>(x) dx</code>.</p>
-<div class="callout"><strong>1. Basic Trapezoidal Rule (<code>n = 1, h = b − a</code> — Eq. 6.3):</strong><br>
-<code>∫<sub>a</sub><sup>b</sup> f(x) dx = (h / 2) [ f(a) + f(b) ] − (h³ / 12) f''(ξ)</code><br>
-<strong>Composite Trapezoidal Rule (any integer <code>n ≥ 1</code>, <code>h = (b − a) / n</code>, <code>x<sub>i</sub> = a + ih</code>):</strong><br>
-<code>I<sub>T</sub> = (h / 2) [ f(x₀) + 2 f(x₁) + 2 f(x₂) + … + 2 f(x<sub>n−1</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a) / 12] h² f''(ξ)</code><br><br>
-<strong>2. Basic Simpson's 1/3 Rule (<code>n = 2</code> subintervals, 3 nodes, <code>h = (b − a) / 2</code>):</strong><br>
-<code>∫<sub>a</sub><sup>b</sup> f(x) dx = (h / 3) [ f(x₀) + 4 f(x₁) + f(x₂) ] − (h⁵ / 90) f<sup>(4)</sup>(ξ)</code> &nbsp; (where <code>x₁ = (a + b)/2</code>)<br>
-<strong>Composite Simpson's 1/3 Rule (EVEN <code>n ≥ 2</code>, <code>h = (b − a) / n</code>):</strong><br>
-<code>I<sub>S</sub> = (h / 3) [ f(x₀) + 4∑<sub>i odd</sub> f(x<sub>i</sub>) + 2∑<sub>i even, 2..n−2</sub> f(x<sub>i</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a) / 180] h⁴ f<sup>(4)</sup>(ξ)</code></div>
-<p><strong>Degree of Precision (Exactness):</strong> The Trapezoidal rule is exact for all polynomials of degree <code>≤ 1</code> (<code>f'' ≡ 0</code>). Simpson's 1/3 rule is exact for all polynomials of degree <code>≤ 3</code> (<code>f<sup>(4)</sup> ≡ 0</code>) — even though it was built from a degree-2 parabola!</p>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Trapezoidal Rule (any integer <code>n ≥ 1</code>; default when no <code>n</code> given: <code>n = 1, h = b − a</code>):</strong><br>
+<em>Basic (<code>n = 1</code>):</em> &nbsp; <code>I<sub>T</sub> = (h / 2) [ f(a) + f(b) ]</code>, &nbsp; error <code>−(h³ / 12) f''(ξ)</code><br>
+<em>Composite (<code>h = (b − a)/n</code>):</em> &nbsp; <code>I<sub>T</sub> = (h / 2) [ f(x₀) + 2f(x₁) + 2f(x₂) + … + 2f(x<sub>n−1</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a)/12] h² f''(ξ)</code><br><br>
+<strong>2. Simpson's 1/3 Rule (MUST have EVEN <code>n ≥ 2</code>; default when no <code>n</code> given: <code>n = 2, h = (b − a)/2</code>):</strong><br>
+<em>Basic (<code>n = 2</code>, 3 nodes):</em> &nbsp; <code>I<sub>S</sub> = (h / 3) [ f(x₀) + 4f(x₁) + f(x₂) ]</code>, &nbsp; error <code>−(h⁵ / 90) f<sup>(4)</sup>(ξ)</code> &nbsp; (<code>x₁ = (a + b)/2</code>)<br>
+<em>Composite (<code>h = (b − a)/n</code>):</em> &nbsp; <code>I<sub>S</sub> = (h / 3) [ f(x₀) + 4∑<sub>i odd</sub> f(x<sub>i</sub>) + 2∑<sub>i even, 2..n−2</sub> f(x<sub>i</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a)/180] h⁴ f<sup>(4)</sup>(ξ)</code></div>
+<p><strong>Symbols &amp; Rules:</strong> <code>x<sub>i</sub> = a + ih</code>; <code>E<sub>a</sub> = |I<sub>exact</sub> − I<sub>approx</sub>|</code>; <code>E<sub>r</sub> = E<sub>a</sub> / |I<sub>exact</sub>|</code>. Trapezoidal is exact for degree <code>≤ 1</code>; Simpson's 1/3 is exact for degree <code>≤ 3</code>. <strong>RAD-MODE RULE:</strong> ALWAYS set calculator to <strong>RAD</strong> for <code>sin x</code> or <code>cos x</code>!</p>`
     },
     {
-      h: 'How it works: why Simpson\'s gets cubic exactness for free, single vs composite exam convention & comparison',
-      html: `<h4>1. Why does Simpson's rule have an <code>O(h⁵)</code> error with <code>f<sup>(4)</sup></code> instead of <code>f'''</code>? (Sec. 6.0 Eq. 6.5–6.7)</h4>
-<p>If you integrate the degree-2 Lagrange error term directly, <code>(x − x₀)(x − x₁)(x − x₂)</code> changes sign at the midpoint <code>x₁</code>, so the weighted mean value theorem cannot be applied cleanly. Instead, Prof. Muka expands <code>f(x)</code> in a <strong>3rd-degree Taylor polynomial about the midpoint <code>x₁</code></strong>: because <code>[x₀, x₂] = [x₁ − h, x₁ + h]</code> is symmetric around <code>x₁</code>, every odd power <code>(x − x₁)</code> and <code>(x − x₁)³</code> integrates to <strong>EXACTLY ZERO</strong>! Replacing <code>f''(x₁)</code> with the centered second difference <code>[f(x₀) − 2f(x₁) + f(x₂)]/h² − (h²/12)f<sup>(4)</sup>(ξ₂)</code> yields the famous weights <code>(1, 4, 1)</code> AND the error term <code>−(h⁵/90) f<sup>(4)</sup>(ξ)</code>!</p>
-
-<h4>2. CRITICAL PAU-SEN 317 Exam Convention: When no <code>n</code> is specified!</h4>
-<p>Look carefully at Feb 2026 Q2(c), Feb 2025 Q3(b), and CA 2 Q10 &amp; Q12: Prof. Muka often writes simply <em>"Compute <code>∫₀² sin x dx</code> using Trapezoidal rule / Simpson's rule"</em> <strong>WITHOUT stating <code>n</code></strong>! In Prof. Muka's lecture note and marking schemes:</p>
-<ul>
-  <li><strong>Basic Trapezoidal (no <code>n</code> given):</strong> Use <strong><code>n = 1</code></strong>, so <code>h = b − a</code> (e.g., on <code>[0, 2]</code>, <code>h = 2</code>, <code>I<sub>T</sub> = (2/2)[f(0) + f(2)]</code> — confirmed by CA2 Q10 option c: <code>0.909297</code>!).</li>
-  <li><strong>Basic Simpson's 1/3 (no <code>n</code> given):</strong> Use <strong><code>n = 2</code></strong> (the minimum even number of subintervals, 3 nodes), so <code>h = (b − a) / 2</code> (e.g., on <code>[0, 2]</code>, <code>h = 1</code>, <code>I<sub>S</sub> = (1/3)[f(0) + 4f(1) + f(2)]</code> — confirmed by CA2 Q12 option b: <code>1.4250605</code> and Lecture Note Sec. 6.0 Examples!).</li>
-  <li><strong>Composite rules (when <code>n</code> or <code>h</code> IS specified, e.g., <code>n = 4</code> or <code>h = 0.5</code>):</strong> Use the composite pattern: Trapezoidal weights <code>1, 2, 2, …, 2, 1</code>; Simpson's 1/3 weights <code>1, 4, 2, 4, …, 4, 1</code> (verify <code>n</code> is even!).</li>
-</ul>
-
-<h4>Trapezoidal vs Simpson's 1/3 Side-by-Side</h4>
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Switch to RAD mode</strong> immediately if <code>sin</code> or <code>cos</code> appears.</li>
+  <li><strong>Pick <code>n</code> and compute <code>h = (b − a) / n</code>:</strong> If the question omits <code>n</code>, use Prof. Muka's convention: <strong><code>n = 1, h = b − a</code></strong> for Basic Trapezoidal and <strong><code>n = 2, h = (b − a)/2</code></strong> for Basic Simpson's 1/3!</li>
+  <li><strong>List nodes <code>x<sub>i</sub> = a + ih</code> and evaluate <code>f(x<sub>i</sub>)</code>:</strong> Keep 6–7 digits internally for each <code>f(x<sub>i</sub>)</code>.</li>
+  <li><strong>Apply the exact weight pattern:</strong> Trapezoidal = <code>(h/2)[1, 2, 2, …, 2, 1]</code>; Simpson's 1/3 = <code>(h/3)[1, 4, 2, 4, …, 4, 1]</code> (verify <code>n</code> is even!).</li>
+  <li><strong>Compute exact <code>I<sub>exact</sub></code> &amp; errors:</strong> Integrate analytically, then punch <code>E<sub>a</sub> = |I<sub>exact</sub> − I<sub>approx</sub>|</code> and <code>E<sub>r</sub> = E<sub>a</sub> / |I<sub>exact</sub>|</code> to <strong>5 s.f.</strong></li>
+</ol>
 <div class="tablewrap"><table>
-  <thead><tr><th>Property</th><th>Trapezoidal Rule</th><th>Simpson's 1/3 Rule</th></tr></thead>
+  <thead><tr><th>Rule</th><th>Default <code>n</code></th><th>Weights</th><th>Composite Error</th><th>Exact up to</th></tr></thead>
   <tbody>
-    <tr><td>Interpolating degree</td><td>Degree 1 (straight line)</td><td>Degree 2 (parabola)</td></tr>
-    <tr><td>Subinterval count <code>n</code></td><td>Any integer <code>n ≥ 1</code> (default <code>n = 1</code>)</td><td>Must be <strong>EVEN</strong> <code>n ≥ 2</code> (default <code>n = 2</code>)</td></tr>
-    <tr><td>Weight pattern</td><td><code>(h/2) · [1, 2, 2, …, 2, 1]</code></td><td><code>(h/3) · [1, 4, 2, 4, …, 2, 4, 1]</code></td></tr>
-    <tr><td>Single-rule error</td><td><code>−(h³/12) f''(ξ)</code></td><td><code>−(h⁵/90) f<sup>(4)</sup>(ξ)</code></td></tr>
-    <tr><td>Composite error order</td><td><code>O(h²)</code> (halving <code>h</code> cuts error by 4×)</td><td><code>O(h⁴)</code> (halving <code>h</code> cuts error by 16×!)</td></tr>
-    <tr><td>Exact for polynomials up to</td><td>Degree 1 (linear)</td><td>Degree 3 (cubic!)</td></tr>
+    <tr><td><strong>Trapezoidal</strong></td><td><code>n = 1</code> (any <code>n ≥ 1</code>)</td><td><code>(h/2)[1, 2, …, 2, 1]</code></td><td><code>O(h²)</code></td><td>Degree 1</td></tr>
+    <tr><td><strong>Simpson's 1/3</strong></td><td><code>n = 2</code> (<strong>EVEN</strong> <code>n</code>)</td><td><code>(h/3)[1, 4, 2, 4, …, 4, 1]</code></td><td><code>O(h⁴)</code></td><td>Degree 3</td></tr>
   </tbody>
 </table></div>`
     },
@@ -13437,21 +13246,19 @@ addTopics('sen317', [
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Using <code>h = b − a</code> in Simpson's rule instead of <code>h = (b − a) / 2</code>!</strong> On <code>[0, 2]</code>, basic Trapezoidal uses <code>h = 2</code>, whereas basic Simpson's 1/3 uses <strong><code>h = 1</code></strong> (two subintervals: <code>[0, 1]</code> and <code>[1, 2]</code>)!</li>
-  <li><strong>Calculator in DEGREE mode for <code>∫₀² sin x dx</code> or <code>∫₀² cos x dx</code>!</strong> In degree mode, <code>sin(2°) = 0.0349</code> instead of <code>sin(2 rad) = 0.90930</code> — total disaster!</li>
-  <li><strong>Applying Simpson's 1/3 rule with an ODD number of subintervals <code>n</code></strong> (e.g., <code>n = 3</code>). Simpson's 1/3 rule REQUIRES <code>n</code> to be EVEN (so there are an ODD number <code>n + 1</code> of nodes!).</li>
-  <li><strong>Mixing up the composite Simpson's alternating interior weights <code>4, 2, 4, …, 2, 4</code>.</strong> Odd indices (<code>i = 1, 3, 5, …</code>) get weight <strong>4</strong>; interior even indices (<code>i = 2, 4, …</code>) get weight <strong>2</strong>; endpoints (<code>i = 0, n</code>) get weight <strong>1</strong>.</li>
-  <li><strong>Reporting <code>E<sub>a</sub></code> when Q5(b)(ii) explicitly asks for Relative Error <code>E<sub>r</sub></code>!</strong> Always compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code> when relative error is requested.</li>
+  <li><strong>Wrong <code>h</code> in Basic Simpson's:</strong> Basic Trapezoidal uses <code>h = b − a</code>, whereas Basic Simpson's 1/3 uses <strong><code>h = (b − a)/2</code></strong>!</li>
+  <li><strong>DEG mode on trig integrals:</strong> In degree mode <code>sin(2°) = 0.0349</code> instead of <code>sin(2 rad) = 0.90930</code> — ALWAYS use <strong>RAD</strong>!</li>
+  <li><strong>Odd <code>n</code> in Simpson's 1/3:</strong> Simpson's 1/3 REQUIRES <strong>even <code>n</code></strong> (odd number of nodes <code>n + 1</code>).</li>
+  <li><strong>Mixing composite Simpson weights:</strong> Odd indices <code>1, 3, 5…</code> get <strong>4</strong>; interior even indices <code>2, 4…</code> get <strong>2</strong>; endpoints get <strong>1</strong>.</li>
+  <li><strong>Reporting <code>E<sub>a</sub></code> when <code>E<sub>r</sub></code> is asked:</strong> Always divide by <code>|I<sub>exact</sub>|</code> for Relative Error <code>E<sub>r</sub></code>!</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Numerical quadrature is built by integrating <strong>Lagrange interpolating polynomials (Topic N6)</strong>. Error comparisons rely on <strong>Absolute and Relative Error (Topic N1)</strong>. And integrating <code>y' = f(x, y)</code> over one step <code>[x<sub>n</sub>, x<sub>n+1</sub>]</code> with the Trapezoidal rule and Simpson's rule leads directly to <strong>Heun's method and Classical RK4 (Topic N9)</strong> — in fact, when <code>f(x, y) = f(x)</code> depends only on <code>x</code>, Heun's 2-stage RK reduces literally to the Trapezoidal rule, and Classical RK4 reduces literally to Simpson's 1/3 rule!</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q5(b) Full-Mark Checklist:</strong> (1) Check RADIAN mode immediately if <code>sin</code> or <code>cos</code> appears; (2) state <code>a, b, n, h</code> explicitly (remember: if <code>n</code> is not specified, basic Trapezoidal uses <code>n = 1, h = b − a</code> and basic Simpson's uses <code>n = 2, h = (b − a)/2</code>); (3) write the formula before plugging in values; (4) compute the exact integral analytically to get <code>I<sub>exact</sub></code>; and (5) compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code> (and <code>E<sub>a</sub></code> if asked) to <strong>5 s.f. symmetric rounding</strong>.</p>`
+      html: `<p><strong>Optional Q5(b):</strong> State <code>a, b, n, h</code>, write the Trapezoidal / Simpson formula, show exact analytical integration for <code>I<sub>exact</sub></code>, then compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code> (and <code>E<sub>a</sub></code> if asked).<br>
+<strong>Calculator sanity check:</strong> Confirm <strong>RAD</strong> mode on trig, and verify <code>I<sub>approx</sub></code> is in the same ballpark as <code>(b − a) × average f(x)</code> (Simpson should sit much closer to <code>I<sub>exact</sub></code> than Trapezoidal!).<br>
+<strong>Rounding rule:</strong> Keep 6–7 digits internally and report final values to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -13510,58 +13317,33 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `To solve an Initial Value Problem <code>y' = f(x, y), y(x₀) = y₀</code> on discrete grid points <code>x<sub>n</sub> = x₀ + nh</code>, <strong>Euler's Method</strong> steps forward along one slope <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code> (order 1), while an <strong>s-stage Runge-Kutta Method (RKM)</strong> evaluates <code>s</code> trial slopes <code>Y₁, …, Y<sub>s</sub></code> encoded compactly in a <strong>Butcher Tableau</strong> and takes a weighted average — achieving higher accuracy without computing messy higher derivatives!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Almost every dynamical law in physics, biology, economics, and engineering is an Ordinary Differential Equation (ODE): Newton's second law <code>y'' = F/m</code>, RLC circuits, chemical kinetics, and epidemic spread. As Prof. Muka emphasizes in Sec. 7.0, the <em>only</em> general class of ODE systems guaranteed to have analytical closed-form solutions are linear constant-coefficient systems <code>y' = Ay + d(x)</code>. Most nonlinear IVPs (like <code>y' = y² − y</code> or <code>y' = (y + x)/(y − x)</code>) or higher-order nonlinear systems must be marched forward step-by-step numerically.</p>
-<p>In PAU-SEN 317 (2026/2027), Prof. Muka taught <strong>One-Step IVP Methods (Euler &amp; Runge-Kutta)</strong> and skipped Linear Multistep Methods (Adams, BDF). In the exam blueprint, <strong>Optional Exam Q2</strong> tests: (a)(i) solving an IVP using <strong>Euler's method</strong>, (a)(ii) computing the <strong>absolute error <code>E<sub>a</sub></code></strong> from the exact solution, and (b) solving the same ODE using a <strong>Runge-Kutta method</strong> (often specified via a <strong>compact Butcher Tableau</strong> — plus reducing 2nd-order ODEs to 1st-order systems as in Feb 2026 Q4a &amp; CA2 Q13)!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Imagine steering a small boat across a river whose current direction <code>f(x, y)</code> changes smoothly from place to place, trying to trace the exact path starting from dock <code>(x₀, y₀)</code>:</p>
-<ul>
-  <li><strong>Euler's Method:</strong> Measure the water current right at your starting dock, lock your rudder to that exact angle, and sail straight for step <code>h</code>. Because the current actually curves as you move, you drift off-course — and every future step starts from your already-drifted position!</li>
-  <li><strong>2-Stage Runge-Kutta (Heun / Midpoint / Ralston):</strong> First check the current at your start (<code>Y₁</code>), take a quick <em>scout peek</em> halfway or all the way across the step to measure the current ahead (<code>Y₂</code>), then steer using a smart weighted blend of both currents!</li>
-  <li><strong>Classical 4-Stage RK4:</strong> Send four scouts — at the start (<code>Y₁</code>), twice at the midpoint (<code>Y₂, Y₃</code>), and at the far edge (<code>Y₄</code>) — and steer by the Simpson-weighted average <code>(Y₁ + 2Y₂ + 2Y₃ + Y₄)/6</code>. It tracks the river curve to <code>O(h⁴)</code> accuracy!</li>
-</ul>`
+      html: `<strong>Solves Optional Exam Q2(a)–(b):</strong> solve an IVP <code>y' = f(x, y), y(x₀) = y₀</code> using <strong>Euler's Method + <code>E<sub>a</sub></code></strong> (Q2a), solve with an explicit <strong>Runge-Kutta Method</strong> decoded from a <strong>compact Butcher Tableau</strong> (Q2b), and reduce a <strong>2nd-order ODE</strong> to a 1st-order system.`
     },
     {
       kind: 'def',
-      h: 'Fundamental ODE theory definitions (Lecture Note Sec. 7.0, Defs 1 – 8)',
-      html: `<p><strong>Discretization (Eq. 7.12):</strong> Replace continuous interval <code>[a, b]</code> by discrete grid <code>x<sub>n</sub> = a + nh</code>, <code>n = 0, 1, …, N = (b − a)/h</code>, where <code>h</code> is the <strong>step length</strong>, seeking <code>y<sub>n</sub> ≈ y(x<sub>n</sub>)</code>.</p>
-<p><strong>Lipschitz Condition &amp; Unique Solution (Def 1, Eq. 7.15):</strong> <code>f(x, y)</code> satisfies a Lipschitz condition of order 1 w.r.t. <code>y</code> if there exists finite <code>L</code> such that <code>‖f(x, y) − f(x, z)‖<sub>∞</sub> ≤ L ‖y − z‖<sub>∞</sub></code>. Continuity + Lipschitz guarantees a <strong>unique solution</strong> to the IVP.</p>
-<p><strong>General One-Step Method (Eq. 7.17):</strong> <code>y<sub>n+1</sub> = y<sub>n</sub> + h φ(x<sub>n</sub>, y<sub>n</sub>; h)</code>, where <code>φ</code> is the <strong>increment function</strong>.</p>
-<ul>
-  <li><strong>Consistency (Def 2):</strong> Consistent iff <code>φ(x, y; 0) = f(x, y)</code> (for RKMs, equivalent to <code>∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> = 1</code>; ensures order <code>p ≥ 1</code>).</li>
-  <li><strong>Local Truncation Error (lte, Def 3):</strong> <code>t<sub>n+1</sub> = y(x<sub>n+1</sub>) − y(x<sub>n</sub>) − h φ(x<sub>n</sub>, y(x<sub>n</sub>); h)</code>.</li>
-  <li><strong>Order <code>p</code> (Def 4):</strong> Largest integer <code>p</code> such that <code>t<sub>n+1</sub> = O(h<sup>p+1</sup>)</code> (i.e. <code>|t<sub>n+1</sub>| ≤ C h<sup>p+1</sup></code>).</li>
-  <li><strong>Global Error (Def 5):</strong> <code>e<sub>n+1</sub> = y<sub>n+1</sub> − y(x<sub>n+1</sub>)</code> (magnitude <code>E<sub>a</sub> = |y(x<sub>n+1</sub>) − y<sub>n+1</sub>|</code>).</li>
-  <li><strong>Convergence (Def 6):</strong> <code>lim<sub>h→0, n→∞</sub> e<sub>n</sub> = 0</code> (with <code>x<sub>n</sub> = x</code> fixed).</li>
-  <li><strong>Absolute Stability &amp; A-Stability (Def 8):</strong> Applying the method to test problem <code>y' = λy</code> yields <code>y<sub>n+1</sub> = μ(z) y<sub>n</sub></code> where <code>z = λh</code> and <code>μ(z)</code> is the <strong>stability function</strong>. The method is <strong>absolutely stable</strong> at <code>z</code> iff <code>|μ(z)| &lt; 1</code>, and <strong>A-stable</strong> if the stability region contains the entire left half of the complex plane (<code>Re(z) &lt; 0</code> — essential for <em>stiff</em> ODEs!).</li>
-</ul>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Euler's Method (Exam Q2a — Order 1):</strong><br>
+<code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code>, &nbsp; <code>x<sub>n</sub> = x₀ + nh</code>, &nbsp; <code>E<sub>a</sub> = |y<sub>exact</sub>(x<sub>n</sub>) − y<sub>n</sub>|</code><br><br>
+<strong>2. General s-Stage Explicit Runge-Kutta Method (Exam Q2b):</strong><br>
+<code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> Y<sub>j</sub></code> &nbsp; (consistency check: <code>∑ b<sub>j</sub> = 1</code>)<br>
+<code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>; &nbsp; <code>Y<sub>r</sub> = f( x<sub>n</sub> + c<sub>r</sub> h , &nbsp; y<sub>n</sub> + h ∑<sub>j=1</sub><sup>r−1</sup> a<sub>rj</sub> Y<sub>j</sub> )</code> &nbsp; (row-sum check: <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code>)<br><br>
+<strong>3. 2nd-Order ODE Reduction (<code>y'' + p y' + q y = g(x)</code>, <code>y(x₀) = α, y'(x₀) = β</code>):</strong><br>
+Let <code>y₁ = y, y₂ = y'</code> ⇒ <code>y₁' = y₂</code>, &nbsp; <code>y₂' = −q y₁ − p y₂ + g(x)</code>, &nbsp; ICs: <code>y₁(x₀) = α, y₂(x₀) = β</code>.<br>
+Matrix form: <code>[y₁', y₂']<sup>T</sup> = [[0, 1], [−q, −p]][y₁, y₂]<sup>T</sup> + [0, g(x)]<sup>T</sup></code></div>
+<div class="tablewrap"><table>
+  <thead><tr><th>Standard Explicit RK Method</th><th><code>s</code></th><th>Nodes <code>c</code> &amp; Matrix <code>A</code></th><th>Weights <code>b</code></th><th>Update Formula</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Heun's RK2</strong> (Tut Q6, Feb 26 Q4b)</td><td>2</td><td><code>c = [0, 1]</code>, <code>a₂₁ = 1</code></td><td><code>[1/2, 1/2]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/2)(Y₁ + Y₂)</code></td></tr>
+    <tr><td><strong>Ralston's RK2</strong> (Note <code>(*)</code>, CA2 Q1)</td><td>2</td><td><code>c = [0, 2/3]</code>, <code>a₂₁ = 2/3</code></td><td><code>[1/4, 3/4]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/4)(Y₁ + 3Y₂)</code></td></tr>
+    <tr><td><strong>Midpoint RK2</strong> (Note <code>(**)</code>)</td><td>2</td><td><code>c = [0, 1/2]</code>, <code>a₂₁ = 1/2</code></td><td><code>[0, 1]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + h Y₂</code></td></tr>
+    <tr><td><strong>Kutta RK3</strong> (Note <code>(*1)</code>)</td><td>3</td><td><code>c = [0, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₁=−1, a₃₂=2</code></td><td><code>[1/6, 4/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 4Y₂ + Y₃)</code></td></tr>
+    <tr><td><strong>Classical RK4</strong> (Note <code>(*2)</code>)</td><td>4</td><td><code>c = [0, 1/2, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₂=1/2, a₄₃=1</code></td><td><code>[1/6, 2/6, 2/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 2Y₂ + 2Y₃ + Y₄)</code></td></tr>
+  </tbody>
+</table></div>`
     },
     {
-      h: 'How it works: Euler, Implicit Euler, Decoding Prof. Muka\'s Compact Butcher Tableaux & Reducing 2nd-Order ODEs',
-      html: `<h4>1. Explicit Euler vs Implicit Euler (Sec. 7.0 Eq. 7.29 – 7.33)</h4>
-<div class="callout"><strong>Explicit Euler's Method (Exam Q2a — Order <code>p = 1</code>):</strong> &nbsp; <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code><br>
-Stability function: <code>μ(z) = 1 + z</code> → real stability interval <code>z ∈ (−2, 0)</code> (small — unsuitable for stiff systems!).<br><br>
-<strong>Implicit (Backward) Euler's Method (Eq. 7.32):</strong> &nbsp; <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n+1</sub>, y<sub>n+1</sub>)</code><br>
-Stability function: <code>μ(z) = 1 / (1 − z)</code> → real stability interval <code>(−∞, 0)</code> (<strong>A-stable</strong> — handles stiff systems!).</div>
-
-<h4>2. General s-Stage Runge-Kutta Method &amp; Classification (Sec. 7.0)</h4>
-<div class="callout"><code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> Y<sub>j</sub></code>, &nbsp; with consistency constraint <code>∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> = 1</code><br>
-<code>Y<sub>r</sub> = f( x<sub>n</sub> + c<sub>r</sub> h , &nbsp; y<sub>n</sub> + h ∑<sub>j=1</sub><sup>s</sup> a<sub>rj</sub> Y<sub>j</sub> )</code>, &nbsp; where row-sum rule <code>c<sub>r</sub> = ∑<sub>j=1</sub><sup>s</sup> a<sub>rj</sub></code> (<code>r = 1, …, s</code>).</div>
-<p><strong>Three Categories of RKMs (by matrix <code>A = [a<sub>rj</sub>]</code>):</strong></p>
-<ul>
-  <li><strong>Explicit:</strong> <code>a<sub>rj</sub> = 0</code> for all <code>j ≥ r</code> (strictly lower triangular — zeros on and above the diagonal!).</li>
-  <li><strong>Semi-Implicit (DIRK):</strong> <code>a<sub>rj</sub> = 0</code> for all <code>j &gt; r</code> (lower triangular — nonzeros allowed on diagonal!).</li>
-  <li><strong>Implicit:</strong> <code>a<sub>rj</sub> ≠ 0</code> for at least one <code>j &gt; r</code> (entries above diagonal!).</li>
-</ul>
-
-<h4>3. DECODING PROF. MUKA'S COMPACT BUTCHER TABLEAU (CRITICAL EXAM SKILL!)</h4>
-<p>In full textbooks, an explicit 2-stage Butcher Tableau has <code>s = 2</code> rows above the horizontal bar (starting with <code>c₁ = 0 | 0  0</code>) and 1 row of weights <code>b₁  b₂</code> below the bar. <strong>HOWEVER, in Tutorial Q6, Feb 2026 Q4(b), and CA 2 Q1, Prof. Muka uses a COMPACT notation that OMITS the all-zero top row <code>0 | 0  0</code> AND omits trailing upper-right zeros!</strong> Always count the number of weights <code>b<sub>j</sub></code> below the horizontal line to know the true number of stages <code>s</code>!</p>
-<div class="diagram">PROF. MUKA'S COMPACT TABLEAU (Tut Q6 / Feb 26 Q4b)        FULL EQUIVALENT 2-STAGE TABLEAU (HEUN'S RK2)
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<div class="diagram">PROF. MUKA'S COMPACT TABLEAU (Tut Q6 / Feb 26 Q4b)        FULL EQUIVALENT 2-STAGE TABLEAU (HEUN'S RK2)
                                                               0  │  0    0        ← Omitted implicit Row 1!
           1  │  1                                             1  │  1    0        ← Row 2 (c₂ = 1, a₂₁ = 1)
          ────┼────────           ══════════════════►         ────┼─────────
@@ -13576,38 +13358,13 @@ COMPACT TABLEAU #2 (CA 2 Q1 / Feb 25 Q4b)                 FULL EQUIVALENT 2-STAG
              │ 1/4  3/4                                          │ 1/4  3/4
 
 DECODED FORMULAS:  Y₁ = f(x_n, y_n),   Y₂ = f(x_n + (2/3)h, y_n + (2/3)h·Y₁),   y_{n+1} = y_n + (h/4)(Y₁ + 3Y₂)</div>
-
-<h4>All 5 Standard Explicit RK Methods in PAU-SEN 317</h4>
-<div class="tablewrap"><table>
-  <thead><tr><th>Method (Note Label)</th><th>Stages <code>s</code></th><th>Nodes <code>c</code> &amp; Matrix <code>A</code></th><th>Weights <code>b</code></th><th>Update Formula</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Heun's RK2</strong> (Tut Q6, Feb 26 Q4b)</td><td>2</td><td><code>c = [0, 1]</code>, <code>a₂₁ = 1</code></td><td><code>[1/2, 1/2]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/2)(Y₁ + Y₂)</code></td></tr>
-    <tr><td><strong>Ralston's RK2</strong> (Note <code>(*)</code>, CA2 Q1, Feb 25 Q4b)</td><td>2</td><td><code>c = [0, 2/3]</code>, <code>a₂₁ = 2/3</code></td><td><code>[1/4, 3/4]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/4)(Y₁ + 3Y₂)</code></td></tr>
-    <tr><td><strong>Midpoint RK2</strong> (Note <code>(**)</code>, Student CA2)</td><td>2</td><td><code>c = [0, 1/2]</code>, <code>a₂₁ = 1/2</code></td><td><code>[0, 1]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + h Y₂</code>, <code>Y₂ = f(x<sub>n</sub> + h/2, y<sub>n</sub> + (h/2)Y₁)</code></td></tr>
-    <tr><td><strong>Kutta 3-Stage RK3</strong> (Note <code>(*1)</code>)</td><td>3</td><td><code>c = [0, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₁=−1, a₃₂=2</code></td><td><code>[1/6, 4/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 4Y₂ + Y₃)</code></td></tr>
-    <tr><td><strong>Classical RK4</strong> (Note <code>(*2)</code>, Order 4)</td><td>4</td><td><code>c = [0, 1/2, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₂=1/2, a₄₃=1</code></td><td><code>[1/6, 2/6, 2/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 2Y₂ + 2Y₃ + Y₄)</code></td></tr>
-  </tbody>
-</table></div>
-
-<h4>4. Reducing a 2nd-Order ODE to a System of First-Order ODEs (Feb 2026 Q4a, Feb 2025 Q2a, CA2 Q13)</h4>
-<p>Given <code>y'' + p y' + q y = g(x)</code> with <code>y(x₀) = α, y'(x₀) = β</code>:</p>
 <ol class="steps">
-  <li>Define two state variables: <code>y₁ = y</code> and <code>y₂ = y'</code> (so <code>y₁' = y₂</code> and <code>y₂' = y''</code>).</li>
-  <li>Isolate <code>y''</code> from the ODE and substitute <code>y = y₁, y' = y₂</code>: <code>y₂' = −q y₁ − p y₂ + g(x)</code>.</li>
-  <li>Write in component OR matrix form with initial conditions <code>y₁(x₀) = α, y₂(x₀) = β</code>:
-    <div class="diagram">┌ y₁' ┐   ┌  0    1 ┐ ┌ y₁ ┐   ┌   0  ┐
-│     │ = │         │ │    │ + │      │
-└ y₂' ┘   └ −q   −p ┘ └ y₂ ┘   └ g(x) ┘</div>
-    Example (CA 2 Q13): <code>y'' − 5y' + 101y = 16e<sup>−5x</sup> + sin x</code> ⇒ <code>y₁' = y₂</code>, <code>y₂' = −101y₁ + 5y₂ + 16e<sup>−5x</sup> + sin x</code> (Matrix row 2 is <code>[−101, +5]</code> — watch the signs when moving terms across <code>=</code>!).</li>
-</ol>
-<div class="warn"><span class="tag w">Five Lecture Note Typos in Sec. 7.0!</span>
-<ul>
-  <li><strong>Euler Table (<code>x = 0.5000, h = 0.05</code>):</strong> Prints <code>1.6875555</code> (accidentally copied from <code>h = 0.1</code>!); the true Python-verified value at <code>h = 0.05</code> is <code>1.706570</code>!</li>
-  <li><strong>RKM <code>(*1)</code> (3-stage):</strong> Prints <code>Y₃ = f(x<sub>n</sub> + h, y<sub>n</sub> − Y₁ + 2hY₂)</code> — missing <code>h</code> on <code>−hY₁</code> (the Butcher Tableau right below correctly has <code>−1, 2</code>, meaning <code>y<sub>n</sub> − hY₁ + 2hY₂</code>!).</li>
-  <li><strong>RKM <code>(*2)</code> (Classical RK4):</strong> Mislabels heading as "Explicit Three-Stage RKM" (it is <strong>Four-Stage</strong>!) AND prints <code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 2Y₂ + 3Y₃ + Y₄)</code> with <code>3Y₃</code> instead of <strong><code>2Y₃</code></strong> (while the Butcher Tableau right below correctly has <code>1/6, 2/6, 2/6, 1/6</code>!).</li>
-  <li><strong>RKM <code>(**)</code> Example 1 (<code>y' = y² − y, h = 0.1</code>, step <code>n = 1</code>):</strong> Computes <code>−0.829 + 0.1(1.320480038…) = −0.69691996…</code> — dropped the digit <code>5</code>! True value is <strong><code>−0.69695200</code></strong> (<code>−0.69695</code> to 5 s.f.).</li>
-  <li><strong>Feb 2026 Exam Q4(b):</strong> Printed paper omitted step size <code>h</code> for <code>y' = y + x, 0 ≤ x ≤ 1, y(0) = −1</code>. If a paper ever omits <code>h</code>, explicitly state your choice (e.g., <em>"Taking <code>h = 0.1</code>"</em>) before computing <code>y₁, y₂, y₃</code>!</li>
-</ul></div>`
+  <li><strong>For Euler (Q2a):</strong> Start at <code>(x₀, y₀)</code>. At each step punch <code>f(x<sub>n</sub>, y<sub>n</sub>)</code>, then <code>y<sub>n+1</sub> = y<sub>n</sub> + h·f(x<sub>n</sub>, y<sub>n</sub>)</code>, advance <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code>, and compute <code>E<sub>a</sub> = |y<sub>exact</sub>(x<sub>n+1</sub>) − y<sub>n+1</sub>|</code>.</li>
+  <li><strong>Decode Prof. Muka's Compact Butcher Tableau (Q2b):</strong> Count weights <code>b<sub>j</sub></code> below the line to get stage count <code>s</code>! Restore the omitted top row <code>0 | 0 … 0</code> so <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code> ALWAYS.</li>
+  <li><strong>Write out each stage <code>Y<sub>r</sub></code> &amp; update formula:</strong> Read row <code>r</code> as <code>Y<sub>r</sub> = f(x<sub>n</sub> + c<sub>r</sub> h, y<sub>n</sub> + h ∑ a<sub>rj</sub> Y<sub>j</sub>)</code> and bottom row as <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub> Y<sub>j</sub></code>. Check <code>∑ b<sub>j</sub> = 1</code> and <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code>!</li>
+  <li><strong>Execute RK step-by-step:</strong> Keep 7–8 digits on your calculator inside <code>Y₁, Y₂, …</code>, compute <code>y<sub>n+1</sub></code>, then advance <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code> and feed the new <code>(x<sub>n+1</sub>, y<sub>n+1</sub>)</code> into the next step.</li>
+  <li><strong>For 2nd-order ODE reduction:</strong> Declare <code>y₁ = y, y₂ = y'</code>, isolate <code>y''</code> (flip signs when moving terms to the RHS!), write <code>y₁' = y₂</code> and <code>y₂' = −qy₁ − py₂ + g(x)</code> with initial conditions <code>y₁(x₀), y₂(x₀)</code>.</li>
+</ol>`
     },
     {
       h: 'Worked example 1 (EXAM Q2a–b Prototype — Sec. 7.0 & Tutorial Q6): Euler vs Heun\'s 2-Stage RK on y\' = (y + x)/(y − x)',
@@ -13665,26 +13422,26 @@ DECODED FORMULAS:  Y₁ = f(x_n, y_n),   Y₂ = f(x_n + (2/3)h, y_n + (2/3)h·Y�
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Misreading Prof. Muka's compact Butcher Tableau as a 1-stage method!</strong> Seeing only ONE row above the line (like <code>1 | 1 / | 1/2 1/2</code>) tricks students into forgetting <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>! ALWAYS count the weights <code>b<sub>j</sub></code> below the bar to get the number of stages <code>s</code>!</li>
-  <li><strong>Forgetting to multiply by <code>h</code> inside the stage argument <code>y<sub>n</sub> + h ∑ a<sub>rj</sub> Y<sub>j</sub></code> AND outside <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub> Y<sub>j</sub></code>!</strong> Leaving out <code>h</code> is the #1 error in RK hand calculations (CA 2 Q1 explicitly tests this trap in options b, c, d!).</li>
-  <li><strong>Using the wrong <code>x</code> value in <code>Y₂</code>!</strong> For Heun's method (<code>c₂ = 1</code>), evaluate at <code>x<sub>n</sub> + h</code>; for Midpoint (<code>c₂ = 1/2</code>), evaluate at <code>x<sub>n</sub> + h/2</code>; for Ralston (<code>c₂ = 2/3</code>), evaluate at <code>x<sub>n</sub> + (2/3)h</code>!</li>
-  <li><strong>Sign flip when reducing a 2nd-order ODE to a 1st-order system!</strong> In <code>y'' + 101y' + 100y = 0</code>, moving terms to the RHS gives <code>y₂' = −100y₁ − 101y₂</code> (BOTH negative!). In <code>y'' − 5y' + 101y = g(x)</code>, moving to the RHS gives <code>y₂' = −101y₁ + 5y₂ + g(x)</code>!</li>
-  <li><strong>Forgetting to update <code>x<sub>n</sub></code> after each step!</strong> At step 2, <code>x₁ = x₀ + h</code> — never leave <code>x = 0</code> inside <code>f(x, y)</code> on step 2!</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Every ODE solver is built from <strong>Taylor series truncation (Topic N1)</strong> and <strong>quadrature rules (Topic N8)</strong> — Euler corresponds to left-endpoint rectangles, Heun's RK2 to the Trapezoidal rule, Midpoint RK2 to the Midpoint rectangle rule, and Classical RK4 to Simpson's 1/3 rule! Computing <code>E<sub>a</sub> = |y(x<sub>n</sub>) − y<sub>n</sub>|</code> in Q2(a)(ii) directly exercises <strong>Topic N1</strong>, while linearizing nonlinear ODE systems uses the <strong>Jacobian matrix from Topic N3</strong>.</p>`
+  <li><strong>Misreading compact Butcher Tableaux:</strong> Always count bottom weights <code>b<sub>j</sub></code> for stages <code>s</code> — NEVER forget the omitted <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>!</li>
+  <li><strong>Dropping <code>h</code> in RK:</strong> Multiply by <code>h</code> BOTH inside <code>y<sub>n</sub> + h ∑ a<sub>rj</sub> Y<sub>j</sub></code> AND outside <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub> Y<sub>j</sub></code>!</li>
+  <li><strong>Wrong <code>x</code> in <code>Y₂</code> &amp; stale <code>x<sub>n</sub></code>:</strong> Use <code>x<sub>n</sub> + c₂h</code> (Heun: <code>+h</code>, Midpoint: <code>+h/2</code>, Ralston: <code>+(2/3)h</code>), and advance <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code> every step.</li>
+  <li><strong>Sign flip on 2nd-order reduction:</strong> Moving <code>+py' + qy</code> to RHS gives <code>y₂' = −qy₁ − py₂ + g(x)</code>.</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 7.0)</span>
+<ul>
+  <li><strong>Euler Table (<code>x = 0.5, h = 0.05</code>):</strong> Prints <code>1.6875555</code> (copied from <code>h = 0.1</code>); true value is <code>1.706570</code>.</li>
+  <li><strong>RKM <code>(*1)</code> (RK3):</strong> Missing <code>h</code> on <code>−hY₁</code> in <code>Y₃</code> (tableau <code>−1, 2</code> is correct).</li>
+  <li><strong>RKM <code>(*2)</code> (RK4):</strong> Mislabelled "Three-Stage" (is 4-stage) and prints <code>3Y₃</code> instead of <strong><code>2Y₃</code></strong> (tableau <code>1/6, 2/6, 2/6, 1/6</code> is correct).</li>
+  <li><strong>RKM <code>(**)</code> Ex. 1 (<code>n = 1</code>):</strong> Drops digit <code>5</code> (prints <code>−0.69691996</code>); true value is <strong><code>−0.69695</code></strong>.</li>
+  <li><strong>Feb 2026 Q4(b):</strong> Omitted <code>h</code> — if omitted on exam day, explicitly state your chosen <code>h</code> (e.g. <code>h = 0.1</code>).</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q2 Full-Mark Checklist:</strong></p>
-<ol class="steps">
-  <li><strong>Q2(a) Euler + <code>E<sub>a</sub></code>:</strong> Write <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code> cleanly, list <code>x<sub>n</sub>, y<sub>n</sub>, f(x<sub>n</sub>, y<sub>n</sub>), y<sub>n+1</sub></code> at every step, and explicitly write <code>E<sub>a</sub> = |y<sub>exact</sub> − y<sub>approx</sub>|</code> before computing to <strong>5 s.f.</strong>.</li>
-  <li><strong>Q2(b) Runge-Kutta:</strong> If a compact Butcher Tableau is given, FIRST write out the full decoded formulas for <code>Y₁, Y₂, …</code> and <code>y<sub>n+1</sub></code> (verifying <code>∑ b<sub>j</sub> = 1</code> and <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code>!). Keep 7–8 digits internally on your calculator while evaluating stages <code>Y<sub>r</sub></code>, then report each <code>y<sub>n</sub></code> cleanly to <strong>5 s.f. symmetric rounding</strong>.</li>
-  <li><strong>If 2nd-order reduction is asked:</strong> Clearly declare <code>y₁ = y, y₂ = y'</code>, show both first-order equations AND initial conditions <code>y₁(x₀), y₂(x₀)</code> (plus matrix form if linear).</li>
-</ol>`
+      html: `<p><strong>Optional Q2(a)–(b):</strong> For Q2(a) write <code>y<sub>n+1</sub> = y<sub>n</sub> + hf(x<sub>n</sub>, y<sub>n</sub>)</code> and show <code>E<sub>a</sub> = |y<sub>exact</sub> − y<sub>n</sub>|</code> at each step; for Q2(b) decode the compact Butcher Tableau into explicit <code>Y₁, Y₂, …</code> and <code>y<sub>n+1</sub></code> BEFORE plugging numbers (and declare <code>y₁ = y, y₂ = y'</code> + ICs if 2nd-order reduction is asked).<br>
+<strong>Calculator sanity check:</strong> Confirm <code>∑ b<sub>j</sub> = 1</code> and <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code> on the decoded tableau, and check that RK is closer to <code>y<sub>exact</sub></code> than Euler.<br>
+<strong>Rounding rule:</strong> Keep 7–8 digits internally inside stages and report each <code>y<sub>n</sub></code> and <code>E<sub>a</sub></code> to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [

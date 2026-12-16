@@ -10,5 +10,5 @@ registerCourse({
     format: '2 hrs · Answer 3: Q1 Compulsory (25m) + Any 2 of Q2–Q5 · 5 s.f. symmetric rounding'
   },
   lecturers: 'Prof. Kingsley O. Muka',
-  intro: 'Complete, lecture-note-faithful study guide built from Prof. Kingsley O. Muka\'s CSC317 2026 Lecture Note, Numerical Error and Nonlinear Systems slides, 2026/2027 Tutorial Sheet, CA 1/CA 2 papers, and February 2025 & February 2026 past exams. Every topic follows the exact 9-topic taught syllabus (N1–N9), with every single numerical example, iteration table, and past question verified in Python to 5 significant figures using symmetric rounding, and every lecture-note typo explicitly flagged.'
+  intro: 'Formula-first, zero-fluff exam study guide built from Prof. Kingsley O. Muka\'s 2026 Lecture Note, 2026/2027 confirmed exam blueprint, Tutorial Sheet, CA 1/CA 2 papers, and Feb 2025 & Feb 2026 past exams. Start with N0 (★ Exam Recipes) for all 9 pure-math calculator recipes (Q1 Compulsory + Q4, Q5, Q2), then use N1–N9 for exact formulas, step-by-step solving procedures, and Python-verified 5 s.f. symmetric-rounding worked examples—with all analogies and unasked theory removed.'
 });

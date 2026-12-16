@@ -9,77 +9,36 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `Real experimental data contains noise, so forcing a curve to hit every noisy dot creates wild wiggles; instead, the <strong>Method of Least Squares</strong> finds the unique smooth model minimizing the sum of squared vertical residuals <code>E = ∑(y<sub>i</sub> − ŷ<sub>i</sub>)²</code>, and for an <strong>exponential curve <code>y = ab<sup>x</sup></code></strong> you linearize first via <code>log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b</code>, solve the 2×2 normal equations for <code>A, B</code>, and back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>When engineers or scientists measure paired data <code>(x<sub>i</sub>, y<sub>i</sub>)</code> — such as heights vs weights, radioactive decay over time, or software latency vs load — plotting the points on graph paper reveals an overall trend rather than an exact mathematical curve. Many smooth hand-drawn curves could pass near the dots, so the graphical fit is subjective and non-unique.</p>
-<p>The <strong>Method of Least Squares</strong> produces the <em>unique</em> parameter values that minimize the total squared vertical distance between observed values <code>y<sub>i</sub></code> and model predictions <code>P(x<sub>i</sub>)</code>. Even better, nonlinear laws like <strong>exponential growth/decay <code>y = ab<sup>x</sup></code></strong> and <strong>power laws <code>y = ax<sup>b</sup></code></strong> can be converted into straight lines using base-10 logarithms, letting us solve simple 2×2 linear normal equations!</p>
-<div class="ok"><strong>COMPULSORY EXAM ALERT (25 Marks):</strong> In Prof. Muka's confirmed 2026/2027 exam blueprint, <strong>Compulsory Question 1(a)</strong> tests <strong>fitting an exponential curve <code>y = ab<sup>x</sup></code></strong> by least squares (linearize via <code>log<sub>10</sub></code>, estimate <code>a</code> and <code>b</code>) and <strong>estimating <code>y</code> at a given <code>x</code></strong>! Mastering this topic guarantees half of your compulsory 25-mark question on exam day.</div>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Imagine stretching a rigid wooden ruler across a scatter of nails hammered into a wall, with a tiny elastic rubber band connecting each nail vertically to the ruler. The ruler naturally settles at the exact height and tilt that minimizes the total stored elastic energy — and by Hooke's law, elastic energy is proportional to <strong>distance squared</strong>! Squaring the vertical gaps serves two purposes: positive and negative errors never cancel each other out, and large outliers pull much harder than tiny noise. For an exponential curve <code>y = ab<sup>x</sup></code>, taking <code>log<sub>10</sub> y</code> is like printing the graph on semi-log paper so the exponential curve straightens into a line that the ruler can fit cleanly!</p>`
+      html: `<strong>Solves Compulsory Exam Q1(a) (~12–13 marks):</strong> fit an <strong>exponential curve <code>y = ab<sup>x</sup></code></strong> to data by least squares (linearize with <code>log<sub>10</sub></code>, solve the 2×2 normal equations, back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>) and estimate <code>y</code> at a given <code>x*</code>.`
     },
     {
       kind: 'def',
-      h: 'Core definitions & normal equations (Lecture Note Sec. 4.1 – 4.5)',
-      html: `<p><strong>Approximation Theory (Sec. 4.1):</strong> Encompasses two problems: (1) approximating a known complicated function by a simpler one (like a polynomial), and (2) fitting the best function in a chosen class to discrete experimental data.</p>
-<p><strong>Empirical Equation (Sec. 4.2):</strong> An equation <code>y = f(x)</code> expressing the mathematical relationship connecting measured experimental quantities <code>(x<sub>i</sub>, y<sub>i</sub>)</code>.</p>
-<p><strong>Three Methods of Curve Fitting (Sec. 4.2 — tested in CA1 2024 Q11!):</strong> (1) The Graphical Method, (2) The Method of Group Averages, and (3) <strong>The Method of Least Squares</strong> (the only one giving a unique set of constants).</p>
-<p><strong>Discrete Least Squares Criterion (Sec. 4.3 Eq. 4.1):</strong> Choose parameters <code>a₀, a₁, …, a<sub>n</sub></code> (with <code>n &lt; m − 1</code>) to minimize the total squared residual error <code>E = ∑<sub>i=1</sub><sup>m</sup> [y<sub>i</sub> − P<sub>n</sub>(x<sub>i</sub>)]²</code> by setting <code>∂E/∂a<sub>j</sub> = 0</code> for every <code>j = 0, 1, …, n</code>. This generates <code>n + 1</code> linear <strong>Normal Equations</strong>, which have a unique solution whenever the <code>x<sub>i</sub></code> are distinct.</p>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>PRIMARY — Exponential Fit <code>y = ab<sup>x</sup></code> (Compulsory Q1a):</strong><br>
+Linearize: <code>log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b</code> &nbsp;⇒&nbsp; <code>Y = A + Bx</code><br>
+Symbols: <code>Y = log<sub>10</sub> y</code> (log <code>y</code> ONLY, NOT <code>x</code>), <code>A = log<sub>10</sub> a</code>, <code>B = log<sub>10</sub> b</code>, <code>n</code> = number of data pairs.<br>
+<strong>2×2 Normal Equations:</strong><br>
+<code>n A + (∑ x) B = ∑ Y</code><br>
+<code>(∑ x) A + (∑ x²) B = ∑ xY</code><br>
+<strong>Closed Form:</strong> <code>B = [n(∑ xY) − (∑ x)(∑ Y)] / [n(∑ x²) − (∑ x)²]</code>, &nbsp; <code>A = [∑ Y − B(∑ x)] / n</code><br>
+<strong>Back-Transform:</strong> <code>a = 10<sup>A</sup></code>, &nbsp; <code>b = 10<sup>B</sup></code> &nbsp;⇒&nbsp; <code>y = a · b<sup>x</sup></code></div>
+<p><strong>Reference (other least-squares forms):</strong></p>
+<ul>
+  <li><strong>Linear <code>y = a₀ + a₁x</code>:</strong> <code>m a₀ + (∑x)a₁ = ∑y</code>; <code>(∑x)a₀ + (∑x²)a₁ = ∑xy</code> → <code>a₁ = [m∑xy − (∑x)(∑y)] / [m∑x² − (∑x)²]</code>, <code>a₀ = [∑y − a₁∑x]/m</code>.</li>
+  <li><strong>Quadratic <code>P₂(x) = a₀ + a₁x + a₂x²</code>:</strong> 3×3 normal eqs with rows <code>[m, ∑x, ∑x² | ∑y]</code>, <code>[∑x, ∑x², ∑x³ | ∑xy]</code>, <code>[∑x², ∑x³, ∑x⁴ | ∑x²y]</code>.</li>
+  <li><strong>Power <code>y = ax<sup>b</sup></code>:</strong> log BOTH sides → <code>Y = A + bX</code> (<code>X = log<sub>10</sub> x, Y = log<sub>10</sub> y, A = log<sub>10</sub> a</code>); solve 2×2 for <code>A, b</code>; back-transform ONLY <code>a = 10<sup>A</sup></code> (<code>b</code> stays as-is).</li>
+</ul>`
     },
     {
-      h: 'How it works: all four discrete least-squares models & exact exam recipes',
-      html: `<h4>1. Straight Line <code>P₁(x) = a₀ + a₁x</code> (Sec. 4.3 — Feb 2025 Q1c &amp; CA1 2024 Q1, Q6)</h4>
-<p>Setting <code>∂E/∂a₀ = 0</code> and <code>∂E/∂a₁ = 0</code> yields the 2×2 normal equations (for <code>m</code> data points):</p>
-<div class="callout"><code>m a₀ + (∑ x<sub>i</sub>) a₁ = ∑ y<sub>i</sub></code><br>
-<code>(∑ x<sub>i</sub>) a₀ + (∑ x<sub>i</sub>²) a₁ = ∑ x<sub>i</sub>y<sub>i</sub></code><br><br>
-<strong>Closed-Form Formulas (MEMORIZE FOR MCQs!):</strong><br>
-<code>a₀ = [ (∑ x<sub>i</sub>²)(∑ y<sub>i</sub>) − (∑ x<sub>i</sub>y<sub>i</sub>)(∑ x<sub>i</sub>) ] / [ m(∑ x<sub>i</sub>²) − (∑ x<sub>i</sub>)² ]</code><br>
-<code>a₁ = [ m(∑ x<sub>i</sub>y<sub>i</sub>) − (∑ x<sub>i</sub>)(∑ y<sub>i</sub>) ] / [ m(∑ x<sub>i</sub>²) − (∑ x<sub>i</sub>)² ]</code></div>
-
-<h4>2. Degree-2 Parabola <code>P₂(x) = a₀ + a₁x + a₂x²</code> (Sec. 4.3 — Feb 2026 Q1a &amp; CA2 Table 1)</h4>
-<p>Setting <code>∂E/∂a₀ = ∂E/∂a₁ = ∂E/∂a₂ = 0</code> yields the 3×3 normal equations:</p>
-<div class="callout"><code>m a₀ + (∑ x<sub>i</sub>) a₁ + (∑ x<sub>i</sub>²) a₂ = ∑ y<sub>i</sub></code><br>
-<code>(∑ x<sub>i</sub>) a₀ + (∑ x<sub>i</sub>²) a₁ + (∑ x<sub>i</sub>³) a₂ = ∑ y<sub>i</sub>x<sub>i</sub></code><br>
-<code>(∑ x<sub>i</sub>²) a₀ + (∑ x<sub>i</sub>³) a₁ + (∑ x<sub>i</sub>⁴) a₂ = ∑ y<sub>i</sub>x<sub>i</sub>²</code></div>
-
-<h4>3. Exponential Curve <code>y = a b<sup>x</sup></code> (Sec. 4.4 — COMPULSORY EXAM Q1a STAR!)</h4>
-<p>This is the exact 6-step blueprint you MUST execute cleanly in Exam Q1(a):</p>
-<ol class="steps">
-  <li><strong>Take base-10 logarithm of both sides (Prof. Muka uses <code>log<sub>10</sub></code>!):</strong>
-    <br><code>log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b</code>.</li>
-  <li><strong>Define linearized variables and parameters:</strong>
-    <br>Let <code>Y = log<sub>10</sub> y</code>, <code>A = log<sub>10</sub> a</code>, and <code>B = log<sub>10</sub> b</code> → linear model <code>Y = A + Bx</code>!
-    <br><em>(Note: <code>x</code> is NOT logged! Only <code>y</code> is logged!)</em></li>
-  <li><strong>Build the 5-column summation table:</strong> columns <code>x</code>, <code>y</code>, <code>Y = log<sub>10</sub> y</code>, <code>x²</code>, and <code>xY</code>, plus the bottom <strong>Total (<code>∑</code>)</strong> row for <code>∑x</code>, <code>∑Y</code>, <code>∑x²</code>, <code>∑xY</code>. (Keep at least 5–6 s.f. in every table cell!)</li>
-  <li><strong>Substitute into the 2×2 normal equations:</strong>
-    <div class="callout"><code>n A + (∑ x) B = ∑ Y</code><br>
-    <code>(∑ x) A + (∑ x²) B = ∑ xY</code></div>
-    Solve simultaneously for <code>B</code> and <code>A</code> (via elimination or Cramer's rule).</li>
-  <li><strong>Back-transform to recover <code>a</code> and <code>b</code> (DO NOT STOP AT A AND B!):</strong>
-    <div class="callout"><code>a = 10<sup>A</sup></code>, &nbsp;&nbsp; <code>b = 10<sup>B</sup></code> &nbsp;&nbsp; ⇒ &nbsp;&nbsp; <code>y = a · b<sup>x</sup></code></div>
-    <em>(Side note: if you used natural log <code>ln</code> instead, you would back-transform with <code>e<sup>A</sup>, e<sup>B</sup></code> and get the identical <code>a, b</code> — but use <code>log<sub>10</sub></code> to match Prof. Muka's marking scheme table verbatim!)</em></li>
-  <li><strong>Predict <code>y(x*)</code> at the requested value <code>x*</code>:</strong> Compute <code>y(x*) = a · (b)<sup>x*</sup></code> and round to <strong>5 s.f. symmetric rounding</strong>.</li>
-</ol>
-
-<h4>4. Power Curve <code>y = a x<sup>b</sup></code> (Sec. 4.5 — e.g. <code>ρ v<sup>γ</sup> = k ⇒ ρ = k v<sup>−γ</sup></code>)</h4>
-<p>Take <code>log<sub>10</sub></code> of both sides: <code>log<sub>10</sub> y = log<sub>10</sub> a + b log<sub>10</sub> x</code> → <code>Y = A + bX</code> where <strong>BOTH</strong> <code>X = log<sub>10</sub> x</code> and <code>Y = log<sub>10</sub> y</code> are logged, <code>A = log<sub>10</sub> a</code>, and slope <code>b</code> needs NO back-transformation! Only back-transform <code>a = 10<sup>A</sup></code>.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Model</th><th>Linearized Form</th><th>Transformed Variables</th><th>Back-Transformation</th></tr></thead>
-  <tbody>
-    <tr><td>Straight line <code>y = a₀ + a₁x</code></td><td>Already linear</td><td><code>x, y</code></td><td>None</td></tr>
-    <tr><td><strong>Exponential <code>y = ab<sup>x</sup></code> (Q1a!)</strong></td><td><code>Y = A + Bx</code></td><td><code>x</code> (raw), <code>Y = log<sub>10</sub> y</code></td><td><code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code></td></tr>
-    <tr><td>Power law <code>y = ax<sup>b</sup></code></td><td><code>Y = A + bX</code></td><td><code>X = log<sub>10</sub> x</code>, <code>Y = log<sub>10</sub> y</code></td><td><code>a = 10<sup>A</sup></code> (<code>b</code> directly!)</td></tr>
-  </tbody>
-</table></div>
-<div class="warn"><span class="tag w">Three Major Lecture Note Typos in Sec. 4.3 &amp; 4.5!</span>
-<ul>
-  <li><strong>Sec. 4.5 Exponential Example (<code>y = ab<sup>x</sup></code>, Tutorial Q5):</strong> For <code>y = 2.0</code>, the note misprints <code>log<sub>10</sub>(2.0) = 0.310</code> instead of <code>0.30103</code> (transposed digits <code>01 → 10</code>!), producing <code>a = 3.2814, b = 0.9499</code> instead of the exact 5 s.f. <strong><code>a = 3.2514, b = 0.95042</code></strong>!</li>
-  <li><strong>Sec. 4.3 Quadratic Example (Feb 2026 Q1a &amp; CA2 Table 1):</strong> In row <code>x = 0.15, y = 1.004</code>, the note misprints <code>y<sub>i</sub>x<sub>i</sub> = 1.1506</code> instead of <code>0.1506</code> (+1.0 error!), then prints the column total as <code>3.28901</code>, and then plugs <code>3.82901</code> into equation (2)! That +1.0 error produces <code>P₂(x) = −40.3242x² + 33.025x − 2.90469</code> (used in CA2 MCQs!) instead of the true <strong><code>P₂(x) = 1.0113 − 0.32570x + 1.1473x²</code></strong>.</li>
-  <li><strong>Sec. 4.3 Straight Line Example (<code>x = 1..10</code>):</strong> Row <code>x = 7, y = 10.1</code> prints <code>x<sub>i</sub>y<sub>i</sub> = 70.1</code> instead of <code>70.7</code>, though the column sum <code>572.4</code> uses the correct <code>70.7</code>!</li>
-</ul></div>`
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Write the linearization:</strong> State <code>y = ab<sup>x</sup> ⇒ log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b ⇒ Y = A + Bx</code>, with <code>Y = log<sub>10</sub> y</code>, <code>A = log<sub>10</sub> a</code>, <code>B = log<sub>10</sub> b</code>.</li>
+  <li><strong>Build the 5-column table:</strong> Columns <code>x | y | Y = log<sub>10</sub> y | x² | xY</code>. Keep 5–6 s.f. per cell (watch negative <code>Y</code> when <code>0 &lt; y &lt; 1</code>), then sum bottom row for <code>∑x, ∑Y, ∑x², ∑xY</code>.</li>
+  <li><strong>Plug sums into the 2×2 normal equations:</strong> Write <code>nA + (∑x)B = ∑Y</code> and <code>(∑x)A + (∑x²)B = ∑xY</code>.</li>
+  <li><strong>Solve for <code>B</code> then <code>A</code>:</strong> Punch <code>D = n(∑x²) − (∑x)²</code>, then <code>B = [n(∑xY) − (∑x)(∑Y)] / D</code>, then <code>A = [∑Y − B(∑x)] / n</code>.</li>
+  <li><strong>Back-transform to <code>a</code> and <code>b</code>:</strong> Punch <code>a = 10<sup>A</sup></code> and <code>b = 10<sup>B</sup></code> (5 s.f. symmetric rounding) and write <code>y = a · b<sup>x</sup></code>.</li>
+  <li><strong>Predict <code>y(x*)</code>:</strong> Punch <code>a × (b)<sup>x*</sup></code> and round final answer to <strong>5 s.f.</strong></li>
+</ol>`
     },
     {
       h: 'Worked example 1 (COMPULSORY EXAM Q1a Prototype #1 — Tutorial Q5 / Sec. 4.5): fit y = ab^x and predict y(8)',
@@ -147,29 +106,24 @@ addTopics('sen317', [
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Stopping at <code>A</code> and <code>B</code> and forgetting to compute <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>!</strong> You lose the final accuracy &amp; model marks immediately if you report <code>y = 0.51206 (0.022086)<sup>x</sup></code> instead of back-transforming!</li>
-  <li><strong>Mixing up <code>log<sub>10</sub></code> and <code>ln</code>!</strong> If you take <code>ln y</code> in the table, you MUST back-transform with <code>e<sup>A</sup></code> and <code>e<sup>B</sup></code> — NEVER mix <code>ln</code> with <code>10<sup>A</sup></code> or <code>log<sub>10</sub></code> with <code>e<sup>A</sup></code>! Stick to <code>log<sub>10</sub></code> and <code>10<sup>(·)</sup></code> throughout so your table matches Prof. Muka's.</li>
-  <li><strong>Taking the log of <code>x</code> for an exponential curve <code>y = ab<sup>x</sup></code>!</strong> Only take <code>log<sub>10</sub> x</code> for a <em>power</em> curve <code>y = ax<sup>b</sup></code>. For <code>y = ab<sup>x</sup></code>, <code>x</code> stays untouched!</li>
-  <li><strong>Dropping a negative sign on <code>log<sub>10</sub>(y)</code> when <code>0 &lt; y &lt; 1</code>.</strong> In Tutorial Q5, <code>y = 0.97 &lt; 1</code> gives <code>Y = −0.013228</code> (NEGATIVE!), so <code>xY = −0.26457</code> MUST be subtracted from the sum!</li>
-  <li><strong>Confusing <code>∑(x<sub>i</sub>²)</code> with <code>(∑x<sub>i</sub>)²</code>.</strong> In Tutorial Q5, <code>∑x² = 725</code> while <code>(∑x)² = 51² = 2601</code> — totally different numbers!</li>
-  <li><strong>Arithmetic slips in the summation table.</strong> Check every product twice (remember Prof. Muka's own <code>0.15 × 1.004 = 1.1506</code> typo in Sec. 4.3!).</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Curve fitting (<strong>Topic N5</strong>) and polynomial interpolation (<strong>Topic N6</strong>) are the two halves of Approximation Theory (Sec. 4.0) — and together they form <strong>Compulsory Exam Q1 (25 Marks)</strong>! The critical contrast: <em>Least Squares</em> fits a low-degree or exponential trend through many noisy points without necessarily touching any point, whereas <em>Interpolation</em> forces a polynomial to pass <strong>exactly</strong> through every given point. Solving the 2×2 or 3×3 normal equations also uses basic linear system skills connected to <strong>Topic N4</strong>.</p>`
+  <li><strong>Stopping at <code>A, B</code>:</strong> You MUST back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code> before reporting <code>y = ab<sup>x</sup></code>.</li>
+  <li><strong>Mixing <code>log<sub>10</sub></code> and <code>ln</code>:</strong> Stick to <code>log<sub>10</sub></code> and <code>10<sup>(·)</sup></code> throughout to match Prof. Muka's rubric.</li>
+  <li><strong>Logging <code>x</code> in <code>y = ab<sup>x</sup></code>:</strong> Only log <code>y</code>! (Logging both <code>x</code> and <code>y</code> is ONLY for power curve <code>y = ax<sup>b</sup></code>.)</li>
+  <li><strong>Sign &amp; sum errors:</strong> Watch negative <code>Y = log<sub>10</sub> y</code> when <code>0 &lt; y &lt; 1</code>, and never confuse <code>∑(x²)</code> with <code>(∑x)²</code>.</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 4.3 &amp; 4.5)</span>
+<ul>
+  <li><strong>Sec. 4.5 Ex. (Tut Q5):</strong> Misprints <code>log<sub>10</sub>(2.0) = 0.310</code> instead of <code>0.30103</code> → gives <code>a = 3.2814, b = 0.9499</code> instead of true <strong><code>a = 3.2514, b = 0.95042</code></strong>.</li>
+  <li><strong>Sec. 4.3 Quadratic (Feb 2026 Q1a / CA2 Table 1):</strong> Misprints <code>0.15 × 1.004 = 1.1506</code> instead of <code>0.1506</code> (+1.0 error), yielding <code>−40.3242x² + 33.025x − 2.90469</code> instead of true <strong><code>1.0113 − 0.32570x + 1.1473x²</code></strong>.</li>
+  <li><strong>Sec. 4.3 Straight Line:</strong> Row <code>x = 7, y = 10.1</code> prints <code>xy = 70.1</code> instead of <code>70.7</code> (sum <code>572.4</code> used the correct <code>70.7</code>).</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Compulsory Exam Q1(a) Checklist (~12–13 Marks):</strong></p>
-<ol class="steps">
-  <li>Write the exact linearization derivation: <code>y = ab<sup>x</sup> ⇒ log<sub>10</sub> y = log<sub>10</sub> a + x log<sub>10</sub> b ⇒ Y = A + Bx</code>, defining <code>Y, A, B</code> clearly.</li>
-  <li>State the 2×2 normal equations <code>nA + B∑x = ∑Y</code> and <code>A∑x + B∑x² = ∑xY</code>.</li>
-  <li>Present a clean 5-column table (<code>x, y, Y, x², xY</code>) with a bold bottom Total row.</li>
-  <li>Show the algebraic elimination to find <code>A</code> and <code>B</code>, then explicitly write <code>a = 10<sup>A</sup></code> and <code>b = 10<sup>B</sup></code> to <strong>5 s.f. symmetric rounding</strong>, and box the final equation <code>y = a·b<sup>x</sup></code>.</li>
-  <li>For Q1(a)(ii), substitute the requested <code>x</code> value into <code>y = a·b<sup>x</sup></code>, sanity-check that the predicted <code>y</code> looks reasonable compared to neighboring table values, and report to <strong>5 s.f.</strong>!</li>
-</ol>`
+      html: `<p><strong>Compulsory Q1(a) (~12–13 marks):</strong> Show linearization <code>Y = A + Bx</code>, state the 2×2 normal equations, draw the 5-column table (<code>x, y, Y, x², xY</code>) with totals, solve for <code>A, B</code>, back-transform <code>a = 10<sup>A</sup>, b = 10<sup>B</sup></code>, and compute <code>y(x*)</code>.<br>
+<strong>Calculator sanity check:</strong> Plug one table <code>x</code> back into <code>a·b<sup>x</sup></code> — it should land near that row's <code>y</code>, and <code>y(x*)</code> should sit sensibly between neighboring table values.<br>
+<strong>Rounding rule:</strong> Keep 6+ digits in intermediate sums and round <code>a, b, y(x*)</code> to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -224,71 +178,40 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `Through any <code>n + 1</code> distinct data points <code>(x₀, y₀), …, (x<sub>n</sub>, y<sub>n</sub>)</code> passes <strong>one unique polynomial <code>P<sub>n</sub>(x)</code> of degree at most <code>n</code></strong> — <strong>Newton's Divided Difference</strong> builds it progressively from a triangular difference table (ideal for adding points), while <strong>Lagrange Interpolation</strong> builds it directly from <code>0/1</code> switch polynomials <code>L<sub>k</sub>(x)</code> (ideal for evaluating at one target <code>x</code>), and BOTH algebraically produce the <em>exact same polynomial</em>!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Suppose you only know a function's values at a few tabulated points — say <code>f(0), f(0.6), f(0.9)</code> — and need to estimate <code>f(0.45)</code> or <code>f(0.045)</code> in between, OR you need a simple polynomial surrogate that you can easily differentiate and integrate (which is literally how Topics N7 and N8 derive their differentiation and integration formulas!). By the <strong>Weierstrass Approximation Theorem</strong>, any continuous function on a closed interval <code>[a, b]</code> can be approximated arbitrarily closely by a polynomial.</p>
-<div class="ok"><strong>DOUBLE EXAM VALUE:</strong> This topic appears in TWO places on the 2026/2027 exam blueprint:
-<ul>
-  <li><strong>Compulsory Question 1(b) (~12 Marks):</strong> Construct <strong>Newton's Divided Difference interpolating polynomial <code>P₂(x)</code></strong> of degree 2 and evaluate <code>P₂(x*)</code>!</li>
-  <li><strong>Optional Question 4(c):</strong> Construct a <strong>Lagrange interpolating polynomial</strong> of degree ≤ 2!</li>
-</ul></div>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose three friends at different street addresses (<code>x₀, x₁, x₂</code>) report three exact heights (<code>y₀, y₁, y₂</code>), and you want the unique smooth parabolic roof passing straight through all three heights:</p>
-<ul>
-  <li><strong>Lagrange Interpolation (three dimmer switches):</strong> Build three special basis curves <code>L₀(x), L₁(x), L₂(x)</code>. Curve <code>L₀</code> equals <code>1</code> at house 0 and <code>0</code> at houses 1 and 2; <code>L₁</code> equals <code>1</code> at house 1 and <code>0</code> at the others; <code>L₂</code> equals <code>1</code> at house 2 and <code>0</code> at the others. Multiply each switch by its house height and add them up: <code>P₂(x) = y₀L₀(x) + y₁L₁(x) + y₂L₂(x)</code>!</li>
-  <li><strong>Newton's Divided Difference (telescoping corrections):</strong> Start with a flat roof at height <code>y₀</code>. Add a tilted line term <code>f[x₀, x₁](x − x₀)</code> so it hits house 1 without disturbing house 0 (since <code>x − x₀ = 0</code> at <code>x₀</code>!). Then add a curved parabola term <code>f[x₀, x₁, x₂](x − x₀)(x − x₁)</code> so it hits house 2 without disturbing houses 0 or 1!</li>
-</ul>`
+      html: `<strong>Solves Compulsory Exam Q1(b) (~12 marks) &amp; Optional Q4(c):</strong> construct the unique degree-2 interpolating polynomial <code>P₂(x)</code> through 3 nodes using <strong>Newton's Divided Difference</strong> (Q1b) or <strong>Lagrange Interpolation</strong> (Q4c), and evaluate <code>P₂(x*)</code>.`
     },
     {
       kind: 'def',
-      h: 'Core theorems & formulas (Lecture Note Sec. 4.6.1 – 4.6.4)',
-      html: `<p><strong>Weierstrass Approximation Theorem (Sec. 4.6.1):</strong> Suppose <code>f</code> is defined and continuous on <code>[a, b]</code>. For every <code>ε &gt; 0</code>, there exists a polynomial <code>P(x)</code> defined on <code>[a, b]</code> such that <code>|f(x) − P(x)| &lt; ε</code> for all <code>x ∈ [a, b]</code>.</p>
-<p><strong>Uniqueness Theorem (Sec. 4.6.2):</strong> If <code>x₀, x₁, …, x<sub>n</sub></code> are <code>n + 1</code> distinct numbers and <code>f</code> is given at these nodes, there exists a <strong>unique</strong> polynomial <code>P<sub>n</sub>(x)</code> of degree at most <code>n</code> such that <code>P<sub>n</sub>(x<sub>k</sub>) = f(x<sub>k</sub>)</code> for all <code>k = 0, 1, …, n</code>.</p>
-<p><strong>Lagrange Interpolating Polynomial (Sec. 4.6.2):</strong></p>
-<div class="callout"><code>P<sub>n</sub>(x) = ∑<sub>k=0</sub><sup>n</sup> f(x<sub>k</sub>) L<sub>n,k</sub>(x)</code>, &nbsp; where &nbsp; <code>L<sub>n,k</sub>(x) = ∏<sub>j=0, j≠k</sub><sup>n</sup> (x − x<sub>j</sub>) / (x<sub>k</sub> − x<sub>j</sub>)</code><br>
-<strong>Degree 2 (3 nodes <code>x₀, x₁, x₂</code> — Exam Q4c!):</strong><br>
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Newton's Divided Difference <code>P₂(x)</code> (Compulsory Q1b — works for equal OR unequal spacing!):</strong><br>
+<code>f[x<sub>i</sub>] = f(x<sub>i</sub>)</code> &nbsp; (zeroth DD = raw function value)<br>
+<code>f[x<sub>i</sub>, x<sub>i+1</sub>] = ( f[x<sub>i+1</sub>] − f[x<sub>i</sub>] ) / ( x<sub>i+1</sub> − x<sub>i</sub> )</code> &nbsp; (1st DD)<br>
+<code>f[x₀, x₁, x₂] = ( f[x₁, x₂] − f[x₀, x₁] ) / ( x₂ − x₀ )</code> &nbsp; (2nd DD — divide by OUTERMOST <code>x₂ − x₀</code>!)<br>
+<code><strong>P₂(x) = f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</strong></code></div>
+<div class="callout"><strong>2. Lagrange Degree-2 Polynomial <code>P₂(x)</code> (Optional Q4c):</strong><br>
 <code>L₀(x) = (x − x₁)(x − x₂) / [(x₀ − x₁)(x₀ − x₂)]</code><br>
 <code>L₁(x) = (x − x₀)(x − x₂) / [(x₁ − x₀)(x₁ − x₂)]</code><br>
 <code>L₂(x) = (x − x₀)(x − x₁) / [(x₂ − x₀)(x₂ − x₁)]</code><br>
-<code>P₂(x) = f(x₀)L₀(x) + f(x₁)L₁(x) + f(x₂)L₂(x)</code> &nbsp; (Sanity check: <code>L₀(x) + L₁(x) + L₂(x) ≡ 1</code> ALWAYS!)</div>
-<p><strong>Newton's Divided Difference Interpolating Polynomial (Sec. 4.6.4 Eq. 4.3 — COMPULSORY Q1b!):</strong></p>
-<div class="callout">Zeroth: &nbsp; <code>f[x<sub>i</sub>] = f(x<sub>i</sub>)</code><br>
-First: &nbsp; <code>f[x<sub>i</sub>, x<sub>i+1</sub>] = ( f[x<sub>i+1</sub>] − f[x<sub>i</sub>] ) / ( x<sub>i+1</sub> − x<sub>i</sub> )</code><br>
-k-th: &nbsp; <code>f[x<sub>i</sub>, …, x<sub>i+k</sub>] = ( f[x<sub>i+1</sub>, …, x<sub>i+k</sub>] − f[x<sub>i</sub>, …, x<sub>i+k−1</sub>] ) / ( x<sub>i+k</sub> − x<sub>i</sub> )</code><br><br>
-<strong>Degree-2 Newton Polynomial (COMPULSORY Q1b!):</strong><br>
-<code>P₂(x) = f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code></div>
-<p><strong>Interpolation Error Formula (Sec. 4.6.3):</strong> <code>f(x) − P<sub>n</sub>(x) = [ f<sup>(n+1)</sup>(ξ(x)) / (n + 1)! ] · (x − x₀)(x − x₁)…(x − x<sub>n</sub>)</code> for some <code>ξ(x)</code> in the smallest interval containing <code>x₀, …, x<sub>n</sub></code> and <code>x</code>.</p>`
+<code><strong>P₂(x) = f(x₀)L₀(x) + f(x₁)L₁(x) + f(x₂)L₂(x)</strong></code> &nbsp; (Mandatory check: <code>L₀ + L₁ + L₂ = 1</code>)</div>
+<p><strong>Interpolation Error Formula (if asked):</strong> <code>f(x) − P<sub>n</sub>(x) = [f<sup>(n+1)</sup>(ξ) / (n + 1)!] · (x − x₀)(x − x₁)…(x − x<sub>n</sub>)</code>. For trig functions (<code>sin, cos, tan</code>), set calculator to <strong>RAD</strong> mode!</p>`
     },
     {
-      h: 'How it works: divided difference table layout, equal-spacing Newton Forward form & Lagrange tricks',
-      html: `<h4>1. Reading the Divided Difference Table (COMPULSORY Q1b!)</h4>
-<p>Always draw the table with columns <code>x<sub>i</sub></code>, <code>f[x<sub>i</sub>]</code>, <code>1st DD</code>, <code>2nd DD</code>. The coefficients of <code>P₂(x)</code> are the <strong>TOP DIAGONAL</strong> (starred below):</p>
-<div class="diagram">  x_i     f[x_i]           1st Divided Diff                      2nd Divided Diff
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<div class="diagram">  x_i     f[x_i]           1st Divided Diff                      2nd Divided Diff
 ─────────────────────────────────────────────────────────────────────────────────────────────────────
   x₀      f[x₀] ★
                            f[x₀,x₁] = (f[x₁]−f[x₀])/(x₁−x₀) ★
   x₁      f[x₁]                                                  f[x₀,x₁,x₂] = (f[x₁,x₂]−f[x₀,x₁])/(x₂−x₀) ★
                            f[x₁,x₂] = (f[x₂]−f[x₁])/(x₂−x₁)
   x₂      f[x₂]
-
-WATCH THE DENOMINATOR IN COLUMN 2: it is (x₂ − x₀), NOT (x₂ − x₁) and NOT (x₁ − x₀)!</div>
-<p><strong>Why is the 2nd divided difference denominator <code>(x₂ − x₀)</code>?</strong> In general, for <code>f[x<sub>i</sub>, …, x<sub>i+k</sub>]</code>, you ALWAYS subtract the <strong>outermost nodes</strong> — the LAST node minus the FIRST node inside the bracket: <code>x<sub>i+k</sub> − x<sub>i</sub></code>!</p>
-
-<h4>2. Special Case: Equally Spaced Nodes — Newton Forward Difference Formula (Sec. 4.6.4 Eq. 4.4–4.6)</h4>
-<p>When nodes have constant spacing <code>h = x<sub>i+1</sub> − x<sub>i</sub></code>, define <code>s = (x − x₀) / h</code> (so <code>x = x₀ + sh</code>). Then <code>f[x₀, …, x<sub>k</sub>] = Δ<sup>k</sup>f(x₀) / (k! h<sup>k</sup>)</code> (Eq. 4.5), and Newton's formula simplifies to:</p>
-<div class="callout"><code>P<sub>n</sub>(x₀ + sh) = f(x₀) + ∑<sub>k=1</sub><sup>n</sup> C(s, k) Δ<sup>k</sup>f(x₀)</code> &nbsp; where &nbsp; <code>C(s, k) = s(s − 1)…(s − k + 1) / k!</code></div>
-<p>In exam Q1(b), the general Divided Difference table works for <strong>BOTH equally spaced AND unequally spaced nodes</strong> — so always use Divided Differences unless asked specifically for forward differences!</p>
-
-<h4>3. Two Essential Slide Typos to Watch in Sec. 4.6.2 – 4.6.3</h4>
-<div class="warn"><span class="tag w">Slide issues in Sec. 4.6.2 &amp; 4.6.3</span>
-<ul>
-  <li><strong>Sec. 4.6.3 Error Formula:</strong> Misprints a PLUS sign <code>+ (x − x₀)…(x − x<sub>n</sub>)</code> instead of MULTIPLICATION <code>× (x − x₀)…(x − x<sub>n</sub>)</code>! Remember: at every node <code>x = x<sub>k</sub></code>, the error MUST vanish to zero, which only happens because it is a product!</li>
-  <li><strong>Sec. 4.6.2 Worked Example (<code>f(x) = 1/x</code> at <code>2, 2.5, 4</code>):</strong> The printed algebra drops the exponent <code>²</code> on <code>x²</code> in all three basis polynomials (printing <code>x − 6.5x + 10</code> instead of <code>x² − 6.5x + 10</code>, etc.), though the final simplified polynomial <code>P₂(x) = 0.05x² − 0.425x + 1.15</code> IS completely correct!</li>
-</ul></div>`
+★ = Top diagonal goes straight into P₂(x). Denominator of 2nd DD is ALWAYS (x₂ − x₀)!</div>
+<ol class="steps">
+  <li><strong>Evaluate <code>f(x₀), f(x₁), f(x₂)</code>:</strong> Switch to <strong>RAD</strong> if trig appears; keep 6–7 digits internally.</li>
+  <li><strong>For Newton (Q1b) — fill the 4-column table:</strong> Compute <code>f[x₀, x₁]</code> and <code>f[x₁, x₂]</code> (bottom minus top), then <code>f[x₀, x₁, x₂] = (f[x₁, x₂] − f[x₀, x₁]) / (x₂ − x₀)</code>.</li>
+  <li><strong>Assemble Newton <code>P₂(x)</code> from the top diagonal (★):</strong> Write <code>f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code> (no need to expand unless asked!).</li>
+  <li><strong>For Lagrange (Q4c) — compute <code>L₀, L₁, L₂</code>:</strong> In each <code>L<sub>k</sub></code>, numerator omits <code>(x − x<sub>k</sub>)</code> and denominator replaces <code>x</code> with <code>x<sub>k</sub></code>. Check <code>L₀(x*) + L₁(x*) + L₂(x*) = 1</code> BEFORE multiplying by <code>f(x<sub>k</sub>)</code>!</li>
+  <li><strong>Evaluate <code>P₂(x*)</code>:</strong> Substitute <code>x = x*</code> and round to <strong>5 s.f. symmetric rounding</strong>.</li>
+</ol>`
     },
     {
       h: 'Worked example 1 (COMPULSORY EXAM Q1b Prototype — Feb 2026 Q3b): Newton Divided Difference P₂(x) for f(x) = √(1 + x)',
@@ -346,21 +269,24 @@ WATCH THE DENOMINATOR IN COLUMN 2: it is (x₂ − x₀), NOT (x₂ − x₁) an
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Using the wrong denominator in the 2nd divided difference!</strong> <code>f[x₀, x₁, x₂]</code> MUST divide by <code>(x₂ − x₀)</code> — NOT <code>(x₂ − x₁)</code>! For <code>0, 0.6, 0.9</code>, divide by <code>0.9 − 0 = 0.9</code>!</li>
-  <li><strong>Reading the wrong column or diagonal in Newton's table.</strong> Multiply <code>f[x₀, x₁]</code> by <code>(x − x₀)</code> and <code>f[x₀, x₁, x₂]</code> by <code>(x − x₀)(x − x₁)</code> — NEVER include <code>(x − x₂)</code> in a degree-2 polynomial!</li>
-  <li><strong>Skipping the <code>L₀ + L₁ + L₂ = 1</code> check in Lagrange!</strong> This 2-second addition catches 99% of sign/denominator errors in Lagrange basis polynomials before you ever touch <code>f(x<sub>k</sub>)</code>.</li>
-  <li><strong>Using DEGREE mode for <code>cos x</code>, <code>sin x</code>, or <code>tan x</code>!</strong> Always switch calculator to <strong>RAD</strong> mode first.</li>
-  <li><strong>Order of subtraction mismatch in Divided Differences:</strong> Always do <em>bottom minus top</em> in BOTH numerator and denominator: <code>(f[x<sub>i+1</sub>] − f[x<sub>i</sub>]) / (x<sub>i+1</sub> − x<sub>i</sub>)</code>.</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Lagrange interpolating polynomials are the exact mathematical engine behind the next two topics! Differentiating the 2nd-degree Lagrange polynomial at <code>x₀</code> derives the <strong>3-Point Endpoint &amp; Midpoint Differentiation Formulas (Topic N7)</strong> verbatim (Sec. 5.0 Eq. 5.2–5.8). Integrating the 1st- and 2nd-degree Lagrange polynomials over <code>[a, b]</code> derives the <strong>Trapezoidal Rule and Simpson's 1/3 Rule (Topic N8)</strong> verbatim (Sec. 6.0 Eq. 6.1–6.4)!</p>`
+  <li><strong>Wrong 2nd DD denominator:</strong> <code>f[x₀, x₁, x₂]</code> MUST divide by <code>(x₂ − x₀)</code> — NOT <code>(x₂ − x₁)</code>!</li>
+  <li><strong>Extra factor in Newton <code>P₂(x)</code>:</strong> Multiply <code>f[x₀, x₁, x₂]</code> by <code>(x − x₀)(x − x₁)</code> only — NEVER include <code>(x − x₂)</code>.</li>
+  <li><strong>Skipping <code>L₀ + L₁ + L₂ = 1</code> in Lagrange:</strong> Always sum your basis values first — catches sign/denominator errors instantly.</li>
+  <li><strong>DEG mode on trig:</strong> Switch calculator to <strong>RAD</strong> before evaluating <code>cos x</code>, <code>sin x</code>, or <code>tan x</code>.</li>
+  <li><strong>Subtraction order mismatch:</strong> Always do <em>bottom minus top</em> in both numerator and denominator of every divided difference.</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 4.6.2 &amp; 4.6.3)</span>
+<ul>
+  <li><strong>Sec. 4.6.3 Error Formula:</strong> Misprints <code>+ (x − x₀)…(x − x<sub>n</sub>)</code> instead of multiplication <code>× (x − x₀)…(x − x<sub>n</sub>)</code>.</li>
+  <li><strong>Sec. 4.6.2 <code>f(x) = 1/x</code> Ex.:</strong> Drops exponent <code>²</code> in intermediate lines (<code>x − 6.5x + 10</code> instead of <code>x² − 6.5x + 10</code>); final <code>P₂(x) = 0.05x² − 0.425x + 1.15</code> is correct.</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Compulsory Q1(b) (Newton <code>P₂(x)</code>):</strong> Draw the full divided difference table cleanly with column headers, circle or label the top diagonal <code>f[x₀], f[x₀, x₁], f[x₀, x₁, x₂]</code>, write the formula <code>P₂(x) = f[x₀] + f[x₀, x₁](x − x₀) + f[x₀, x₁, x₂](x − x₀)(x − x₁)</code>, substitute the numbers, and then evaluate <code>P₂(x*)</code> to <strong>5 s.f. symmetric rounding</strong>. <strong>Optional Q4(c) (Lagrange deg ≤ 2):</strong> Write the symbolic formulas for <code>L₀(x), L₁(x), L₂(x)</code>, simplify or evaluate them, explicitly check <code>L₀ + L₁ + L₂ = 1</code>, and assemble <code>P₂(x) = ∑ f(x<sub>k</sub>)L<sub>k</sub>(x)</code>.</p>`
+      html: `<p><strong>Compulsory Q1(b) (Newton <code>P₂</code>) &amp; Optional Q4(c) (Lagrange <code>P₂</code>):</strong> Draw the divided difference table with starred top diagonal for Q1(b); write symbolic <code>L₀, L₁, L₂</code> and verify <code>L₀ + L₁ + L₂ = 1</code> for Q4(c).<br>
+<strong>Calculator sanity check:</strong> Plug <code>x = x₀, x₁, x₂</code> into your <code>P₂(x)</code> — it MUST reproduce <code>f(x₀), f(x₁), f(x₂)</code> exactly!<br>
+<strong>Rounding rule:</strong> Keep 6–7 digits inside the table and report final <code>P₂(x*)</code> to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [

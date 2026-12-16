@@ -9,61 +9,35 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `When you only have a discrete table of <code>(x<sub>i</sub>, f(x<sub>i</sub>))</code> values (or a complicated formula), you estimate <code>f'(x₀)</code> by differentiating an interpolating polynomial through nearby points: the <strong>3-Point Midpoint Formula</strong> <code>[f(x₀+h) − f(x₀−h)] / (2h)</code> has error <code>−(h²/6)f'''(ξ)</code>, making it <strong>twice as accurate</strong> as the <strong>3-Point Endpoint Formula</strong> <code>[−3f(x₀) + 4f(x₀+h) − f(x₀+2h)] / (2h)</code> whose error is <code>+(h²/3)f'''(ξ)</code>!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Calculus defines the derivative as the limit <code>f'(x₀) = lim<sub>h→0</sub> [f(x₀ + h) − f(x₀)] / h</code>. In real engineering and computing, however, you frequently do NOT have a closed-form formula for <code>f(x)</code> — you only have sensor readings sampled at discrete steps <code>x₀, x₀ + h, x₀ + 2h, …</code> (for instance, GPS position every 0.05 s from which you need instantaneous velocity, or tabulated temperature readings from which you need heat flux). Even when <code>f(x)</code> is known symbolically, evaluating finite-difference formulas lets computer programs compute derivatives automatically.</p>
-<p>In PAU-SEN 317, <strong>Numerical Differentiation is Exam Q5(a)</strong> (and was tested in Feb 2026 Q2a–b, Feb 2025 Q1d, and CA 2 Q8–Q9). Prof. Muka consistently tests BOTH 3-point formulas on a 5-point table, asks for the absolute error <code>E<sub>a</sub></code> (or relative error <code>E<sub>r</sub></code>) against the exact derivative, and asks you to <strong>state and justify which formula gives the better approximation</strong>!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose you want to estimate a car's exact speedometer reading at 12:00:00 from distance markers logged every second:</p>
-<ul>
-  <li><strong>2-Point Forward Difference:</strong> Only look at 12:00:00 and 12:00:01. If the car is accelerating, the average speed over the <em>next</em> second is skewed slightly high (<code>O(h)</code> error).</li>
-  <li><strong>3-Point Midpoint Formula:</strong> Look symmetrically 1 second <em>before</em> (11:59:59) and 1 second <em>after</em> (12:00:01) and divide by 2 seconds! Because the car was slightly slower before noon and slightly faster after noon, the linear acceleration bias cancels out symmetrically — giving a sharp <code>O(h²)</code> estimate!</li>
-  <li><strong>3-Point Endpoint Formula:</strong> What if the car just started at 12:00:00 so you have NO data before noon? Then you must look purely forward at 12:00:00, 12:00:01, and 12:00:02, fitting a curved parabola through those three points to extrapolate the curvature back to the edge. It also achieves <code>O(h²)</code>, but because it leans entirely to one side, its error constant is <strong>twice as large</strong> (<code>h²/3</code> vs <code>h²/6</code>)!</li>
-</ul>`
+      html: `<strong>Solves Optional Exam Q5(a):</strong> estimate <code>f'(x₀)</code> from a discrete table using the <strong>3-Point Midpoint</strong> and <strong>3-Point Endpoint</strong> formulas, compute <code>E<sub>a</sub></code> / <code>E<sub>r</sub></code> against exact <code>f'(x₀)</code>, and state why Midpoint is better.`
     },
     {
       kind: 'def',
-      h: 'Exact differentiation formulas & truncation errors (Lecture Note Sec. 5.0 Eq. 5.1 – 5.8)',
-      html: `<div class="callout"><strong>1. Two-Point Forward / Backward Difference (Order <code>O(h)</code>):</strong><br>
-<code>f'(x₀) = [ f(x₀ + h) − f(x₀) ] / h − (h / 2) f''(ξ)</code><br>
-(Forward difference when <code>h &gt; 0</code>; backward difference when <code>h &lt; 0</code>.)<br><br>
-<strong>2. Three-Point Endpoint Formula (Eq. 5.1 &amp; 5.7 — Order <code>O(h²)</code> — EXAM Q5a!):</strong><br>
-<em>Forward (left edge, <code>h &gt; 0</code>):</em> &nbsp; <code>f'(x₀) = [ −3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br>
-<em>Backward (right edge, replace <code>h</code> with <code>−h</code>):</em> &nbsp; <code>f'(x₀) = [ 3f(x₀) − 4f(x₀ − h) + f(x₀ − 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br><br>
-<strong>3. Three-Point Midpoint Formula (Eq. 5.8 — Order <code>O(h²)</code> — EXAM Q5a!):</strong><br>
-<code>f'(x₀) = [ f(x₀ + h) − f(x₀ − h) ] / (2h) − (h² / 6) f'''(ξ)</code></div>
-<p><strong>Key structural insight:</strong> Notice that the Three-Point Midpoint formula is derived from the 3-node Lagrange polynomial at <code>(x₀ − h, x₀, x₀ + h)</code>, yet the center point <code>f(x₀)</code> has weight <code>0</code> and drops out completely! Because <code>|−h²/6| = (1/2) · |h²/3|</code>, the <strong>midpoint formula requires fewer function evaluations AND has half the truncation error bound</strong> of the endpoint formula whenever interior neighbors on both sides are available.</p>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Three-Point Midpoint Formula (BEST — Order <code>O(h²)</code> — Q5a!):</strong><br>
+<code>f'(x₀) = [ f(x₀ + h) − f(x₀ − h) ] / (2h) − (h² / 6) f'''(ξ)</code><br><br>
+<strong>2. Three-Point Endpoint Formula (Order <code>O(h²)</code> — Q5a!):</strong><br>
+<em>Forward (<code>h &gt; 0</code>, left edge):</em> &nbsp; <code>f'(x₀) = [ −3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br>
+<em>Backward (<code>h &lt; 0</code>, right edge):</em> &nbsp; <code>f'(x₀) = [ 3f(x₀) − 4f(x₀ − h) + f(x₀ − 2h) ] / (2h) + (h² / 3) f'''(ξ)</code><br><br>
+<strong>3. Two-Point Forward / Backward (Order <code>O(h)</code>):</strong><br>
+<code>f'(x₀) = [ f(x₀ + h) − f(x₀) ] / h − (h / 2) f''(ξ)</code> &nbsp; (<code>h &gt; 0</code> forward, <code>h &lt; 0</code> backward)</div>
+<p><strong>Symbols &amp; Rules:</strong> <code>h</code> = step spacing between adjacent table <code>x</code> values (denominator is <strong><code>2h</code></strong> for BOTH 3-point formulas!); <code>E<sub>a</sub> = |exact − approx|</code>, <code>E<sub>r</sub> = E<sub>a</sub> / |exact|</code>. <strong>Why Midpoint wins:</strong> error <code>|−h²/6|</code> is <strong>half</strong> of Endpoint error <code>|h²/3|</code>. <strong>RAD-MODE RULE:</strong> Always switch calculator to <strong>RAD</strong> when computing exact trig derivatives like <code>cos(0.900)</code> or <code>−sin(0.900)</code>!</p>`
     },
     {
-      h: 'How it works: derivation from Lagrange polynomials, choosing the right formula & step-size trade-off',
-      html: `<h4>1. Where the formulas come from (Sec. 5.0 Derivation)</h4>
-<p>Given <code>n + 1</code> nodes <code>x₀, …, x<sub>n</sub></code>, write the Lagrange interpolating polynomial plus its error term:</p>
-<p><code>f(x) = ∑<sub>j=0</sub><sup>n</sup> f(x<sub>j</sub>) L<sub>j</sub>(x) + [ (x − x₀)…(x − x<sub>n</sub>) / (n + 1)! ] f<sup>(n+1)</sup>(ξ(x))</code>.</p>
-<p>When you differentiate both sides with respect to <code>x</code>, the product rule creates a nasty term containing the unknown derivative <code>D<sub>x</sub>[f<sup>(n+1)</sup>(ξ(x))]</code> multiplied by <code>(x − x₀)…(x − x<sub>n</sub>)</code>. <strong>Why do we evaluate strictly at one of the nodes <code>x = x<sub>k</sub></code>?</strong> Because at <code>x = x<sub>k</sub></code>, the factor <code>(x<sub>k</sub> − x<sub>k</sub>) = 0</code> kills that uncomputable derivative term completely! Evaluating <code>P'₂(x)</code> at <code>x₀</code> for nodes <code>(x₀, x₀ + h, x₀ + 2h)</code> directly produces weights <code>(−3, +4, −1) / (2h)</code> and remainder <code>+(h²/3) f'''(ξ)</code>; evaluating at the center node <code>x₀</code> for nodes <code>(x₀ − h, x₀, x₀ + h)</code> produces weights <code>(−1, 0, +1) / (2h)</code> and remainder <code>−(h²/6) f'''(ξ)</code>.</p>
-
-<h4>2. Which formula to pick at every point in a table</h4>
-<div class="diagram">Table nodes:   x₀        x₁        x₂        x₃        x₄
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<div class="diagram">Table nodes:   x₀        x₁        x₂        x₃        x₄
                ▲         ▲         ▲         ▲         ▲
                │         └─────────┴─────────┘         │
      Left edge ONLY:        Interior points:       Right edge ONLY:
      Forward 3-pt      Midpoint 3-pt is BEST!      Backward 3-pt
-     (-3,+4,-1)/(2h)   (use x_i+h and x_i-h)       (+3,-4,+1)/(2h)
-                       (Endpoint also works if     (same formula with -h)
-                        2 steps exist on 1 side)</div>
-
-<h4>3. Why can you NOT just make <code>h</code> arbitrarily tiny (e.g., <code>h = 10<sup>−12</sup></code>)?</h4>
-<p>Truncation error shrinks like <code>O(h²)</code> as <code>h → 0</code>, <strong>but</strong> round-off error in <code>f(x₀ + h) − f(x₀ − h)</code> gets divided by <code>2h</code>, so round-off error grows like <code>ε / h</code>! As <code>h</code> becomes too small, catastrophic cancellation between nearly equal function values destroys accuracy — making numerical differentiation an inherently <em>unstable</em> (ill-conditioned) operation compared to integration.</p>
-<div class="warn"><span class="tag w">Four Lecture Note Typos in Sec. 5.0!</span>
-<ul>
-  <li><strong>Eq. 5.7 (Endpoint error term):</strong> Prints <code>+ (h/3) f'''(ξ)</code> (missing the square!), whereas Eq. 5.1 right above it has the true <code>+ (h²/3) f'''(ξ)</code>.</li>
-  <li><strong><code>ln x</code> Example (Table 1):</strong> Prints "the exact value of <code>f'(1.8)</code> is <code>1/1.8 = 0.5</code>" — should be <code>1/1.8 = 0.55556</code>!</li>
-  <li><strong><code>x e<sup>x</sup></code> Example (at <code>x = 2.0</code>):</strong> Table misprints <code>f(2.2) = 19.885030</code> instead of the true <code>2.2 e<sup>2.2</sup> = 19.855030</code> (+0.03 typo!), even though the worked calculations <code>22.032310</code> and <code>22.414163</code> below it actually used the TRUE <code>19.855030</code>!</li>
-  <li><strong>Exercises 1 &amp; 3:</strong> Exercise 1 misprints the last <code>x</code> value as <code>10</code> instead of <code>1.0</code>, and Exercise 3 (for <code>cos x</code>) mislabels the second column header as <code>sin x</code> instead of <code>cos x</code>!</li>
-</ul></div>`
+     (-3,+4,-1)/(2h)   (use x_i+h and x_i-h)       (+3,-4,+1)/(2h)</div>
+<ol class="steps">
+  <li><strong>Read <code>x₀, h, 2h</code> from the table:</strong> Subtract two consecutive <code>x</code> values to get <code>h</code>, then compute <code>2h</code> immediately (e.g. <code>h = 0.050 ⇒ 2h = 0.100</code>).</li>
+  <li><strong>Check calculator mode:</strong> Put calculator in <strong>RAD</strong> if <code>sin, cos, tan</code> appear.</li>
+  <li><strong>Compute 3-Point Midpoint:</strong> Punch <code>(f(x₀ + h) − f(x₀ − h)) / (2h)</code>. (Center value <code>f(x₀)</code> is NOT used!)</li>
+  <li><strong>Compute 3-Point Endpoint:</strong> Punch <code>(−3f(x₀) + 4f(x₀ + h) − f(x₀ + 2h)) / (2h)</code> (forward) — or <code>(+3f(x₀) − 4f(x₀ − h) + f(x₀ − 2h)) / (2h)</code> if at the right edge.</li>
+  <li><strong>Compute errors &amp; conclude:</strong> Calculate <code>E<sub>a</sub> = |exact − approx|</code> (and <code>E<sub>r</sub> = E<sub>a</sub> / |exact|</code> if asked) to <strong>5 s.f.</strong>, then write 1 sentence concluding <strong>Midpoint is better</strong> because its error is smaller and theoretical bound <code>|−h²/6|</code> is half of <code>|h²/3|</code>.</li>
+</ol>`
     },
     {
       h: 'Worked example 1 (EXAM Q5a / Feb 2026 Q2a–b / Feb 2025 Q1d / CA2 Q8–9): f(x) = sin x at x₀ = 0.900',
@@ -117,20 +91,25 @@ addTopics('sen317', [
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Dividing by <code>h</code> instead of <code>2h</code>!</strong> BOTH the 3-point midpoint and 3-point endpoint formulas have <strong><code>2h</code></strong> in the denominator! Dividing by <code>h</code> doubles your answer (a classic distractor in CA2 Q8 &amp; Q9: <code>1.2428 = 2 × 0.6214</code>!).</li>
-  <li><strong>Sign errors in the endpoint weights <code>(−3, +4, −1)</code> vs <code>(+3, −4, +1)</code>.</strong> Sanity check: the sum of weights MUST equal <strong>zero</strong> (<code>−3 + 4 − 1 = 0</code>), because the derivative of a constant function is zero! And when moving backward (<code>h &lt; 0</code>), dividing by <code>2(−h) = −2h</code> flips all three signs to <code>(+3, −4, +1) / (2|h|)</code>.</li>
-  <li><strong>Reading the wrong <code>h</code> from the table.</strong> Check consecutive <code>x</code> spacing! In the <code>sin x</code> table, spacing is <code>0.050</code>, so <code>2h = 0.100</code> (not <code>0.050</code>!).</li>
-  <li><strong>Forgetting to include the minus sign on decreasing functions</strong> like <code>cos x</code> on <code>[0.8, 1.0]</code> (where <code>f'(x) = −sin x &lt; 0</code>).</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Every formula in Topic N7 is derived directly by differentiating a <strong>Lagrange interpolating polynomial (Topic N6)</strong>. Evaluating <code>E<sub>a</sub></code> and <code>E<sub>r</sub></code> applies <strong>Topic N1</strong>. Together with Numerical Integration (<strong>Topic N8</strong>) and Regula-Falsi (<strong>Topic N2</strong>), this topic makes up <strong>Optional Exam Q5</strong> — one of the fastest, lowest-risk optional questions on the entire paper!</p>`
+  <li><strong>Dividing by <code>h</code> instead of <code>2h</code>:</strong> BOTH 3-point formulas divide by <strong><code>2h</code></strong>! Dividing by <code>h</code> doubles your answer.</li>
+  <li><strong>Endpoint weight sign errors:</strong> Weights MUST sum to zero: forward <code>(−3, +4, −1)/(2h)</code>, backward <code>(+3, −4, +1)/(2h)</code>.</li>
+  <li><strong>Wrong <code>h</code> from table:</strong> Check consecutive <code>x</code> spacing (e.g. <code>0.850 − 0.800 = 0.050 ⇒ 2h = 0.100</code>).</li>
+  <li><strong>Dropped minus sign on decreasing functions</strong> (e.g. <code>cos x</code> has <code>f'(x) = −sin x &lt; 0</code>).</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 5.0)</span>
+<ul>
+  <li><strong>Eq. 5.7:</strong> Prints <code>+(h/3)f'''(ξ)</code> (missing square) — true term is <code>+(h²/3)f'''(ξ)</code> (as in Eq. 5.1).</li>
+  <li><strong><code>ln x</code> Table 1:</strong> Prints <code>1/1.8 = 0.5</code> instead of <code>0.55556</code>.</li>
+  <li><strong><code>x e<sup>x</sup></code> Table:</strong> Misprints <code>f(2.2) = 19.885030</code> instead of true <code>19.855030</code> (worked answers <code>22.032310</code>, <code>22.414163</code> used true <code>19.855030</code>).</li>
+  <li><strong>Ex. 1 &amp; Ex. 3:</strong> Ex. 1 misprints last <code>x</code> as <code>10</code> instead of <code>1.0</code>; Ex. 3 (<code>cos x</code>) mislabels column header as <code>sin x</code>.</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q5(a) Full-Mark Checklist:</strong> (1) Identify <code>x₀</code> and <code>h</code> clearly from the table; (2) write the exact formula for BOTH 3-point midpoint and 3-point endpoint before substituting; (3) show the exact numerator arithmetic and division by <code>2h</code>; (4) compute <code>E<sub>a</sub> = |exact − approx|</code> (and <code>E<sub>r</sub></code> if asked) to <strong>5 s.f. symmetric rounding</strong>; and (5) always write a clear concluding sentence stating that the <strong>midpoint formula gives the better approximation</strong> because its error term <code>−(h²/6)f'''(ξ)</code> is half that of the endpoint formula <code>+(h²/3)f'''(ξ)</code>.</p>`
+      html: `<p><strong>Optional Q5(a):</strong> State <code>x₀, h, 2h</code>, write both 3-point formulas before plugging in, compute <code>E<sub>a</sub></code> (and <code>E<sub>r</sub></code> if asked), and conclude that <strong>Midpoint is better</strong> (<code>|−h²/6|</code> vs <code>|h²/3|</code>).<br>
+<strong>Calculator sanity check:</strong> Confirm weights sum to <code>0</code>, check <strong>RAD</strong> mode for exact trig derivatives, and verify the sign of <code>f'(x₀)</code> matches whether <code>f(x)</code> is rising or falling.<br>
+<strong>Rounding rule:</strong> Report all derivatives and errors to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -191,58 +170,33 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `To approximate a definite integral <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code> without finding an antiderivative, <strong>Newton-Cotes quadrature</strong> integrates a Lagrange polynomial through equally spaced nodes: the <strong>Trapezoidal Rule</strong> connects endpoints with straight lines (<code>O(h³)</code> single / <code>O(h²)</code> composite; exact for degree ≤ 1), while <strong>Simpson's 1/3 Rule</strong> fits parabolas across pairs of subintervals (requires <strong>even <code>n</code></strong>; <code>O(h⁵)</code> single / <code>O(h⁴)</code> composite; exact for degree ≤ 3 — a free extra order of precision!).`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>The Fundamental Theorem of Calculus lets you evaluate <code>∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</code> <em>only</em> when you can find an elementary antiderivative <code>F(x)</code>. Many crucial integrals in probability, physics, and engineering — like the Gaussian bell curve <code>∫ e<sup>−x²</sup> dx</code> or elliptic integrals — have <strong>no closed-form elementary antiderivative</strong>, and experimental datasets only supply tabulated values <code>(x<sub>i</sub>, f(x<sub>i</sub>))</code> without any formula at all!</p>
-<p><strong>Numerical quadrature</strong> approximates any definite integral as a weighted sum <code>∑<sub>i=0</sub><sup>n</sup> a<sub>i</sub> f(x<sub>i</sub>)</code>. Unlike numerical differentiation (which amplifies noise), integration <em>smooths out</em> errors and is remarkably stable. In PAU-SEN 317, <strong>Exam Q5(b)</strong> directly tests evaluating an integral using the <strong>Trapezoidal rule and/or Simpson's 1/3 rule</strong> and computing the <strong>Relative Error <code>E<sub>r</sub></code></strong> (or Absolute Error <code>E<sub>a</sub></code>), exactly as seen in Feb 2026 Q2(c), Feb 2025 Q3(b), and CA 2 Q10 &amp; Q12!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose you want to measure the area of a curved garden plot bounded by a winding fence between <code>x = a</code> and <code>x = b</code>:</p>
-<ul>
-  <li><strong>Trapezoidal Rule:</strong> Hammer fence posts along the curve and stretch straight ropes between adjacent posts, slicing the garden into flat-topped trapezoids. Easy for any number of strips <code>n</code>, but straight ropes cut corners on curved arcs (leaving noticeable gaps on humps and dips).</li>
-  <li><strong>Simpson's 1/3 Rule:</strong> Take posts in threes (pairs of strips, so total strips <code>n</code> MUST be even!) and bend a flexible parabolic arch over each trio of posts. The smooth parabolic roof hugs the curved fence so tightly that even a cubic S-curve's overshoot on one half cancels its undershoot on the other half — giving exact area for all polynomials up to degree 3!</li>
-</ul>`
+      html: `<strong>Solves Optional Exam Q5(b):</strong> evaluate a definite integral <code>∫<sub>a</sub><sup>b</sup> f(x) dx</code> using the <strong>Trapezoidal Rule</strong> and/or <strong>Simpson's 1/3 Rule</strong>, compute the exact integral analytically, and find the <strong>Relative Error <code>E<sub>r</sub></code></strong> (and <code>E<sub>a</sub></code>).`
     },
     {
       kind: 'def',
-      h: 'Exact quadrature formulas & error terms (Lecture Note Sec. 6.0 Eq. 6.1 – 6.7)',
-      html: `<p><strong>General Interpolatory Quadrature (Sec. 6.0):</strong> Integrating the Lagrange polynomial <code>P<sub>n</sub>(x) = ∑<sub>i=0</sub><sup>n</sup> f(x<sub>i</sub>) L<sub>i</sub>(x)</code> over <code>[a, b]</code> yields <code>∫<sub>a</sub><sup>b</sup> f(x) dx ≈ ∑<sub>i=0</sub><sup>n</sup> a<sub>i</sub> f(x<sub>i</sub>)</code> where weights <code>a<sub>i</sub> = ∫<sub>a</sub><sup>b</sup> L<sub>i</sub>(x) dx</code>.</p>
-<div class="callout"><strong>1. Basic Trapezoidal Rule (<code>n = 1, h = b − a</code> — Eq. 6.3):</strong><br>
-<code>∫<sub>a</sub><sup>b</sup> f(x) dx = (h / 2) [ f(a) + f(b) ] − (h³ / 12) f''(ξ)</code><br>
-<strong>Composite Trapezoidal Rule (any integer <code>n ≥ 1</code>, <code>h = (b − a) / n</code>, <code>x<sub>i</sub> = a + ih</code>):</strong><br>
-<code>I<sub>T</sub> = (h / 2) [ f(x₀) + 2 f(x₁) + 2 f(x₂) + … + 2 f(x<sub>n−1</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a) / 12] h² f''(ξ)</code><br><br>
-<strong>2. Basic Simpson's 1/3 Rule (<code>n = 2</code> subintervals, 3 nodes, <code>h = (b − a) / 2</code>):</strong><br>
-<code>∫<sub>a</sub><sup>b</sup> f(x) dx = (h / 3) [ f(x₀) + 4 f(x₁) + f(x₂) ] − (h⁵ / 90) f<sup>(4)</sup>(ξ)</code> &nbsp; (where <code>x₁ = (a + b)/2</code>)<br>
-<strong>Composite Simpson's 1/3 Rule (EVEN <code>n ≥ 2</code>, <code>h = (b − a) / n</code>):</strong><br>
-<code>I<sub>S</sub> = (h / 3) [ f(x₀) + 4∑<sub>i odd</sub> f(x<sub>i</sub>) + 2∑<sub>i even, 2..n−2</sub> f(x<sub>i</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a) / 180] h⁴ f<sup>(4)</sup>(ξ)</code></div>
-<p><strong>Degree of Precision (Exactness):</strong> The Trapezoidal rule is exact for all polynomials of degree <code>≤ 1</code> (<code>f'' ≡ 0</code>). Simpson's 1/3 rule is exact for all polynomials of degree <code>≤ 3</code> (<code>f<sup>(4)</sup> ≡ 0</code>) — even though it was built from a degree-2 parabola!</p>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Trapezoidal Rule (any integer <code>n ≥ 1</code>; default when no <code>n</code> given: <code>n = 1, h = b − a</code>):</strong><br>
+<em>Basic (<code>n = 1</code>):</em> &nbsp; <code>I<sub>T</sub> = (h / 2) [ f(a) + f(b) ]</code>, &nbsp; error <code>−(h³ / 12) f''(ξ)</code><br>
+<em>Composite (<code>h = (b − a)/n</code>):</em> &nbsp; <code>I<sub>T</sub> = (h / 2) [ f(x₀) + 2f(x₁) + 2f(x₂) + … + 2f(x<sub>n−1</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a)/12] h² f''(ξ)</code><br><br>
+<strong>2. Simpson's 1/3 Rule (MUST have EVEN <code>n ≥ 2</code>; default when no <code>n</code> given: <code>n = 2, h = (b − a)/2</code>):</strong><br>
+<em>Basic (<code>n = 2</code>, 3 nodes):</em> &nbsp; <code>I<sub>S</sub> = (h / 3) [ f(x₀) + 4f(x₁) + f(x₂) ]</code>, &nbsp; error <code>−(h⁵ / 90) f<sup>(4)</sup>(ξ)</code> &nbsp; (<code>x₁ = (a + b)/2</code>)<br>
+<em>Composite (<code>h = (b − a)/n</code>):</em> &nbsp; <code>I<sub>S</sub> = (h / 3) [ f(x₀) + 4∑<sub>i odd</sub> f(x<sub>i</sub>) + 2∑<sub>i even, 2..n−2</sub> f(x<sub>i</sub>) + f(x<sub>n</sub>) ]</code>, &nbsp; error <code>−[(b − a)/180] h⁴ f<sup>(4)</sup>(ξ)</code></div>
+<p><strong>Symbols &amp; Rules:</strong> <code>x<sub>i</sub> = a + ih</code>; <code>E<sub>a</sub> = |I<sub>exact</sub> − I<sub>approx</sub>|</code>; <code>E<sub>r</sub> = E<sub>a</sub> / |I<sub>exact</sub>|</code>. Trapezoidal is exact for degree <code>≤ 1</code>; Simpson's 1/3 is exact for degree <code>≤ 3</code>. <strong>RAD-MODE RULE:</strong> ALWAYS set calculator to <strong>RAD</strong> for <code>sin x</code> or <code>cos x</code>!</p>`
     },
     {
-      h: 'How it works: why Simpson\'s gets cubic exactness for free, single vs composite exam convention & comparison',
-      html: `<h4>1. Why does Simpson's rule have an <code>O(h⁵)</code> error with <code>f<sup>(4)</sup></code> instead of <code>f'''</code>? (Sec. 6.0 Eq. 6.5–6.7)</h4>
-<p>If you integrate the degree-2 Lagrange error term directly, <code>(x − x₀)(x − x₁)(x − x₂)</code> changes sign at the midpoint <code>x₁</code>, so the weighted mean value theorem cannot be applied cleanly. Instead, Prof. Muka expands <code>f(x)</code> in a <strong>3rd-degree Taylor polynomial about the midpoint <code>x₁</code></strong>: because <code>[x₀, x₂] = [x₁ − h, x₁ + h]</code> is symmetric around <code>x₁</code>, every odd power <code>(x − x₁)</code> and <code>(x − x₁)³</code> integrates to <strong>EXACTLY ZERO</strong>! Replacing <code>f''(x₁)</code> with the centered second difference <code>[f(x₀) − 2f(x₁) + f(x₂)]/h² − (h²/12)f<sup>(4)</sup>(ξ₂)</code> yields the famous weights <code>(1, 4, 1)</code> AND the error term <code>−(h⁵/90) f<sup>(4)</sup>(ξ)</code>!</p>
-
-<h4>2. CRITICAL PAU-SEN 317 Exam Convention: When no <code>n</code> is specified!</h4>
-<p>Look carefully at Feb 2026 Q2(c), Feb 2025 Q3(b), and CA 2 Q10 &amp; Q12: Prof. Muka often writes simply <em>"Compute <code>∫₀² sin x dx</code> using Trapezoidal rule / Simpson's rule"</em> <strong>WITHOUT stating <code>n</code></strong>! In Prof. Muka's lecture note and marking schemes:</p>
-<ul>
-  <li><strong>Basic Trapezoidal (no <code>n</code> given):</strong> Use <strong><code>n = 1</code></strong>, so <code>h = b − a</code> (e.g., on <code>[0, 2]</code>, <code>h = 2</code>, <code>I<sub>T</sub> = (2/2)[f(0) + f(2)]</code> — confirmed by CA2 Q10 option c: <code>0.909297</code>!).</li>
-  <li><strong>Basic Simpson's 1/3 (no <code>n</code> given):</strong> Use <strong><code>n = 2</code></strong> (the minimum even number of subintervals, 3 nodes), so <code>h = (b − a) / 2</code> (e.g., on <code>[0, 2]</code>, <code>h = 1</code>, <code>I<sub>S</sub> = (1/3)[f(0) + 4f(1) + f(2)]</code> — confirmed by CA2 Q12 option b: <code>1.4250605</code> and Lecture Note Sec. 6.0 Examples!).</li>
-  <li><strong>Composite rules (when <code>n</code> or <code>h</code> IS specified, e.g., <code>n = 4</code> or <code>h = 0.5</code>):</strong> Use the composite pattern: Trapezoidal weights <code>1, 2, 2, …, 2, 1</code>; Simpson's 1/3 weights <code>1, 4, 2, 4, …, 4, 1</code> (verify <code>n</code> is even!).</li>
-</ul>
-
-<h4>Trapezoidal vs Simpson's 1/3 Side-by-Side</h4>
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Switch to RAD mode</strong> immediately if <code>sin</code> or <code>cos</code> appears.</li>
+  <li><strong>Pick <code>n</code> and compute <code>h = (b − a) / n</code>:</strong> If the question omits <code>n</code>, use Prof. Muka's convention: <strong><code>n = 1, h = b − a</code></strong> for Basic Trapezoidal and <strong><code>n = 2, h = (b − a)/2</code></strong> for Basic Simpson's 1/3!</li>
+  <li><strong>List nodes <code>x<sub>i</sub> = a + ih</code> and evaluate <code>f(x<sub>i</sub>)</code>:</strong> Keep 6–7 digits internally for each <code>f(x<sub>i</sub>)</code>.</li>
+  <li><strong>Apply the exact weight pattern:</strong> Trapezoidal = <code>(h/2)[1, 2, 2, …, 2, 1]</code>; Simpson's 1/3 = <code>(h/3)[1, 4, 2, 4, …, 4, 1]</code> (verify <code>n</code> is even!).</li>
+  <li><strong>Compute exact <code>I<sub>exact</sub></code> &amp; errors:</strong> Integrate analytically, then punch <code>E<sub>a</sub> = |I<sub>exact</sub> − I<sub>approx</sub>|</code> and <code>E<sub>r</sub> = E<sub>a</sub> / |I<sub>exact</sub>|</code> to <strong>5 s.f.</strong></li>
+</ol>
 <div class="tablewrap"><table>
-  <thead><tr><th>Property</th><th>Trapezoidal Rule</th><th>Simpson's 1/3 Rule</th></tr></thead>
+  <thead><tr><th>Rule</th><th>Default <code>n</code></th><th>Weights</th><th>Composite Error</th><th>Exact up to</th></tr></thead>
   <tbody>
-    <tr><td>Interpolating degree</td><td>Degree 1 (straight line)</td><td>Degree 2 (parabola)</td></tr>
-    <tr><td>Subinterval count <code>n</code></td><td>Any integer <code>n ≥ 1</code> (default <code>n = 1</code>)</td><td>Must be <strong>EVEN</strong> <code>n ≥ 2</code> (default <code>n = 2</code>)</td></tr>
-    <tr><td>Weight pattern</td><td><code>(h/2) · [1, 2, 2, …, 2, 1]</code></td><td><code>(h/3) · [1, 4, 2, 4, …, 2, 4, 1]</code></td></tr>
-    <tr><td>Single-rule error</td><td><code>−(h³/12) f''(ξ)</code></td><td><code>−(h⁵/90) f<sup>(4)</sup>(ξ)</code></td></tr>
-    <tr><td>Composite error order</td><td><code>O(h²)</code> (halving <code>h</code> cuts error by 4×)</td><td><code>O(h⁴)</code> (halving <code>h</code> cuts error by 16×!)</td></tr>
-    <tr><td>Exact for polynomials up to</td><td>Degree 1 (linear)</td><td>Degree 3 (cubic!)</td></tr>
+    <tr><td><strong>Trapezoidal</strong></td><td><code>n = 1</code> (any <code>n ≥ 1</code>)</td><td><code>(h/2)[1, 2, …, 2, 1]</code></td><td><code>O(h²)</code></td><td>Degree 1</td></tr>
+    <tr><td><strong>Simpson's 1/3</strong></td><td><code>n = 2</code> (<strong>EVEN</strong> <code>n</code>)</td><td><code>(h/3)[1, 4, 2, 4, …, 4, 1]</code></td><td><code>O(h⁴)</code></td><td>Degree 3</td></tr>
   </tbody>
 </table></div>`
     },
@@ -297,21 +251,19 @@ addTopics('sen317', [
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Using <code>h = b − a</code> in Simpson's rule instead of <code>h = (b − a) / 2</code>!</strong> On <code>[0, 2]</code>, basic Trapezoidal uses <code>h = 2</code>, whereas basic Simpson's 1/3 uses <strong><code>h = 1</code></strong> (two subintervals: <code>[0, 1]</code> and <code>[1, 2]</code>)!</li>
-  <li><strong>Calculator in DEGREE mode for <code>∫₀² sin x dx</code> or <code>∫₀² cos x dx</code>!</strong> In degree mode, <code>sin(2°) = 0.0349</code> instead of <code>sin(2 rad) = 0.90930</code> — total disaster!</li>
-  <li><strong>Applying Simpson's 1/3 rule with an ODD number of subintervals <code>n</code></strong> (e.g., <code>n = 3</code>). Simpson's 1/3 rule REQUIRES <code>n</code> to be EVEN (so there are an ODD number <code>n + 1</code> of nodes!).</li>
-  <li><strong>Mixing up the composite Simpson's alternating interior weights <code>4, 2, 4, …, 2, 4</code>.</strong> Odd indices (<code>i = 1, 3, 5, …</code>) get weight <strong>4</strong>; interior even indices (<code>i = 2, 4, …</code>) get weight <strong>2</strong>; endpoints (<code>i = 0, n</code>) get weight <strong>1</strong>.</li>
-  <li><strong>Reporting <code>E<sub>a</sub></code> when Q5(b)(ii) explicitly asks for Relative Error <code>E<sub>r</sub></code>!</strong> Always compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code> when relative error is requested.</li>
+  <li><strong>Wrong <code>h</code> in Basic Simpson's:</strong> Basic Trapezoidal uses <code>h = b − a</code>, whereas Basic Simpson's 1/3 uses <strong><code>h = (b − a)/2</code></strong>!</li>
+  <li><strong>DEG mode on trig integrals:</strong> In degree mode <code>sin(2°) = 0.0349</code> instead of <code>sin(2 rad) = 0.90930</code> — ALWAYS use <strong>RAD</strong>!</li>
+  <li><strong>Odd <code>n</code> in Simpson's 1/3:</strong> Simpson's 1/3 REQUIRES <strong>even <code>n</code></strong> (odd number of nodes <code>n + 1</code>).</li>
+  <li><strong>Mixing composite Simpson weights:</strong> Odd indices <code>1, 3, 5…</code> get <strong>4</strong>; interior even indices <code>2, 4…</code> get <strong>2</strong>; endpoints get <strong>1</strong>.</li>
+  <li><strong>Reporting <code>E<sub>a</sub></code> when <code>E<sub>r</sub></code> is asked:</strong> Always divide by <code>|I<sub>exact</sub>|</code> for Relative Error <code>E<sub>r</sub></code>!</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Numerical quadrature is built by integrating <strong>Lagrange interpolating polynomials (Topic N6)</strong>. Error comparisons rely on <strong>Absolute and Relative Error (Topic N1)</strong>. And integrating <code>y' = f(x, y)</code> over one step <code>[x<sub>n</sub>, x<sub>n+1</sub>]</code> with the Trapezoidal rule and Simpson's rule leads directly to <strong>Heun's method and Classical RK4 (Topic N9)</strong> — in fact, when <code>f(x, y) = f(x)</code> depends only on <code>x</code>, Heun's 2-stage RK reduces literally to the Trapezoidal rule, and Classical RK4 reduces literally to Simpson's 1/3 rule!</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q5(b) Full-Mark Checklist:</strong> (1) Check RADIAN mode immediately if <code>sin</code> or <code>cos</code> appears; (2) state <code>a, b, n, h</code> explicitly (remember: if <code>n</code> is not specified, basic Trapezoidal uses <code>n = 1, h = b − a</code> and basic Simpson's uses <code>n = 2, h = (b − a)/2</code>); (3) write the formula before plugging in values; (4) compute the exact integral analytically to get <code>I<sub>exact</sub></code>; and (5) compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code> (and <code>E<sub>a</sub></code> if asked) to <strong>5 s.f. symmetric rounding</strong>.</p>`
+      html: `<p><strong>Optional Q5(b):</strong> State <code>a, b, n, h</code>, write the Trapezoidal / Simpson formula, show exact analytical integration for <code>I<sub>exact</sub></code>, then compute <code>E<sub>r</sub> = |I<sub>exact</sub> − I<sub>approx</sub>| / |I<sub>exact</sub>|</code> (and <code>E<sub>a</sub></code> if asked).<br>
+<strong>Calculator sanity check:</strong> Confirm <strong>RAD</strong> mode on trig, and verify <code>I<sub>approx</sub></code> is in the same ballpark as <code>(b − a) × average f(x)</code> (Simpson should sit much closer to <code>I<sub>exact</sub></code> than Trapezoidal!).<br>
+<strong>Rounding rule:</strong> Keep 6–7 digits internally and report final values to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [
@@ -370,58 +322,33 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `To solve an Initial Value Problem <code>y' = f(x, y), y(x₀) = y₀</code> on discrete grid points <code>x<sub>n</sub> = x₀ + nh</code>, <strong>Euler's Method</strong> steps forward along one slope <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code> (order 1), while an <strong>s-stage Runge-Kutta Method (RKM)</strong> evaluates <code>s</code> trial slopes <code>Y₁, …, Y<sub>s</sub></code> encoded compactly in a <strong>Butcher Tableau</strong> and takes a weighted average — achieving higher accuracy without computing messy higher derivatives!`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Almost every dynamical law in physics, biology, economics, and engineering is an Ordinary Differential Equation (ODE): Newton's second law <code>y'' = F/m</code>, RLC circuits, chemical kinetics, and epidemic spread. As Prof. Muka emphasizes in Sec. 7.0, the <em>only</em> general class of ODE systems guaranteed to have analytical closed-form solutions are linear constant-coefficient systems <code>y' = Ay + d(x)</code>. Most nonlinear IVPs (like <code>y' = y² − y</code> or <code>y' = (y + x)/(y − x)</code>) or higher-order nonlinear systems must be marched forward step-by-step numerically.</p>
-<p>In PAU-SEN 317 (2026/2027), Prof. Muka taught <strong>One-Step IVP Methods (Euler &amp; Runge-Kutta)</strong> and skipped Linear Multistep Methods (Adams, BDF). In the exam blueprint, <strong>Optional Exam Q2</strong> tests: (a)(i) solving an IVP using <strong>Euler's method</strong>, (a)(ii) computing the <strong>absolute error <code>E<sub>a</sub></code></strong> from the exact solution, and (b) solving the same ODE using a <strong>Runge-Kutta method</strong> (often specified via a <strong>compact Butcher Tableau</strong> — plus reducing 2nd-order ODEs to 1st-order systems as in Feb 2026 Q4a &amp; CA2 Q13)!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Imagine steering a small boat across a river whose current direction <code>f(x, y)</code> changes smoothly from place to place, trying to trace the exact path starting from dock <code>(x₀, y₀)</code>:</p>
-<ul>
-  <li><strong>Euler's Method:</strong> Measure the water current right at your starting dock, lock your rudder to that exact angle, and sail straight for step <code>h</code>. Because the current actually curves as you move, you drift off-course — and every future step starts from your already-drifted position!</li>
-  <li><strong>2-Stage Runge-Kutta (Heun / Midpoint / Ralston):</strong> First check the current at your start (<code>Y₁</code>), take a quick <em>scout peek</em> halfway or all the way across the step to measure the current ahead (<code>Y₂</code>), then steer using a smart weighted blend of both currents!</li>
-  <li><strong>Classical 4-Stage RK4:</strong> Send four scouts — at the start (<code>Y₁</code>), twice at the midpoint (<code>Y₂, Y₃</code>), and at the far edge (<code>Y₄</code>) — and steer by the Simpson-weighted average <code>(Y₁ + 2Y₂ + 2Y₃ + Y₄)/6</code>. It tracks the river curve to <code>O(h⁴)</code> accuracy!</li>
-</ul>`
+      html: `<strong>Solves Optional Exam Q2(a)–(b):</strong> solve an IVP <code>y' = f(x, y), y(x₀) = y₀</code> using <strong>Euler's Method + <code>E<sub>a</sub></code></strong> (Q2a), solve with an explicit <strong>Runge-Kutta Method</strong> decoded from a <strong>compact Butcher Tableau</strong> (Q2b), and reduce a <strong>2nd-order ODE</strong> to a 1st-order system.`
     },
     {
       kind: 'def',
-      h: 'Fundamental ODE theory definitions (Lecture Note Sec. 7.0, Defs 1 – 8)',
-      html: `<p><strong>Discretization (Eq. 7.12):</strong> Replace continuous interval <code>[a, b]</code> by discrete grid <code>x<sub>n</sub> = a + nh</code>, <code>n = 0, 1, …, N = (b − a)/h</code>, where <code>h</code> is the <strong>step length</strong>, seeking <code>y<sub>n</sub> ≈ y(x<sub>n</sub>)</code>.</p>
-<p><strong>Lipschitz Condition &amp; Unique Solution (Def 1, Eq. 7.15):</strong> <code>f(x, y)</code> satisfies a Lipschitz condition of order 1 w.r.t. <code>y</code> if there exists finite <code>L</code> such that <code>‖f(x, y) − f(x, z)‖<sub>∞</sub> ≤ L ‖y − z‖<sub>∞</sub></code>. Continuity + Lipschitz guarantees a <strong>unique solution</strong> to the IVP.</p>
-<p><strong>General One-Step Method (Eq. 7.17):</strong> <code>y<sub>n+1</sub> = y<sub>n</sub> + h φ(x<sub>n</sub>, y<sub>n</sub>; h)</code>, where <code>φ</code> is the <strong>increment function</strong>.</p>
-<ul>
-  <li><strong>Consistency (Def 2):</strong> Consistent iff <code>φ(x, y; 0) = f(x, y)</code> (for RKMs, equivalent to <code>∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> = 1</code>; ensures order <code>p ≥ 1</code>).</li>
-  <li><strong>Local Truncation Error (lte, Def 3):</strong> <code>t<sub>n+1</sub> = y(x<sub>n+1</sub>) − y(x<sub>n</sub>) − h φ(x<sub>n</sub>, y(x<sub>n</sub>); h)</code>.</li>
-  <li><strong>Order <code>p</code> (Def 4):</strong> Largest integer <code>p</code> such that <code>t<sub>n+1</sub> = O(h<sup>p+1</sup>)</code> (i.e. <code>|t<sub>n+1</sub>| ≤ C h<sup>p+1</sup></code>).</li>
-  <li><strong>Global Error (Def 5):</strong> <code>e<sub>n+1</sub> = y<sub>n+1</sub> − y(x<sub>n+1</sub>)</code> (magnitude <code>E<sub>a</sub> = |y(x<sub>n+1</sub>) − y<sub>n+1</sub>|</code>).</li>
-  <li><strong>Convergence (Def 6):</strong> <code>lim<sub>h→0, n→∞</sub> e<sub>n</sub> = 0</code> (with <code>x<sub>n</sub> = x</code> fixed).</li>
-  <li><strong>Absolute Stability &amp; A-Stability (Def 8):</strong> Applying the method to test problem <code>y' = λy</code> yields <code>y<sub>n+1</sub> = μ(z) y<sub>n</sub></code> where <code>z = λh</code> and <code>μ(z)</code> is the <strong>stability function</strong>. The method is <strong>absolutely stable</strong> at <code>z</code> iff <code>|μ(z)| &lt; 1</code>, and <strong>A-stable</strong> if the stability region contains the entire left half of the complex plane (<code>Re(z) &lt; 0</code> — essential for <em>stiff</em> ODEs!).</li>
-</ul>`
+      h: 'Exact Formulas to Memorize',
+      html: `<div class="callout"><strong>1. Euler's Method (Exam Q2a — Order 1):</strong><br>
+<code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code>, &nbsp; <code>x<sub>n</sub> = x₀ + nh</code>, &nbsp; <code>E<sub>a</sub> = |y<sub>exact</sub>(x<sub>n</sub>) − y<sub>n</sub>|</code><br><br>
+<strong>2. General s-Stage Explicit Runge-Kutta Method (Exam Q2b):</strong><br>
+<code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> Y<sub>j</sub></code> &nbsp; (consistency check: <code>∑ b<sub>j</sub> = 1</code>)<br>
+<code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>; &nbsp; <code>Y<sub>r</sub> = f( x<sub>n</sub> + c<sub>r</sub> h , &nbsp; y<sub>n</sub> + h ∑<sub>j=1</sub><sup>r−1</sup> a<sub>rj</sub> Y<sub>j</sub> )</code> &nbsp; (row-sum check: <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code>)<br><br>
+<strong>3. 2nd-Order ODE Reduction (<code>y'' + p y' + q y = g(x)</code>, <code>y(x₀) = α, y'(x₀) = β</code>):</strong><br>
+Let <code>y₁ = y, y₂ = y'</code> ⇒ <code>y₁' = y₂</code>, &nbsp; <code>y₂' = −q y₁ − p y₂ + g(x)</code>, &nbsp; ICs: <code>y₁(x₀) = α, y₂(x₀) = β</code>.<br>
+Matrix form: <code>[y₁', y₂']<sup>T</sup> = [[0, 1], [−q, −p]][y₁, y₂]<sup>T</sup> + [0, g(x)]<sup>T</sup></code></div>
+<div class="tablewrap"><table>
+  <thead><tr><th>Standard Explicit RK Method</th><th><code>s</code></th><th>Nodes <code>c</code> &amp; Matrix <code>A</code></th><th>Weights <code>b</code></th><th>Update Formula</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Heun's RK2</strong> (Tut Q6, Feb 26 Q4b)</td><td>2</td><td><code>c = [0, 1]</code>, <code>a₂₁ = 1</code></td><td><code>[1/2, 1/2]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/2)(Y₁ + Y₂)</code></td></tr>
+    <tr><td><strong>Ralston's RK2</strong> (Note <code>(*)</code>, CA2 Q1)</td><td>2</td><td><code>c = [0, 2/3]</code>, <code>a₂₁ = 2/3</code></td><td><code>[1/4, 3/4]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/4)(Y₁ + 3Y₂)</code></td></tr>
+    <tr><td><strong>Midpoint RK2</strong> (Note <code>(**)</code>)</td><td>2</td><td><code>c = [0, 1/2]</code>, <code>a₂₁ = 1/2</code></td><td><code>[0, 1]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + h Y₂</code></td></tr>
+    <tr><td><strong>Kutta RK3</strong> (Note <code>(*1)</code>)</td><td>3</td><td><code>c = [0, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₁=−1, a₃₂=2</code></td><td><code>[1/6, 4/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 4Y₂ + Y₃)</code></td></tr>
+    <tr><td><strong>Classical RK4</strong> (Note <code>(*2)</code>)</td><td>4</td><td><code>c = [0, 1/2, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₂=1/2, a₄₃=1</code></td><td><code>[1/6, 2/6, 2/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 2Y₂ + 2Y₃ + Y₄)</code></td></tr>
+  </tbody>
+</table></div>`
     },
     {
-      h: 'How it works: Euler, Implicit Euler, Decoding Prof. Muka\'s Compact Butcher Tableaux & Reducing 2nd-Order ODEs',
-      html: `<h4>1. Explicit Euler vs Implicit Euler (Sec. 7.0 Eq. 7.29 – 7.33)</h4>
-<div class="callout"><strong>Explicit Euler's Method (Exam Q2a — Order <code>p = 1</code>):</strong> &nbsp; <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code><br>
-Stability function: <code>μ(z) = 1 + z</code> → real stability interval <code>z ∈ (−2, 0)</code> (small — unsuitable for stiff systems!).<br><br>
-<strong>Implicit (Backward) Euler's Method (Eq. 7.32):</strong> &nbsp; <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n+1</sub>, y<sub>n+1</sub>)</code><br>
-Stability function: <code>μ(z) = 1 / (1 − z)</code> → real stability interval <code>(−∞, 0)</code> (<strong>A-stable</strong> — handles stiff systems!).</div>
-
-<h4>2. General s-Stage Runge-Kutta Method &amp; Classification (Sec. 7.0)</h4>
-<div class="callout"><code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> Y<sub>j</sub></code>, &nbsp; with consistency constraint <code>∑<sub>j=1</sub><sup>s</sup> b<sub>j</sub> = 1</code><br>
-<code>Y<sub>r</sub> = f( x<sub>n</sub> + c<sub>r</sub> h , &nbsp; y<sub>n</sub> + h ∑<sub>j=1</sub><sup>s</sup> a<sub>rj</sub> Y<sub>j</sub> )</code>, &nbsp; where row-sum rule <code>c<sub>r</sub> = ∑<sub>j=1</sub><sup>s</sup> a<sub>rj</sub></code> (<code>r = 1, …, s</code>).</div>
-<p><strong>Three Categories of RKMs (by matrix <code>A = [a<sub>rj</sub>]</code>):</strong></p>
-<ul>
-  <li><strong>Explicit:</strong> <code>a<sub>rj</sub> = 0</code> for all <code>j ≥ r</code> (strictly lower triangular — zeros on and above the diagonal!).</li>
-  <li><strong>Semi-Implicit (DIRK):</strong> <code>a<sub>rj</sub> = 0</code> for all <code>j &gt; r</code> (lower triangular — nonzeros allowed on diagonal!).</li>
-  <li><strong>Implicit:</strong> <code>a<sub>rj</sub> ≠ 0</code> for at least one <code>j &gt; r</code> (entries above diagonal!).</li>
-</ul>
-
-<h4>3. DECODING PROF. MUKA'S COMPACT BUTCHER TABLEAU (CRITICAL EXAM SKILL!)</h4>
-<p>In full textbooks, an explicit 2-stage Butcher Tableau has <code>s = 2</code> rows above the horizontal bar (starting with <code>c₁ = 0 | 0  0</code>) and 1 row of weights <code>b₁  b₂</code> below the bar. <strong>HOWEVER, in Tutorial Q6, Feb 2026 Q4(b), and CA 2 Q1, Prof. Muka uses a COMPACT notation that OMITS the all-zero top row <code>0 | 0  0</code> AND omits trailing upper-right zeros!</strong> Always count the number of weights <code>b<sub>j</sub></code> below the horizontal line to know the true number of stages <code>s</code>!</p>
-<div class="diagram">PROF. MUKA'S COMPACT TABLEAU (Tut Q6 / Feb 26 Q4b)        FULL EQUIVALENT 2-STAGE TABLEAU (HEUN'S RK2)
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<div class="diagram">PROF. MUKA'S COMPACT TABLEAU (Tut Q6 / Feb 26 Q4b)        FULL EQUIVALENT 2-STAGE TABLEAU (HEUN'S RK2)
                                                               0  │  0    0        ← Omitted implicit Row 1!
           1  │  1                                             1  │  1    0        ← Row 2 (c₂ = 1, a₂₁ = 1)
          ────┼────────           ══════════════════►         ────┼─────────
@@ -436,38 +363,13 @@ COMPACT TABLEAU #2 (CA 2 Q1 / Feb 25 Q4b)                 FULL EQUIVALENT 2-STAG
              │ 1/4  3/4                                          │ 1/4  3/4
 
 DECODED FORMULAS:  Y₁ = f(x_n, y_n),   Y₂ = f(x_n + (2/3)h, y_n + (2/3)h·Y₁),   y_{n+1} = y_n + (h/4)(Y₁ + 3Y₂)</div>
-
-<h4>All 5 Standard Explicit RK Methods in PAU-SEN 317</h4>
-<div class="tablewrap"><table>
-  <thead><tr><th>Method (Note Label)</th><th>Stages <code>s</code></th><th>Nodes <code>c</code> &amp; Matrix <code>A</code></th><th>Weights <code>b</code></th><th>Update Formula</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Heun's RK2</strong> (Tut Q6, Feb 26 Q4b)</td><td>2</td><td><code>c = [0, 1]</code>, <code>a₂₁ = 1</code></td><td><code>[1/2, 1/2]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/2)(Y₁ + Y₂)</code></td></tr>
-    <tr><td><strong>Ralston's RK2</strong> (Note <code>(*)</code>, CA2 Q1, Feb 25 Q4b)</td><td>2</td><td><code>c = [0, 2/3]</code>, <code>a₂₁ = 2/3</code></td><td><code>[1/4, 3/4]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/4)(Y₁ + 3Y₂)</code></td></tr>
-    <tr><td><strong>Midpoint RK2</strong> (Note <code>(**)</code>, Student CA2)</td><td>2</td><td><code>c = [0, 1/2]</code>, <code>a₂₁ = 1/2</code></td><td><code>[0, 1]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + h Y₂</code>, <code>Y₂ = f(x<sub>n</sub> + h/2, y<sub>n</sub> + (h/2)Y₁)</code></td></tr>
-    <tr><td><strong>Kutta 3-Stage RK3</strong> (Note <code>(*1)</code>)</td><td>3</td><td><code>c = [0, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₁=−1, a₃₂=2</code></td><td><code>[1/6, 4/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 4Y₂ + Y₃)</code></td></tr>
-    <tr><td><strong>Classical RK4</strong> (Note <code>(*2)</code>, Order 4)</td><td>4</td><td><code>c = [0, 1/2, 1/2, 1]</code>, <code>a₂₁=1/2, a₃₂=1/2, a₄₃=1</code></td><td><code>[1/6, 2/6, 2/6, 1/6]</code></td><td><code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 2Y₂ + 2Y₃ + Y₄)</code></td></tr>
-  </tbody>
-</table></div>
-
-<h4>4. Reducing a 2nd-Order ODE to a System of First-Order ODEs (Feb 2026 Q4a, Feb 2025 Q2a, CA2 Q13)</h4>
-<p>Given <code>y'' + p y' + q y = g(x)</code> with <code>y(x₀) = α, y'(x₀) = β</code>:</p>
 <ol class="steps">
-  <li>Define two state variables: <code>y₁ = y</code> and <code>y₂ = y'</code> (so <code>y₁' = y₂</code> and <code>y₂' = y''</code>).</li>
-  <li>Isolate <code>y''</code> from the ODE and substitute <code>y = y₁, y' = y₂</code>: <code>y₂' = −q y₁ − p y₂ + g(x)</code>.</li>
-  <li>Write in component OR matrix form with initial conditions <code>y₁(x₀) = α, y₂(x₀) = β</code>:
-    <div class="diagram">┌ y₁' ┐   ┌  0    1 ┐ ┌ y₁ ┐   ┌   0  ┐
-│     │ = │         │ │    │ + │      │
-└ y₂' ┘   └ −q   −p ┘ └ y₂ ┘   └ g(x) ┘</div>
-    Example (CA 2 Q13): <code>y'' − 5y' + 101y = 16e<sup>−5x</sup> + sin x</code> ⇒ <code>y₁' = y₂</code>, <code>y₂' = −101y₁ + 5y₂ + 16e<sup>−5x</sup> + sin x</code> (Matrix row 2 is <code>[−101, +5]</code> — watch the signs when moving terms across <code>=</code>!).</li>
-</ol>
-<div class="warn"><span class="tag w">Five Lecture Note Typos in Sec. 7.0!</span>
-<ul>
-  <li><strong>Euler Table (<code>x = 0.5000, h = 0.05</code>):</strong> Prints <code>1.6875555</code> (accidentally copied from <code>h = 0.1</code>!); the true Python-verified value at <code>h = 0.05</code> is <code>1.706570</code>!</li>
-  <li><strong>RKM <code>(*1)</code> (3-stage):</strong> Prints <code>Y₃ = f(x<sub>n</sub> + h, y<sub>n</sub> − Y₁ + 2hY₂)</code> — missing <code>h</code> on <code>−hY₁</code> (the Butcher Tableau right below correctly has <code>−1, 2</code>, meaning <code>y<sub>n</sub> − hY₁ + 2hY₂</code>!).</li>
-  <li><strong>RKM <code>(*2)</code> (Classical RK4):</strong> Mislabels heading as "Explicit Three-Stage RKM" (it is <strong>Four-Stage</strong>!) AND prints <code>y<sub>n+1</sub> = y<sub>n</sub> + (h/6)(Y₁ + 2Y₂ + 3Y₃ + Y₄)</code> with <code>3Y₃</code> instead of <strong><code>2Y₃</code></strong> (while the Butcher Tableau right below correctly has <code>1/6, 2/6, 2/6, 1/6</code>!).</li>
-  <li><strong>RKM <code>(**)</code> Example 1 (<code>y' = y² − y, h = 0.1</code>, step <code>n = 1</code>):</strong> Computes <code>−0.829 + 0.1(1.320480038…) = −0.69691996…</code> — dropped the digit <code>5</code>! True value is <strong><code>−0.69695200</code></strong> (<code>−0.69695</code> to 5 s.f.).</li>
-  <li><strong>Feb 2026 Exam Q4(b):</strong> Printed paper omitted step size <code>h</code> for <code>y' = y + x, 0 ≤ x ≤ 1, y(0) = −1</code>. If a paper ever omits <code>h</code>, explicitly state your choice (e.g., <em>"Taking <code>h = 0.1</code>"</em>) before computing <code>y₁, y₂, y₃</code>!</li>
-</ul></div>`
+  <li><strong>For Euler (Q2a):</strong> Start at <code>(x₀, y₀)</code>. At each step punch <code>f(x<sub>n</sub>, y<sub>n</sub>)</code>, then <code>y<sub>n+1</sub> = y<sub>n</sub> + h·f(x<sub>n</sub>, y<sub>n</sub>)</code>, advance <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code>, and compute <code>E<sub>a</sub> = |y<sub>exact</sub>(x<sub>n+1</sub>) − y<sub>n+1</sub>|</code>.</li>
+  <li><strong>Decode Prof. Muka's Compact Butcher Tableau (Q2b):</strong> Count weights <code>b<sub>j</sub></code> below the line to get stage count <code>s</code>! Restore the omitted top row <code>0 | 0 … 0</code> so <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code> ALWAYS.</li>
+  <li><strong>Write out each stage <code>Y<sub>r</sub></code> &amp; update formula:</strong> Read row <code>r</code> as <code>Y<sub>r</sub> = f(x<sub>n</sub> + c<sub>r</sub> h, y<sub>n</sub> + h ∑ a<sub>rj</sub> Y<sub>j</sub>)</code> and bottom row as <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub> Y<sub>j</sub></code>. Check <code>∑ b<sub>j</sub> = 1</code> and <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code>!</li>
+  <li><strong>Execute RK step-by-step:</strong> Keep 7–8 digits on your calculator inside <code>Y₁, Y₂, …</code>, compute <code>y<sub>n+1</sub></code>, then advance <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code> and feed the new <code>(x<sub>n+1</sub>, y<sub>n+1</sub>)</code> into the next step.</li>
+  <li><strong>For 2nd-order ODE reduction:</strong> Declare <code>y₁ = y, y₂ = y'</code>, isolate <code>y''</code> (flip signs when moving terms to the RHS!), write <code>y₁' = y₂</code> and <code>y₂' = −qy₁ − py₂ + g(x)</code> with initial conditions <code>y₁(x₀), y₂(x₀)</code>.</li>
+</ol>`
     },
     {
       h: 'Worked example 1 (EXAM Q2a–b Prototype — Sec. 7.0 & Tutorial Q6): Euler vs Heun\'s 2-Stage RK on y\' = (y + x)/(y − x)',
@@ -525,26 +427,26 @@ DECODED FORMULAS:  Y₁ = f(x_n, y_n),   Y₂ = f(x_n + (2/3)h, y_n + (2/3)h·Y�
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Misreading Prof. Muka's compact Butcher Tableau as a 1-stage method!</strong> Seeing only ONE row above the line (like <code>1 | 1 / | 1/2 1/2</code>) tricks students into forgetting <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>! ALWAYS count the weights <code>b<sub>j</sub></code> below the bar to get the number of stages <code>s</code>!</li>
-  <li><strong>Forgetting to multiply by <code>h</code> inside the stage argument <code>y<sub>n</sub> + h ∑ a<sub>rj</sub> Y<sub>j</sub></code> AND outside <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub> Y<sub>j</sub></code>!</strong> Leaving out <code>h</code> is the #1 error in RK hand calculations (CA 2 Q1 explicitly tests this trap in options b, c, d!).</li>
-  <li><strong>Using the wrong <code>x</code> value in <code>Y₂</code>!</strong> For Heun's method (<code>c₂ = 1</code>), evaluate at <code>x<sub>n</sub> + h</code>; for Midpoint (<code>c₂ = 1/2</code>), evaluate at <code>x<sub>n</sub> + h/2</code>; for Ralston (<code>c₂ = 2/3</code>), evaluate at <code>x<sub>n</sub> + (2/3)h</code>!</li>
-  <li><strong>Sign flip when reducing a 2nd-order ODE to a 1st-order system!</strong> In <code>y'' + 101y' + 100y = 0</code>, moving terms to the RHS gives <code>y₂' = −100y₁ − 101y₂</code> (BOTH negative!). In <code>y'' − 5y' + 101y = g(x)</code>, moving to the RHS gives <code>y₂' = −101y₁ + 5y₂ + g(x)</code>!</li>
-  <li><strong>Forgetting to update <code>x<sub>n</sub></code> after each step!</strong> At step 2, <code>x₁ = x₀ + h</code> — never leave <code>x = 0</code> inside <code>f(x, y)</code> on step 2!</li>
-</ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Every ODE solver is built from <strong>Taylor series truncation (Topic N1)</strong> and <strong>quadrature rules (Topic N8)</strong> — Euler corresponds to left-endpoint rectangles, Heun's RK2 to the Trapezoidal rule, Midpoint RK2 to the Midpoint rectangle rule, and Classical RK4 to Simpson's 1/3 rule! Computing <code>E<sub>a</sub> = |y(x<sub>n</sub>) − y<sub>n</sub>|</code> in Q2(a)(ii) directly exercises <strong>Topic N1</strong>, while linearizing nonlinear ODE systems uses the <strong>Jacobian matrix from Topic N3</strong>.</p>`
+  <li><strong>Misreading compact Butcher Tableaux:</strong> Always count bottom weights <code>b<sub>j</sub></code> for stages <code>s</code> — NEVER forget the omitted <code>Y₁ = f(x<sub>n</sub>, y<sub>n</sub>)</code>!</li>
+  <li><strong>Dropping <code>h</code> in RK:</strong> Multiply by <code>h</code> BOTH inside <code>y<sub>n</sub> + h ∑ a<sub>rj</sub> Y<sub>j</sub></code> AND outside <code>y<sub>n+1</sub> = y<sub>n</sub> + h ∑ b<sub>j</sub> Y<sub>j</sub></code>!</li>
+  <li><strong>Wrong <code>x</code> in <code>Y₂</code> &amp; stale <code>x<sub>n</sub></code>:</strong> Use <code>x<sub>n</sub> + c₂h</code> (Heun: <code>+h</code>, Midpoint: <code>+h/2</code>, Ralston: <code>+(2/3)h</code>), and advance <code>x<sub>n+1</sub> = x<sub>n</sub> + h</code> every step.</li>
+  <li><strong>Sign flip on 2nd-order reduction:</strong> Moving <code>+py' + qy</code> to RHS gives <code>y₂' = −qy₁ − py₂ + g(x)</code>.</li>
+</ul>
+<div class="warn"><span class="tag w">Verified Lecture Note Typos (Sec. 7.0)</span>
+<ul>
+  <li><strong>Euler Table (<code>x = 0.5, h = 0.05</code>):</strong> Prints <code>1.6875555</code> (copied from <code>h = 0.1</code>); true value is <code>1.706570</code>.</li>
+  <li><strong>RKM <code>(*1)</code> (RK3):</strong> Missing <code>h</code> on <code>−hY₁</code> in <code>Y₃</code> (tableau <code>−1, 2</code> is correct).</li>
+  <li><strong>RKM <code>(*2)</code> (RK4):</strong> Mislabelled "Three-Stage" (is 4-stage) and prints <code>3Y₃</code> instead of <strong><code>2Y₃</code></strong> (tableau <code>1/6, 2/6, 2/6, 1/6</code> is correct).</li>
+  <li><strong>RKM <code>(**)</code> Ex. 1 (<code>n = 1</code>):</strong> Drops digit <code>5</code> (prints <code>−0.69691996</code>); true value is <strong><code>−0.69695</code></strong>.</li>
+  <li><strong>Feb 2026 Q4(b):</strong> Omitted <code>h</code> — if omitted on exam day, explicitly state your chosen <code>h</code> (e.g. <code>h = 0.1</code>).</li>
+</ul></div>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q2 Full-Mark Checklist:</strong></p>
-<ol class="steps">
-  <li><strong>Q2(a) Euler + <code>E<sub>a</sub></code>:</strong> Write <code>y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)</code> cleanly, list <code>x<sub>n</sub>, y<sub>n</sub>, f(x<sub>n</sub>, y<sub>n</sub>), y<sub>n+1</sub></code> at every step, and explicitly write <code>E<sub>a</sub> = |y<sub>exact</sub> − y<sub>approx</sub>|</code> before computing to <strong>5 s.f.</strong>.</li>
-  <li><strong>Q2(b) Runge-Kutta:</strong> If a compact Butcher Tableau is given, FIRST write out the full decoded formulas for <code>Y₁, Y₂, …</code> and <code>y<sub>n+1</sub></code> (verifying <code>∑ b<sub>j</sub> = 1</code> and <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code>!). Keep 7–8 digits internally on your calculator while evaluating stages <code>Y<sub>r</sub></code>, then report each <code>y<sub>n</sub></code> cleanly to <strong>5 s.f. symmetric rounding</strong>.</li>
-  <li><strong>If 2nd-order reduction is asked:</strong> Clearly declare <code>y₁ = y, y₂ = y'</code>, show both first-order equations AND initial conditions <code>y₁(x₀), y₂(x₀)</code> (plus matrix form if linear).</li>
-</ol>`
+      html: `<p><strong>Optional Q2(a)–(b):</strong> For Q2(a) write <code>y<sub>n+1</sub> = y<sub>n</sub> + hf(x<sub>n</sub>, y<sub>n</sub>)</code> and show <code>E<sub>a</sub> = |y<sub>exact</sub> − y<sub>n</sub>|</code> at each step; for Q2(b) decode the compact Butcher Tableau into explicit <code>Y₁, Y₂, …</code> and <code>y<sub>n+1</sub></code> BEFORE plugging numbers (and declare <code>y₁ = y, y₂ = y'</code> + ICs if 2nd-order reduction is asked).<br>
+<strong>Calculator sanity check:</strong> Confirm <code>∑ b<sub>j</sub> = 1</code> and <code>c<sub>r</sub> = ∑ a<sub>rj</sub></code> on the decoded tableau, and check that RK is closer to <code>y<sub>exact</sub></code> than Euler.<br>
+<strong>Rounding rule:</strong> Keep 7–8 digits internally inside stages and report each <code>y<sub>n</sub></code> and <code>E<sub>a</sub></code> to <strong>5 s.f. symmetric rounding</strong>.</p>`
     }
   ],
   qa: [

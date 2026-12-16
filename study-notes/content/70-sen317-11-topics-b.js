@@ -9,67 +9,35 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `To solve a system of coupled nonlinear equations <code>F(X) = 0</code>, Newton's method replaces every curved equation with its <strong>tangent plane</strong> using the <strong>Jacobian matrix <code>J(X)</code></strong> of first-order partial derivatives, solves the resulting <em>linear</em> system <code>J(X<sub>n</sub>)Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> for the correction vector <code>Y(X<sub>n</sub>)</code>, and updates <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>.`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>In single-variable problems (Topic N2), we solved one equation <code>f(x) = 0</code> for one unknown <code>x</code>. Real engineering and scientific models almost always couple multiple variables nonlinearly: finding where a circle intersects a parabola, balancing nonlinear chemical equilibrium concentrations, solving robotics inverse kinematics, or computing steady-state voltages in a nonlinear circuit.</p>
-<p>You cannot simply "solve the first equation for <code>x₂</code> and substitute" when equations involve products like <code>(1/2)x₁x₂²</code> or transcendental couplings like <code>sin(πx₁x₂) − 2x₂ − x₁ = 0</code>. Multivariate Newton's method generalizes 1D Newton-Raphson (<code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code>) to any dimension <code>d</code>, preserving <strong>quadratic convergence</strong> near simple roots. In PAU-SEN 317, this single topic is the entire <strong>Optional Exam Q3</strong> (computing <code>X₁, X₂</code> and evaluating <code>J(X)</code> at a given point), and it was heavily tested in Feb 2026 Q5, CA 2 (Q3, Q14, Q15), and CA 1 Option B (Q4, Q6).</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Picture standing on a foggy mountain landscape trying to find the exact spot <code>(x₁, x₂)</code> where two winding ground-level contours cross simultaneously: elevation <code>f₁(x₁, x₂) = 0</code> (sea level) AND temperature <code>f₂(x₁, x₂) = 0</code> (freezing point). You cannot see the whole map from where you stand at <code>X₀</code>, so you measure:</p>
-<ul>
-  <li>How far off zero you currently are in both readings: the residual vector <code>F(X₀) = [f₁(X₀), f₂(X₀)]<sup>T</sup></code>.</li>
-  <li>How steeply each reading changes if you step East (<code>∂/∂x₁</code>) or North (<code>∂/∂x₂</code>): that 2×2 slope grid is the <strong>Jacobian matrix <code>J(X₀)</code></strong>.</li>
-</ul>
-<p>Assuming both surfaces stay locally flat planes, you compute the exact step <code>−Y(X₀)</code> where both flat planes hit zero simultaneously, walk to <code>X₁ = X₀ − Y(X₀)</code>, re-measure the true slopes, and repeat. Because smooth curved surfaces look very flat near the intersection, two or three steps usually put you right on top of the root!</p>`
+      html: `<strong>Optional Exam Q3 (Full Question) — safe to skip if focusing on Q1, Q2, Q4, Q5!</strong> Compute the 2×2 Jacobian matrix <code>J(X)</code> and two Newton-Raphson iterations (<code>X₁, X₂</code>) for a 2×2 nonlinear system to 5 s.f.`
     },
     {
       kind: 'def',
-      h: 'Core definitions & equations (Lecture Note Sec. 10.0, Eq. 10.1 – 10.3)',
-      html: `<p><strong>System of Nonlinear Equations (Eq. 10.1):</strong> <code>F(X) = 0</code>, where <code>X = [x₁, x₂, …, x<sub>d</sub>]<sup>T</sup> ∈ ℝ<sup>d</sup></code> and <code>F(X) = [f₁(X), f₂(X), …, f<sub>d</sub>(X)]<sup>T</sup> ∈ ℝ<sup>d</sup></code>. When <code>d = 1</code>, this reduces to <code>f(x) = 0</code>.</p>
-<p><strong>Jacobian Matrix <code>J(X)</code> (Eq. 10.3):</strong> The <code>d × d</code> matrix of all first-order partial derivatives whose <code>(i, j)</code> entry is <code>∂f<sub>i</sub> / ∂x<sub>j</sub></code> (Row <code>i</code> differentiates function <code>f<sub>i</sub></code> across all variables; Column <code>j</code> differentiates all functions with respect to <code>x<sub>j</sub></code>):</p>
-<div class="diagram">          ┌ ∂f₁/∂x₁   ∂f₁/∂x₂  …  ∂f₁/∂x_d ┐
-J(X)  =   │ ∂f₂/∂x₁   ∂f₂/∂x₂  …  ∂f₂/∂x_d │
-          │    ⋮         ⋮      ⋱     ⋮    │
-          └ ∂f_d/∂x₁  ∂f_d/∂x₂ …  ∂f_d/∂x_d ┘</div>
-<p><strong>Modified Newton-Raphson Method for Systems (Eq. 10.2):</strong></p>
-<p><code>X<sub>n+1</sub> = X<sub>n</sub> − J<sup>−1</sup>(X<sub>n</sub>) F(X<sub>n</sub>)</code>, &nbsp; <code>n = 0, 1, 2, …</code> (requires <code>J(X<sub>n</sub>)</code> to be nonsingular, i.e., <code>det(J(X<sub>n</sub>)) ≠ 0</code>).</p>`
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<p><strong>Homogeneous System (Sec. 10.0 Eq. 10.1):</strong> Rewrite as <code>F(X) = [f₁(x₁, x₂), f₂(x₁, x₂)]<sup>T</sup> = 0</code> (move ALL RHS constants/terms to the LHS).</p>
+<div class="callout"><strong>1. 2×2 Jacobian Matrix <code>J(X)</code> (Eq. 10.3 — Row = function, Column = variable):</strong><br>
+<code>J(x₁, x₂) = [[ ∂f₁/∂x₁, &nbsp; ∂f₁/∂x₂ ], &nbsp; [ ∂f₂/∂x₁, &nbsp; ∂f₂/∂x₂ ]]</code> &nbsp; (requires <code>det(J) ≠ 0</code>)<br><br>
+<strong>2. Prof. Muka's Canonical Iteration (Sec. 10.0):</strong><br>
+Step A — Solve linear system: &nbsp; <code>J(X<sub>n</sub>) Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code><br>
+Step B — Update iterate: &nbsp; <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code> &nbsp; (equivalently <code>X<sub>n</sub> − J<sup>−1</sup>(X<sub>n</sub>)F(X<sub>n</sub>)</code>)<br><br>
+<strong>3. 2×2 Linear Solver Shortcut (<code>J = [[a, b], [c, d]]</code>, <code>F = [f₁, f₂]<sup>T</sup></code>, <code>det = ad − bc</code>):</strong><br>
+<code>y₁ = (d·f₁ − b·f₂) / det</code>, &nbsp;&nbsp; <code>y₂ = (−c·f₁ + a·f₂) / det</code></div>
+<p><strong>Symbols:</strong> <code>X<sub>n</sub> = [x₁<sup>(n)</sup>, x₂<sup>(n)</sup>]<sup>T</sup></code> = current iterate; <code>F(X<sub>n</sub>)</code> = residual vector; <code>Y(X<sub>n</sub>) = [y₁, y₂]<sup>T</sup></code> = correction vector subtracted from <code>X<sub>n</sub></code>.</p>`
     },
     {
-      h: 'How it works: Prof. Muka\'s 3-step solve-without-inverting procedure & 2×2 shortcut',
-      html: `<p>Notice how Prof. Muka avoids explicitly inverting <code>J(X<sub>n</sub>)</code> in Lecture Note Sec. 10.0 (equations (a), (b), (c)):</p>
-<div class="callout"><strong>Prof. Muka's Canonical Iteration Form (Sec. 10.0):</strong><br>
-Define the correction vector &nbsp; <code>Y(X<sub>n</sub>) = J<sup>−1</sup>(X<sub>n</sub>) F(X<sub>n</sub>)</code> &nbsp; (a)<br>
-1. <strong>Solve the linear system:</strong> &nbsp; <code>J(X<sub>n</sub>) Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> &nbsp; (c)<br>
-2. <strong>Update the iterate:</strong> &nbsp; <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code> &nbsp; (b)</div>
-<p><strong>Why solve <code>J(X<sub>n</sub>)Y = F(X<sub>n</sub>)</code> instead of inverting <code>J</code>?</strong> For large systems (<code>d ≥ 3</code>), solving a linear system is far cheaper and numerically more accurate than computing <code>J<sup>−1</sup></code>. For the <strong>2×2 exam case</strong> (<code>d = 2</code>), solving directly by elimination/substitution OR using the 2×2 inverse formula takes under 30 seconds!</p>
-<h4>Step-by-step recipe for Exam Q3 (2×2 Nonlinear System)</h4>
-<ol class="steps">
-  <li><strong>Rewrite BOTH equations in homogeneous form <code>f₁(x₁, x₂) = 0</code> and <code>f₂(x₁, x₂) = 0</code>:</strong> Move every constant or right-hand-side term to the left! For example, <code>x₁(1 − x₁) + 4x₂ = 12</code> MUST become <code>f₁ = x₁ − x₁² + 4x₂ − 12 = 0</code> (otherwise <code>F(X)</code> will have the wrong sign!).</li>
-  <li><strong>Derive the symbolic 2×2 Jacobian <code>J(X)</code>:</strong>
-    <div class="diagram">J(x₁, x₂) = ┌ ∂f₁/∂x₁   ∂f₁/∂x₂ ┐   ← Row 1 is ALWAYS f₁!
-            └ ∂f₂/∂x₁   ∂f₂/∂x₂ ┘   ← Row 2 is ALWAYS f₂!</div>
-    Double-check that you did NOT transpose rows and columns (Prof. Muka specifically puts the transposed matrix as a trap distractor in MCQs like CA1 Option B Q6 and CA2 Q3!).</li>
-  <li><strong>At iteration <code>n = 0</code> (using <code>X₀</code>):</strong>
-    <ul>
-      <li>Evaluate <code>F(X₀) = [f₁(X₀), f₂(X₀)]<sup>T</sup></code>.</li>
-      <li>Evaluate <code>J(X₀) = [[a, b], [c, d]]</code> and check <code>det = ad − bc ≠ 0</code>.</li>
-      <li>Solve <code>J(X₀) Y(X₀) = F(X₀)</code> using either direct substitution (super fast when an entry is 0!) or the 2×2 inverse shortcut:
-        <div class="callout">If <code>J = [[a, b], [c, d]]</code> and <code>F = [f₁, f₂]<sup>T</sup></code>, then <code>det = ad − bc</code> and:<br>
-        <code>y₁ = (d·f₁ − b·f₂) / (ad − bc)</code>, &nbsp;&nbsp; <code>y₂ = (−c·f₁ + a·f₂) / (ad − bc)</code>.</div>
-      </li>
-      <li>Update: <code>X₁ = X₀ − Y(X₀)</code> (SUBTRACT <code>Y</code>! Watch the sign!).</li>
-    </ul>
-  </li>
-  <li><strong>At iteration <code>n = 1</code> (using <code>X₁</code>):</strong> Re-evaluate BOTH <code>F(X₁)</code> and <code>J(X₁)</code> at the new point <code>X₁</code>, solve <code>J(X₁) Y(X₁) = F(X₁)</code>, and update <code>X₂ = X₁ − Y(X₁)</code>. Report to <strong>5 s.f. symmetric rounding</strong>.</li>
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Rewrite BOTH equations as <code>f₁ = 0</code> and <code>f₂ = 0</code>:</strong> Move every RHS constant to the left (e.g. <code>= 12</code> → <code>− 12 = 0</code>). Set calculator to <strong>RAD</strong> mode if trig appears.</li>
+  <li><strong>Compute all 4 partial derivatives and assemble <code>J(X)</code>:</strong> Row 1 = partials of <code>f₁</code> w.r.t. <code>x₁, x₂</code>; Row 2 = partials of <code>f₂</code> w.r.t. <code>x₁, x₂</code>. Never transpose!</li>
+  <li><strong>Iteration 1 (<code>n = 0</code> at <code>X₀</code>):</strong> Evaluate <code>F(X₀)</code> and <code>J(X₀)</code>. Check <code>det = ad − bc ≠ 0</code>. Solve <code>J(X₀)Y(X₀) = F(X₀)</code> by direct substitution (if a 0 entry appears) or the 2×2 shortcut.</li>
+  <li><strong>Subtract to get <code>X₁</code>:</strong> <code>X₁ = X₀ − Y(X₀)</code> (watch double negatives!).</li>
+  <li><strong>Iteration 2 (<code>n = 1</code> at <code>X₁</code>):</strong> Re-evaluate BOTH <code>F(X₁)</code> and <code>J(X₁)</code> at <code>X₁</code>, solve <code>J(X₁)Y(X₁) = F(X₁)</code>, compute <code>X₂ = X₁ − Y(X₁)</code>, and report to <strong>5 s.f. symmetric rounding</strong>.</li>
 </ol>
 <div class="warn"><span class="tag w">Three Slide/Note Typos in Sec. 10.0 &amp; 3 - System of Nonlinear Equation.pdf</span>
 <ul>
-  <li><strong>Lecture Note Sec. 10.0 problem statement:</strong> Prints <code>(1/2)x₁x₂² + 2x₁ − 5x₂² + 8 = 0</code> (with an accidental square on <code>5x₂²</code>), whereas the very next line in the solution AND Feb 2026 Exam Q5 correctly use <code>− 5x₂</code>.</li>
-  <li><strong>Slide p. 5:</strong> Prints the bottom-right entry of <code>J(x)</code> as <code>df₂/dx₁</code> instead of <code>df₂/dx₂</code> (the actual partial derivatives on p. 6 correctly use <code>df₂/dx₂ = x₁x₂ − 5</code>).</li>
-  <li><strong>Slide p. 9–10:</strong> In <code>F(X₁)</code>, prints <code>4(44/25)²</code> instead of <code>4(2/5)²</code> (though the evaluated fraction <code>884/625</code> is computed from the correct <code>2/5</code>!), and on p. 10 writes <code>X₂ = (−2/5, −44/25) − Y₁</code> with stray minus signs on <code>X₁</code> (though the final sum <code>(0.49589, 1.9834)</code> correctly uses <code>+2/5, +44/25</code>!).</li>
+  <li><strong>Sec. 10.0 problem statement:</strong> Prints <code>− 5x₂²</code> (accidental square), whereas the solution AND Feb 2026 Q5 use <code>− 5x₂</code>.</li>
+  <li><strong>Slide p. 5:</strong> Misprints bottom-right entry of <code>J(x)</code> as <code>df₂/dx₁</code> instead of <code>df₂/dx₂</code> (p. 6 correctly uses <code>df₂/dx₂ = x₁x₂ − 5</code>).</li>
+  <li><strong>Slide p. 9–10:</strong> Prints <code>4(44/25)²</code> instead of <code>4(2/5)²</code> in <code>F(X₁)</code> and stray minus signs on <code>X₁ = (−2/5, −44/25)</code>, though the actual evaluated numbers <code>884/625</code> and <code>(0.49589, 1.9834)</code> use the correct positive values!</li>
 </ul></div>`
     },
     {
@@ -147,21 +115,21 @@ Define the correction vector &nbsp; <code>Y(X<sub>n</sub>) = J<sup>−1</sup>(X<
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Transposing the Jacobian matrix!</strong> Row 1 MUST contain the partial derivatives of <code>f₁</code> (<code>∂f₁/∂x₁, ∂f₁/∂x₂</code>), and Row 2 those of <code>f₂</code> (<code>∂f₂/∂x₁, ∂f₂/∂x₂</code>). Putting <code>∂f₂/∂x₁</code> in Row 1 Column 2 is the #1 MCQ trap in Prof. Muka's CAs!</li>
-  <li><strong>Forgetting to move RHS constants to the LHS before evaluating <code>F(X)</code>.</strong> In <code>x₁(1 − x₁) + 4x₂ = 12</code>, <code>f₁(0, 0) = −12</code> (NOT <code>+12</code>!).</li>
-  <li><strong>Sign error between <code>J·Y = F</code> vs <code>J·ΔX = −F</code>.</strong> Prof. Muka defines <code>J(X<sub>n</sub>) Y(X<sub>n</sub>) = +F(X<sub>n</sub>)</code> and then <strong>subtracts</strong> <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>. If you prefer solving <code>J·ΔX = −F</code>, you MUST <strong>add</strong> <code>X<sub>n+1</sub> = X<sub>n</sub> + ΔX</code>. Never mix the two!</li>
-  <li><strong>Forgetting to recompute <code>J(X₁)</code> at iteration 2.</strong> Standard Newton's method updates <em>both</em> <code>F(X<sub>n</sub>)</code> and <code>J(X<sub>n</sub>)</code> at every step — do not reuse <code>J(X₀)</code> at <code>n = 1</code>!</li>
-  <li><strong>Missing the chain rule / product rule in partial derivatives.</strong> When differentiating <code>sin(πx₁x₂)</code> with respect to <code>x₁</code>, treat <code>πx₂</code> as a constant factor: derivative is <code>πx₂ cos(πx₁x₂)</code>. When differentiating <code>(1/2)x₁x₂²</code> w.r.t. <code>x₂</code>, the <code>2</code> cancels <code>1/2</code> leaving <code>x₁x₂</code>.</li>
+  <li><strong>Transposing <code>J(X)</code>:</strong> Row 1 MUST be partials of <code>f₁</code> (<code>∂f₁/∂x₁, ∂f₁/∂x₂</code>); Row 2 MUST be partials of <code>f₂</code>.</li>
+  <li><strong>Forgetting to move RHS constants to LHS:</strong> For <code>x₁(1 − x₁) + 4x₂ = 12</code>, <code>f₁(0, 0) = −12</code> (NOT <code>+12</code>!).</li>
+  <li><strong>Sign error on update:</strong> Solving <code>J·Y = +F</code> requires <strong>subtracting</strong> <code>X<sub>n+1</sub> = X<sub>n</sub> − Y</code> (watch double negatives!).</li>
+  <li><strong>Reusing <code>J(X₀)</code> at iteration 2:</strong> You MUST recompute BOTH <code>F(X₁)</code> and <code>J(X₁)</code> at <code>X₁</code>.</li>
+  <li><strong>Chain/product rule slips:</strong> <code>∂/∂x₁[sin(πx₁x₂)] = πx₂ cos(πx₁x₂)</code> (in <strong>RAD</strong> mode!); <code>∂/∂x₂[(1/2)x₁x₂²] = x₁x₂</code>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Multivariate Newton's method is the direct <code>d</code>-dimensional generalization of 1D Newton-Raphson (<strong>Topic N2</strong>): when <code>d = 1</code>, <code>J(X)</code> is the 1×1 scalar <code>[f'(x)]</code> and <code>X<sub>n+1</sub> = X<sub>n</sub> − J<sup>−1</sup>F</code> collapses straight back to <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code>. Every iteration of Newton's method produces a linear system <code>J(X<sub>n</sub>) Y = F(X<sub>n</sub>)</code>, linking to linear system solvers (<strong>Topic N4</strong>). The Jacobian matrix <code>∂f/∂y</code> also reappears in <strong>Topic N9</strong> when linearizing nonlinear ODE systems (Eq. 7.2) to analyze stability!</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q3 is dedicated exclusively to 2×2 Nonlinear Systems:</strong> (a) compute <code>X₁</code> and <code>X₂</code> using Newton's method from a given <code>X₀</code>, and (b) compute the Jacobian matrix <code>J(X)</code> at a specified point. To guarantee full marks: (1) rewrite both equations as <code>f₁ = 0, f₂ = 0</code>; (2) write out each of the four partial derivatives individually before assembling <code>J(X)</code>; (3) explicitly state Prof. Muka's scheme <code>J(X<sub>n</sub>)Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> and <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>; (4) show the numerical entries of <code>F(X₀), J(X₀), Y(X₀), X₁, F(X₁), J(X₁), Y(X₁), X₂</code> clearly; and (5) round final components cleanly to <strong>5 s.f. symmetric rounding</strong>. Note: if you are fast and accurate with partial derivatives and the 2×2 inverse shortcut, Q3 is one of the fastest optional questions on the entire paper!</p>`
+      html: `<ul>
+  <li><strong>Optional Exam Q3 (skip if doing Q1, Q2, Q4, Q5):</strong> Compute <code>X₁, X₂</code> from <code>X₀</code> and evaluate <code>J(X)</code> at a given point.</li>
+  <li><strong>Full-mark layout:</strong> Rewrite as <code>f₁ = 0, f₂ = 0</code>, list all 4 partials, state <code>J(X<sub>n</sub>)Y(X<sub>n</sub>) = F(X<sub>n</sub>)</code> and <code>X<sub>n+1</sub> = X<sub>n</sub> − Y(X<sub>n</sub>)</code>, and show every numerical vector/matrix clearly.</li>
+  <li><strong>Calculator sanity check &amp; 5 s.f.:</strong> Verify <code>det(J) ≠ 0</code> and check that <code>|F(X₂)|</code> shrinks toward zero; report final components to <strong>5 s.f. symmetric rounding</strong>.</li>
+</ul>`
     }
   ],
   qa: [
@@ -225,65 +193,38 @@ Define the correction vector &nbsp; <code>Y(X<sub>n</sub>) = J<sup>−1</sup>(X<
   sections: [
     {
       kind: 'idea',
-      html: `Instead of doing expensive direct elimination on a large linear system <code>Ax = B</code>, <strong>Jacobi</strong> and <strong>Gauss-Seidel</strong> isolate each diagonal variable <code>x<sub>i</sub></code> in its own equation and iterate from an initial guess <code>X<sup>(0)</sup></code>: <strong>Jacobi</strong> computes the entire new vector from old values only, while <strong>Gauss-Seidel</strong> plugs in every newly computed component immediately (usually converging twice as fast!).`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>Direct linear solvers like Gaussian elimination take <code>O(n³)</code> operations and fill sparse matrices with non-zeros, consuming massive memory when <code>n</code> reaches tens of thousands (e.g., finite-difference grids, power-grid flows, or Google PageRank). <strong>Iterative methods</strong> start from an initial approximation <code>X<sup>(0)</sup></code> (often the zero vector <code>(0, 0, …, 0)<sup>T</sup></code>) and refine it step by step using only matrix-vector arithmetic, which preserves sparsity and requires far less memory per step. They can also polish an inaccurate solution obtained from a direct method.</p>
-<p>In PAU-SEN 317 (2026/2027 syllabus), Prof. Muka <strong>skipped all direct methods</strong> (Sec. 3.1–3.2: Gaussian elimination, Cramer's rule, matrix inversion) and focused exclusively on <strong>Jacobi and Gauss-Seidel</strong> (Sec. 3.3–3.4). In the confirmed exam blueprint, <strong>Exam Q4(a)</strong> asks you to write down the exact general formulas/structures of Jacobi and Gauss-Seidel, and <strong>Exam Q4(b)</strong> asks you to solve a 3×3 linear system iteratively using Jacobi's method!</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose three friends — Ada (<code>x₁</code>), Bola (<code>x₂</code>), and Chidi (<code>x₃</code>) — each have a rule for adjusting their thermostat based on the other two rooms' temperatures:</p>
-<ul>
-  <li><strong>Jacobi (synchronized snapshot):</strong> At the top of every minute, all three read the <em>old</em> temperatures posted on the hallway board, compute their new settings independently in parallel, and only update the board together once all three are done.</li>
-  <li><strong>Gauss-Seidel (live update):</strong> Ada computes her new temperature and writes it on the board immediately. Bola reads Ada's <em>brand-new</em> value (plus Chidi's old value) and updates immediately. Chidi reads both Ada's and Bola's <em>brand-new</em> values! Because fresh information propagates immediately, Gauss-Seidel usually reaches equilibrium in roughly half the rounds.</li>
-</ul>
-<p>And what is <strong>strict diagonal dominance</strong>? It means each person's own room setting carries more weight than the combined influence of their neighbours — guaranteeing the adjustments dampen down smoothly to a unique answer rather than oscillating wildly out of control!</p>`
+      html: `<strong>Exam Q4(a) &amp; Q4(b) Focus:</strong> Memorize the exact general formulas for <strong>Jacobi</strong> and <strong>Gauss-Seidel</strong> (<code>Q4a</code>), then solve a 3×3 linear system iteratively using <strong>Jacobi's method</strong> (<code>Q4b</code>) to 5 s.f.`
     },
     {
       kind: 'def',
-      h: 'Exact Prof. Muka formulas & convergence definitions (Lecture Note Sec. 3.3 – 3.4)',
-      html: `<p>Consider the <code>n × n</code> linear system <code>Ax = B</code> with nonzero diagonal entries <code>a<sub>ii</sub> ≠ 0</code> for all <code>i = 1, 2, …, n</code>. Solving the <code>i</code>-th equation for <code>x<sub>i</sub></code> yields the fixed-point form <code>x<sub>i</sub> = (1/a<sub>ii</sub>)(b<sub>i</sub> − ∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub>)</code> (Eq. 3.41).</p>
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<p>For the <code>n × n</code> linear system <code>Ax = B</code> with nonzero diagonals <code>a<sub>ii</sub> ≠ 0</code> (<code>i = 1, 2, …, n</code>; iteration index <code>k = 0, 1, 2, …</code>):</p>
 <div class="callout"><strong>1. Jacobi's Iterative Formula (Eq. 3.42 — MEMORIZE VERBATIM FOR Q4a!):</strong><br>
-<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code><br><br>
+<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code><br>
+<em>Uses ONLY old values <code>x<sub>j</sub><sup>(k)</sup></code> from the previous iteration.</em><br><br>
 <strong>2. Gauss-Seidel's Iterative Formula (Eq. 3.46 — MEMORIZE VERBATIM FOR Q4a!):</strong><br>
-<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1</sub><sup>i−1</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k+1)</sup> − ∑<sub>j=i+1</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code></div>
-<p><strong>Matrix Splitting <code>A = D + L + U</code>:</strong> Split coefficient matrix <code>A</code> into its diagonal matrix <code>D</code>, strictly lower-triangular matrix <code>L</code>, and strictly upper-triangular matrix <code>U</code>:</p>
-<ul>
-  <li><strong>Jacobi matrix form (Eq. 3.45):</strong> <code>X<sup>(k+1)</sup> = −D<sup>−1</sup>(L + U) X<sup>(k)</sup> + D<sup>−1</sup> B = Q<sub>J</sub> X<sup>(k)</sup> + C<sub>J</sub></code>.</li>
-  <li><strong>Gauss-Seidel matrix form (Eq. 3.50):</strong> <code>X<sup>(k+1)</sup> = −(D + L)<sup>−1</sup> U X<sup>(k)</sup> + (D + L)<sup>−1</sup> B = Q<sub>GS</sub> X<sup>(k)</sup> + C<sub>GS</sub></code>.</li>
-</ul>
-<p><strong>Stationary Iterative Convergence Theorem (Sec. 3.4 Theorem 1):</strong> A stationary iterative method <code>X<sup>(k+1)</sup> = Q X<sup>(k)</sup> + C</code> converges for an arbitrary initial guess <code>X<sup>(0)</sup></code> <strong>if and only if</strong> the spectral radius <code>ρ(Q) &lt; 1</code> (where <code>ρ(Q) = max<sub>i</sub> |λ<sub>i</sub>(Q)|</code>). A practical sufficient condition is <code>‖Q‖ &lt; 1</code> for any consistent matrix norm.</p>
-<p><strong>Strict Diagonal Dominance (Sec. 3.4 Eq. 3.61):</strong> Matrix <code>A = (a<sub>ij</sub>)</code> is <strong>strictly diagonally dominant</strong> if for every row <code>i = 1, 2, …, n</code>:</p>
-<div class="callout"><code>|a<sub>ii</sub>| &gt; ∑<sub>j=1, j≠i</sub><sup>n</sup> |a<sub>ij</sub>|</code> &nbsp; (i.e., magnitude of diagonal entry strictly exceeds the sum of magnitudes of all other entries in that row).</div>
-<p>Strict diagonal dominance implies <code>‖Q<sub>J</sub>‖<sub>∞</sub> = max<sub>i</sub> (∑<sub>j≠i</sub> |a<sub>ij</sub>| / |a<sub>ii</sub>|) &lt; 1</code>, which <strong>guarantees convergence of BOTH Jacobi and Gauss-Seidel</strong> for any starting vector <code>X<sup>(0)</sup></code>!</p>`
+<code>x<sub>i</sub><sup>(k+1)</sup> = (1 / a<sub>ii</sub>) · ( b<sub>i</sub> − ∑<sub>j=1</sub><sup>i−1</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k+1)</sup> − ∑<sub>j=i+1</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup> )</code>, &nbsp; <code>i = 1, 2, …, n; &nbsp; k = 0, 1, 2, …</code><br>
+<em>Plugs in brand-new values <code>x₁<sup>(k+1)</sup>, …, x<sub>i−1</sub><sup>(k+1)</sup></code> immediately within the same iteration.</em></div>
+<p><strong>Strict Diagonal Dominance (<code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>):</strong> Guarantees Jacobi/GS settles to the answer. If a question says <em>"do not swap rows"</em>, just plug and chug!</p>`
     },
     {
-      h: 'How it works: checking diagonal dominance, row rearrangement & comparing Jacobi vs Gauss-Seidel',
-      html: `<h4>1. The Row Rearrangement Rule (and when NOT to swap!)</h4>
-<p>Before iterating, check every row for strict diagonal dominance <code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>:</p>
-<ul>
-  <li><strong>If the system is NOT diagonally dominant, can you reorder the equations?</strong> Swapping two entire rows (equations) does NOT change the solution of <code>Ax = B</code>, and often turns a diverging system into a strictly diagonally dominant one! Example from Lecture Note Sec. 3.3.2 Ex. 1:
-    <br>Original: <code>x₁ + 9x₂ − 2x₃ = 36</code>; <code>2x₁ − x₂ + 8x₃ = 121</code>; <code>6x₁ + x₂ + x₃ = 107</code> (diagonals 1, −1, 1 — diverges!).
-    <br>Rearranged (put Row 3 first, Row 1 second, Row 2 third):
-    <br>Row 1: <code><strong>6</strong>x₁ + x₂ + x₃ = 107</code> (<code>|6| &gt; |1| + |1| = 2</code> ✓)
-    <br>Row 2: <code>x₁ + <strong>9</strong>x₂ − 2x₃ = 36</code> (<code>|9| &gt; |1| + |−2| = 3</code> ✓)
-    <br>Row 3: <code>2x₁ − x₂ + <strong>8</strong>x₃ = 121</code> (<code>|8| &gt; |2| + |−1| = 3</code> ✓) → converges rapidly to <code>(15, 5, 12)</code>!</li>
-  <li><strong>CRITICAL EXAM EXCEPTION:</strong> If the exam or CA explicitly writes <em>"Do not swap any of the rows"</em> (like <strong>CA 1 2025/2026</strong> and <strong>Tutorial Q3–Q4</strong>!), OBEY THE INSTRUCTION! Perform the exact requested iterations on the equations in their given order even if the numbers diverge!</li>
-</ul>
-
-<h4>2. Visual Data-Flow Difference: Jacobi vs Gauss-Seidel (3×3 System)</h4>
-<div class="diagram">Given isolated equations:
-  x₁ = (b₁ − a₁₂ x₂ − a₁₃ x₃) / a₁₁
-  x₂ = (b₂ − a₂₁ x₁ − a₂₃ x₃) / a₂₂
-  x₃ = (b₃ − a₃₁ x₁ − a₃₂ x₂) / a₃₃
-
-JACOBI (Iteration k+1):                   GAUSS-SEIDEL (Iteration k+1):
-  x₁^(k+1) uses (x₂^(k),  x₃^(k))           x₁^(k+1) uses (x₂^(k),   x₃^(k))
-  x₂^(k+1) uses (x₁^(k),  x₃^(k))           x₂^(k+1) uses (x₁^(k+1), x₃^(k))   ← NEW x₁!
-  x₃^(k+1) uses (x₁^(k),  x₂^(k))           x₃^(k+1) uses (x₁^(k+1), x₂^(k+1)) ← NEW x₁, x₂!</div>
-<p><strong>Speed comparison (Sec. 3.3.2):</strong> When Gauss-Seidel converges, it typically converges roughly <strong>twice as fast</strong> as Jacobi. However, as Prof. Muka explicitly warns in Sec. 3.3.2, <em>"occasions arise where Gauss-Seidel diverges while Jacobi converges"</em> (and vice versa) when a matrix is NOT strictly diagonally dominant — so strict diagonal dominance is a <em>sufficient</em> condition, not a necessary one.</p>`
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Check Strict Diagonal Dominance (<code>|a<sub>ii</sub>| &gt; ∑<sub>j≠i</sub> |a<sub>ij</sub>|</code>):</strong> If a row fails AND swapping is NOT forbidden, reorder the rows so the largest-magnitude coefficient in each equation sits on the diagonal. If told <em>"do not swap rows"</em>, keep the given order and iterate anyway!</li>
+  <li><strong>Isolate each diagonal variable (<code>x₁, x₂, x₃</code>):</strong> Move the other terms to the RHS and divide every term by <code>a<sub>ii</sub></code> (watch negative diagonals: <code>−3x₃ = 6 − x₁ + 2x₂ ⇒ x₃ = (x₁ − 2x₂ − 6) / 3</code>).</li>
+  <li><strong>Write Row <code>k = 0</code> = <code>X<sup>(0)</sup></code></strong> (usually <code>(0, 0, 0)<sup>T</sup></code> unless another starting vector is given).</li>
+  <li><strong>Fill each iteration row <code>k + 1</code> carefully:</strong>
+    <ul>
+      <li><strong>Jacobi (<code>Q4b</code>):</strong> Plug ONLY numbers from the <strong>previous row <code>k</code></strong> into all three equations — never plug a freshly computed <code>x₁<sup>(k+1)</sup></code> into <code>x₂<sup>(k+1)</sup></code>!</li>
+      <li><strong>Gauss-Seidel:</strong> Compute <code>x₁<sup>(k+1)</sup></code> from row <code>k</code>; plug the NEW <code>x₁<sup>(k+1)</sup></code> into <code>x₂<sup>(k+1)</sup></code>; plug BOTH NEW <code>x₁<sup>(k+1)</sup>, x₂<sup>(k+1)</sup></code> into <code>x₃<sup>(k+1)</sup></code>.</li>
+    </ul>
+  </li>
+  <li><strong>Keep full digits internally on your calculator</strong>, report every table entry to <strong>5 s.f. symmetric rounding</strong>, and if asked for relative error compute <code>E<sub>r</sub>(x<sub>i</sub>) = |x<sub>i</sub> − x<sub>i</sub>*| / |x<sub>i</sub>|</code>.</li>
+</ol>
+<div class="diagram">JACOBI (Iter k+1):                     GAUSS-SEIDEL (Iter k+1):
+  x₁^(k+1) uses (x₂^(k),  x₃^(k))       x₁^(k+1) uses (x₂^(k),   x₃^(k))
+  x₂^(k+1) uses (x₁^(k),  x₃^(k))       x₂^(k+1) uses (x₁^(k+1), x₃^(k))   ← NEW x₁!
+  x₃^(k+1) uses (x₁^(k),  x₂^(k))       x₃^(k+1) uses (x₁^(k+1), x₂^(k+1)) ← NEW x₁, x₂!</div>`
     },
     {
       h: 'Worked example 1 (convergent SDD system — Lecture Note Sec. 3.3.2 Ex. 2): Jacobi vs Gauss-Seidel side-by-side',
@@ -356,24 +297,20 @@ JACOBI (Iteration k+1):                   GAUSS-SEIDEL (Iteration k+1):
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Mixing up the summation indices in Q4(a) formulas!</strong> In <strong>Jacobi</strong>, there is ONE sum: <code>∑<sub>j=1, j≠i</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup></code> (do NOT omit <code>j ≠ i</code>!). In <strong>Gauss-Seidel</strong>, there are TWO sums: <code>∑<sub>j=1</sub><sup>i−1</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k+1)</sup></code> (new iterate!) and <code>∑<sub>j=i+1</sub><sup>n</sup> a<sub>ij</sub> x<sub>j</sub><sup>(k)</sup></code> (old iterate!). CA1 Q14 literally tests whether you notice the superscripts <code>(k+1)</code> vs <code>(k)</code> being swapped in option (c)!</li>
-  <li><strong>Accidentally doing Gauss-Seidel when Q4(b) asks for Jacobi!</strong> Under exam stress it is very easy to plug your freshly computed <code>x₁<sup>(1)</sup></code> into <code>x₂<sup>(1)</sup></code>. For Jacobi, draw a bold horizontal line between iterations and ONLY read inputs from the row ABOVE the line!</li>
-  <li><strong>Sign flip when moving terms to the RHS or dividing by a negative diagonal <code>a<sub>ii</sub></code>.</strong> For <code>x₁ − 2x₂ − 3x₃ = 6</code>, write <code>−3x₃ = 6 − x₁ + 2x₂</code> first, then divide every term by <code>−3</code> to get <code>x₃ = (−6 + x₁ − 2x₂)/3</code>.</li>
-  <li><strong>Swapping rows when told "Do not swap rows", OR forgetting to swap rows when diagonal dominance fails and no restriction is given.</strong> Always read the prompt carefully!</li>
-  <li><strong>Forgetting the absolute value on negative exact solutions in <code>E<sub>r</sub></code>.</strong> In Feb 2025 Q3(c), <code>x₃ = −5</code>, so <code>|x₃| = +5</code> — relative error is ALWAYS non-negative!</li>
+  <li><strong>Mixing up Q4(a) indices &amp; superscripts:</strong> Jacobi has ONE sum with <code>j ≠ i</code> and <code>x<sub>j</sub><sup>(k)</sup></code>; Gauss-Seidel has TWO sums — <code>j = 1..i−1</code> uses <code>(k+1)</code>, <code>j = i+1..n</code> uses <code>(k)</code>!</li>
+  <li><strong>Accidentally doing Gauss-Seidel when Q4(b) asks for Jacobi:</strong> Draw a line between rows in your table and ONLY read inputs from row <code>k</code> above the line!</li>
+  <li><strong>Sign flip on negative diagonal <code>a<sub>ii</sub></code>:</strong> For <code>x₁ − 2x₂ − 3x₃ = 6</code>, write <code>−3x₃ = 6 − x₁ + 2x₂</code> first, then divide by <code>−3</code> → <code>(x₁ − 2x₂ − 6) / 3</code>.</li>
+  <li><strong>Ignoring "Do not swap rows":</strong> Always follow the prompt — only reorder rows if diagonal dominance fails AND swapping is allowed.</li>
+  <li><strong>Dropping absolute value in <code>E<sub>r</sub></code>:</strong> When exact <code>x₃ = −5</code>, divide by <code>|−5| = +5</code> so <code>E<sub>r</sub> ≥ 0</code>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Jacobi and Gauss-Seidel are multivariate <strong>fixed-point iterations</strong> (linking back to Topic N2). Computing component-wise <code>E<sub>a</sub></code> and <code>E<sub>r</sub></code> directly reinforces <strong>Topic N1</strong>. Together with <strong>Lagrange Interpolation (Topic N6)</strong>, Jacobi and Gauss-Seidel form <strong>Optional Exam Q4</strong> — one of the most mechanical, high-scoring optional questions on the exam paper.</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q4(a) &amp; Q4(b) blueprint:</strong></p>
-<ul>
-  <li><strong>Q4(a):</strong> Write the exact component-wise summation formulas for BOTH Jacobi and Gauss-Seidel (include the index ranges <code>i = 1, 2, …, n</code>, <code>k = 0, 1, 2, …</code>, and state <code>a<sub>ii</sub> ≠ 0</code>). Bonus safety: also note the matrix forms <code>X<sup>(k+1)</sup> = −D<sup>−1</sup>(L+U)X<sup>(k)</sup> + D<sup>−1</sup>B</code> and <code>X<sup>(k+1)</sup> = −(D+L)<sup>−1</sup>UX<sup>(k)</sup> + (D+L)<sup>−1</sup>B</code>.</li>
-  <li><strong>Q4(b):</strong> Solve the given 3×3 system using Jacobi's method for the requested number of iterations. Check strict diagonal dominance first (rearrange rows only if needed AND not forbidden), write the three isolated equations clearly, show every substitution in a clean table, and round all reported values to <strong>5 s.f. symmetric rounding</strong>.</li>
+      html: `<ul>
+  <li><strong>Exam Q4(a):</strong> Write the exact component-wise formulas for BOTH Jacobi and Gauss-Seidel (include <code>a<sub>ii</sub> ≠ 0</code>, <code>i = 1, 2, …, n</code>, <code>k = 0, 1, 2, …</code>).</li>
+  <li><strong>Exam Q4(b):</strong> Solve the 3×3 system via <strong>Jacobi's method</strong> — check diagonal dominance (obey any "do not swap" note), isolate <code>x₁, x₂, x₃</code>, and show every substitution cleanly in a table.</li>
+  <li><strong>Calculator sanity check &amp; 5 s.f.:</strong> Plug your final vector back into <code>Ax</code> to verify it approaches <code>B</code> (if SDD); report all values to <strong>5 s.f. symmetric rounding</strong>.</li>
 </ul>`
     }
   ],

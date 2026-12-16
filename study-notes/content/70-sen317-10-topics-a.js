@@ -9,106 +9,36 @@ addTopics('sen317', [
   sections: [
     {
       kind: 'idea',
-      html: `<strong>Numerical analysis</strong> replaces unsolved continuous calculus and algebra problems with finite, step-by-step arithmetic algorithms — and because every computer or calculator only holds a finite number of digits, <strong>quantifying and controlling error</strong> is not an afterthought; it is half the subject.`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>In engineering, physics, and software engineering, most real-world equations cannot be solved in closed form. You cannot isolate <code>x</code> algebraically in <code>x<sup>x</sup> + 2x − 6 = 0</code> or <code>3x − e<sup>x</sup> = 0</code>; you cannot find an elementary antiderivative for <code>e<sup>−x²</sup></code>; and almost no nonlinear ordinary differential equation has a neat textbook formula. Even when an exact formula exists (like Cramer's rule for a 500×500 linear system), evaluating it exactly would take longer than the age of the universe.</p>
-<p><strong>Numerical methods</strong> solve these continuous problems approximately using only the four basic operations (<code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>) repeated systematically in a finite number of steps. The moment we switch from exact real numbers to finite-precision approximations and truncated infinite processes, errors enter the calculation. If you do not measure those errors — or if you round carelessly mid-way — errors compound silently until your final answer is garbage. In PAU-SEN 317, Prof. Muka enforces a <strong>global precision rule</strong> across the entire exam: <em>all numerical approximations must be given to 5 significant figures (5 s.f.) using symmetric rounding unless stated otherwise</em>, and explicit <strong>Absolute Error (E<sub>a</sub>)</strong> and <strong>Relative Error (E<sub>r</sub>)</strong> calculations carry dedicated marks in Q2 and Q5.</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Imagine measuring a wooden plank with a carpenter's tape marked only in millimetres, then cutting 10 identical shelves from your measurement. Three distinct errors can happen:</p>
-<ul>
-  <li><strong>Inherent error:</strong> the blueprint itself was measured slightly off before you ever picked up the saw (error already present in the input data).</li>
-  <li><strong>Truncation error:</strong> instead of following a smooth curved arch, you approximate the curve with three straight cuts (stopping an infinite/smooth mathematical process after finitely many steps).</li>
-  <li><strong>Round-off error:</strong> your tape only reads to the nearest millimetre, so <code>42.68 mm</code> gets recorded as <code>43 mm</code> (rounding) or <code>42 mm</code> (chopping).</li>
-</ul>
-<p>And when you multiply length by width to get area, the small errors in both measurements combine and grow — that is <strong>error propagation</strong>. Whether a 1 mm mistake is serious depends on scale: being 1 mm off on a 10 m bridge beam is tiny (small <em>relative</em> error), while being 1 mm off on a 2 mm watch gear ruins the watch (huge <em>relative</em> error).</p>`
+      html: `<strong>Global Exam Rule (Q1–Q5) + Q2 &amp; Q5 Errors:</strong> Report every final answer to <strong>5 significant figures (5 s.f.) using symmetric rounding</strong>, and compute Absolute Error (<code>E<sub>a</sub></code>), Relative Error (<code>E<sub>r</sub></code>), Percentage Error (<code>E<sub>p</sub></code>), chopping arithmetic, and multivariable error propagation cleanly.`
     },
     {
       kind: 'def',
-      h: 'Core definitions (Lecture Note Sec. 1.0 – 1.9)',
-      html: `<p><strong>Numerical analysis (Sec. 1.0):</strong> "A branch of Mathematics and Computer Science that creates, analyzes and implements algorithms for solving Mathematical problems numerically."</p>
-<p><strong>Algorithm (Sec. 1.0):</strong> "A step-by-step procedure that produces a desired result in a finite number of steps."</p>
-<p><strong>Numerical method (Sec. 1.0):</strong> "An algorithm for finding one or more numerical values."</p>
-<p><strong>Significant figures (Sec. 1.2):</strong> Any of the digits <code>1, 2, 3, …</code>; zeros <em>between</em> nonzero digits are significant; zeros to the <em>left</em> of the first nonzero digit are NOT significant; trailing zeros to the <em>right of the decimal point</em> ARE significant. Trailing zeros in an integer with no decimal point (e.g. <code>5600 kg</code>) are ambiguous unless written in scientific notation (<code>5.6 × 10³</code> = 2 s.f., <code>5.60 × 10³</code> = 3 s.f., <code>5.600 × 10³</code> = 4 s.f.).</p>
-<p><strong>Absolute Error (Sec. 1.6):</strong> If <code>x</code> is the exact (true) value and <code>x*</code> is its approximation, then <code>E<sub>a</sub> = |x − x*|</code>.</p>
-<p><strong>Relative Error (Sec. 1.7):</strong> <code>E<sub>r</sub> = |x − x*| / |x|</code>, provided <code>x ≠ 0</code> (and <code>x</code> is not close to zero).</p>
-<p><strong>Percentage Relative Error (Sec. 1.7):</strong> <code>E<sub>p</sub> = E<sub>r</sub> × 100% = (|x − x*| / |x|) × 100%</code>.</p>
-<p><strong>Inherent Error (Sec. 1.8):</strong> Error already present in the statement of the problem before its solution, arising from mathematical modelling assumptions or physical measurement errors in the initial data.</p>
-<p><strong>Truncation Error (Sec. 1.9):</strong> Error caused by using an approximate formula that terminates an infinite mathematical process (such as a Taylor series) after a finite number of terms.</p>
-<p><strong>Round-off Error (Sec. 1.4, 1.7):</strong> Error arising because computing devices represent real (and irrational) numbers with only a finite number of digits via chopping or rounding.</p>`
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<div class="callout"><strong>Error Formulas (Sec. 1.6 – 1.7 — exact value <code>x</code>, approximation <code>x*</code>):</strong><br>
+<strong>Absolute Error:</strong> &nbsp; <code>E<sub>a</sub> = |x − x*|</code><br>
+<strong>Relative Error:</strong> &nbsp; <code>E<sub>r</sub> = |x − x*| / |x|</code> &nbsp; (requires <code>x ≠ 0</code>; denominator is ALWAYS exact <code>|x|</code>)<br>
+<strong>Percentage Relative Error:</strong> &nbsp; <code>E<sub>p</sub> = E<sub>r</sub> × 100%</code></div>
+<p><strong>Significant Figures (Sec. 1.2):</strong> Count from the first nonzero digit. Leading zeros are NOT significant (<code>0.00207</code> = 3 s.f.); zeros between nonzero digits and trailing zeros after a decimal point ARE significant (<code>0.00200</code> = 3 s.f.).</p>
+<p><strong>k-Digit Symmetric Rounding (Round-Half-to-Even, Sec. 1.5):</strong> Inspect the tail after the <code>k</code>-th digit <code>d<sub>k</sub></code>: <code>&lt; 5</code> → keep <code>d<sub>k</sub></code>; <code>&gt; 5</code> (or <code>5</code> followed by any nonzero digit) → add 1; <strong>exact <code>5</code> tie</strong> → keep <code>d<sub>k</sub></code> if <strong>EVEN</strong>, add 1 if <strong>ODD</strong> (<code>27.355 → 27.36</code>, <code>27.365 → 27.36</code>, <code>0.067005 → 0.06700</code> to 4 s.f.).</p>
+<p><strong>k-Digit Chopping &amp; Error Bounds (Sec. 1.5):</strong> Drop all digits past <code>d<sub>k</sub></code> (and chop every intermediate arithmetic result: <code>x ⊕ y = fl(fl(x) + fl(y))</code>). Worst-case relative bounds: Chopping <code>E<sub>r</sub> ≤ b<sup>1−k</sup></code> (<code>10<sup>1−k</sup></code>); Rounding <code>E<sub>r</sub> ≤ (1/2) b<sup>1−k</sup></code> (<code>0.5 × 10<sup>1−k</sup></code> — half as big!).</p>
+<p><strong>Error Propagation (Sec. 1.10 – 1.13):</strong></p>
+<ul>
+  <li><strong>Add / Subtract:</strong> <code>E<sub>a</sub>(x* ± y*) ≤ E<sub>a</sub>(x*) + E<sub>a</sub>(y*)</code> (absolute errors add; watch cancellation when <code>x ≈ y</code>).</li>
+  <li><strong>Multiply / Divide:</strong> <code>E<sub>r</sub>(x* · y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code> &nbsp; and &nbsp; <code>E<sub>r</sub>(x* / y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code> (relative errors add).</li>
+  <li><strong>Multivariable <code>W(u, v, y)</code>:</strong> <code>ΔW<sub>max</sub> = |∂W/∂u|Δu + |∂W/∂v|Δv + |∂W/∂y|Δy</code>, &nbsp; <code>E<sub>r</sub> = ΔW<sub>max</sub> / |W|</code>.</li>
+</ul>
+<p><strong>Taylor Truncation Bound (Sec. 1.9):</strong> <code>|E<sub>T</sub>(x)| ≤ M<sub>n</sub> |x − x₀|<sup>n</sup> / n!</code> where <code>M<sub>n</sub> = max |f<sup>(n)</sup>(ξ)|</code> (use <strong>radians</strong> for trig).</p>
+<p><strong>Three Error Sources (Sec. 1.4, 1.8, 1.9):</strong> <strong>Inherent</strong> (in initial input/model data), <strong>Truncation</strong> (stopping an infinite process early), <strong>Round-off</strong> (finite digits via chopping/rounding).</p>`
     },
     {
-      h: 'How it works: computer floating-point numbers, chopping vs symmetric rounding & error bounds',
-      html: `<h4>1. Computer words and IEEE-754 floating-point format (Sec. 1.3)</h4>
-<p>Computers store real numbers in a fixed-size unit called a <strong>computer word</strong> (typical word lengths: 16, 32, or 64 bits). A floating-point word is split into three fields: <strong>sign bit (s)</strong>, <strong>exponent / characteristic (c)</strong>, and <strong>mantissa / fraction (f)</strong>.</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>IEEE-754 Format</th><th>Total Bits</th><th>Sign (s)</th><th>Exponent (c)</th><th>Mantissa (f)</th><th>Bias</th><th>Decimal Range &amp; Precision</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Single Precision</strong></td><td>32 bits</td><td>1 bit</td><td>8 bits</td><td>23 bits</td><td>127</td><td>±(2 − 2<sup>−23</sup>) × 2<sup>127</sup> ≈ ±10<sup>38.53</sup> (~7 decimal digits)</td></tr>
-    <tr><td><strong>Double Precision</strong></td><td>64 bits</td><td>1 bit</td><td>11 bits (0..2047)</td><td>52 bits</td><td>1023</td><td>±(2 − 2<sup>−52</sup>) × 2<sup>1023</sup> ≈ ±10<sup>308.25</sup> (16–17 decimal digits)</td></tr>
-  </tbody>
-</table></div>
-<p>Every normalized 64-bit IEEE-754 double-precision machine number evaluates as:</p>
-<div class="callout"><strong>IEEE-754 Double-Precision Formula:</strong> &nbsp; <code>x = (−1)<sup>s</sup> × 2<sup>c − 1023</sup> × (1 + f)</code></div>
-<p>For normalized double precision, the smallest positive normalized number has <code>s = 0, c = 1, f = 0</code> → <code>2<sup>−1022</sup></code>; any smaller magnitude causes <strong>underflow</strong> (normally set to zero and computation continues). The largest finite number has <code>s = 0, c = 2046, f = 1 − 2<sup>−52</sup></code> → <code>2<sup>1023</sup>(2 − 2<sup>−52</sup>)</code>; any larger magnitude causes <strong>overflow</strong> (execution halts!).</p>
-<div class="diagram">64-bit IEEE-754 Double-Precision Word Layout (Sec. 1.3 Example):
-┌─┬───────────┬────────────────────────────────────────────────────┐
-│0│10000000011│1011100100010000000000000000000000000000000000000000│
-└─┴───────────┴────────────────────────────────────────────────────┘
- s   c (11b)                        f (52 bits)
-=0   = 1027       = 2⁻¹ + 2⁻³ + 2⁻⁴ + 2⁻⁵ + 2⁻⁸ + 2⁻¹² = 0.722900390625
-Value = (+1) × 2^(1027 − 1023) × (1 + 0.722900390625) = 16 × 1.722900390625 = 27.56640625</div>
-<p>In general base <code>b</code>, a normalized floating-point number is written <code>x = ±0.d₁d₂…d<sub>k</sub>d<sub>k+1</sub>… × b<sup>e</sup></code> where <code>1/b ≤ mantissa &lt; 1</code> (so <code>d₁ ≠ 0</code>). Notice that in base 10, normalizing moves the decimal point immediately before the first nonzero digit: e.g. <code>27.5664 = 0.275664 × 10²</code>.</p>
-
-<h4>2. Chopping vs Symmetric Rounding — and the exact relative error bounds (Sec. 1.5)</h4>
-<p>To represent <code>x = ±0.d₁d₂…d<sub>k</sub>d<sub>k+1</sub>… × b<sup>e</sup></code> with a <code>k</code>-digit mantissa <code>fl(x)</code>:</p>
-<ol class="steps">
-  <li><strong>k-digit Chopping:</strong> Simply discard all digits <code>d<sub>k+1</sub>d<sub>k+2</sub>…</code> without changing <code>d<sub>k</sub></code>: <code>fl(x) = ±0.d₁d₂…d<sub>k</sub> × b<sup>e</sup></code>.</li>
-  <li><strong>k-digit Symmetric Rounding:</strong> Choose the nearest <code>k</code>-digit normalized floating-point number to <code>x</code>:
-    <ul>
-      <li>If the discarded tail is <em>less than</em> half a unit in the <code>k</code>-th place (<code>d<sub>k+1</sub> &lt; 5</code>), leave <code>d<sub>k</sub></code> unchanged.</li>
-      <li>If the discarded tail is <em>greater than</em> half a unit in the <code>k</code>-th place (<code>d<sub>k+1</sub> &gt; 5</code>, or <code>d<sub>k+1</sub> = 5</code> followed by any nonzero digit), increase <code>d<sub>k</sub></code> by 1.</li>
-      <li><strong>Exact-half tie rule (Lecture Note Sec. 1.5 — "round-half-to-even"):</strong> If the discarded part is <em>exactly</em> half a unit in the <code>k</code>-th place (<code>d<sub>k+1</sub> = 5</code> and all following digits are zero), <em>leave <code>d<sub>k</sub></code> unaltered if it is EVEN, and increase <code>d<sub>k</sub></code> by 1 if it is ODD</em>. Example from Sec. 1.5 (to 4 s.f.): <code>27.355 → 27.36</code> (5 is odd, round up), whereas <code>27.365 → 27.36</code> (6 is even, leave unchanged)!</li>
-    </ul>
-  </li>
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<ol class="steps">
+  <li><strong>Round to 5 s.f. (symmetric rounding):</strong> Start at the first nonzero digit; if the discarded tail is <code>&lt; 5</code> keep, <code>&gt; 5</code> round up, <strong>exact <code>5</code></strong> round to the nearest <strong>even</strong> digit (<code>0.067005 → 0.06700</code> to 4 s.f. — CA1 Q11!).</li>
+  <li><strong><code>k</code>-digit chopping arithmetic:</strong> Chop each operand to <code>k</code> s.f., compute, then <strong>chop the result back to <code>k</code> s.f.</strong> (<code>0.71428 + 0.33333 = 1.04761 → 1.0476</code>).</li>
+  <li><strong>Compute <code>E<sub>a</sub>, E<sub>r</sub>, E<sub>p</sub></code>:</strong> Keep exact <code>x</code> in calculator <code>ANS</code>; compute <code>E<sub>a</sub> = |x − x*|</code>, divide by <code>|x|</code> for <code>E<sub>r</sub></code>, multiply by <code>100</code> for <code>E<sub>p</sub></code>.</li>
+  <li><strong>Multivariable error propagation <code>W(u, v, y)</code>:</strong> Evaluate nominal <code>W</code> and all first partials at the point, take <strong>absolute values</strong> of every partial, sum <code>ΔW<sub>max</sub> = ∑|∂W/∂x<sub>i</sub>|Δx<sub>i</sub></code>, and divide by <code>|W|</code> for <code>E<sub>r</sub></code>.</li>
 </ol>
-<div class="warn"><span class="tag w">Exam &amp; CA1 Proof!</span> Students often assume "5 always rounds up" (round-half-up). In Prof. Muka's <strong>Lecture Note Sec. 1.5</strong> and <strong>2025/2026 CA 1 Q11</strong> ("Round off <code>0.067005</code> to four significant figures"), a student who selected <code>(c) 0.06701</code> was marked <strong>WRONG</strong>! Because the 4th significant digit of <code>0.067005</code> is <code>0</code> (which is <strong>even</strong>) and the discarded tail is an exact <code>5</code>, Prof. Muka's symmetric rounding (round-half-to-even) rule gives <strong><code>0.06700</code></strong> (option a). Note that whenever the discarded tail is strictly above <code>5</code> (e.g. <code>0.067006 → 0.06701</code> or <code>π = 3.1415926… → 3.1416</code>), both round-half-up and round-half-to-even produce the exact same result!</div>
-<p><strong>Why computers prefer rounding over chopping (Sec. 1.5 Eq. 1.3):</strong> For a <code>k</code>-digit normalized base-<code>b</code> representation, the worst-case relative representation error is:</p>
-<div class="callout"><strong>Machine Representation Relative Error Bounds (Eq. 1.3):</strong><br>
-Chopping: &nbsp; <code>|x − fl(x)| / |x| ≤ b<sup>1 − k</sup></code> &nbsp; (in base 10: <code>10<sup>1 − k</sup></code>)<br>
-Rounding: &nbsp; <code>|x − fl(x)| / |x| ≤ (1/2) b<sup>1 − k</sup></code> &nbsp; (in base 10: <code>0.5 × 10<sup>1 − k</sup></code>)<br>
-Rounding cuts the worst-case relative error bound exactly in <strong>half</strong>!</div>
-<p><strong>Accuracy definitions (Sec. 1.7 Eq. 1.5–1.6):</strong></p>
-<ul>
-  <li>Correct to <code>k</code> <strong>decimal places</strong>: <code>|x − x<sup>(k)</sup>| ≤ (1/2) × 10<sup>−k</sup></code>.</li>
-  <li>Correct to <code>k</code> <strong>significant figures</strong>: <code>|x − x<sup>(k)</sup>| / |x| ≤ (1/2) × 10<sup>1 − k</sup></code> (note: Lecture Note Eq. 1.6 prints <code>(1/2) × 10<sup>−k</sup></code>, which is the stricter Burden &amp; Faires threshold used when saying <code>k</code> significant digits are guaranteed; know the lecture note wording!).</li>
-</ul>
-
-<h4>3. Truncation Error &amp; Taylor's Theorem (Sec. 1.9)</h4>
-<p>Expanding a smooth function <code>f(x)</code> about <code>x₀</code> and stopping after <code>n</code> terms gives the degree-<code>(n − 1)</code> Taylor polynomial <code>p<sub>n−1</sub>(x)</code> plus the <strong>Lagrange remainder (truncation error)</strong>:</p>
-<div class="callout"><code>f(x) = f(x₀) + (x − x₀)f'(x₀) + ((x − x₀)² / 2!) f''(x₀) + … + ((x − x₀)<sup>n−1</sup> / (n − 1)!) f<sup>(n−1)</sup>(x₀) + E<sub>T</sub>(x)</code><br>
-<code>E<sub>T</sub>(x) = ((x − x₀)<sup>n</sup> / n!) f<sup>(n)</sup>(ξ)</code>, &nbsp; <code>|E<sub>T</sub>(x)| ≤ M<sub>n</sub> |x − x₀|<sup>n</sup> / n!</code> where <code>M<sub>n</sub> = max<sub>a ≤ ξ ≤ x</sub> |f<sup>(n)</sup>(ξ)|</code>.</div>
-<p>If <code>h = x − x₀</code>, then <code>E<sub>T</sub>(x) = O(h<sup>n</sup>)</code> ("order <code>h<sup>n</sup></code>"). Halving the step size <code>h</code> cuts an <code>O(h)</code> error by 2, an <code>O(h²)</code> error by 4, and an <code>O(h⁴)</code> error by 16!</p>
-
-<h4>4. Error Propagation in Arithmetic Operations (Sec. 1.10 – 1.13)</h4>
-<p>Let <code>x = x* + ε<sub>x</sub></code> and <code>y = y* + ε<sub>y</sub></code>. Substituting into the four operations yields the three golden propagation rules:</p>
-<div class="tablewrap"><table>
-  <thead><tr><th>Operation</th><th>Error Bound Rule (Sec. 1.10–1.13)</th><th>Key Condition / Danger</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Addition / Subtraction</strong> <code>x* ± y*</code></td><td><code>E<sub>a</sub>(x* ± y*) ≤ E<sub>a</sub>(x*) + E<sub>a</sub>(y*)</code></td><td>Absolute errors add. <strong>Catastrophic cancellation:</strong> subtracting two nearly equal numbers (<code>x ≈ y</code>) keeps <code>E<sub>a</sub></code> the same while shrinking <code>|x − y|</code>, blowing up <code>E<sub>r</sub></code>!</td></tr>
-    <tr><td><strong>Multiplication</strong> <code>x* · y*</code></td><td><code>E<sub>r</sub>(x* · y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code></td><td>Provided <code>E<sub>r</sub>(x*)E<sub>r</sub>(y*) ≪ 1</code> (second-order term negligible). Relative errors add!</td></tr>
-    <tr><td><strong>Division</strong> <code>x* / y*</code></td><td><code>E<sub>r</sub>(x* / y*) ≤ E<sub>r</sub>(x*) + E<sub>r</sub>(y*)</code></td><td>Relative errors add; blows up if divisor <code>y ≈ 0</code>.</td></tr>
-    <tr><td><strong>General multivariable</strong> <code>W(u, v, y)</code></td><td><code>ΔW<sub>max</sub> ≈ |∂W/∂u|Δu + |∂W/∂v|Δv + |∂W/∂y|Δy</code></td><td>From total differential (Sec. 1.13 Ex. 5); relative error <code>E<sub>r</sub> = ΔW<sub>max</sub> / |W|</code>.</td></tr>
-  </tbody>
-</table></div>
-<div class="warn"><span class="tag w">Slide issues in Sec. 1.4 &amp; Sec. 1.13</span>
-<ul>
-  <li><strong>Sec. 1.4:</strong> The lecture note prints <code>π = 3.142857142857…</code> — that is the fraction <code>22/7</code>, NOT <code>π = 3.1415926535…</code>! Always use the calculator's <code>π</code> key (<code>3.14159…</code>), as Sec. 1.13's own example correctly does (<code>3.1415</code> chopped, <code>3.1416</code> rounded).</li>
-  <li><strong>Sec. 1.13 (1/6 + 1/13 example):</strong> The note prints the max error for 4 decimal places as <code>(1/2)×10<sup>1−4</sup> = 5×10<sup>−4</sup></code>, but 4 decimal places has max error <code>(1/2)×10<sup>−4</sup> = 0.00005</code> (which the note then actually uses on the very next line!). It also divides each <code>0.00005</code> by <code>0.1667</code> and <code>0.0769</code> individually (giving <code>0.00095014</code>) instead of dividing the combined bound <code>0.00010</code> by <code>0.2436</code> (true max bound <code>0.00041051</code>).</li>
-</ul></div>`
+<div class="warn"><span class="tag w">Slide Typos (Sec. 1.4 &amp; 1.13)</span> <strong>Sec. 1.4</strong> prints <code>π = 3.142857…</code> (that is <code>22/7</code>!) — always use calculator <code>π = 3.14159…</code> (<code>3.1415</code> chopped, <code>3.1416</code> rounded). <strong>Sec. 1.13</strong> misprints 4 d.p. max error as <code>5×10<sup>−4</sup></code> (true: <code>0.00005</code>) and divides bounds individually instead of <code>0.00010 / 0.2436 = 0.00041051</code>.</div>`
     },
     {
       h: 'Worked example 1 (simple): 5-digit chopping vs symmetric rounding of π, plus 5-digit floating-point addition (CA1 Trap!)',
@@ -180,22 +110,21 @@ Rounding cuts the worst-case relative error bound exactly in <strong>half</stron
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Counting leading zeros as significant figures.</strong> In <code>0.00207</code>, the three zeros on the left only locate the decimal point; it has <strong>3 s.f.</strong> (<code>2, 0, 7</code>), NOT 5 or 6. Meanwhile, <code>0.00200</code> ALSO has <strong>3 s.f.</strong> (trailing zeros after a decimal point ARE significant).</li>
-  <li><strong>Confusing 5 significant figures (5 s.f.) with 5 decimal places (5 d.p.).</strong> <code>0.0045612</code> is 5 s.f. (7 d.p.); <code>123.46</code> is 5 s.f. (2 d.p.). Always check which one the exam asks — PAU-SEN 317's 2026 global rule is <strong>5 significant figures</strong>!</li>
-  <li><strong>Dividing by <code>x*</code> instead of <code>|x|</code> in Relative Error.</strong> <code>E<sub>r</sub> = |x − x*| / |x|</code> — the exact value <code>|x|</code> goes in the denominator, NOT the approximation <code>x*</code> (tested directly in CA1 Q13!).</li>
-  <li><strong>Forgetting absolute value bars in <code>ΔW<sub>max</sub></code>.</strong> When <code>∂W/∂y = −21</code>, you MUST take <code>|−21| = +21</code> so errors add up to the worst case rather than cancelling!</li>
-  <li><strong>Using degree mode in Taylor series or trig functions.</strong> Taylor expansions like <code>sin x = x − x³/6 + …</code> ONLY hold when <code>x</code> is in <strong>radians</strong>.</li>
-  <li><strong>Forgetting to chop the result of an arithmetic operation</strong> in <code>k</code>-digit floating-point arithmetic (<code>0.71428 + 0.33333 = 1.04761 → 1.0476</code>).</li>
+  <li><strong>Counting leading zeros as significant figures:</strong> <code>0.00207</code> has <strong>3 s.f.</strong> (<code>2, 0, 7</code>); <code>0.00200</code> also has <strong>3 s.f.</strong> (trailing zeros after a decimal point count).</li>
+  <li><strong>Confusing 5 s.f. with 5 d.p.:</strong> <code>0.0045612</code> is 5 s.f. (7 d.p.); <code>123.46</code> is 5 s.f. (2 d.p.).</li>
+  <li><strong>Dividing by <code>x*</code> instead of <code>|x|</code> in <code>E<sub>r</sub></code>:</strong> Always divide by the exact magnitude <code>|x|</code> (never <code>x*</code>, and never negative!).</li>
+  <li><strong>Forgetting absolute value bars in <code>ΔW<sub>max</sub></code>:</strong> Take <code>|−21| = +21</code> so partial errors add up to the worst case instead of cancelling.</li>
+  <li><strong>Forgetting to chop intermediate results or use radians:</strong> In <code>k</code>-digit chopping, chop the sum too (<code>1.04761 → 1.0476</code>); in Taylor trig series, always convert degrees to <strong>radians</strong>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>Topic N1 is the foundation beneath every other topic in PAU-SEN 317. The <strong>5 s.f. symmetric rounding rule</strong> governs every final answer in Q1–Q5. <strong>Absolute error <code>E<sub>a</sub></code></strong> is explicitly examined in <strong>Q2(a)(ii)</strong> (Euler's method in N9) and <strong>Q5(a)</strong> (3-point differentiation in N7). <strong>Relative error <code>E<sub>r</sub></code></strong> is explicitly examined in <strong>Q5(b)(ii)</strong> (Trapezoidal/Simpson's integration in N8) and Gauss-Seidel (N4). <strong>Taylor series truncation error <code>O(h<sup>n</sup>)</code></strong> directly derives Newton-Raphson (N2), 3-point differentiation (N7), Simpson's rule (N8), and Euler/Runge-Kutta methods (N9).</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p>Expect <strong>definitions</strong> of Absolute Error and Relative Error (as in Feb 2025 Q3a — write both the verbal sentence AND the exact symbolic formula including the condition <code>x ≠ 0</code> for <code>E<sub>r</sub></code>). In every computational question (Q1–Q5), keep <strong>7–8 digits internally</strong> on your calculator (or use the calculator's <code>ANS</code>/memory keys) and round cleanly to <strong>5 s.f. using symmetric rounding</strong> when reporting final values so intermediate round-off does not drift your 5th digit. Whenever computing <code>E<sub>a</sub></code> or <code>E<sub>r</sub></code> in Q2 or Q5, write the formula first, substitute exact and approximate values, and state the final error to 5 s.f.</p>`
+      html: `<ul>
+  <li><strong>Where tested:</strong> Global precision rule across <strong>Q1–Q5</strong>, explicit <code>E<sub>a</sub></code> in <strong>Q2(a)(ii)</strong> &amp; <strong>Q5(a)</strong>, explicit <code>E<sub>r</sub></code> in <strong>Q5(b)(ii)</strong>, and exact definitions of <code>E<sub>a</sub>, E<sub>r</sub></code> (state <code>x ≠ 0</code>!).</li>
+  <li><strong>Calculator sanity check:</strong> Keep 7–8 digits or use <code>ANS</code> internally so intermediate rounding never drifts your 5th digit; check <code>E<sub>a</sub>, E<sub>r</sub> ≥ 0</code>.</li>
+  <li><strong>5 s.f. rule:</strong> Report every final numerical value to <strong>5 significant figures using symmetric rounding</strong> (exact <code>5</code> rounds to even).</li>
+</ul>`
     }
   ],
   qa: [
@@ -256,85 +185,35 @@ Rounding cuts the worst-case relative error bound exactly in <strong>half</stron
   sections: [
     {
       kind: 'idea',
-      html: `To solve <code>f(x) = 0</code> when algebra fails, you either <strong>trap the root inside a shrinking bracket</strong> using sign changes (<strong>Bisection</strong> and <strong>Regula-Falsi</strong> — guaranteed never to lose the root) or <strong>shoot along the tangent line</strong> from a good starting guess (<strong>Newton-Raphson</strong> — blazingly fast quadratic convergence, but can fail if <code>f'(x<sub>n</sub>) = 0</code>).`
-    },
-    {
-      h: 'Why it exists',
-      html: `<p>High-school algebra gives you the quadratic formula for degree-2 polynomials, and messy radicals for degrees 3 and 4. By the Abel–Ruffini theorem, <em>no general algebraic formula exists</em> for polynomials of degree 5 or higher (like Feb 2025 Q1b: <code>x⁵ − 4.5x⁴ + 4.55x³ + 2.675x² − 3.3x − 1.4375 = 0</code>), nor for transcendental equations mixing powers, exponentials, logarithms, and trig functions (like Feb 2026 Q3a: <code>x<sup>x</sup> + 2x − 6 = 0</code>, or CA1: <code>3x − e<sup>x</sup> = 0</code> and <code>10<sup>x</sup> + x − 4 = 0</code>).</p>
-<p>Numerical root-finders replace algebraic rearrangement with an <strong>iterative sequence</strong> <code>{x<sub>n</sub>}</code> that starts from an initial bracket <code>[a, b]</code> or initial guess <code>x₀</code> and converges to the true root <code>α</code> (<code>lim<sub>n→∞</sub> x<sub>n</sub> = α</code>). In PAU-SEN 317, <strong>Regula-Falsi is explicitly mapped to Exam Q5(c)</strong>, while Bisection algorithms and Newton-Raphson appear heavily in CAs, tutorials, and Feb 2025 Q1(a)–(b).</p>`
-    },
-    {
-      h: 'An everyday analogy',
-      html: `<p>Suppose a buried pipe leaks somewhere along a 100 m straight road, and the soil is dry at the left end (negative sign) and wet at the right end (positive sign). You want the exact transition point where wetness hits zero:</p>
-<ul>
-  <li><strong>Bisection:</strong> Always dig at the exact midpoint (50 m). If it's dry, the leak is in [50, 100]; if wet, in [0, 50]. Slow and unimaginative, but 100% guaranteed to trap the leak!</li>
-  <li><strong>Regula-Falsi (False Position):</strong> Notice the left end is slightly dry (−1) while the right end is flooded (+9). Instead of blindly checking the midpoint, draw a straight string from (0, −1) to (100, +9) and dig where the string crosses zero (at 10 m — much closer to the smaller value!). Keep whichever side still brackets a sign change.</li>
-  <li><strong>Newton-Raphson:</strong> Stand at one spot, measure the soil moisture <em>and</em> the slope of moisture right under your feet, assume the slope continues in a straight tangent line, and jump directly to where that tangent hits zero. Usually lands right on the leak in 2–3 jumps — unless you accidentally stand on a flat hilltop (slope = 0), which fires you off to infinity!</li>
-</ul>`
+      html: `<strong>Exam Q5(c) Focus (Regula-Falsi) + Bisection &amp; Newton-Raphson:</strong> Solve <code>f(x) = 0</code> iteratively to 5 s.f. — master <strong>Regula-Falsi</strong> first for <strong>Q5(c)</strong>, plus compact recipes for Bisection and Newton-Raphson.`
     },
     {
       kind: 'def',
-      h: 'Core definitions & theorems (Lecture Note Sec. 2.1 – 2.12)',
-      html: `<p><strong>Iteration Error (Sec. 2.2 Eq. 2.2):</strong> If <code>{x<sub>n</sub>}</code> approximates root <code>α</code> of <code>f(x) = 0</code>, the error at the <code>n</code>-th iteration is <code>E<sub>n</sub> = α − x<sub>n</sub></code>, and <code>h<sub>n</sub> = x<sub>n+1</sub> − x<sub>n</sub> = ε<sub>n</sub> − ε<sub>n+1</sub></code> approximates <code>E<sub>n</sub></code>.</p>
-<p><strong>Convergence (Sec. 2.3 Eq. 2.4):</strong> An iterative process converges iff <code>lim<sub>n→∞</sub> |E<sub>n</sub>| = 0</code>.</p>
-<p><strong>Order of Convergence (Sec. 2.4 Eq. 2.5–2.6):</strong> A convergent sequence has order of convergence <code>p ≥ 1</code> with asymptotic error constant <code>C &gt; 0</code> if <code>lim<sub>n→∞</sub> |E<sub>n+1</sub>| / |E<sub>n</sub>|<sup>p</sup> = C</code> (or <code>|E<sub>n+1</sub>| ≤ k|E<sub>n</sub>|<sup>p</sup></code>). When <code>p = 1</code>, convergence is <strong>linear</strong> (e.g. Bisection, with <code>C = 1/2</code>). When <code>p = 2</code>, convergence is <strong>quadratic</strong> (e.g. Newton-Raphson near a simple root — correct digits roughly double every iteration!).</p>
-<p><strong>Bolzano's Theorem / Intermediate Value Theorem (Sec. 2.5.1):</strong> If <code>f(x)</code> is continuous on the closed interval <code>[a, b]</code> and <code>f(a)</code> and <code>f(b)</code> have opposite signs (i.e., <code>f(a)·f(b) &lt; 0</code>), then there exists at least one real root <code>α ∈ (a, b)</code> such that <code>f(α) = 0</code>.</p>`
+      h: 'Exact Formulas & Rules to Memorize',
+      html: `<p><strong>Bolzano's Theorem / IVT (Sec. 2.5.1):</strong> If <code>f(x)</code> is continuous on <code>[a, b]</code> and <code>f(a)·f(b) &lt; 0</code> (opposite signs), at least one real root <code>α ∈ (a, b)</code> exists.</p>
+<div class="callout"><strong>1. Regula-Falsi (Exam Q5c — MEMORIZE EXACT MINUS SIGNS!):</strong><br>
+<code>x<sub>n+1</sub> = [ a<sub>n</sub>·f(b<sub>n</sub>) − b<sub>n</sub>·f(a<sub>n</sub>) ] / [ f(b<sub>n</sub>) − f(a<sub>n</sub>) ]</code><br>
+<em>Bracket update (same as Bisection):</em> if <code>f(a<sub>n</sub>)·f(x<sub>n+1</sub>) &lt; 0</code> → <code>[a<sub>n</sub>, x<sub>n+1</sub>]</code>; else if <code>f(x<sub>n+1</sub>)·f(b<sub>n</sub>) &lt; 0</code> → <code>[x<sub>n+1</sub>, b<sub>n</sub>]</code>.<br><br>
+<strong>2. Bisection Method (Sec. 2.7):</strong> &nbsp; <code>m<sub>i+1</sub> = (a<sub>i</sub> + b<sub>i</sub>) / 2</code> &nbsp; | &nbsp; Error bound: <code>|E<sub>n</sub>| ≤ (b₀ − a₀) / 2<sup>n</sup></code> (linear, <code>p = 1, C = 1/2</code>).<br><br>
+<strong>3. Newton-Raphson (Sec. 2.12):</strong> &nbsp; <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)</code>, &nbsp; <code>f'(x<sub>n</sub>) ≠ 0</code> (quadratic <code>p = 2</code> at simple roots; linear at multiple roots).</div>
+<p><strong>Symbols:</strong> <code>[a<sub>n</sub>, b<sub>n</sub>]</code> = bracket with opposite signs; <code>x<sub>n+1</sub></code> = new iterate; <code>E<sub>n</sub> = α − x<sub>n</sub></code> = error. <strong>Key derivatives:</strong> <code>d/dx(10<sup>x</sup>) = 10<sup>x</sup> ln(10)</code>; <code>d/dx(log<sub>10</sub> x) = 1 / (x ln 10)</code>.</p>`
     },
     {
-      h: 'How it works: the three methods, derivations, algorithms & convergence comparison',
-      html: `<h4>1. Bisection Method (Sec. 2.7 – 2.9)</h4>
-<p><strong>Precondition:</strong> <code>f</code> continuous on <code>[a₀, b₀]</code> and <code>f(a₀)·f(b₀) &lt; 0</code>.</p>
-<p>At each iteration <code>i = 0, 1, 2, …</code>, compute the midpoint:</p>
-<div class="callout"><strong>Bisection Formula:</strong> &nbsp; <code>m<sub>i+1</sub> = (a<sub>i</sub> + b<sub>i</sub>) / 2</code><br>
-If <code>f(a<sub>i</sub>)·f(m<sub>i+1</sub>) &lt; 0</code>, set <code>b<sub>i+1</sub> = m<sub>i+1</sub></code> (keep left half <code>[a<sub>i</sub>, m<sub>i+1</sub>]</code>).<br>
-Else if <code>f(m<sub>i+1</sub>)·f(b<sub>i</sub>) &lt; 0</code>, set <code>a<sub>i+1</sub> = m<sub>i+1</sub></code> (keep right half <code>[m<sub>i+1</sub>, b<sub>i</sub>]</code>).<br>
-If <code>f(m<sub>i+1</sub>) = 0</code>, stop — exact root found!</div>
-<p><strong>Convergence proof (Sec. 2.8):</strong> Because the interval halves every step, <code>|E<sub>n</sub>| ≤ b<sub>n</sub> − a<sub>n</sub> = (b₀ − a₀) / 2<sup>n</sup></code>, so <code>lim<sub>n→∞</sub> |E<sub>n+1</sub>| / |E<sub>n</sub>| = 1/2</code> → <strong>linear convergence (p = 1, C = 1/2)</strong>. Advantages: guaranteed convergence, no derivatives needed, simple to program. Limitations: slow, cannot find complex roots or even-multiplicity roots that merely touch the x-axis without crossing, and fails at discontinuities (like <code>tan x</code> at <code>π/2</code>).</p>
-<p><strong>Prof. Muka's Executable Bisection Algorithm (Sec. 2.9 — asked verbatim in Feb 2025 Q1a!):</strong></p>
-<pre><code>Step 1: Start the program
-Step 2: Define the function f(x)
-Step 3: Enter the interval [a, b] in which the root lies (and tolerance ε)
-Step 4: If f(a) * f(b) &lt; 0 then go to Step 5, else output error and go to Step 9
-Step 5: Calculate x = (a + b) / 2
-Step 6: If f(a) * f(x) &lt; 0, set b = x; otherwise if f(x) * f(b) &lt; 0, set a = x
-Step 7: If |a - b| &lt; ε (or |f(x)| = 0), go to Step 8, else go to Step 5
-Step 8: Print the value of x (the required root)
-Step 9: Stop the program</code></pre>
-
-<h4>2. Regula-Falsi / Method of False Position (Sec. 2.10 – 2.11 — Exam Q5c Star!)</h4>
-<p><strong>Derivation (straight secant chord through <code>(a<sub>n</sub>, f(a<sub>n</sub>))</code> and <code>(b<sub>n</sub>, f(b<sub>n</sub>))</code>):</strong></p>
-<p>The line joining <code>(a<sub>n</sub>, f(a<sub>n</sub>))</code> and <code>(b<sub>n</sub>, f(b<sub>n</sub>))</code> has equation <code>(y − f(a<sub>n</sub>)) / (x − a<sub>n</sub>) = (f(b<sub>n</sub>) − f(a<sub>n</sub>)) / (b<sub>n</sub> − a<sub>n</sub>)</code>. Setting <code>y = 0</code> and solving for <code>x = x<sub>n+1</sub></code> yields:</p>
-<div class="callout"><strong>Regula-Falsi Subdivision Formula (MEMORIZE EXACT SIGNS!):</strong><br>
-<code>x<sub>n+1</sub> = [ a<sub>n</sub>·f(b<sub>n</sub>) − b<sub>n</sub>·f(a<sub>n</sub>) ] / [ f(b<sub>n</sub>) − f(a<sub>n</sub>) ]</code> &nbsp; (equivalently <code>a<sub>n</sub> − f(a<sub>n</sub>)(b<sub>n</sub> − a<sub>n</sub>)/(f(b<sub>n</sub>) − f(a<sub>n</sub>))</code>)<br>
-<strong>Bracket update (identical to Bisection!):</strong> If <code>f(a<sub>n</sub>)·f(x<sub>n+1</sub>) &lt; 0</code> → new bracket <code>[a<sub>n</sub>, x<sub>n+1</sub>]</code>; else if <code>f(x<sub>n+1</sub>)·f(b<sub>n</sub>) &lt; 0</code> → new bracket <code>[x<sub>n+1</sub>, b<sub>n</sub>]</code>.</div>
-<div class="diagram">Regula-Falsi Geometry (f(a) &lt; 0, f(b) &gt; 0):
-      y
-      │                  • (b, f(b))
-      │                 /
-      │                /  secant chord
-──────┼───────×───────*──────────────── x
-      │      α       x₁  (where chord hits y = 0)
-      │      /
-      │   • (a, f(a))
-      Notice: x₁ is weighted closer to whichever endpoint has smaller |f|!</div>
-<div class="warn"><span class="tag w">Critical Slide Typo in Sec. 2.11!</span> Prof. Muka's Lecture Note Sec. 2.11 accidentally titles the Regula-Falsi algorithm "2.11 Algorithm for the Bisection Method", and Step 5 misprints PLUS signs: <code>x = (a f(b) + b f(a)) / (f(a) + f(b))</code>! Using PLUS signs with signed <code>f(a), f(b)</code> gives completely wrong numbers (it only works if you wrap both in absolute values: <code>(a|f(b)| + b|f(a)|) / (|f(a)| + |f(b)|)</code>). In CA 1 Q9 &amp; Option B Q12, Prof. Muka confirmed the true formula is <strong><code>(a<sub>n</sub>f(b<sub>n</sub>) − b<sub>n</sub>f(a<sub>n</sub>)) / (f(b<sub>n</sub>) − f(a<sub>n</sub>))</code></strong> with MINUS signs!</div>
-
-<h4>3. Newton-Raphson Method (Sec. 2.12)</h4>
-<p><strong>Derivation from Taylor's Theorem:</strong> Expand <code>f(x<sub>n+1</sub>)</code> around <code>x<sub>n</sub></code> and drop second- and higher-order terms:</p>
-<p><code>0 = f(x<sub>n+1</sub>) ≈ f(x<sub>n</sub>) + (x<sub>n+1</sub> − x<sub>n</sub>) f'(x<sub>n</sub>)</code>. Rearranging for <code>x<sub>n+1</sub></code> gives:</p>
-<div class="callout"><strong>Newton-Raphson Formula (Eq. 2.8):</strong> &nbsp; <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)</code>, &nbsp; <code>n = 0, 1, 2, …</code> &nbsp; (requires <code>f'(x<sub>n</sub>) ≠ 0</code>)</div>
-<p><strong>When Newton-Raphson slows down or fails:</strong> (1) <code>f'(x<sub>n</sub>) = 0</code> (horizontal tangent — division by zero); (2) near a <strong>multiple root</strong> where <code>f(α) = f'(α) = 0</code>, convergence drops from quadratic (<code>p = 2</code>) down to linear (<code>p = 1</code>) — you will see this exact phenomenon in Feb 2025 Q1b!; (3) poor initial guess <code>x₀</code> can diverge or jump to a different root.</p>
-<div class="ext"><span class="tag">Outside slides</span> <strong>Fixed-Point Iteration (<code>x = g(x)</code>):</strong> Rewriting <code>f(x) = 0</code> as <code>x = g(x)</code> and iterating <code>x<sub>n+1</sub> = g(x<sub>n</sub>)</code> converges locally when <code>|g'(α)| &lt; 1</code>. Both Newton-Raphson (<code>g(x) = x − f(x)/f'(x)</code>, where <code>g'(α) = 0</code> for simple roots!) and Jacobi/Gauss-Seidel (Topic N4, Eq. 3.41) are special cases of fixed-point iteration.</div>
-
-<h4>Method Comparison Summary</h4>
-<div class="tablewrap"><table>
-  <thead><tr><th>Method</th><th>Type</th><th>Formula</th><th>Needs <code>f'(x)</code>?</th><th>Convergence</th><th>Guaranteed?</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Bisection</strong></td><td>Bracketing</td><td><code>m = (a + b) / 2</code></td><td>No</td><td>Linear (<code>p = 1, C = 0.5</code>)</td><td>Yes (if <code>f(a)f(b) &lt; 0</code>)</td></tr>
-    <tr><td><strong>Regula-Falsi</strong></td><td>Bracketing</td><td><code>(a f(b) − b f(a)) / (f(b) − f(a))</code></td><td>No</td><td>Usually faster than Bisection (can stall on one side if curved)</td><td>Yes (if <code>f(a)f(b) &lt; 0</code>)</td></tr>
-    <tr><td><strong>Newton-Raphson</strong></td><td>Open</td><td><code>x<sub>n</sub> − f(x<sub>n</sub>) / f'(x<sub>n</sub>)</code></td><td>Yes</td><td>Quadratic (<code>p = 2</code>) at simple roots</td><td>No (fails if <code>f'(x<sub>n</sub>) = 0</code> or bad <code>x₀</code>)</td></tr>
-  </tbody>
-</table></div>`
+      h: 'Step-by-Step Solving Recipe (Pure Math)',
+      html: `<h4>Primary Recipe: Regula-Falsi (Exam Q5c)</h4>
+<ol class="steps">
+  <li><strong>Rewrite as <code>f(x) = 0</code>:</strong> Move every RHS term to the left (e.g. <code>2x − log<sub>10</sub>x = 7</code> → <code>f(x) = 2x − log<sub>10</sub>x − 7 = 0</code>). Put calculator in <strong>RAD</strong> mode if trig appears.</li>
+  <li><strong>Verify Bolzano / IVT on <code>[a₀, b₀]</code>:</strong> Evaluate <code>f(a₀)</code> and <code>f(b₀)</code>; explicitly write <code>f(a₀)·f(b₀) &lt; 0 ⇒ root ∈ (a₀, b₀)</code>.</li>
+  <li><strong>Compute <code>x<sub>n+1</sub></code> with MINUS signs:</strong> <code>x<sub>n+1</sub> = [a<sub>n</sub>·f(b<sub>n</sub>) − b<sub>n</sub>·f(a<sub>n</sub>)] / [f(b<sub>n</sub>) − f(a<sub>n</sub>)]</code>. Sanity check: <code>x<sub>n+1</sub></code> MUST lie strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>!</li>
+  <li><strong>Evaluate <code>f(x<sub>n+1</sub>)</code> and update the bracket:</strong> Replace whichever endpoint (<code>a<sub>n</sub></code> or <code>b<sub>n</sub></code>) has the <strong>same sign</strong> as <code>f(x<sub>n+1</sub>)</code> so the new endpoints keep opposite signs.</li>
+  <li><strong>Repeat in a neat table</strong> (<code>n, a<sub>n</sub>, b<sub>n</sub>, f(a<sub>n</sub>), f(b<sub>n</sub>), x<sub>n+1</sub>, f(x<sub>n+1</sub>), Next Bracket</code>) for the requested iterations; keep full digits internally and report to <strong>5 s.f.</strong></li>
+</ol>
+<div class="warn"><span class="tag w">Critical Slide Typo in Sec. 2.11!</span> Prof. Muka's Lecture Note Sec. 2.11 mislabels the Regula-Falsi algorithm as "Bisection" AND misprints PLUS signs: <code>(a f(b) + b f(a)) / (f(a) + f(b))</code>! Using PLUS signs with signed <code>f(a), f(b)</code> is WRONG. Always use MINUS signs: <strong><code>(a<sub>n</sub>f(b<sub>n</sub>) − b<sub>n</sub>f(a<sub>n</sub>)) / (f(b<sub>n</sub>) − f(a<sub>n</sub>))</code></strong> (confirmed in CA1 Q9 &amp; Q12)!</div>
+<h4>Quick Recipes: Bisection &amp; Newton-Raphson</h4>
+<ul>
+  <li><strong>Bisection:</strong> Same Steps 1, 2, 4 as Regula-Falsi, except Step 3 is simply <code>m = (a + b) / 2</code>. (If asked for the 9-step executable algorithm from Feb 2025 Q1a: 1. Start → 2. Define <code>f(x)</code> → 3. Enter <code>[a, b]</code> &amp; <code>ε</code> → 4. If <code>f(a)f(b) &lt; 0</code> go to 5 else error &amp; stop → 5. <code>x = (a+b)/2</code> → 6. If <code>f(a)f(x) &lt; 0</code> set <code>b = x</code> else set <code>a = x</code> → 7. If <code>|a − b| &lt; ε</code> go to 8 else go to 5 → 8. Print <code>x</code> → 9. Stop.)</li>
+  <li><strong>Newton-Raphson:</strong> Rewrite <code>f(x) = 0</code> → differentiate <code>f'(x)</code> → starting from <code>x₀</code>, compute <code>f(x<sub>n</sub>)</code>, <code>f'(x<sub>n</sub>)</code>, and <code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code> in a table (fails if <code>f'(x<sub>n</sub>) = 0</code>).</li>
+</ul>`
     },
     {
       h: 'Worked example 1 (exam Q5c prototype — Feb 2026 Q3a): Regula-Falsi on x^x + 2x − 6 = 0 in [1, 2]',
@@ -396,21 +275,21 @@ Step 9: Stop the program</code></pre>
     {
       h: 'Common mistakes and traps',
       html: `<ul>
-  <li><strong>Forgetting <code>ln(10)</code> when differentiating <code>10<sup>x</sup></code> or <code>log<sub>10</sub>(x)</code>.</strong> <code>d/dx(10<sup>x</sup>) = 10<sup>x</sup> ln(10)</code> (NOT <code>10<sup>x</sup></code>!), and <code>d/dx(log<sub>10</sub> x) = 1 / (x ln 10)</code> (NOT <code>1/x</code>!). This single mistake ruins Tutorial Q2(c), Q2(d), Q2(f) and CA1 Q10/Q14/Q19.</li>
-  <li><strong>Sign error in Regula-Falsi.</strong> Always write <code>(a·f(b) − b·f(a)) / (f(b) − f(a))</code> with MINUS signs, and immediately sanity-check that your computed <code>x<sub>n+1</sub></code> lies strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>! If <code>x<sub>n+1</sub></code> lands outside <code>[a<sub>n</sub>, b<sub>n</sub>]</code>, you flipped a sign!</li>
-  <li><strong>Replacing the wrong endpoint.</strong> Keep the two endpoints whose <code>f</code> values have <strong>opposite signs</strong>! Never replace <code>a</code> if <code>f(a)</code> and <code>f(x<sub>n+1</sub>)</code> have opposite signs.</li>
-  <li><strong>Calculator in DEGREE mode for <code>sin x</code>, <code>cos x</code>, <code>tan x</code>.</strong> Equations like <code>x tan x + 1 = 0</code> or <code>x² − 4 sin x = 0</code> are ALWAYS in <strong>radians</strong>.</li>
-  <li><strong>Not rewriting the equation into <code>f(x) = 0</code> form first.</strong> For <code>2x − log<sub>10</sub> x = 7</code>, you MUST move <code>7</code> to the left so <code>f(x) = 2x − log<sub>10</sub> x − 7 = 0</code> before evaluating <code>f(a)</code> and <code>f(b)</code>.</li>
+  <li><strong>Sec. 2.11 Regula-Falsi PLUS-sign typo:</strong> NEVER use <code>+</code> signs! Always write <code>(a·f(b) − b·f(a)) / (f(b) − f(a))</code> and check <code>a<sub>n</sub> &lt; x<sub>n+1</sub> &lt; b<sub>n</sub></code>.</li>
+  <li><strong>Replacing the wrong endpoint:</strong> Keep the two endpoints whose <code>f</code> values have <strong>opposite signs</strong>!</li>
+  <li><strong>Forgetting <code>ln(10)</code> in derivatives:</strong> <code>d/dx(10<sup>x</sup>) = 10<sup>x</sup> ln(10)</code> and <code>d/dx(log<sub>10</sub> x) = 1 / (x ln 10)</code>.</li>
+  <li><strong>Not rewriting as <code>f(x) = 0</code> first:</strong> Move RHS constants to LHS before evaluating <code>f(a), f(b)</code>.</li>
+  <li><strong>DEG mode on calculator:</strong> Trig root problems (<code>sin x, cos x, tan x</code>) are ALWAYS in <strong>radians</strong>.</li>
 </ul>`
-    },
-    {
-      h: 'How it connects',
-      html: `<p>1D Newton-Raphson (<code>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code>) generalizes directly into <strong>Topic N3</strong> (Newton's method for <em>systems</em> of nonlinear equations), where <code>f'(x)</code> becomes the Jacobian matrix <code>J(X)</code> and dividing by <code>f'(x)</code> becomes multiplying by <code>J<sup>−1</sup>(X)</code>. The fixed-point perspective connects directly to <strong>Topic N4</strong> (Jacobi and Gauss-Seidel iterative linear solvers). And in Feb 2026 Q1(b), Prof. Muka even chained <strong>Topic N5</strong> (fitted polynomial <code>P₂(x)</code>) straight into <strong>Bisection</strong>!</p>`
     },
     {
       kind: 'exam',
       h: 'In the exam',
-      html: `<p><strong>Exam Q5(c) specifically targets Regula-Falsi.</strong> A full-mark Q5(c) solution MUST: (1) rewrite the equation in <code>f(x) = 0</code> form; (2) explicitly compute <code>f(a)</code> and <code>f(b)</code> and state <code>f(a)·f(b) &lt; 0</code> by Bolzano's/IVT theorem; (3) state the exact formula <code>x<sub>n+1</sub> = (a<sub>n</sub>f(b<sub>n</sub>) − b<sub>n</sub>f(a<sub>n</sub>)) / (f(b<sub>n</sub>) − f(a<sub>n</sub>))</code>; (4) show every iteration clearly in a neat table with <code>a<sub>n</sub>, b<sub>n</sub>, f(a<sub>n</sub>), f(b<sub>n</sub>), x<sub>n+1</sub>, f(x<sub>n+1</sub>)</code> and the sign decision; and (5) report final values to <strong>5 s.f. symmetric rounding</strong>. Also be ready to write the 9-step executable Bisection algorithm from memory if asked.</p>`
+      html: `<ul>
+  <li><strong>Exam Q5(c) = Regula-Falsi:</strong> Rewrite as <code>f(x) = 0</code>, show <code>f(a)·f(b) &lt; 0</code> (Bolzano/IVT), state the minus-sign formula, and present iterations in a clean table.</li>
+  <li><strong>Calculator sanity check:</strong> Verify every <code>x<sub>n+1</sub></code> stays strictly inside <code>(a<sub>n</sub>, b<sub>n</sub>)</code>, check <code>|f(x<sub>n+1</sub>)|</code> shrinks, and keep calculator in <strong>RAD</strong> mode for trig.</li>
+  <li><strong>5 s.f. rule:</strong> Keep full precision internally (<code>ANS</code>) and report every final iterate to <strong>5 s.f. symmetric rounding</strong>.</li>
+</ul>`
     }
   ],
   qa: [
